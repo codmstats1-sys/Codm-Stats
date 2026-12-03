@@ -69,13 +69,6 @@ jobs:
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
 
-      - name: Diagnose resolved ML Kit dependencies
-        run: |
-          cd android
-          ./gradlew :app:dependencyInsight --dependency text-recognition --configuration releaseRuntimeClasspath
-          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath > /tmp/release-dependencies.txt
-          grep -i -C 3 'mlkit.*text\|text-recognition' /tmp/release-dependencies.txt || true
-
       - name: Analyze
         run: flutter analyze --no-fatal-infos
 
