@@ -11,10 +11,10 @@ void main() {
       );
     });
 
-    test('returns null when deaths are zero', () {
+    test('uses a minimum denominator of one when deaths are zero', () {
       expect(
         CodmStatsCalculator.normalKd(kills: 20, assists: 10, deaths: 0),
-        isNull,
+        30.0,
       );
     });
 
