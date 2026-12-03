@@ -78,7 +78,11 @@ class CodmOcrService {
 
     final row = await _findHighlightedBlueRow(bytes);
     final stats = row == null ? const <String, int?>{} : _readBlueRowStats(lines, row, await _imageSize(bytes));
+    // Impacto recebe uma leitura dedicada do recorte da célula selecionada.
+    // O OCR da imagem inteira pode confundir o 60 do relatório com apenas 5.
+    final impactFromCrop = row == null ? null : await _readImpactFromRegion(bytes, row);
     final bma = stats['bma'];
+    final detectedImpact = impactFromCrop ?? stats['impact'];
     final acc = _readAccuracy(lines, await _imageSize(bytes));
     return CodmOcrResult(
       fullText: result.text,
@@ -91,7 +95,7 @@ class CodmOcrService {
       kills: bma == null ? null : bma ~/ 1000000,
       deaths: bma == null ? null : (bma ~/ 1000) % 1000,
       assists: bma == null ? null : bma % 1000,
-      impact: stats['impact'],
+      impact: detectedImpact,
       accuracy: acc,
     );
   }
@@ -169,6 +173,26 @@ class CodmOcrService {
       image?.dispose();
       codec?.dispose();
     }
+  }
+
+  /// Lê o Impacto isoladamente na célula da linha azul selecionada.
+  /// O recorte evita que números de B/M/A, tempo ou outras linhas contaminem o valor.
+  Future<int?> _readImpactFromRegion(Uint8List bytes, int row) async {
+    final rowTop = 0.337 + (row - 1) * 0.102;
+    final text = await _readRegionText(
+      bytes,
+      x: 0.415,
+      y: rowTop + 0.012,
+      width: 0.065,
+      height: 0.078,
+      scale: 10,
+    );
+    if (text == null) return null;
+    final digits = text.replaceAll(RegExp(r'[^0-9]'), ' ');
+    final matches = RegExp(r'\\b(\\d{1,3})\\b').allMatches(digits).toList();
+    if (matches.length != 1) return null;
+    final value = int.tryParse(matches.single.group(1)!);
+    return value != null && value >= 0 && value <= 200 ? value : null;
   }
 
   /// Extrai B/M/A e impacto apenas na linha azul já identificada.
