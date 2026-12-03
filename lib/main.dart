@@ -1,13 +1,16 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
 import 'repositories/match_repository.dart';
 import 'services/codm_stats_calculator.dart';
+import 'services/codm_ocr_service.dart';
 import 'theme/codm_theme.dart';
 
 Future<void> main() async {
@@ -204,6 +207,9 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   final _assists = TextEditingController();
   final _accuracy = TextEditingController();
   final _impact = TextEditingController();
+  final _imagePicker = ImagePicker();
+  final _ocr = CodmOcrService();
+  bool _readingScreenshot = false;
   String _map = '';
   String _outcome = '';
   DateTime? _date;
@@ -216,13 +222,52 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   @override
   void dispose() {
     _score.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
-    _accuracy.dispose(); _impact.dispose(); super.dispose();
+    _accuracy.dispose(); _impact.dispose(); _ocr.dispose(); super.dispose();
   }
 
   String _dateText(DateTime d) =>
       '${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
 
   String _modeForMap(String map) => MatchRecord.modeForMap(map);
+
+  Future<void> _readScreenshot() async {
+    if (_readingScreenshot) return;
+    final image = await _imagePicker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 100,
+    );
+    if (image == null || !mounted) return;
+    setState(() => _readingScreenshot = true);
+    try {
+      final result = await _ocr.recognizeFile(image.path);
+      if (!mounted) return;
+      final detectedMap = result.detectedMap;
+      final detectedOutcome = result.detectedOutcome;
+      setState(() {
+        if (detectedMap != null && _maps.contains(detectedMap)) {
+          _map = detectedMap;
+        }
+        if (detectedOutcome != null) _outcome = detectedOutcome;
+      });
+      final found = <String>[
+        if (detectedMap != null) 'MAPA: $detectedMap',
+        if (detectedOutcome != null) 'RESULTADO: $detectedOutcome',
+      ];
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(found.isEmpty
+          ? 'Não foi possível reconhecer mapa ou resultado. Confira o print e preencha manualmente.'
+          : 'Reconhecido: ${found.join(' · ')}')),
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Falha ao ler o print: $error')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _readingScreenshot = false);
+    }
+  }
 
   void _save() {
     final missing = <String>[];
@@ -268,6 +313,14 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     final s = widget.strings;
     return ListView(padding: const EdgeInsets.all(14), children: [
       _SectionTitle(s('matches')),
+      const SizedBox(height: 10),
+      OutlinedButton.icon(
+        onPressed: _readingScreenshot ? null : _readScreenshot,
+        icon: _readingScreenshot
+          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+          : const Icon(Icons.document_scanner_outlined),
+        label: Text(_readingScreenshot ? 'LENDO PRINT...' : 'LER PRINT AUTOMATICAMENTE'),
+      ),
       const SizedBox(height: 12),
       _Panel(child: Form(key: _formKey, child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
