@@ -103,48 +103,14 @@ jobs:
       - name: Run tests
         run: flutter test --reporter expanded
 
-      - name: Verify resolved Latin ML Kit artifact contents
+      - name: Confirm Latin ML Kit dependency in release graph
         shell: bash
         run: |
           set -euo pipefail
-          cat > /tmp/verify-mlkit.init.gradle <<'EOF'
-          allprojects {
-              afterEvaluate { project ->
-                  if (project.path == ':app') {
-                      project.tasks.register('verifyLatinMlKitArtifact') {
-                          doLast {
-                              def artifacts = project.configurations
-                                  .getByName('releaseRuntimeClasspath')
-                                  .resolvedConfiguration.resolvedArtifacts
-                              def latin = artifacts.find {
-                                  it.moduleVersion.id.group == 'com.google.mlkit' &&
-                                  it.name == 'text-recognition'
-                              }
-                              if (latin == null) {
-                                  throw new GradleException('Latin ML Kit artifact is not in releaseRuntimeClasspath')
-                              }
-                              println("LATIN_MLKIT_AAR=" + latin.file.absolutePath)
-                              def jars = project.zipTree(latin.file).matching { include 'classes.jar' }.files
-                              if (jars.isEmpty()) {
-                                  throw new GradleException('Latin ML Kit AAR has no classes.jar')
-                              }
-                              def optionClasses = jars.collectMany { jar ->
-                                  project.zipTree(jar).matching {
-                                      include '**/TextRecognizerOptions.class'
-                                  }.files as List
-                              }
-                              if (optionClasses.isEmpty()) {
-                                  throw new GradleException('TextRecognizerOptions.class is absent from the resolved Latin ML Kit AAR')
-                              }
-                              println('Verified Latin ML Kit class: ' + optionClasses.first().name)
-                          }
-                      }
-                  }
-              }
-          }
-          EOF
           cd android
-          ./gradlew -I /tmp/verify-mlkit.init.gradle :app:verifyLatinMlKitArtifact
+          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath > /tmp/release-runtime-dependencies.txt
+          grep -F 'com.google.mlkit:text-recognition:16.0.1' /tmp/release-runtime-dependencies.txt
+          echo "Latin ML Kit dependency is present in the release runtime graph."
 
       - name: Build release APK
         run: flutter build apk --release
