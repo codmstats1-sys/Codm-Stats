@@ -119,4 +119,26 @@ void main() {
     expect(incomplete['date'], '');
   });
 
+  test('only counts complete matches with official map score and result rules', () {
+    final valid = MatchRecord(
+      id: 'valid', date: DateTime(2026, 12, 3), mode: 'CONTROLE',
+      map: 'RAID', score: '3-1', kills: 20, deaths: 10, assists: 5,
+      accuracy: 22.5, impact: 185, outcome: 'VITÓRIA',
+    );
+    expect(valid.isComplete, isTrue);
+
+    final invalidScore = MatchRecord(
+      id: 'invalid', date: DateTime(2026, 12, 3), mode: 'CONTROLE',
+      map: 'RAID', score: '250-100', kills: 20, deaths: 10, assists: 5,
+      accuracy: 22.5, impact: 185, outcome: 'VITÓRIA',
+    );
+    expect(invalidScore.isComplete, isFalse);
+
+    final missingResult = MatchRecord(
+      id: 'missing', date: DateTime(2026, 12, 3), mode: 'CONTROLE',
+      map: 'RAID', score: '3-1', kills: 20, deaths: 10, assists: 5,
+      accuracy: 22.5, impact: 185,
+    );
+    expect(missingResult.isComplete, isFalse);
+  });
 }
