@@ -82,6 +82,13 @@ void main() {
       expect(CodmOcrService.detectSearchDestroyScore('215'), isNull);
     });
 
+    test('reads three-digit Hardpoint scores from the full header region', () {
+      expect(CodmOcrService.detectScore('DERROTA 247:250'), '247-250');
+      expect(CodmOcrService.detectScore('DEFEAT 250 : 249'), '250-249');
+      expect(CodmOcrService.detectScore('250:247'), '250-247');
+      expect(CodmOcrService.detectScore('250:247', maxScore: 20), isNull);
+    });
+
     test('does not guess when score is missing or tied', () {
       expect(CodmOcrService.detectScore('DERROTA'), isNull);
       expect(CodmOcrService.detectScore('VITÓRIA 3:3'), isNull);
