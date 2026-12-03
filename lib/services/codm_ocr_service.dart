@@ -72,7 +72,7 @@ class CodmOcrService {
   }
 
   static bool _hasPhrase(String text, String phrase) =>
-      RegExp('(^| )${RegExp.escape(phrase)}( |$)').hasMatch(text);
+      RegExp(r'(^| )' + RegExp.escape(phrase) + r'( |$)').hasMatch(text);
 
   static String _normalize(String value) => value.toUpperCase()
       .replaceAll(RegExp(r'[ÁÀÂÃÄ]'), 'A')
