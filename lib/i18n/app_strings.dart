@@ -1,0 +1,49 @@
+class AppStrings {
+  AppStrings(this.language);
+
+  final String language;
+
+  static const supported = ['pt', 'en', 'es'];
+
+  static const _values = <String, Map<String, String>>{
+    'pt': {
+      'matches':'PARTIDAS','profile':'PERFIL','analysis':'ANÁLISE','backups':'BACKUPS','about':'SOBRE',
+      'save':'SALVAR PARTIDA','history':'HISTÓRICO','date':'DATA DA PARTIDA','mode':'MODO','map':'MAPA',
+      'score':'PLACAR','kills':'BAIXAS','deaths':'MORTES','assists':'ASSISTÊNCIAS','accuracy':'PRECISÃO (%)',
+      'impact':'IMPACTO','result':'RESULTADO','win':'VITÓRIA','loss':'DERROTA','incomplete':'INCOMPLETA',
+      'complete':'COMPLETA','noMatches':'NENHUMA PARTIDA REGISTRADA','player':'JOGADOR','editName':'NOME DO JOGADOR',
+      'language':'IDIOMA','kd':'K/D NORMAL','impactKd':'KD DE IMPACTO','wins':'VITÓRIAS','losses':'DERROTAS',
+      'totalKills':'BAIXAS TOTAIS','totalDeaths':'MORTES TOTAIS','totalAssists':'ASSISTÊNCIAS TOTAIS',
+      'maps':'DESEMPENHO POR MAPAS','objective':'TEMPO/OBJ','points':'PONTUAÇÃO','saveError':'NÃO FOI POSSÍVEL SALVAR A PARTIDA.',
+      'required':'PREENCHA OS CAMPOS PARA INCLUIR A PARTIDA NOS CÁLCULOS.','online':'ESTE APLICATIVO EXIGE CONEXÃO COM A INTERNET.',
+      'independence':'Este aplicativo é um projeto independente e não oficial. Não possui vínculo com Activision, Tencent ou TiMi Studios.',
+    },
+    'en': {
+      'matches':'MATCHES','profile':'PROFILE','analysis':'ANALYSIS','backups':'BACKUPS','about':'ABOUT',
+      'save':'SAVE MATCH','history':'HISTORY','date':'MATCH DATE','mode':'MODE','map':'MAP',
+      'score':'SCORE','kills':'KILLS','deaths':'DEATHS','assists':'ASSISTS','accuracy':'ACCURACY (%)',
+      'impact':'IMPACT','result':'RESULT','win':'WIN','loss':'LOSS','incomplete':'INCOMPLETE',
+      'complete':'COMPLETE','noMatches':'NO MATCHES RECORDED','player':'PLAYER','editName':'PLAYER NAME',
+      'language':'LANGUAGE','kd':'NORMAL K/D','impactKd':'IMPACT K/D','wins':'WINS','losses':'LOSSES',
+      'totalKills':'TOTAL KILLS','totalDeaths':'TOTAL DEATHS','totalAssists':'TOTAL ASSISTS',
+      'maps':'MAP PERFORMANCE','objective':'OBJECTIVE TIME','points':'POINTS','saveError':'COULD NOT SAVE THE MATCH.',
+      'required':'COMPLETE THE FIELDS TO INCLUDE THIS MATCH IN CALCULATIONS.','online':'THIS APP REQUIRES AN INTERNET CONNECTION.',
+      'independence':'This is an independent, unofficial app. It is not affiliated with Activision, Tencent or TiMi Studios.',
+    },
+    'es': {
+      'matches':'PARTIDAS','profile':'PERFIL','analysis':'ANÁLISIS','backups':'COPIAS','about':'ACERCA DE',
+      'save':'GUARDAR PARTIDA','history':'HISTORIAL','date':'FECHA DE LA PARTIDA','mode':'MODO','map':'MAPA',
+      'score':'MARCADOR','kills':'BAJAS','deaths':'MUERTES','assists':'ASISTENCIAS','accuracy':'PRECISIÓN (%)',
+      'impact':'IMPACTO','result':'RESULTADO','win':'VICTORIA','loss':'DERROTA','incomplete':'INCOMPLETA',
+      'complete':'COMPLETA','noMatches':'NO HAY PARTIDAS REGISTRADAS','player':'JUGADOR','editName':'NOMBRE DEL JUGADOR',
+      'language':'IDIOMA','kd':'K/D NORMAL','impactKd':'K/D DE IMPACTO','wins':'VICTORIAS','losses':'DERROTAS',
+      'totalKills':'BAJAS TOTALES','totalDeaths':'MUERTES TOTALES','totalAssists':'ASISTENCIAS TOTALES',
+      'maps':'RENDIMIENTO POR MAPAS','objective':'TIEMPO/OBJ','points':'PUNTOS','saveError':'NO SE PUDO GUARDAR LA PARTIDA.',
+      'required':'COMPLETA LOS CAMPOS PARA INCLUIR LA PARTIDA EN LOS CÁLCULOS.','online':'ESTA APLICACIÓN REQUIERE CONEXIÓN A INTERNET.',
+      'independence':'Esta es una aplicación independiente y no oficial. No está afiliada a Activision, Tencent ni TiMi Studios.',
+    },
+  };
+
+  String call(String key) =>
+      _values[language]?[key] ?? _values['pt']![key] ?? key;
+}
