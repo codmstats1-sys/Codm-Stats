@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 
@@ -14,11 +15,31 @@ class OcrLine {
 }
 
 class CodmOcrResult {
-  const CodmOcrResult({required this.fullText, required this.lines, this.detectedMap, this.detectedOutcome});
+  const CodmOcrResult({
+    required this.fullText,
+    required this.lines,
+    this.detectedMap,
+    this.detectedOutcome,
+    this.highlightedBlueRow,
+    this.rowDetectionConfident = false,
+    this.kills,
+    this.deaths,
+    this.assists,
+    this.impact,
+    this.accuracy,
+  });
   final String fullText;
   final List<OcrLine> lines;
   final String? detectedMap;
   final String? detectedOutcome;
+  /// Linha 1–5 da tabela azul (esquerda); null quando não há certeza.
+  final int? highlightedBlueRow;
+  final bool rowDetectionConfident;
+  final int? kills;
+  final int? deaths;
+  final int? assists;
+  final int? impact;
+  final double? accuracy;
 }
 
 class CodmOcrService {
@@ -28,6 +49,7 @@ class CodmOcrService {
   Future<CodmOcrResult> recognizeFile(String path) async {
     final file = File(path);
     if (!await file.exists()) throw const FileSystemException('Imagem não encontrada.');
+    final bytes = await file.readAsBytes();
     final result = await _recognizer.processImage(InputImage.fromFilePath(path));
     final lines = <OcrLine>[];
     for (final block in result.blocks) {
@@ -41,8 +63,119 @@ class CodmOcrService {
       final vertical = a.centerY.compareTo(b.centerY);
       return vertical != 0 ? vertical : a.left.compareTo(b.left);
     });
-    return CodmOcrResult(fullText: result.text, lines: lines,
-      detectedMap: detectMap(result.text), detectedOutcome: detectOutcome(result.text));
+
+    final row = await _findHighlightedBlueRow(bytes);
+    final stats = row == null ? const <String, int?>{} : _readBlueRowStats(lines, row, await _imageSize(bytes));
+    final bma = stats['bma'];
+    final acc = _readAccuracy(lines, await _imageSize(bytes));
+    return CodmOcrResult(
+      fullText: result.text,
+      lines: lines,
+      detectedMap: detectMap(result.text),
+      detectedOutcome: detectOutcome(result.text),
+      highlightedBlueRow: row,
+      rowDetectionConfident: row != null,
+      kills: bma == null ? null : bma ~/ 1000000,
+      deaths: bma == null ? null : (bma ~/ 1000) % 1000,
+      assists: bma == null ? null : bma % 1000,
+      impact: stats['impact'],
+      accuracy: acc,
+    );
+  }
+
+  static Future<ui.Size> _imageSize(List<int> bytes) async {
+    final codec = await ui.instantiateImageCodec(bytes);
+    final frame = await codec.getNextFrame();
+    final size = ui.Size(frame.image.width.toDouble(), frame.image.height.toDouble());
+    frame.image.dispose();
+    codec.dispose();
+    return size;
+  }
+
+  /// Procura o nome amarelo somente na coluna de jogadores do time azul.
+  /// Exclui medalhas/MVP e a tabela vermelha por usar uma faixa estreita do nome.
+  static Future<int?> _findHighlightedBlueRow(List<int> bytes) async {
+    final codec = await ui.instantiateImageCodec(bytes);
+    final frame = await codec.getNextFrame();
+    final image = frame.image;
+    final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    if (data == null) {
+      image.dispose();
+      codec.dispose();
+      return null;
+    }
+    final w = image.width;
+    final h = image.height;
+    final pixels = data.buffer.asUint8List();
+    final counts = <int>[];
+    for (var row = 0; row < 5; row++) {
+      final y0 = (h * (0.337 + row * 0.102 + 0.018)).round().clamp(0, h - 1);
+      final y1 = (h * (0.337 + row * 0.102 + 0.061)).round().clamp(0, h - 1);
+      final x0 = (w * 0.09).round().clamp(0, w - 1);
+      final x1 = (w * 0.17).round().clamp(0, w - 1);
+      var count = 0;
+      for (var y = y0; y <= y1; y += 1) {
+        for (var x = x0; x <= x1; x += 1) {
+          final p = (y * w + x) * 4;
+          final r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
+          if (r >= 165 && g >= 145 && b <= 135 && (r - b) >= 65 && (g - b) >= 45) {
+            count++;
+          }
+        }
+      }
+      counts.add(count);
+    }
+    image.dispose();
+    codec.dispose();
+    final sorted = [...counts]..sort((a, b) => b.compareTo(a));
+    if (sorted.first < 5) return null;
+    if (sorted.length > 1 && sorted.first - sorted[1] < 3) return null;
+    final index = counts.indexOf(sorted.first);
+    return index + 1;
+  }
+
+  /// Extrai B/M/A e impacto apenas na linha azul já identificada.
+  /// Codifica o trio em inteiro para transportar os três valores sem aceitar
+  /// texto de outra linha/time. Faixas X relativas ao relatório horizontal.
+  static Map<String, int?> _readBlueRowStats(List<OcrLine> lines, int row, ui.Size size) {
+    final h = size.height;
+    final w = size.width;
+    final center = (h * (0.337 + (row - 1) * 0.102 + 0.032)).round();
+    final tolerance = (h * 0.045).round();
+    int? packed;
+    int? impact;
+    for (final line in lines) {
+      if ((line.centerY - center).abs() > tolerance) continue;
+      final x = line.left / w;
+      if (x >= 0.28 && x <= 0.38) {
+        final match = RegExp(r'^(\\d{1,3})\\s*[/|]\\s*(\\d{1,3})\\s*[/|]\\s*(\\d{1,3})$').firstMatch(line.text.replaceAll(' ', ''));
+        if (match != null) {
+          final k = int.parse(match.group(1)!);
+          final d = int.parse(match.group(2)!);
+          final a = int.parse(match.group(3)!);
+          if (k <= 200 && d <= 200 && a <= 200) packed = k * 1000000 + d * 1000 + a;
+        }
+      } else if (x >= 0.405 && x <= 0.49) {
+        final match = RegExp(r'\\b(\\d{1,3})\\b').firstMatch(line.text);
+        if (match != null) {
+          final value = int.parse(match.group(1)!);
+          if (value >= 0 && value <= 200) impact = value;
+        }
+      }
+    }
+    return {'bma': packed, 'impact': impact};
+  }
+
+  static double? _readAccuracy(List<OcrLine> lines, ui.Size size) {
+    for (final line in lines) {
+      if (line.left / size.width < 0.78 || line.centerY / size.height > 0.28) continue;
+      final match = RegExp(r'(\\d{1,3}(?:[.,]\\d+)?)\\s*%').firstMatch(line.text);
+      if (match != null) {
+        final value = double.tryParse(match.group(1)!.replaceAll(',', '.'));
+        if (value != null && value >= 0 && value <= 100) return value;
+      }
+    }
+    return null;
   }
 
   static String? detectMap(String source) {
@@ -65,8 +198,8 @@ class CodmOcrService {
 
   static String? detectOutcome(String source) {
     final text = _normalize(source);
-    final win = RegExp(r'\b(VICTORY|VICTORIA|VITORIA|VENCEU|WIN)\b').hasMatch(text);
-    final loss = RegExp(r'\b(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)\b').hasMatch(text);
+    final win = RegExp(r'\\b(VICTORY|VICTORIA|VITORIA|VENCEU|WIN)\\b').hasMatch(text);
+    final loss = RegExp(r'\\b(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)\\b').hasMatch(text);
     if (win == loss) return null;
     return win ? 'VITÓRIA' : 'DERROTA';
   }
@@ -81,7 +214,7 @@ class CodmOcrService {
       .replaceAll(RegExp(r'[ÓÒÔÕÖ]'), 'O')
       .replaceAll(RegExp(r'[ÚÙÛÜ]'), 'U')
       .replaceAll(RegExp(r'[^A-Z0-9 ]'), ' ')
-      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(RegExp(r'\\s+'), ' ')
       .trim();
 
   Future<void> dispose() => _recognizer.close();
