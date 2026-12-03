@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'i18n/app_strings.dart';
+import 'models/match_record.dart';
+import 'repositories/match_repository.dart';
+import 'services/codm_stats_calculator.dart';
 import 'theme/codm_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const CodmStatsApp());
+  runApp(CodmStatsApp(preferences: await SharedPreferences.getInstance()));
 }
 
 class CodmStatsApp extends StatelessWidget {
-  const CodmStatsApp({super.key});
+  const CodmStatsApp({super.key, required this.preferences});
+  final SharedPreferences preferences;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'CODM STATS',
-      debugShowCheckedModeBanner: false,
-      theme: CodmTheme.dark,
-      home: const CodmHomePage(),
-    );
-  }
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'CODM STATS',
+        debugShowCheckedModeBanner: false,
+        theme: CodmTheme.dark,
+        home: CodmHomePage(repository: MatchRepository(preferences)),
+      );
 }
 
 enum CodmSection {
@@ -28,14 +32,14 @@ enum CodmSection {
   backups('Backups', Icons.backup_outlined),
   about('Sobre', Icons.info_outline);
 
-  const CodmSection(this.label, this.icon);
-
-  final String label;
+  const CodmSection(this.fallback, this.icon);
+  final String fallback;
   final IconData icon;
 }
 
 class CodmHomePage extends StatefulWidget {
-  const CodmHomePage({super.key});
+  const CodmHomePage({super.key, required this.repository});
+  final MatchRepository repository;
 
   @override
   State<CodmHomePage> createState() => _CodmHomePageState();
@@ -43,49 +47,69 @@ class CodmHomePage extends StatefulWidget {
 
 class _CodmHomePageState extends State<CodmHomePage> {
   int _selectedIndex = 0;
+  late String _language;
+  late String _playerName;
+  late List<MatchRecord> _records;
 
-  static const _pages = <Widget>[
-    _MigrationSection(
-      title: 'PARTIDAS',
-      description: 'Registro de partidas e leitura de resultados por OCR.',
-    ),
-    _MigrationSection(
-      title: 'PERFIL',
-      description: 'Perfil competitivo, avatar e indicadores do jogador.',
-    ),
-    _MigrationSection(
-      title: 'ANÁLISE',
-      description: 'Estatísticas, KD, Impacto, desempenho por mapas e diagnóstico.',
-    ),
-    _MigrationSection(
-      title: 'BACKUPS',
-      description: 'Backup local, validação e restauração dos dados.',
-    ),
-    _MigrationSection(
-      title: 'SOBRE',
-      description: 'Informações, orientações e configurações do CODM STATS.',
-    ),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _language = widget.repository.language;
+    if (!AppStrings.supported.contains(_language)) _language = 'pt';
+    _playerName = widget.repository.profileName;
+    _records = widget.repository.getAll();
+  }
+
+  AppStrings get s => AppStrings(_language);
+
+  Future<void> _refresh() async {
+    setState(() => _records = widget.repository.getAll());
+  }
+
+  Future<void> _saveMatch(MatchRecord record) async {
+    final ok = await widget.repository.save(record);
+    if (!mounted) return;
+    if (ok) await _refresh();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? 'PARTIDA SALVA' : s('saveError'))),
+    );
+  }
+
+  Future<void> _setLanguage(String value) async {
+    await widget.repository.saveLanguage(value);
+    if (mounted) setState(() => _language = value);
+  }
+
+  Future<void> _setName(String value) async {
+    await widget.repository.saveProfileName(value);
+    if (mounted) setState(() => _playerName = value);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final labels = [s('matches'), s('profile'), s('analysis'), s('backups'), s('about')];
+    final pages = <Widget>[
+      MatchEntryScreen(strings: s, records: _records, onSave: _saveMatch),
+      ProfileScreen(strings: s, name: _playerName, records: _records,
+          onNameChanged: _setName, language: _language, onLanguageChanged: _setLanguage),
+      AnalysisScreen(strings: s, records: _records),
+      BackupScreen(strings: s),
+      AboutScreen(strings: s),
+    ];
+
     return Scaffold(
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
             const _CodmHeader(),
-            Expanded(
-              child: IndexedStack(
-                index: _selectedIndex,
-                children: _pages,
-              ),
-            ),
+            Expanded(child: IndexedStack(index: _selectedIndex, children: pages)),
           ],
         ),
       ),
       bottomNavigationBar: _CodmBottomNavigation(
         selectedIndex: _selectedIndex,
+        labels: labels,
         onSelected: (index) => setState(() => _selectedIndex = index),
       ),
     );
@@ -96,214 +120,390 @@ class _CodmHeader extends StatelessWidget {
   const _CodmHeader();
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 66,
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 18),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFF0E1B2A),
-            Color(0xFF101E2D),
-            Color(0xFF09131F),
-          ],
+  Widget build(BuildContext context) => Container(
+        height: 66,
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(colors: [
+            Color(0xFF0B2030), Color(0xFF071522), Color(0xFF030A11),
+          ]),
+          border: Border(bottom: BorderSide(color: CodmColors.line)),
         ),
-        border: Border(
-          bottom: BorderSide(color: Color(0x5639D9FF), width: 1),
-        ),
-      ),
-      alignment: Alignment.centerLeft,
-      child: const Text(
-        'CODM STATS',
-        style: TextStyle(
-          color: CodmColors.text,
-          fontSize: 17,
-          fontWeight: FontWeight.w900,
+        alignment: Alignment.centerLeft,
+        child: const Text('CODM STATS', style: TextStyle(
+          color: CodmColors.text, fontSize: 17, fontWeight: FontWeight.w900,
           letterSpacing: 1.4,
-        ),
-      ),
-    );
-  }
+        )),
+      );
 }
 
 class _CodmBottomNavigation extends StatelessWidget {
   const _CodmBottomNavigation({
-    required this.selectedIndex,
-    required this.onSelected,
+    required this.selectedIndex, required this.labels, required this.onSelected,
   });
-
   final int selectedIndex;
+  final List<String> labels;
   final ValueChanged<int> onSelected;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 74,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xF7051420), Color(0xFF020910)],
+  Widget build(BuildContext context) => Container(
+        height: 74,
+        decoration: const BoxDecoration(
+          color: CodmColors.background,
+          border: Border(top: BorderSide(color: CodmColors.line)),
         ),
-        border: Border(top: BorderSide(color: Color(0x3A32CDEB))),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x55000000),
-            blurRadius: 20,
-            offset: Offset(0, -5),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
+        child: Row(children: [
           for (var i = 0; i < CodmSection.values.length; i++)
-            Expanded(
-              child: _NavigationItem(
-                section: CodmSection.values[i],
-                selected: selectedIndex == i,
-                onTap: () => onSelected(i),
-              ),
-            ),
+            Expanded(child: InkWell(
+              onTap: () => onSelected(i),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(CodmSection.values[i].icon, size: 22,
+                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text),
+                const SizedBox(height: 4),
+                Text(labels[i], maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700,
+                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text)),
+                const SizedBox(height: 3),
+                Container(width: selectedIndex == i ? 18 : 0, height: 2,
+                    color: CodmColors.accent),
+              ]),
+            )),
+        ]),
+      );
+}
+
+class MatchEntryScreen extends StatefulWidget {
+  const MatchEntryScreen({super.key, required this.strings, required this.records, required this.onSave});
+  final AppStrings strings;
+  final List<MatchRecord> records;
+  final ValueChanged<MatchRecord> onSave;
+
+  @override
+  State<MatchEntryScreen> createState() => _MatchEntryScreenState();
+}
+
+class _MatchEntryScreenState extends State<MatchEntryScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _score = TextEditingController();
+  final _kills = TextEditingController();
+  final _deaths = TextEditingController();
+  final _assists = TextEditingController();
+  final _accuracy = TextEditingController();
+  final _impact = TextEditingController();
+  String _map = 'RAID';
+  String _outcome = 'win';
+  DateTime _date = DateTime.now();
+
+  static const _maps = [
+    'FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
+    'HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL',
+  ];
+
+  @override
+  void dispose() {
+    _score.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
+    _accuracy.dispose(); _impact.dispose(); super.dispose();
+  }
+
+  String _dateText(DateTime d) =>
+      '${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
+
+  void _save() {
+    final missing = <String>[];
+    if (_score.text.trim().isEmpty) missing.add('score');
+    if (_kills.text.trim().isEmpty) missing.add('k');
+    if (_deaths.text.trim().isEmpty) missing.add('d');
+    if (_assists.text.trim().isEmpty) missing.add('a');
+    if (_accuracy.text.trim().isEmpty) missing.add('acc');
+    if (_impact.text.trim().isEmpty) missing.add('impact');
+    final record = MatchRecord(
+      id: 'm${DateTime.now().microsecondsSinceEpoch}',
+      date: _date,
+      mode: '',
+      map: _map,
+      score: _score.text.trim().isEmpty ? '-' : _score.text.trim(),
+      kills: int.tryParse(_kills.text) ?? 0,
+      deaths: int.tryParse(_deaths.text) ?? 0,
+      assists: int.tryParse(_assists.text) ?? 0,
+      accuracy: double.tryParse(_accuracy.text.replaceAll(',', '.')),
+      impact: int.tryParse(_impact.text),
+      outcome: _outcome,
+      missingFields: missing,
+    );
+    widget.onSave(record);
+    _formKey.currentState?.reset();
+    _score.clear(); _kills.clear(); _deaths.clear(); _assists.clear();
+    _accuracy.clear(); _impact.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.strings;
+    return ListView(padding: const EdgeInsets.all(14), children: [
+      _SectionTitle(s('matches')),
+      const SizedBox(height: 12),
+      _Panel(child: Form(key: _formKey, child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _FieldLabel(s('date')),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final value = await showDatePicker(context: context, initialDate: _date,
+                firstDate: DateTime(2018), lastDate: DateTime.now());
+              if (value != null) setState(() => _date = value);
+            },
+            icon: const Icon(Icons.calendar_today, size: 16),
+            label: Text(_dateText(_date)),
+          ),
+          const SizedBox(height: 10),
+          _FieldLabel(s('map')),
+          DropdownButtonFormField<String>(
+            value: _map,
+            dropdownColor: CodmColors.panel2,
+            items: _maps.map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(),
+            onChanged: (v) { if (v != null) setState(() => _map = v); },
+          ),
+          const SizedBox(height: 10),
+          _Input(controller: _score, label: s('score'), hint: '250-200'),
+          Row(children: [
+            Expanded(child: _Input(controller: _kills, label: s('kills'), numeric: true)),
+            const SizedBox(width: 8),
+            Expanded(child: _Input(controller: _deaths, label: s('deaths'), numeric: true)),
+            const SizedBox(width: 8),
+            Expanded(child: _Input(controller: _assists, label: s('assists'), numeric: true)),
+          ]),
+          Row(children: [
+            Expanded(child: _Input(controller: _accuracy, label: s('accuracy'), numeric: true, hint: '20.9')),
+            const SizedBox(width: 8),
+            Expanded(child: _Input(controller: _impact, label: s('impact'), numeric: true)),
+          ]),
+          _FieldLabel(s('result')),
+          DropdownButtonFormField<String>(
+            value: _outcome, dropdownColor: CodmColors.panel2,
+            items: [DropdownMenuItem(value: 'win', child: Text(s('win'))),
+              DropdownMenuItem(value: 'loss', child: Text(s('loss')))],
+            onChanged: (v) { if (v != null) setState(() => _outcome = v); },
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: CodmColors.accent,
+              foregroundColor: CodmColors.background, padding: const EdgeInsets.all(14)),
+            onPressed: _save, icon: const Icon(Icons.save_outlined), label: Text(s('save')),
+          ),
+          const SizedBox(height: 8),
+          Text(s('required'), style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
         ],
-      ),
-    );
+      ))),
+      const SizedBox(height: 18),
+      _SectionTitle(s('history')),
+      const SizedBox(height: 8),
+      if (widget.records.isEmpty)
+        _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
+      else
+        ...widget.records.map((m) => Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: _Panel(child: Row(children: [
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+              Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
+                style: const TextStyle(color: CodmColors.muted, fontSize: 12)),
+              Text(_dateText(m.date), style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
+            ])),
+            Text(m.isComplete ? s('complete') : s('incomplete'),
+              style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold,
+                color: m.isComplete ? CodmColors.good : CodmColors.medium)),
+          ])),
+        )),
+    ]);
   }
 }
 
-class _NavigationItem extends StatelessWidget {
-  const _NavigationItem({
-    required this.section,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final CodmSection section;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? const Color(0xFF45DDF5) : const Color(0xFFDCEDF3);
-
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: section.label,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          decoration: selected
-              ? const BoxDecoration(
-                  gradient: RadialGradient(
-                    radius: 0.9,
-                    colors: [
-                      Color(0x2200C2EB),
-                      Color(0x0000C2EB),
-                    ],
-                  ),
-                )
-              : null,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(section.icon, size: 23, color: color),
-              const SizedBox(height: 4),
-              Text(
-                section.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 9,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.2,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Container(
-                width: selected ? 18 : 0,
-                height: 2,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF36D9F2),
-                  borderRadius: BorderRadius.circular(3),
-                  boxShadow: selected
-                      ? const [
-                          BoxShadow(
-                            color: Color(0x8836D9F2),
-                            blurRadius: 7,
-                          ),
-                        ]
-                      : null,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MigrationSection extends StatelessWidget {
-  const _MigrationSection({
-    required this.title,
-    required this.description,
-  });
-
-  final String title;
-  final String description;
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key, required this.strings, required this.name,
+    required this.records, required this.onNameChanged, required this.language,
+    required this.onLanguageChanged});
+  final AppStrings strings;
+  final String name;
+  final List<MatchRecord> records;
+  final ValueChanged<String> onNameChanged;
+  final String language;
+  final ValueChanged<String> onLanguageChanged;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(14, 18, 14, 28),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [CodmColors.panel2, CodmColors.panel],
-          ),
-          border: Border.all(color: CodmColors.line.withValues(alpha: 0.55)),
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                color: CodmColors.text,
-                fontSize: 16,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0.8,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              description,
-              style: const TextStyle(
-                color: CodmColors.muted,
-                fontSize: 12,
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 18),
-            const Text(
-              'MÓDULO EM MIGRAÇÃO',
-              style: TextStyle(
-                color: CodmColors.accent,
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.1,
-              ),
-            ),
+    final valid = records.where((r) => r.isComplete).toList();
+    final kills = valid.fold<int>(0, (v, r) => v + r.kills);
+    final deaths = valid.fold<int>(0, (v, r) => v + r.deaths);
+    final assists = valid.fold<int>(0, (v, r) => v + r.assists);
+    final kd = CodmStatsCalculator.normalKd(kills: kills, deaths: deaths, assists: assists);
+    final impacts = valid.where((r) => r.impact != null && r.impact! > 0).map((r) => r.impact!).toList();
+    final impactAverage = impacts.isEmpty ? null : impacts.reduce((a,b) => a+b) / impacts.length / 100;
+    final wins = valid.where((r) => r.outcome == 'win' || r.outcome == 'VITÓRIA').length;
+    return ListView(padding: const EdgeInsets.all(14), children: [
+      _SectionTitle(strings('profile')),
+      _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(name.isEmpty ? strings('player') : name,
+          style: const TextStyle(fontSize: 20, color: CodmColors.text, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 8),
+        TextField(decoration: InputDecoration(labelText: strings('editName')),
+          controller: TextEditingController(text: name),
+          onSubmitted: onNameChanged),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          value: language, dropdownColor: CodmColors.panel2,
+          decoration: InputDecoration(labelText: strings('language')),
+          items: const [
+            DropdownMenuItem(value:'pt', child:Text('PORTUGUÊS')),
+            DropdownMenuItem(value:'en', child:Text('ENGLISH')),
+            DropdownMenuItem(value:'es', child:Text('ESPAÑOL')),
           ],
+          onChanged: (v) { if (v != null) onLanguageChanged(v); },
         ),
-      ),
-    );
+      ])),
+      const SizedBox(height: 12),
+      Row(children: [
+        Expanded(child: _MetricCard(label: strings('kd'), value: kd?.toStringAsFixed(2) ?? '—')),
+        const SizedBox(width: 8),
+        Expanded(child: _MetricCard(label: strings('impactKd'), value: impactAverage?.toStringAsFixed(2) ?? '—')),
+      ]),
+      const SizedBox(height: 8),
+      Row(children: [
+        Expanded(child: _MetricCard(label: strings('wins'), value: '$wins')),
+        const SizedBox(width: 8),
+        Expanded(child: _MetricCard(label: strings('matches'), value: '${valid.length}')),
+      ]),
+    ]);
   }
+}
+
+class AnalysisScreen extends StatelessWidget {
+  const AnalysisScreen({super.key, required this.strings, required this.records});
+  final AppStrings strings;
+  final List<MatchRecord> records;
+
+  @override
+  Widget build(BuildContext context) {
+    final complete = records.where((r) => r.isComplete).toList();
+    final maps = CodmStatsCalculator.byMap(complete);
+    return ListView(padding: const EdgeInsets.all(14), children: [
+      _SectionTitle(strings('analysis')),
+      _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _MetricLine(strings('totalKills'), complete.fold<int>(0,(v,r)=>v+r.kills).toString()),
+        _MetricLine(strings('totalDeaths'), complete.fold<int>(0,(v,r)=>v+r.deaths).toString()),
+        _MetricLine(strings('totalAssists'), complete.fold<int>(0,(v,r)=>v+r.assists).toString()),
+      ])),
+      const SizedBox(height: 14),
+      _SectionTitle(strings('maps')),
+      ...maps.map((m) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: _Panel(child: Row(children: [
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+            Text('${m.matches} partidas · ${m.kills} K · ${m.deaths} D · ${m.assists} A',
+              style: const TextStyle(color: CodmColors.muted, fontSize: 11)),
+          ])),
+          Text(m.normalKd?.toStringAsFixed(2) ?? '—',
+            style: const TextStyle(color: CodmColors.accent, fontWeight: FontWeight.w900)),
+        ])),
+      )),
+    ]);
+  }
+}
+
+class BackupScreen extends StatelessWidget {
+  const BackupScreen({super.key, required this.strings});
+  final AppStrings strings;
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(14), children: [
+    _SectionTitle(strings('backups')),
+    _Panel(child: Text('Exportação e restauração serão conectadas ao formato de backup validado do HTML oficial.',
+      style: const TextStyle(color: CodmColors.muted))),
+  ]);
+}
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key, required this.strings});
+  final AppStrings strings;
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(14), children: [
+    _SectionTitle(strings('about')),
+    _Panel(child: Text(strings('independence'),
+      style: const TextStyle(color: CodmColors.muted, height: 1.6))),
+    const SizedBox(height: 8),
+    _Panel(child: Text(strings('online'),
+      style: const TextStyle(color: CodmColors.muted, height: 1.6))),
+  ]);
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.value);
+  final String value;
+  @override
+  Widget build(BuildContext context) => Text(value, style: const TextStyle(
+    color: CodmColors.text, fontSize: 16, fontWeight: FontWeight.w900, letterSpacing: .8));
+}
+
+class _Panel extends StatelessWidget {
+  const _Panel({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity, padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(color: CodmColors.panel,
+      border: Border.all(color: CodmColors.line.withValues(alpha:.65)),
+      borderRadius: BorderRadius.circular(14)),
+    child: child);
+}
+
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel(this.value);
+  final String value;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 5, top: 7),
+    child: Text(value, style: const TextStyle(color: CodmColors.muted,
+      fontSize: 10, fontWeight: FontWeight.w800)));
+}
+
+class _Input extends StatelessWidget {
+  const _Input({required this.controller, required this.label,
+    this.numeric = false, this.hint});
+  final TextEditingController controller;
+  final String label;
+  final bool numeric;
+  final String? hint;
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _FieldLabel(label),
+      TextField(controller: controller,
+        keyboardType: numeric ? const TextInputType.numberWithOptions(decimal:true) : TextInputType.text,
+        decoration: InputDecoration(hintText: hint, isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12))),
+    ]));
+}
+
+class _MetricCard extends StatelessWidget {
+  const _MetricCard({required this.label, required this.value});
+  final String label; final String value;
+  @override
+  Widget build(BuildContext context) => _Panel(child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(label, style: const TextStyle(color: CodmColors.muted, fontSize: 9, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 6),
+      Text(value, style: const TextStyle(color: CodmColors.accent, fontSize: 22, fontWeight: FontWeight.w900)),
+    ]));
+}
+
+class _MetricLine extends StatelessWidget {
+  const _MetricLine(this.label, this.value);
+  final String label; final String value;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 5),
+    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+      Text(label, style: const TextStyle(color: CodmColors.muted, fontSize: 11)),
+      Text(value, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+    ]));
 }
