@@ -12,6 +12,8 @@ class MatchRecord {
     this.objectiveTime,
     this.impact,
     this.accuracy,
+    this.outcome = '',
+    this.missingFields = const [],
   });
 
   final String id;
@@ -26,21 +28,30 @@ class MatchRecord {
   final String? objectiveTime;
   final int? impact;
   final double? accuracy;
+  final String outcome;
+  final List<String> missingFields;
+
+  bool get isComplete => missingFields.isEmpty;
 
   factory MatchRecord.fromJson(Map<String, Object?> json) {
+    final dateValue = json['dateISO'] ?? json['date'];
     return MatchRecord(
-      id: json['id'] as String,
-      date: DateTime.parse(json['date'] as String),
+      id: json['id'] as String? ?? '',
+      date: DateTime.tryParse(dateValue as String? ?? '') ?? DateTime.fromMillisecondsSinceEpoch(0),
       mode: json['mode'] as String? ?? '',
       map: json['map'] as String? ?? '',
       score: json['score'] as String? ?? '',
-      kills: (json['kills'] as num?)?.toInt() ?? 0,
-      deaths: (json['deaths'] as num?)?.toInt() ?? 0,
-      assists: (json['assists'] as num?)?.toInt() ?? 0,
+      kills: ((json['kills'] ?? json['k']) as num?)?.toInt() ?? 0,
+      deaths: ((json['deaths'] ?? json['d']) as num?)?.toInt() ?? 0,
+      assists: ((json['assists'] ?? json['a']) as num?)?.toInt() ?? 0,
       points: (json['points'] as num?)?.toInt(),
       objectiveTime: json['objectiveTime'] as String?,
       impact: (json['impact'] as num?)?.toInt(),
-      accuracy: (json['accuracy'] as num?)?.toDouble(),
+      accuracy: ((json['accuracy'] ?? json['acc']) as num?)?.toDouble(),
+      outcome: json['outcome'] as String? ?? json['o'] as String? ?? '',
+      missingFields: ((json['missingFields'] ?? json['camposEmBranco']) as List?)
+              ?.map((value) => value.toString()).toList() ??
+          const [],
     );
   }
 
@@ -57,5 +68,23 @@ class MatchRecord {
         'objectiveTime': objectiveTime,
         'impact': impact,
         'accuracy': accuracy,
+        'outcome': outcome,
+        'missingFields': missingFields,
+      };
+
+  Map<String, Object?> toLegacyJson() => {
+        'id': id,
+        'dateISO': date.toIso8601String().split('T').first,
+        'date': date.toIso8601String().split('T').first,
+        'mode': mode,
+        'map': map,
+        'score': score,
+        'k': kills,
+        'd': deaths,
+        'a': assists,
+        'acc': accuracy ?? 0,
+        'impact': impact ?? 0,
+        'o': outcome,
+        'camposEmBranco': missingFields,
       };
 }
