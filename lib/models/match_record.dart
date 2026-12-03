@@ -60,7 +60,8 @@ class MatchRecord {
     final match = RegExp(r'^(\d{1,3})\s*-\s*(\d{1,3})
 
   factory MatchRecord.fromJson(Map<String, Object?> json) {
-    final dateValue = json['dateISO'] ?? json['date'];
+    final isoValue = json['dateISO'];
+    final dateValue = isoValue is String && isoValue.isNotEmpty ? isoValue : json['date'];
     final parsedDate = _parseDate(dateValue);
     return MatchRecord(
       id: json['id'] as String? ?? '',
