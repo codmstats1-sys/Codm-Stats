@@ -205,7 +205,7 @@ class CodmOcrService {
   static String? detectScore(String source) {
     final normalized = source.replaceAll('：', ':');
     final match = RegExp(
-      r'(?:DERROTA|VITORIA|VITÓRIA|VICTORY|DEFEAT)\\s*(\\d{1,3})\\s*[:：-]\\s*(\\d{1,3})',
+      r'(?:DERROTA|VITORIA|VITÓRIA|VICTORY|DEFEAT)\s*(\d{1,3})\s*[:：-]\s*(\d{1,3})',
       caseSensitive: false,
     ).firstMatch(normalized);
     if (match == null) return null;
