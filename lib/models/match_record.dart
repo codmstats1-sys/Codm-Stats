@@ -89,7 +89,6 @@ class MatchRecord {
     if (a < 0 || b < 0 || a == b) return false;
     final winner = a > b ? a : b;
     final loser = a < b ? a : b;
-    final difference = winner - loser;
     if (mode == 'ZONA DE CONFLITO') return winner == 250 && loser < 250;
     if (mode == 'LOCALIZAR E DESTRUIR') {
       // O placar desse modo usa escala de até 20. Aceita o resultado
