@@ -33,19 +33,20 @@ jobs:
             flutter create --platforms=android .
           fi
 
-      - name: Add ML Kit language models required by release shrinker
+      - name: Bundle Latin ML Kit model for reliable offline OCR
         run: |
-          # The Flutter ML Kit plugin references all script builders at runtime.
-          for model in chinese devanagari japanese korean; do
-            if ! grep -q "text-recognition-${model}" android/app/build.gradle.kts; then
-              version=16.0.1
-              if [ "$model" = "devanagari" ]; then version=16.0.0; fi
-              printf '\nimplementation("com.google.mlkit:text-recognition-%s:%s")\n' "$model" "$version" >> /tmp/mlkit-deps.txt
-            fi
-          done
-          if [ -s /tmp/mlkit-deps.txt ]; then
-            { echo 'dependencies {'; cat /tmp/mlkit-deps.txt; echo '}'; } >> android/app/build.gradle.kts
-          fi
+          # Use the bundled Latin recognizer instead of the Google Play Services
+          # thin model, whose dynamic provider can fail at runtime on some devices.
+          cat >> android/app/build.gradle.kts <<'EOF'
+
+          configurations.configureEach {
+              exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition")
+          }
+
+          dependencies {
+              implementation("com.google.mlkit:text-recognition:16.0.0")
+          }
+          EOF
 
       - name: Install dependencies
         run: flutter pub get
