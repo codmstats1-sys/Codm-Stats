@@ -33,6 +33,12 @@ jobs:
             flutter create --platforms=android .
           fi
 
+      - name: Add ML Kit language model required by release shrinker
+        run: |
+          if ! grep -q 'text-recognition-chinese' android/app/build.gradle.kts; then
+            printf '\n// ML Kit plugin references this optional recognizer during R8 analysis.\ndependencies { implementation("com.google.mlkit:text-recognition-chinese:16.0.1") }\n' >> android/app/build.gradle.kts
+          fi
+
       - name: Install dependencies
         run: flutter pub get
 
