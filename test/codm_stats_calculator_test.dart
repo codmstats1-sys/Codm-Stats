@@ -73,6 +73,8 @@ void main() {
       assists: 8,
       impact: 185,
       accuracy: 22.5,
+      printPartida: 'data:image/png;base64,AAA',
+      printIncompleto: 'data:image/png;base64,BBB',
     );
 
     final restored = MatchRecord.fromJson(original.toJson());
@@ -81,5 +83,7 @@ void main() {
     expect(restored.kills, original.kills);
     expect(restored.impact, original.impact);
     expect(restored.accuracy, original.accuracy);
+    expect(restored.printPartida, original.printPartida);
+    expect(restored.printIncompleto, original.printIncompleto);
   });
 }
