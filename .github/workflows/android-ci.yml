@@ -10,8 +10,6 @@ permissions:
 
 jobs:
   build-android:
-    # The project files are uploaded to the branch after this workflow is installed.
-    if: ${{ hashFiles('pubspec.yaml') != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
