@@ -77,6 +77,8 @@ class MatchRecord {
         'accuracy': accuracy,
         'outcome': outcome,
         'missingFields': missingFields,
+        'printPartida': printPartida,
+        'printIncompleto': printIncompleto,
       };
 
   Map<String, Object?> toLegacyJson() {
