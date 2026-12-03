@@ -24,10 +24,17 @@ class OcrLine {
 /// Resultado bruto: texto e coordenadas para análise posterior da linha
 /// destacada. Não seleciona MVP nem primeira linha automaticamente.
 class CodmOcrResult {
-  const CodmOcrResult({required this.fullText, required this.lines});
+  const CodmOcrResult({
+    required this.fullText,
+    required this.lines,
+    required this.detectedMap,
+    required this.detectedOutcome,
+  });
 
   final String fullText;
   final List<OcrLine> lines;
+  final String? detectedMap;
+  final String? detectedOutcome;
 }
 
 class CodmOcrService {
@@ -101,8 +108,8 @@ class CodmOcrService {
   /// quando a imagem não contém um indicador reconhecível.
   static String? detectOutcome(String source) {
     final text = _normalize(source);
-    final hasWin = RegExp(r'\\b(VICTORY|VICTO[R]?IA|VENCEU|WIN)\\b').hasMatch(text);
-    final hasLoss = RegExp(r'\\b(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)\\b').hasMatch(text);
+    final hasWin = RegExp(r'\b(VICTORY|VICTO[R]?IA|VENCEU|WIN)\b').hasMatch(text);
+    final hasLoss = RegExp(r'\b(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)\b').hasMatch(text);
     if (hasWin == hasLoss) return null;
     return hasWin ? 'VITÓRIA' : 'DERROTA';
   }
@@ -115,7 +122,7 @@ class CodmOcrService {
       .replaceAll(RegExp(r'[ÓÒÔÕÖ]'), 'O')
       .replaceAll(RegExp(r'[ÚÙÛÜ]'), 'U')
       .replaceAll(RegExp(r'[^A-Z0-9 ]'), ' ')
-      .replaceAll(RegExp(r'\\s+'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
 \n  Future<void> dispose() => _recognizer.close();
 }
