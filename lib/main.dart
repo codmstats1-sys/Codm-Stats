@@ -204,9 +204,9 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   final _assists = TextEditingController();
   final _accuracy = TextEditingController();
   final _impact = TextEditingController();
-  String _map = 'RAID';
-  String _outcome = 'win';
-  DateTime _date = DateTime.now();
+  String _map = '';
+  String _outcome = '';
+  DateTime? _date;
 
   static const _maps = [
     'FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
@@ -222,18 +222,28 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   String _dateText(DateTime d) =>
       '${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
 
+  String _modeForMap(String map) {
+    if (const ['MELTDOWN','SLUMS','TUNISIA','COASTAL','FIRING RANGE'].contains(map)) return 'LOCALIZAR E DESTRUIR';
+    if (const ['STANDOFF','RAID','CROSSROADS'].contains(map)) return 'CONTROLE';
+    if (const ['HACIENDA','COMBINE','SUMMIT','ARSENAL'].contains(map)) return 'ZONA DE CONFLITO';
+    return '';
+  }
+
   void _save() {
     final missing = <String>[];
+    if (_map.isEmpty) missing.add('map');
     if (_score.text.trim().isEmpty) missing.add('score');
     if (_kills.text.trim().isEmpty) missing.add('k');
     if (_deaths.text.trim().isEmpty) missing.add('d');
     if (_assists.text.trim().isEmpty) missing.add('a');
     if (_accuracy.text.trim().isEmpty) missing.add('acc');
     if (_impact.text.trim().isEmpty) missing.add('impact');
+    if (_outcome.isEmpty) missing.add('o');
+    if (_date == null) missing.add('date');
     final record = MatchRecord(
       id: 'm${DateTime.now().microsecondsSinceEpoch}',
-      date: _date,
-      mode: '',
+      date: _date ?? DateTime.now(),
+      mode: _modeForMap(_map),
       map: _map,
       score: _score.text.trim().isEmpty ? '-' : _score.text.trim(),
       kills: int.tryParse(_kills.text) ?? 0,
@@ -262,17 +272,17 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           _FieldLabel(s('date')),
           OutlinedButton.icon(
             onPressed: () async {
-              final value = await showDatePicker(context: context, initialDate: _date,
+              final value = await showDatePicker(context: context, initialDate: _date ?? DateTime.now(),
                 firstDate: DateTime(2018), lastDate: DateTime.now());
               if (value != null) setState(() => _date = value);
             },
             icon: const Icon(Icons.calendar_today, size: 16),
-            label: Text(_dateText(_date)),
+            label: Text(_date == null ? s('chooseDate') : _dateText(_date!)),
           ),
           const SizedBox(height: 10),
           _FieldLabel(s('map')),
           DropdownButtonFormField<String>(
-            value: _map,
+            initialValue: _map.isEmpty ? null : _map,
             dropdownColor: CodmColors.panel2,
             items: _maps.map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(),
             onChanged: (v) { if (v != null) setState(() => _map = v); },
@@ -293,9 +303,9 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           ]),
           _FieldLabel(s('result')),
           DropdownButtonFormField<String>(
-            value: _outcome, dropdownColor: CodmColors.panel2,
-            items: [DropdownMenuItem(value: 'win', child: Text(s('win'))),
-              DropdownMenuItem(value: 'loss', child: Text(s('loss')))],
+            initialValue: _outcome.isEmpty ? null : _outcome, dropdownColor: CodmColors.panel2,
+            items: [DropdownMenuItem(value: 'VITÓRIA', child: Text(s('win'))),
+              DropdownMenuItem(value: 'DERROTA', child: Text(s('loss')))],
             onChanged: (v) { if (v != null) setState(() => _outcome = v); },
           ),
           const SizedBox(height: 16),
@@ -318,7 +328,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           padding: const EdgeInsets.only(bottom: 8),
           child: _Panel(child: Row(children: [
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+              Text(m.map.isEmpty ? s('unknownMap') : m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
               Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
                 style: const TextStyle(color: CodmColors.muted, fontSize: 12)),
               Text(_dateText(m.date), style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
