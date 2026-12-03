@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'i18n/app_strings.dart';
@@ -75,6 +78,16 @@ class _CodmHomePageState extends State<CodmHomePage> {
     );
   }
 
+  Future<void> _afterBackupRestore() async {
+    if (!mounted) return;
+    setState(() {
+      _records = widget.repository.getAll();
+      _playerName = widget.repository.profileName;
+      _language = widget.repository.language;
+      if (!AppStrings.supported.contains(_language)) _language = 'pt';
+    });
+  }
+
   Future<void> _setLanguage(String value) async {
     await widget.repository.saveLanguage(value);
     if (mounted) setState(() => _language = value);
@@ -93,7 +106,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
       ProfileScreen(strings: s, name: _playerName, records: _records,
           onNameChanged: _setName, language: _language, onLanguageChanged: _setLanguage),
       AnalysisScreen(strings: s, records: _records),
-      BackupScreen(strings: s),
+      BackupScreen(strings: s, repository: widget.repository, onRestored: _afterBackupRestore),
       AboutScreen(strings: s),
     ];
 
@@ -411,15 +424,106 @@ class AnalysisScreen extends StatelessWidget {
   }
 }
 
-class BackupScreen extends StatelessWidget {
-  const BackupScreen({super.key, required this.strings});
+class BackupScreen extends StatefulWidget {
+  const BackupScreen({super.key, required this.strings, required this.repository, required this.onRestored});
   final AppStrings strings;
+  final MatchRepository repository;
+  final Future<void> Function() onRestored;
+
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(14), children: [
-    _SectionTitle(strings('backups')),
-    _Panel(child: Text('Exportação e restauração serão conectadas ao formato de backup validado do HTML oficial.',
-      style: const TextStyle(color: CodmColors.muted))),
-  ]);
+  State<BackupScreen> createState() => _BackupScreenState();
+}
+
+class _BackupScreenState extends State<BackupScreen> {
+  bool _busy = false;
+
+  Future<void> _copyBackup() async {
+    setState(() => _busy = true);
+    final backup = jsonEncode(widget.repository.createLegacyBackup());
+    await Clipboard.setData(ClipboardData(text: backup));
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(widget.strings('backupCopied'))),
+    );
+  }
+
+  Future<void> _restoreBackup() async {
+    final controller = TextEditingController();
+    final source = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(widget.strings('restoreBackup')),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: TextField(
+            controller: controller,
+            minLines: 5,
+            maxLines: 9,
+            decoration: InputDecoration(
+              hintText: widget.strings('pasteBackup'),
+              alignLabelWithHint: true,
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(widget.strings('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            child: Text(widget.strings('restore')),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (source == null || source.trim().isEmpty || !mounted) return;
+
+    setState(() => _busy = true);
+    final restored = await widget.repository.restoreLegacyBackup(source);
+    if (!mounted) return;
+    if (restored) await widget.onRestored();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(widget.strings(restored ? 'backupRestored' : 'backupInvalid'))),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(14),
+    children: [
+      _SectionTitle(widget.strings('backups')),
+      const SizedBox(height: 12),
+      _Panel(child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(widget.strings('backupDescription'),
+            style: const TextStyle(color: CodmColors.muted, height: 1.5)),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            onPressed: _busy ? null : _copyBackup,
+            icon: const Icon(Icons.copy),
+            label: Text(widget.strings('exportBackup')),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _busy ? null : _restoreBackup,
+            icon: const Icon(Icons.restore),
+            label: Text(widget.strings('restoreBackup')),
+          ),
+          if (_busy) const Padding(
+            padding: EdgeInsets.only(top: 12),
+            child: LinearProgressIndicator(minHeight: 2),
+          ),
+        ],
+      )),
+    ],
+  );
 }
 
 class AboutScreen extends StatelessWidget {
