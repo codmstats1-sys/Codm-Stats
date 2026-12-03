@@ -481,6 +481,26 @@ class _BackupScreenState extends State<BackupScreen> {
     );
     controller.dispose();
     if (source == null || source.trim().isEmpty || !mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(widget.strings('restoreBackup')),
+        content: Text(widget.strings('backupConfirm'),
+          style: const TextStyle(color: CodmColors.muted)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(widget.strings('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(widget.strings('restore')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
 
     setState(() => _busy = true);
     final restored = await widget.repository.restoreLegacyBackup(source);
