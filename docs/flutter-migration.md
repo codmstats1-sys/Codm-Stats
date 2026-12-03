@@ -82,3 +82,48 @@ As cores semânticas não substituem a paleta global. Não usar tema verde como 
 - Tema inicial centralizado em `lib/theme/codm_theme.dart`.
 - Navegação inicial e teste de widget adicionados.
 - Ainda não há equivalência funcional completa, OCR nativo, banco migrado ou APK validado.
+
+
+## Especificação OCR nativa — conferida na implementação oficial HTML
+
+A rotina de referência está em `parseTemplateReport` e usa coordenadas normalizadas sobre o relatório orientado em paisagem. A leitura não seleciona o primeiro nome nem o MVP: primeiro escolhe a linha visualmente destacada por amostragem de cor/luminosidade, depois lê as colunas dessa linha.
+
+### Seleção da linha destacada
+
+- Considerar cinco linhas de jogador.
+- Início vertical relativo de cada linha: `0.337 + i * 0.102`, com `i = 0..4`.
+- Altura de amostragem: `0.064 * H`.
+- Para mapas comuns, amostrar a faixa horizontal entre `0.18 * W` e `0.48 * W`.
+- Para Arsenal, amostrar entre `0.48 * W` e `0.49 * W` para evitar interferência do selo MVP/avatar.
+- Calcular a luminosidade média de cada faixa; comparar o maior valor com a mediana e com o segundo maior.
+- Rejeitar a seleção se contraste contra a mediana for menor que 8 ou diferença para a segunda linha for menor que 4. Não inventar jogador quando a seleção for ambígua.
+
+### Regiões de leitura (relativas a W/H)
+
+| Campo | x | y | largura | altura |
+|---|---:|---:|---:|---:|
+| Placar | 0.006W | 0.075H | 0.27W | 0.105H |
+| Mapa | 0.008W | 0.175H | 0.36W | 0.075H |
+| Nome | 0.095W | linha selecionada | 0.105W | 0.092H |
+| Pontuação | 0.218W | linha selecionada | 0.075W | 0.092H |
+| B/M/A | 0.293W | linha selecionada | 0.067W | 0.092H |
+| Tempo/OBJ | 0.36W | linha selecionada | 0.058W | 0.092H |
+| Impacto | 0.418W | linha selecionada | 0.055W | 0.092H |
+| Precisão | 0.825W | 0.145H | 0.075W | 0.055H |
+
+A referência lê B/M/A e Impacto da linha selecionada; Precisão é lida do indicador superior do relatório, não da linha do jogador. Pontuação e Tempo/OBJ são regiões identificadas, mas não devem ser preenchidas na ficha automaticamente. O nome serve para diagnóstico/identificação da linha, não para escolher MVP.
+
+### Regras de leitura e segurança
+
+- Fazer primeira leitura ampliada sem binarização; repetir com limiar apenas quando vazia/fraca.
+- B/M/A deve ser uma tripla explícita separada por `/` ou `|`; aceitar somente valores até 200. Se ilegível, interromper a leitura em vez de preencher valores presumidos.
+- Impacto deve ser lido isoladamente da coluna da linha destacada. Se ilegível, retornar vazio e sinalizar revisão, sem bloquear os demais campos.
+- Precisão aceita de 0 a 100; tratar vírgula como ponto, reconhecer percentual e recuperar decimal perdido pelo OCR somente na regra documentada para três dígitos.
+- Placar deve ser lido em região própria. Não inferir algarismos ausentes; releituras específicas de mapas/casos só podem substituir a leitura quando o par completo aparecer explicitamente.
+- Resultado deve ser derivado da comparação dos dois números do placar quando possível, ou de etiqueta textual inequívoca de Vitória/Derrota.
+- Normalizar `INCURSÃO` para `RAID` e `ESTANDE DE TIRO` para `FIRING RANGE`.
+- Todos os campos preenchidos por OCR devem ficar sujeitos à revisão humana; marcar os ausentes/ambíguos. Nunca transformar falta de leitura em zero.
+
+### Implementação Flutter atual versus referência
+
+O serviço Flutter atual usa ML Kit e detecta mapa/resultado em texto, mas ainda não implementa a orientação do relatório, seleção visual da linha, regiões geométricas, extração de B/M/A, Precisão e Impacto, nem as regras de confiança/releitura acima. Portanto, o OCR nativo ainda não está equivalente ao HTML. Esta seção é a especificação de portabilidade, não uma declaração de implementação concluída.
