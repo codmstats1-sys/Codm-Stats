@@ -49,6 +49,61 @@ class MatchRepository {
     );
   }
 
+  /// Formato de backup interoperável com o exportador do HTML oficial.
+  Map<String, Object?> createLegacyBackup() => {
+        'format': 'codm-stats-backup',
+        'schemaVersion': 1,
+        'exportedAt': DateTime.now().toIso8601String(),
+        'data': {
+          'matches': _preferences.getString(storageKey) ?? '[]',
+          'perfilNome': _preferences.getString(profileNameKey) ?? '',
+          'perfilAvatar': _preferences.getString(avatarKey) ??
+              (_preferences.getInt(avatarKey)?.toString() ?? '1'),
+          'perfilRegiao': _preferences.getString('perfilRegiao') ?? '',
+          'idioma': language,
+          'notas': _preferences.getString('notas') ?? '[]',
+        },
+      };
+
+  /// Valida todo o arquivo antes de alterar qualquer preferência.
+  Future<bool> restoreLegacyBackup(String source) async {
+    try {
+      final decoded = jsonDecode(source);
+      if (decoded is! Map || decoded['format'] != 'codm-stats-backup' ||
+          decoded['schemaVersion'] != 1 || decoded['data'] is! Map) {
+        return false;
+      }
+      final data = Map<String, dynamic>.from(decoded['data'] as Map);
+      final matchesRaw = data['matches'];
+      if (matchesRaw is! String) return false;
+      final matchesDecoded = jsonDecode(matchesRaw);
+      if (matchesDecoded is! List ||
+          matchesDecoded.any((item) => item is! Map)) return false;
+
+      final normalizedMatches = matchesDecoded.map((item) {
+        final map = Map<String, Object?>.from(item as Map);
+        // Confirma que cada registro pode ser lido antes de gravar o backup.
+        MatchRecord.fromJson(map);
+        return map;
+      }).toList();
+
+      final languageValue = data['idioma'];
+      if (languageValue != null &&
+          !const ['pt', 'en', 'es'].contains(languageValue)) return false;
+
+      await _preferences.setString(storageKey, jsonEncode(normalizedMatches));
+      for (final key in ['perfilNome', 'perfilAvatar', 'perfilRegiao', 'idioma', 'notas']) {
+        final value = data[key];
+        if (value is String) await _preferences.setString(key, value);
+      }
+      return true;
+    } on FormatException {
+      return false;
+    } on TypeError {
+      return false;
+    }
+  }
+
   Future<bool> replaceAll(List<MatchRecord> records) {
     return _preferences.setString(
       storageKey,
