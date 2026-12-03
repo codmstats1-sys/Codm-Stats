@@ -201,13 +201,11 @@ class MatchEntryScreen extends StatefulWidget {
 class _MatchEntryScreenState extends State<MatchEntryScreen> {
   final _formKey = GlobalKey<FormState>();
   final _score = TextEditingController();
-  final _points = TextEditingController();
   final _kills = TextEditingController();
   final _deaths = TextEditingController();
   final _assists = TextEditingController();
   final _accuracy = TextEditingController();
   final _impact = TextEditingController();
-  final _objectiveTime = TextEditingController();
   final _imagePicker = ImagePicker();
   final _ocr = CodmOcrService();
   bool _readingScreenshot = false;
@@ -217,13 +215,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 
   static const _maps = [
     'DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
-    'HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL','CROSSROADS STRIKE',
+    'HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL',
   ];
 
   @override
   void dispose() {
-    _score.dispose(); _points.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
-    _accuracy.dispose(); _impact.dispose(); _objectiveTime.dispose(); _ocr.dispose(); super.dispose();
+    _score.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
+    _accuracy.dispose(); _impact.dispose(); _ocr.dispose(); super.dispose();
   }
 
   String _dateText(DateTime d) =>
@@ -317,8 +315,6 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       mode: mode,
       map: _map,
       score: _score.text.trim().isEmpty ? '-' : _score.text.trim(),
-      points: int.tryParse(_points.text.trim()),
-      objectiveTime: _objectiveTime.text.trim().isEmpty ? null : _objectiveTime.text.trim(),
       kills: int.tryParse(_kills.text) ?? 0,
       deaths: int.tryParse(_deaths.text) ?? 0,
       assists: int.tryParse(_assists.text) ?? 0,
@@ -329,8 +325,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     );
     widget.onSave(record);
     _formKey.currentState?.reset();
-    _score.clear(); _points.clear(); _kills.clear(); _deaths.clear(); _assists.clear();
-    _accuracy.clear(); _impact.clear(); _objectiveTime.clear();
+    _score.clear(); _kills.clear(); _deaths.clear(); _assists.clear();
+    _accuracy.clear(); _impact.clear();
     setState(() { _map = ''; _outcome = ''; _date = null; });
   }
 
@@ -372,7 +368,6 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           ),
           const SizedBox(height: 10),
           _Input(controller: _score, label: s('score'), hint: '250-200'),
-          _Input(controller: _points, label: s('points'), numeric: true),
           Row(children: [
             Expanded(child: _Input(controller: _kills, label: s('kills'), numeric: true)),
             const SizedBox(width: 8),
@@ -380,7 +375,6 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             const SizedBox(width: 8),
             Expanded(child: _Input(controller: _assists, label: s('assists'), numeric: true)),
           ]),
-          _Input(controller: _objectiveTime, label: s('objective'), hint: '01:00'),
           Row(children: [
             Expanded(child: _Input(controller: _impact, label: s('impact'), numeric: true)),
             const SizedBox(width: 8),
