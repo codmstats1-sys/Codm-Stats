@@ -419,7 +419,9 @@ class ProfileScreen extends StatelessWidget {
     final kd = CodmStatsCalculator.normalKd(kills: kills, deaths: deaths, assists: assists);
     final impacts = valid.where((r) => r.impact != null && r.impact! > 0).map((r) => r.impact!).toList();
     final impactAverage = impacts.isEmpty ? null : impacts.reduce((a,b) => a+b) / impacts.length / 100;
-    final wins = valid.where((r) => r.outcome == 'win' || r.outcome == 'VITÓRIA').length;
+    final wins = valid.where((r) => const ['WIN', 'VITÓRIA', 'VICTORIA', 'VICTORY'].contains(r.outcome.trim().toUpperCase())).length;
+    final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
+    final impactColor = _indicatorColor(impacts.isEmpty ? IndicatorLevel.noData : CodmStatsCalculator.impactLevel(impacts.reduce((a, b) => a + b) ~/ impacts.length));
     return ListView(padding: const EdgeInsets.all(14), children: [
       _SectionTitle(strings('profile')),
       _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -443,9 +445,9 @@ class ProfileScreen extends StatelessWidget {
       ])),
       const SizedBox(height: 12),
       Row(children: [
-        Expanded(child: _MetricCard(label: strings('kd'), value: kd?.toStringAsFixed(2) ?? '—')),
+        Expanded(child: _MetricCard(label: strings('kd'), value: kd?.toStringAsFixed(2) ?? '—', valueColor: kdColor)),
         const SizedBox(width: 8),
-        Expanded(child: _MetricCard(label: strings('impactKd'), value: impactAverage?.toStringAsFixed(2) ?? '—')),
+        Expanded(child: _MetricCard(label: strings('impactKd'), value: impactAverage?.toStringAsFixed(2) ?? '—', valueColor: impactColor)),
       ]),
       const SizedBox(height: 8),
       Row(children: [
@@ -674,15 +676,22 @@ class _Input extends StatelessWidget {
     ]);
 }
 
+Color _indicatorColor(IndicatorLevel level) => switch (level) {
+  IndicatorLevel.bad => CodmColors.bad,
+  IndicatorLevel.medium => CodmColors.medium,
+  IndicatorLevel.good => CodmColors.good,
+  IndicatorLevel.noData => CodmColors.noData,
+};
+
 class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.label, required this.value});
-  final String label; final String value;
+  const _MetricCard({required this.label, required this.value, this.valueColor = CodmColors.accent});
+  final String label; final String value; final Color valueColor;
   @override
   Widget build(BuildContext context) => _Panel(child: Column(
     crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label, style: const TextStyle(color: CodmColors.muted, fontSize: 9, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
-      Text(value, style: const TextStyle(color: CodmColors.accent, fontSize: 22, fontWeight: FontWeight.w900)),
+      Text(value, style: TextStyle(color: valueColor, fontSize: 22, fontWeight: FontWeight.w900)),
     ]));
 }
 
