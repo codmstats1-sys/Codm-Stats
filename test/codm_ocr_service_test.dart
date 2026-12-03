@@ -8,8 +8,8 @@ void main() {
       expect(CodmOcrService.detectMap('ESTANDE DE TIRO'), 'FIRING RANGE');
     });
 
-    test('prefers longer map names before shorter overlapping names', () {
-      expect(CodmOcrService.detectMap('CROSSROADS STRIKE'), 'CROSSROADS STRIKE');
+    test('normalizes CROSSROADS STRIKE prints to the single CROSSROADS map', () {
+      expect(CodmOcrService.detectMap('CROSSROADS STRIKE'), 'CROSSROADS');
       expect(CodmOcrService.detectMap('CROSSROADS'), 'CROSSROADS');
     });
 
