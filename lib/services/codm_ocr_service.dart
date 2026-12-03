@@ -135,11 +135,12 @@ class CodmOcrService {
       final pixels = data.buffer.asUint8List();
       final brightness = <double>[];
 
-      // Duas faixas vazias do lado azul, fora dos textos de nome, B/M/A
-      // e impacto. O fundo selecionado aparece mais claro nas duas faixas.
+      // Faixa vazia entre o fim da coluna de jogador e o início da
+      // pontuação. Não amostrar a coluna de impacto: os números dessa coluna
+      // alteram o brilho médio e podem esconder o fundo destacado.
+      // Calibrado no print real de TAKEOFF enviado em 03/12/2026.
       final sampleRanges = <(double, double)>[
-        (0.175, 0.205),
-        (0.455, 0.485),
+        (0.205, 0.22),
       ];
 
       for (var row = 0; row < 5; row++) {
