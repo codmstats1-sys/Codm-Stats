@@ -143,4 +143,20 @@ void main() {
     );
     expect(missingResult.isComplete, isFalse);
   });
+
+  test('matches official map-to-mode and score validation rules', () {
+    expect(MatchRecord.modeForMap('RAID'), 'CONTROLE');
+    expect(MatchRecord.modeForMap('CROSSROADS STRIKE'), 'CONTROLE');
+    expect(MatchRecord.modeForMap('HACIENDA'), 'ZONA DE CONFLITO');
+    expect(MatchRecord.modeForMap('FIRING RANGE'), 'LOCALIZAR E DESTRUIR');
+
+    expect(MatchRecord.isValidScoreForMap('HACIENDA', '250-180'), isTrue);
+    expect(MatchRecord.isValidScoreForMap('HACIENDA', '249-180'), isFalse);
+    expect(MatchRecord.isValidScoreForMap('RAID', '3-2'), isTrue);
+    expect(MatchRecord.isValidScoreForMap('RAID', '4-2'), isFalse);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '9-7'), isTrue);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '10-8'), isTrue);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '10-9'), isFalse);
+  });
+
 }
