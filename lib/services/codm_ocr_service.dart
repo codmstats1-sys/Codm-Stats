@@ -213,7 +213,6 @@ class CodmOcrService {
   static String? detectScore(String source) {
     var normalized = source
         .replaceAll('：', ':')
-        .replaceAll('：', ':')
         .replaceAll(RegExp(r'[–—−]'), '-');
 
     // O ML Kit às vezes lê o 5 azul como "S" e o 0 como "O".
@@ -266,8 +265,8 @@ class CodmOcrService {
         source.height * 0.085,
       );
       const scale = 4.0;
-      final targetWidth = (sourceRect.width * scale).round().clamp(1, 4096);
-      final targetHeight = (sourceRect.height * scale).round().clamp(1, 2048);
+      final targetWidth = (sourceRect.width * scale).round().clamp(1, 4096).toInt();
+      final targetHeight = (sourceRect.height * scale).round().clamp(1, 2048).toInt();
       final recorder = ui.PictureRecorder();
       final canvas = ui.Canvas(recorder);
       canvas.drawImageRect(
