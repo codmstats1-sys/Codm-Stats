@@ -92,10 +92,9 @@ class MatchRecord {
     final difference = winner - loser;
     if (mode == 'ZONA DE CONFLITO') return winner == 250 && loser < 250;
     if (mode == 'LOCALIZAR E DESTRUIR') {
-      final normal = winner == 9 && difference >= 2;
-      final overtime = winner >= 10 && winner <= 20 &&
-          difference == 2 && loser >= 8 && loser <= 18;
-      return normal || overtime;
+      // O placar desse modo usa escala de até 20. Aceita o resultado
+      // final sem empate (por exemplo 5-9 ou 20-19), mas nunca >20.
+      return a <= 20 && b <= 20;
     }
     return winner == 3 && loser <= 2;
   }
