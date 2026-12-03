@@ -33,4 +33,18 @@ void main() {
       expect(CodmOcrService.detectOutcome('VICTORY DEFEAT'), isNull);
     });
   });
+  group('CODM OCR score detection', () {
+    test('converts detailed report score separator to form format', () {
+      expect(CodmOcrService.detectScore('DERROTA247:250'), '247-250');
+      expect(CodmOcrService.detectScore('VITÓRIA 250:226'), '250-226');
+      expect(CodmOcrService.detectScore('VITÓRIA 3:1'), '3-1');
+    });
+
+    test('does not guess when score is missing or tied', () {
+      expect(CodmOcrService.detectScore('DERROTA'), isNull);
+      expect(CodmOcrService.detectScore('VITÓRIA 3:3'), isNull);
+    });
+  });
+
 }
+
