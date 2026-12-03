@@ -59,17 +59,11 @@ class CodmOcrService {
     // O placar fica no cabeçalho superior esquerdo do relatório detalhado.
     // O OCR da imagem inteira pode separar "DERROTA" dos dígitos; quando isso
     // ocorrer, fazemos uma segunda leitura somente desse recorte.
-    final detectedMap = detectMap(result.text);
-    final mode = MatchRecord.modeForMap(detectedMap ?? '');
-    final scoreLimit = switch (mode) {
-      'LOCALIZAR E DESTRUIR' => 20,
-      'CONTROLE' => 3,
-      'ZONA DE CONFLITO' => 250,
-      _ => 20,
-    };
-    // O placar nunca é extraído do texto geral: outras áreas da tela podem
-    // produzir números falsos. Lemos apenas os dígitos do cabeçalho.
-    final headerScore = await _readHeaderScore(bytes, maxScore: scoreLimit);
+    // Mapa e placar são lidos em regiões próprias do relatório.
+    // Não inferir o limite do placar pelo mapa: o mesmo mapa pode aparecer
+    // em modos diferentes, inclusive Zona de Conflito (Hardpoint).
+    final detectedMap = await _readMapFromRegion(bytes) ?? detectMap(result.text);
+    final headerScore = await _readHeaderScore(bytes, maxScore: 250);
     final lines = <OcrLine>[];
     for (final block in result.blocks) {
       for (final line in block.lines) {
@@ -262,45 +256,80 @@ class CodmOcrService {
 
   /// Placar do cabeçalho do relatório. O jogo exibe dois pontos;
   /// o formulário usa hífen. Mantém a ordem azul:vermelho.
-  static String? detectScore(String source) {
+  static String? detectScore(String source, {int maxScore = 250}) {
     var normalized = source
+        .toUpperCase()
         .replaceAll('：', ':')
-        .replaceAll(RegExp(r'[–—−]'), '-');
+        .replaceAll(RegExp(r'[–—−]'), '-')
+        .replaceAll(RegExp(r'[;,.]'), ':');
 
-    // O ML Kit às vezes lê o 5 azul como "S" e o 0 como "O".
+    // Quando a etiqueta existe, procura o par logo depois dela. A região
+    // recortada do cabeçalho também pode conter somente os dois números.
     final resultLabel = RegExp(
       r'(DERROTA|DEFEAT|VIT[ÓO]RIA|VICTORIA|VICTORY)',
-      caseSensitive: false,
     ).firstMatch(normalized);
-    if (resultLabel == null) return null;
+    var tail = resultLabel == null
+        ? normalized
+        : normalized.substring(resultLabel.end);
 
-    var tail = normalized.substring(resultLabel.end);
-    tail = tail.replaceFirst(
-      RegExp(r'^\s*S(?=\s*[:xX|/\-]\s*[0-9OQ])', caseSensitive: false),
+    // Confusões frequentes do ML Kit nos algarismos do placar.
+    tail = tail.trimLeft().replaceFirst(
+      RegExp(r'^S(?=\\s*[:xX|/\\-]\\s*[0-9OQ])'),
       '5',
     );
     tail = tail
-        .replaceAll(RegExp(r'[OQ]', caseSensitive: false), '0')
-        .replaceAll(RegExp(r'[IL|]', caseSensitive: false), '1');
+        .replaceAll(RegExp(r'[OQ]'), '0')
+        .replaceAll(RegExp(r'[IL|]'), '1');
 
-    // Permite pontuação entre a palavra do resultado e os números porque
-    // alguns motores dividem o cabeçalho em blocos independentes.
     final match = RegExp(
-      r'\D{0,18}(\d{1,3})\s*[:xX|/\-]\s*(\d{1,3})',
-      caseSensitive: false,
+      r'(\\d{1,3})\\s*[:xX|/\\-]\\s*(\\d{1,3})',
     ).firstMatch(tail);
     if (match == null) return null;
 
     final left = int.tryParse(match.group(1)!);
     final right = int.tryParse(match.group(2)!);
     if (left == null || right == null || left == right) return null;
-    if (left > 250 || right > 250) return null;
+    if (left > maxScore || right > maxScore) return null;
     return '$left-$right';
+  }
+
+  Future<String?> _readMapFromRegion(Uint8List bytes) async {
+    final mapText = await _readRegionText(
+      bytes,
+      x: 0.008,
+      y: 0.175,
+      width: 0.36,
+      height: 0.075,
+      scale: 7,
+    );
+    return mapText == null ? null : detectMap(mapText);
   }
 
   Future<String?> _readHeaderScore(
     Uint8List bytes, {
     required int maxScore,
+  }) async {
+    // Região oficial do cabeçalho: inclui a etiqueta e todo o par numérico.
+    // O recorte antigo (4,6% da largura) cortava parte dos placares 250:xxx.
+    final headerText = await _readRegionText(
+      bytes,
+      x: 0.006,
+      y: 0.075,
+      width: 0.27,
+      height: 0.105,
+      scale: 7,
+    );
+    if (headerText == null || headerText.trim().isEmpty) return null;
+    return detectScore(headerText, maxScore: maxScore);
+  }
+
+  Future<String?> _readRegionText(
+    Uint8List bytes, {
+    required double x,
+    required double y,
+    required double width,
+    required double height,
+    int scale = 6,
   }) async {
     ui.Codec? codec;
     ui.Image? source;
@@ -311,15 +340,17 @@ class CodmOcrService {
       final frame = await codec.getNextFrame();
       source = frame.image;
 
-      // No relatório do CODM, os dígitos ficam imediatamente à direita
-      // de DERROTA/VITÓRIA. Recortamos só "5:9", sem a palavra nem as tabelas.
-      final sourceRect = ui.Rect.fromLTWH(
-        source.width * 0.126,
-        source.height * 0.078,
-        source.width * 0.046,
-        source.height * 0.09,
+      final bounds = ui.Rect.fromLTWH(
+        0, 0, source.width.toDouble(), source.height.toDouble(),
       );
-      const scale = 8.0;
+      final sourceRect = ui.Rect.fromLTWH(
+        source.width * x,
+        source.height * y,
+        source.width * width,
+        source.height * height,
+      ).intersect(bounds);
+      if (sourceRect.width < 2 || sourceRect.height < 2) return null;
+
       final targetWidth =
           (sourceRect.width * scale).round().clamp(1, 4096).toInt();
       final targetHeight =
@@ -330,10 +361,7 @@ class CodmOcrService {
         source,
         sourceRect,
         ui.Rect.fromLTWH(
-          0,
-          0,
-          targetWidth.toDouble(),
-          targetHeight.toDouble(),
+          0, 0, targetWidth.toDouble(), targetHeight.toDouble(),
         ),
         ui.Paint()..filterQuality = ui.FilterQuality.high,
       );
@@ -344,17 +372,15 @@ class CodmOcrService {
       final png = await cropImage.toByteData(format: ui.ImageByteFormat.png);
       if (png == null) return null;
 
-      tempDir = await Directory.systemTemp.createTemp('codm_score_digits_');
-      final cropFile = File('${tempDir.path}/score_digits.png');
+      tempDir = await Directory.systemTemp.createTemp('codm_ocr_region_');
+      final cropFile = File('${tempDir.path}/region.png');
       await cropFile.writeAsBytes(png.buffer.asUint8List(), flush: true);
 
-      final headerText = await _recognizer.processImage(
+      final recognized = await _recognizer.processImage(
         InputImage.fromFilePath(cropFile.path),
       );
-      return detectSearchDestroyScore(headerText.text, maxScore: maxScore);
+      return recognized.text;
     } catch (_) {
-      // Se o recorte não ficar legível, deixa o campo vazio. Não usa números
-      // encontrados no restante do print para evitar placares inventados.
       return null;
     } finally {
       cropImage?.dispose();
