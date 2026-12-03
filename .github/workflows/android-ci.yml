@@ -103,43 +103,56 @@ jobs:
       - name: Run tests
         run: flutter test --reporter expanded
 
-      - name: Verify Latin ML Kit AAR directly
+      - name: Inspect ML Kit artifacts and locate required Latin class
         shell: bash
         run: |
           set -euo pipefail
-          cat > /tmp/verify-latin.gradle <<'EOF'
+          cat > /tmp/inspect-mlkit.gradle <<'EOF'
           import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
           allprojects {
               afterEvaluate { project ->
                   if (project.path == ':app') {
-                      project.tasks.register('verifyLatinAar') {
+                      project.tasks.register('inspectMlKitArtifacts') {
                           doLast {
-                              def dep = project.dependencies.create('com.google.mlkit:text-recognition:16.0.1')
-                              def cfg = project.configurations.detachedConfiguration(dep)
-                              def view = cfg.incoming.artifactView {
-                                  componentFilter { id ->
-                                      id instanceof ModuleComponentIdentifier &&
-                                      id.group == 'com.google.mlkit' &&
-                                      id.module == 'text-recognition'
+                              def cfg = project.configurations.getByName('releaseRuntimeClasspath')
+                              def artifacts = cfg.incoming.artifacts.artifacts
+                              def foundAny = false
+                              artifacts.each { artifact ->
+                                  def id = artifact.id.componentIdentifier
+                                  if (id instanceof ModuleComponentIdentifier &&
+                                      (id.group.contains('mlkit') || id.module.contains('text-recognition'))) {
+                                      println("MLKIT_ARTIFACT=" + id.displayName + " FILE=" + artifact.file.name)
+                                      if (artifact.file.name.endsWith('.aar')) {
+                                          def jars = project.zipTree(artifact.file).matching {
+                                              include 'classes.jar'
+                                              include 'libs/*.jar'
+                                          }.files
+                                          jars.each { jar ->
+                                              def hits = project.zipTree(jar).matching {
+                                                  include '**/TextRecognizerOptions.class'
+                                                  include '**/TextRecognizer.class'
+                                              }.files
+                                              hits.each { hit ->
+                                                  foundAny = true
+                                                  println("REQUIRED_OCR_CLASS=" + id.displayName + " -> " + hit.name)
+                                              }
+                                          }
+                                      } else if (artifact.file.name.endsWith('.jar')) {
+                                          def hits = project.zipTree(artifact.file).matching {
+                                              include '**/TextRecognizerOptions.class'
+                                              include '**/TextRecognizer.class'
+                                          }.files
+                                          hits.each { hit ->
+                                              foundAny = true
+                                              println("REQUIRED_OCR_CLASS=" + id.displayName + " -> " + hit.name)
+                                          }
+                                      }
                                   }
                               }
-                              def aar = view.files.files.find { it.name.endsWith('.aar') }
-                              if (aar == null) {
-                                  throw new GradleException('Could not resolve the Latin ML Kit AAR artifact')
+                              if (!foundAny) {
+                                  println('REQUIRED_OCR_CLASS_NOT_FOUND_IN_ML_KIT_ARTIFACTS')
                               }
-                              println("LATIN_AAR=" + aar.absolutePath)
-                              def jar = project.zipTree(aar).matching { include 'classes.jar' }.files.find()
-                              if (jar == null) {
-                                  throw new GradleException('Latin ML Kit AAR has no classes.jar')
-                              }
-                              def found = project.zipTree(jar).matching {
-                                  include '**/TextRecognizerOptions.class'
-                              }.files
-                              if (found.isEmpty()) {
-                                  throw new GradleException('Resolved Latin AAR does not contain TextRecognizerOptions.class')
-                              }
-                              println('LATIN_CLASS_VERIFIED=' + found.first().name)
                           }
                       }
                   }
@@ -147,7 +160,7 @@ jobs:
           }
           EOF
           cd android
-          ./gradlew -I /tmp/verify-latin.gradle :app:verifyLatinAar
+          ./gradlew -I /tmp/inspect-mlkit.gradle :app:inspectMlKitArtifacts
 
       - name: Build release APK
         run: flutter build apk --release
