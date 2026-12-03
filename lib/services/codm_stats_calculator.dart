@@ -24,14 +24,14 @@ class CodmStatsCalculator {
   const CodmStatsCalculator._();
 
   /// Regra confirmada: KD normal = (baixas + assistências) / mortes.
-  /// Quando não há mortes, retorna null para evitar divisão por zero.
+  /// Replica a regra do HTML: mortes zero usa denominador mínimo 1.
   static double? normalKd({
     required int kills,
     required int assists,
     required int deaths,
   }) {
-    if (deaths <= 0) return null;
-    return (kills + assists) / deaths;
+    if (kills < 0 || assists < 0 || deaths < 0) return null;
+    return (kills + assists) / (deaths > 0 ? deaths : 1);
   }
 
   static IndicatorLevel kdLevel(double? kd) {
