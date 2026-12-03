@@ -209,7 +209,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   DateTime? _date;
 
   static const _maps = [
-    'FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
+    'DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
     'HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL',
   ];
 
@@ -231,7 +231,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 
   void _save() {
     final missing = <String>[];
-    if (_map.isEmpty) missing.add('map');
+    if (_map.isEmpty || _map == 'DESCONHECIDO') missing.add('map');
     if (_score.text.trim().isEmpty) missing.add('score');
     if (_kills.text.trim().isEmpty) missing.add('k');
     if (_deaths.text.trim().isEmpty) missing.add('d');
@@ -285,7 +285,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           DropdownButtonFormField<String>(
             initialValue: _map.isEmpty ? null : _map,
             dropdownColor: CodmColors.panel2,
-            items: _maps.map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(),
+            items: _maps.map((m) => DropdownMenuItem(value: m,
+              child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m))).toList(),
             onChanged: (v) { if (v != null) setState(() => _map = v); },
           ),
           const SizedBox(height: 10),
@@ -332,7 +333,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               Text(m.map.isEmpty ? s('unknownMap') : m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
               Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
                 style: const TextStyle(color: CodmColors.muted, fontSize: 12)),
-              Text(_dateText(m.date), style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
+              Text(m.missingFields.contains('date') ? '—' : _dateText(m.date),
+                style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
             ])),
             Text(m.isComplete ? s('complete') : s('incomplete'),
               style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold,
