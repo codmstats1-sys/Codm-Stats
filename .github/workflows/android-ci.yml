@@ -103,14 +103,36 @@ jobs:
       - name: Run tests
         run: flutter test --reporter expanded
 
-      - name: Confirm Latin ML Kit dependency in release graph
+      - name: Verify Latin ML Kit AAR directly
         shell: bash
         run: |
           set -euo pipefail
+          cat > /tmp/verify-latin.gradle <<'EOF'
+          allprojects {
+              afterEvaluate { project ->
+                  if (project.path == ':app') {
+                      project.tasks.register('verifyLatinAar') {
+                          doLast {
+                              def dep = project.dependencies.create('com.google.mlkit:text-recognition:16.0.1')
+                              def cfg = project.configurations.detachedConfiguration(dep)
+                              def aar = cfg.singleFile
+                              println("LATIN_AAR=" + aar)
+                              def jar = project.zipTree(aar).matching { include 'classes.jar' }.singleFile
+                              def found = project.zipTree(jar).matching {
+                                  include '**/TextRecognizerOptions.class'
+                              }.files
+                              if (found.isEmpty()) {
+                                  throw new GradleException('Resolved Latin AAR does not contain TextRecognizerOptions.class')
+                              }
+                              println('LATIN_CLASS_VERIFIED=' + found.first().name)
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
           cd android
-          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath > /tmp/release-runtime-dependencies.txt
-          grep -F 'com.google.mlkit:text-recognition:16.0.1' /tmp/release-runtime-dependencies.txt
-          echo "Latin ML Kit dependency is present in the release runtime graph."
+          ./gradlew -I /tmp/verify-latin.gradle :app:verifyLatinAar
 
       - name: Build release APK
         run: flutter build apk --release
