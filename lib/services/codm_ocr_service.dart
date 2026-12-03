@@ -195,9 +195,9 @@ class CodmOcrService {
     for (final line in lines) {
       if ((line.centerY - center).abs() > tolerance) continue;
       final x = line.left / w;
-      final compact = line.text.replaceAll(RegExp(r'\\s+'), '');
+      final compact = line.text.replaceAll(RegExp(r'\s+'), '');
       final bmaMatch = RegExp(
-        r'(\\d{1,3})[/|](\\d{1,3})[/|](\\d{1,3})',
+        r'(\d{1,3})[/|](\d{1,3})[/|](\d{1,3})',
       ).firstMatch(compact);
 
       if (bmaMatch != null && x >= 0.22 && x <= 0.42) {
@@ -212,7 +212,7 @@ class CodmOcrService {
         // Caso o ML Kit agrupe B/M/A e impacto na mesma linha, lê o
         // primeiro número isolado que vem depois do trio.
         final suffix = compact.substring(bmaMatch.end);
-        final suffixImpact = RegExp(r'(\\d{1,3})').firstMatch(suffix);
+        final suffixImpact = RegExp(r'(\d{1,3})').firstMatch(suffix);
         if (suffixImpact != null) {
           final value = int.tryParse(suffixImpact.group(1)!);
           if (value != null && value <= 200) impact = value;
@@ -220,7 +220,7 @@ class CodmOcrService {
       }
 
       if (x >= 0.39 && x <= 0.52) {
-        final match = RegExp(r'\\b(\\d{1,3})\\b').firstMatch(line.text);
+        final match = RegExp(r'\b(\d{1,3})\b').firstMatch(line.text);
         if (match != null) {
           final value = int.tryParse(match.group(1)!);
           if (value != null && value <= 200) impact = value;
