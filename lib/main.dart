@@ -71,7 +71,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
     if (!mounted) return;
     if (ok) await _refresh();
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'PARTIDA SALVA' : s('saveError'))),
+      SnackBar(content: Text(ok ? s('saved') : s('saveError'))),
     );
   }
 
@@ -346,9 +346,9 @@ class ProfileScreen extends StatelessWidget {
         Text(name.isEmpty ? strings('player') : name,
           style: const TextStyle(fontSize: 20, color: CodmColors.text, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
-        TextField(decoration: InputDecoration(labelText: strings('editName')),
-          controller: TextEditingController(text: name),
-          onSubmitted: onNameChanged),
+        TextFormField(initialValue: name,
+          decoration: InputDecoration(labelText: strings('editName')),
+          onFieldSubmitted: onNameChanged),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(
           value: language, dropdownColor: CodmColors.panel2,
