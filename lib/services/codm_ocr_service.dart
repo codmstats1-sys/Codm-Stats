@@ -62,6 +62,9 @@ class CodmOcrService {
     // Não inferir o limite do placar pelo mapa: o mesmo mapa pode aparecer
     // em modos diferentes, inclusive Zona de Conflito (Hardpoint).
     final detectedMap = await _readMapFromRegion(bytes) ?? detectMap(result.text);
+    // Resultado (VITÓRIA/DERROTA) tem leitura própria no cabeçalho,
+    // pois a leitura geral pode omitir essa palavra mesmo estando visível.
+    final detectedOutcome = await _readOutcomeFromRegion(bytes) ?? detectOutcome(result.text);
     final headerScore = await _readHeaderScore(bytes, maxScore: 250);
     final lines = <OcrLine>[];
     for (final block in result.blocks) {
@@ -88,7 +91,7 @@ class CodmOcrService {
       fullText: result.text,
       lines: lines,
       detectedMap: detectedMap,
-      detectedOutcome: detectOutcome(result.text),
+      detectedOutcome: detectedOutcome,
       detectedScore: headerScore,
       highlightedBlueRow: row,
       rowDetectionConfident: row != null,
@@ -328,6 +331,19 @@ class CodmOcrService {
       scale: 7,
     );
     return mapText == null ? null : detectMap(mapText);
+  }
+
+  Future<String?> _readOutcomeFromRegion(Uint8List bytes) async {
+    final outcomeText = await _readRegionText(
+      bytes,
+      x: 0.006,
+      y: 0.075,
+      width: 0.16,
+      height: 0.105,
+      scale: 8,
+    );
+    if (outcomeText == null || outcomeText.trim().isEmpty) return null;
+    return detectOutcome(outcomeText);
   }
 
   Future<String?> _readHeaderScore(
