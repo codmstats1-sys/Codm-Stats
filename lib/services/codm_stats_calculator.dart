@@ -53,7 +53,7 @@ class CodmStatsCalculator {
   /// Consolida o desempenho por mapa, sem separar por modo.
   static List<MapPerformance> byMap(Iterable<MatchRecord> records) {
     final grouped = <String, List<MatchRecord>>{};
-    for (final record in records) {
+    for (final record in records.where((item) => item.isComplete)) {
       grouped.putIfAbsent(record.map, () => []).add(record);
     }
 
