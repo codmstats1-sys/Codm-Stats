@@ -261,15 +261,17 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           }
         }
       });
+      // Exibir e revisar exclusivamente os oito campos autorizados,
+      // na mesma ordem definida para o preenchimento do formulário.
       final found = <String>[
         if (detectedMap != null) 'MAPA: $detectedMap',
-        if (detectedOutcome != null) 'RESULTADO: $detectedOutcome',
         if (detectedScore != null) 'PLACAR: $detectedScore',
-        if (result.rowDetectionConfident) 'LINHA AZUL: ${result.highlightedBlueRow}',
-        if (result.kills != null && result.deaths != null && result.assists != null)
-          'B/M/A: ${result.kills}/${result.deaths}/${result.assists}',
-        if (result.impact != null) 'IMPACTO: ${result.impact}',
+        if (result.kills != null) 'BAIXAS: ${result.kills}',
+        if (result.deaths != null) 'MORTES: ${result.deaths}',
+        if (result.assists != null) 'ASSISTÊNCIAS: ${result.assists}',
         if (result.accuracy != null) 'PRECISÃO: ${result.accuracy}%',
+        if (result.impact != null) 'IMPACTO: ${result.impact}',
+        if (detectedOutcome != null) 'RESULTADO: $detectedOutcome',
       ];
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(!result.rowDetectionConfident
