@@ -14,6 +14,8 @@ class MatchRecord {
     this.accuracy,
     this.outcome = '',
     this.missingFields = const [],
+    this.printPartida,
+    this.printIncompleto,
   });
 
   final String id;
@@ -30,6 +32,9 @@ class MatchRecord {
   final double? accuracy;
   final String outcome;
   final List<String> missingFields;
+  // Mantém os anexos legados do HTML sem interpretar ou descartar seu conteúdo.
+  final Object? printPartida;
+  final Object? printIncompleto;
 
   bool get isComplete => missingFields.isEmpty;
 
@@ -52,6 +57,8 @@ class MatchRecord {
       missingFields: ((json['missingFields'] ?? json['camposEmBranco']) as List?)
               ?.map((value) => value.toString()).toList() ??
           const [],
+      printPartida: json['printPartida'],
+      printIncompleto: json['printIncompleto'],
     );
   }
 
@@ -86,5 +93,7 @@ class MatchRecord {
         'impact': impact ?? 0,
         'o': outcome,
         'camposEmBranco': missingFields,
+        if (printPartida != null) 'printPartida': printPartida,
+        if (printIncompleto != null) 'printIncompleto': printIncompleto,
       };
 }
