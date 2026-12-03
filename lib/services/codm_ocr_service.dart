@@ -20,6 +20,7 @@ class CodmOcrResult {
     required this.lines,
     this.detectedMap,
     this.detectedOutcome,
+    this.detectedScore,
     this.highlightedBlueRow,
     this.rowDetectionConfident = false,
     this.kills,
@@ -32,6 +33,7 @@ class CodmOcrResult {
   final List<OcrLine> lines;
   final String? detectedMap;
   final String? detectedOutcome;
+  final String? detectedScore;
   /// Linha 1–5 da tabela azul (esquerda); null quando não há certeza.
   final int? highlightedBlueRow;
   final bool rowDetectionConfident;
@@ -73,6 +75,7 @@ class CodmOcrService {
       lines: lines,
       detectedMap: detectMap(result.text),
       detectedOutcome: detectOutcome(result.text),
+      detectedScore: detectScore(result.text),
       highlightedBlueRow: row,
       rowDetectionConfident: row != null,
       kills: bma == null ? null : bma ~/ 1000000,
@@ -194,6 +197,21 @@ class CodmOcrService {
       if (entry.value.any((alias) => _hasPhrase(text, _normalize(alias)))) return entry.key;
     }
     return null;
+  }
+
+  /// Placar do cabeçalho do relatório. O jogo exibe dois pontos;
+  /// o formulário usa hífen. Mantém a ordem azul:vermelho.
+  static String? detectScore(String source) {
+    final normalized = source.replaceAll('：', ':');
+    final match = RegExp(
+      r'(?:DERROTA|VITORIA|VITÓRIA|VICTORY|DEFEAT)\\s*(\\d{1,3})\\s*[:：-]\\s*(\\d{1,3})',
+      caseSensitive: false,
+    ).firstMatch(normalized);
+    if (match == null) return null;
+    final left = int.tryParse(match.group(1)!);
+    final right = int.tryParse(match.group(2)!);
+    if (left == null || right == null || left == right) return null;
+    return '$left-$right';
   }
 
   static String? detectOutcome(String source) {
