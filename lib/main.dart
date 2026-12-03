@@ -247,15 +247,33 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           _map = detectedMap;
         }
         if (detectedOutcome != null) _outcome = detectedOutcome;
+        // Estatísticas só são aceitas quando a linha destacada do time azul
+        // foi identificada com confiança. Nunca usar a tabela vermelha.
+        if (result.rowDetectionConfident) {
+          if (result.kills != null) _kills.text = result.kills.toString();
+          if (result.deaths != null) _deaths.text = result.deaths.toString();
+          if (result.assists != null) _assists.text = result.assists.toString();
+          if (result.impact != null) _impact.text = result.impact.toString();
+          if (result.accuracy != null) {
+            _accuracy.text = result.accuracy!.toString().replaceAll('.', ',');
+          }
+        }
       });
       final found = <String>[
         if (detectedMap != null) 'MAPA: $detectedMap',
         if (detectedOutcome != null) 'RESULTADO: $detectedOutcome',
+        if (result.rowDetectionConfident) 'LINHA AZUL: ${result.highlightedBlueRow}',
+        if (result.kills != null && result.deaths != null && result.assists != null)
+          'B/M/A: ${result.kills}/${result.deaths}/${result.assists}',
+        if (result.impact != null) 'IMPACTO: ${result.impact}',
+        if (result.accuracy != null) 'PRECISÃO: ${result.accuracy}%',
       ];
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(found.isEmpty
-          ? 'Não foi possível reconhecer mapa ou resultado. Confira o print e preencha manualmente.'
-          : 'Reconhecido: ${found.join(' · ')}')),
+        SnackBar(content: Text(!result.rowDetectionConfident
+          ? 'Não foi possível confirmar o jogador destacado do time azul. Estatísticas não preenchidas; confira manualmente.'
+          : found.isEmpty
+            ? 'Não foi possível reconhecer os dados. Confira o print e preencha manualmente.'
+            : 'Reconhecido: ${found.join(' · ')}')),
       );
     } catch (error) {
       if (mounted) {
