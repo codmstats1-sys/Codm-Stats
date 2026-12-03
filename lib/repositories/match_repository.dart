@@ -50,19 +50,23 @@ class MatchRepository {
   }
 
   /// Formato de backup interoperável com o exportador do HTML oficial.
-  Map<String, Object?> createLegacyBackup() => {
-        'format': 'codm-stats-backup',
-        'schemaVersion': 1,
-        'exportedAt': DateTime.now().toIso8601String(),
-        'data': {
-          'matches': _preferences.getString(storageKey) ?? '[]',
-          'perfilNome': _preferences.getString(profileNameKey) ?? '',
-          'perfilAvatar': _preferences.getString(avatarKey) ??
-              (_preferences.getInt(avatarKey)?.toString() ?? '1'),
-          'perfilRegiao': _preferences.getString('perfilRegiao') ?? '',
-          'idioma': language,
-        },
-      };
+  Map<String, Object?> createLegacyBackup() {
+    final data = <String, String>{};
+    for (final key in ['matches', 'perfilNome', 'perfilRegiao', 'idioma']) {
+      final value = _preferences.getString(key);
+      if (value != null) data[key] = value;
+    }
+    final avatar = _preferences.getString(avatarKey) ??
+        _preferences.getInt(avatarKey)?.toString();
+    if (avatar != null) data['perfilAvatar'] = avatar;
+
+    return {
+      'format': 'codm-stats-backup',
+      'schemaVersion': 1,
+      'exportedAt': DateTime.now().toIso8601String(),
+      'data': data,
+    };
+  }
 
   /// Valida o pacote inteiro antes de gravar, seguindo as regras do HTML.
   Future<bool> restoreLegacyBackup(String source) async {
