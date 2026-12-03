@@ -61,12 +61,12 @@ class MatchRepository {
               (_preferences.getInt(avatarKey)?.toString() ?? '1'),
           'perfilRegiao': _preferences.getString('perfilRegiao') ?? '',
           'idioma': language,
-          'notas': _preferences.getString('notas') ?? '[]',
         },
       };
 
-  /// Valida todo o arquivo antes de alterar qualquer preferência.
+  /// Valida o pacote inteiro antes de gravar, seguindo as regras do HTML.
   Future<bool> restoreLegacyBackup(String source) async {
+    final allowedKeys = ['matches', 'notas', 'perfilNome', 'perfilAvatar', 'perfilRegiao', 'idioma'];
     try {
       final decoded = jsonDecode(source);
       if (decoded is! Map || decoded['format'] != 'codm-stats-backup' ||
@@ -74,32 +74,81 @@ class MatchRepository {
         return false;
       }
       final data = Map<String, dynamic>.from(decoded['data'] as Map);
-      final matchesRaw = data['matches'];
-      if (matchesRaw is! String) return false;
-      final matchesDecoded = jsonDecode(matchesRaw);
-      if (matchesDecoded is! List ||
-          matchesDecoded.any((item) => item is! Map)) return false;
+      final updates = <String, String>{};
 
-      final normalizedMatches = matchesDecoded.map((item) {
-        final map = Map<String, Object?>.from(item as Map);
-        // Confirma que cada registro pode ser lido antes de gravar o backup.
-        MatchRecord.fromJson(map);
-        return map;
-      }).toList();
-
-      final languageValue = data['idioma'];
-      if (languageValue != null &&
-          !const ['pt', 'en', 'es'].contains(languageValue)) return false;
-
-      await _preferences.setString(storageKey, jsonEncode(normalizedMatches));
-      for (final key in ['perfilNome', 'perfilAvatar', 'perfilRegiao', 'idioma', 'notas']) {
+      for (final key in allowedKeys) {
+        if (!data.containsKey(key)) continue;
         final value = data[key];
-        if (value is String) await _preferences.setString(key, value);
+        if (value is! String) return false;
+        updates[key] = value;
+      }
+
+      if (updates.containsKey('matches')) {
+        final matches = jsonDecode(updates['matches']!);
+        if (matches is! List || matches.length > 1000) return false;
+        for (final item in matches) {
+          if (item is! Map) return false;
+          for (final field in ['k', 'd', 'a']) {
+            final number = num.tryParse('${item[field] ?? ''}');
+            if (number == null || !number.isFinite || number < 0 || number > 200) {
+              return false;
+            }
+          }
+          MatchRecord.fromJson(Map<String, Object?>.from(item));
+        }
+      }
+      if (updates.containsKey('notas') && jsonDecode(updates['notas']!) is! List) {
+        return false;
+      }
+      if (updates.containsKey('idioma') &&
+          !const ['pt', 'es', 'en'].contains(updates['idioma'])) {
+        return false;
+      }
+
+      const preferenceKeys = {
+        'matches': storageKey,
+        'perfilNome': profileNameKey,
+        'perfilAvatar': avatarKey,
+        'perfilRegiao': 'perfilRegiao',
+        'idioma': languageKey,
+        'notas': 'notas',
+      };
+      final before = <String, Object?>{};
+      for (final entry in updates.entries) {
+        final storage = preferenceKeys[entry.key]!;
+        before[storage] = _preferences.get(storage);
+      }
+      try {
+        for (final entry in updates.entries) {
+          final storage = preferenceKeys[entry.key]!;
+          final saved = await _preferences.setString(storage, entry.value);
+          if (!saved) throw StateError('Could not persist backup field');
+        }
+      } catch (_) {
+        for (final entry in before.entries) {
+          final old = entry.value;
+          if (old == null) {
+            await _preferences.remove(entry.key);
+          } else if (old is String) {
+            await _preferences.setString(entry.key, old);
+          } else if (old is int) {
+            await _preferences.setInt(entry.key, old);
+          } else if (old is double) {
+            await _preferences.setDouble(entry.key, old);
+          } else if (old is bool) {
+            await _preferences.setBool(entry.key, old);
+          } else if (old is List<String>) {
+            await _preferences.setStringList(entry.key, old);
+          }
+        }
+        return false;
       }
       return true;
     } on FormatException {
       return false;
     } on TypeError {
+      return false;
+    } on StateError {
       return false;
     }
   }
