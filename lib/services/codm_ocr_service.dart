@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
+import 'dart:typed_data';
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 
@@ -86,7 +87,7 @@ class CodmOcrService {
     );
   }
 
-  static Future<ui.Size> _imageSize(List<int> bytes) async {
+  static Future<ui.Size> _imageSize(Uint8List bytes) async {
     final codec = await ui.instantiateImageCodec(bytes);
     final frame = await codec.getNextFrame();
     final size = ui.Size(frame.image.width.toDouble(), frame.image.height.toDouble());
