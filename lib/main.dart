@@ -214,7 +214,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   DateTime? _date;
 
   static const _maps = [
-    'DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
+    'DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','CROSSROADS STRIKE','MELTDOWN',
     'HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL',
   ];
 
