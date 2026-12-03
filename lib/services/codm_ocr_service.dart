@@ -5,7 +5,6 @@ import 'dart:typed_data';
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 
-import '../models/match_record.dart';
 
 class OcrLine {
   const OcrLine({required this.text, required this.left, required this.top, required this.right, required this.bottom});
