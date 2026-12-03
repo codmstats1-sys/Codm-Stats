@@ -65,6 +65,37 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Patch Latin OCR initialization to use explicit builder options
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path.home() / ".pub-cache" / "hosted" / "pub.dev"
+          files = list(root.glob(
+              "google_mlkit_text_recognition-*/android/src/main/java/"
+              "com/google_mlkit_text_recognition/TextRecognizer.java"
+          ))
+          if len(files) != 1:
+              raise SystemExit(
+                  f"Expected one resolved TextRecognizer.java, found {len(files)}: {files}"
+              )
+
+          path = files[0]
+          source = path.read_text()
+          old = "TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)"
+          new = "TextRecognition.getClient(new TextRecognizerOptions.Builder().build())"
+          count = source.count(old)
+          if count != 1:
+              raise SystemExit(
+                  f"Expected exactly one Latin DEFAULT_OPTIONS call, found {count} in {path}"
+              )
+          path.write_text(source.replace(old, new, 1))
+          print(f"Patched Latin OCR initialization in {path}")
+          print("Using TextRecognizerOptions.Builder().build()")
+          PY
+
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
 
