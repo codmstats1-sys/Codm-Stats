@@ -11,10 +11,10 @@ void main() {
 
     expect(find.text('CODM STATS'), findsOneWidget);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
-    expect(find.text('PERFIL'), findsNWidgets(2));
-    expect(find.text('ANÁLISE'), findsNWidgets(2));
-    expect(find.text('BACKUPS'), findsNWidgets(2));
-    expect(find.text('SOBRE'), findsNWidgets(2));
+    expect(find.text('PERFIL'), findsOneWidget);
+    expect(find.text('ANÁLISE'), findsOneWidget);
+    expect(find.text('BACKUPS'), findsOneWidget);
+    expect(find.text('SOBRE'), findsOneWidget);
 
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
