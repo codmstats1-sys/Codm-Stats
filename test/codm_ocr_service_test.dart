@@ -40,6 +40,12 @@ void main() {
       expect(CodmOcrService.detectScore('VITÓRIA 3:1'), '3-1');
     });
 
+    test('reads the one-digit Search and Destroy score from the report header', () {
+      expect(CodmOcrService.detectScore('RELATÓRIO DETALHADO DERROTA5:9'), '5-9');
+      expect(CodmOcrService.detectScore('DERROTA S:9'), '5-9');
+      expect(CodmOcrService.detectScore('DEFEAT 5 : 9'), '5-9');
+    });
+
     test('does not guess when score is missing or tied', () {
       expect(CodmOcrService.detectScore('DERROTA'), isNull);
       expect(CodmOcrService.detectScore('VITÓRIA 3:3'), isNull);
