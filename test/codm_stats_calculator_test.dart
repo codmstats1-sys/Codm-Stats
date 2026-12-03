@@ -86,4 +86,37 @@ void main() {
     expect(restored.printPartida, original.printPartida);
     expect(restored.printIncompleto, original.printIncompleto);
   });
+  test('serializes legacy date, calculated KD and incomplete date', () {
+    final record = MatchRecord(
+      id: 'legacy-date',
+      date: DateTime(2026, 12, 3),
+      mode: 'CONTROLE',
+      map: 'RAID',
+      score: '250-100',
+      kills: 20,
+      deaths: 10,
+      assists: 5,
+      outcome: 'VITÓRIA',
+    );
+    final legacy = record.toLegacyJson();
+    expect(legacy['dateISO'], '2026-12-03');
+    expect(legacy['date'], '03/12/2026');
+    expect(legacy['kd'], '2.50');
+    expect(legacy['o'], 'VITÓRIA');
+
+    final incomplete = MatchRecord(
+      id: 'incomplete-date',
+      date: DateTime(2026, 12, 3),
+      mode: '',
+      map: '',
+      score: '-',
+      kills: 0,
+      deaths: 0,
+      assists: 0,
+      missingFields: const ['map', 'o', 'date'],
+    ).toLegacyJson();
+    expect(incomplete['dateISO'], '');
+    expect(incomplete['date'], '');
+  });
+
 }
