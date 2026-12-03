@@ -48,7 +48,7 @@ class MatchRecord {
       accuracy! >= 0 && accuracy!.isFinite &&
       impact != null && impact! >= 0 &&
       _validOutcome(outcome) && date.millisecondsSinceEpoch > 0 &&
-      _validScoreForMap(map, score);
+      isValidScoreForMap(map, score);
 
 
   static bool _validOutcome(String value) => RegExp(
@@ -144,7 +144,7 @@ class MatchRecord {
         caseSensitive: false,
       ).hasMatch(value.trim());
 
-  static String _modeForMap(String value) {
+  static String modeForMap(String value) {
     final normalized = value.toUpperCase()
         .replaceAll(RegExp(r'[ÁÀÂÃÄ]'), 'A')
         .replaceAll(RegExp(r'[ÉÈÊË]'), 'E')
