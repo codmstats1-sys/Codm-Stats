@@ -274,7 +274,7 @@ class CodmOcrService {
 
     // Confusões frequentes do ML Kit nos algarismos do placar.
     tail = tail.trimLeft().replaceFirst(
-      RegExp(r'^S(?=\\s*[:xX|/\\-]\\s*[0-9OQ])'),
+      RegExp(r'^S(?=\s*[:xX|/\-]\s*[0-9OQ])'),
       '5',
     );
     tail = tail
@@ -282,7 +282,7 @@ class CodmOcrService {
         .replaceAll(RegExp(r'[IL|]'), '1');
 
     final match = RegExp(
-      r'(\\d{1,3})\\s*[:xX|/\\-]\\s*(\\d{1,3})',
+      r'(\d{1,3})\s*[:xX|/\-]\s*(\d{1,3})',
     ).firstMatch(tail);
     if (match == null) return null;
 
