@@ -8,7 +8,7 @@ class AppStrings {
   static const _values = <String, Map<String, String>>{
     'pt': {
       'matches':'PARTIDAS','profile':'PERFIL','analysis':'ANÁLISE','backups':'BACKUPS','about':'SOBRE',
-      'save':'SALVAR PARTIDA','history':'HISTÓRICO','date':'DATA DA PARTIDA','mode':'MODO','map':'MAPA',
+      'save':'SALVAR PARTIDA','saved':'PARTIDA SALVA','history':'HISTÓRICO','date':'DATA DA PARTIDA','mode':'MODO','map':'MAPA',
       'score':'PLACAR','kills':'BAIXAS','deaths':'MORTES','assists':'ASSISTÊNCIAS','accuracy':'PRECISÃO (%)',
       'impact':'IMPACTO','result':'RESULTADO','win':'VITÓRIA','loss':'DERROTA','incomplete':'INCOMPLETA',
       'complete':'COMPLETA','noMatches':'NENHUMA PARTIDA REGISTRADA','player':'JOGADOR','editName':'NOME DO JOGADOR',
@@ -20,7 +20,7 @@ class AppStrings {
     },
     'en': {
       'matches':'MATCHES','profile':'PROFILE','analysis':'ANALYSIS','backups':'BACKUPS','about':'ABOUT',
-      'save':'SAVE MATCH','history':'HISTORY','date':'MATCH DATE','mode':'MODE','map':'MAP',
+      'save':'SAVE MATCH','saved':'MATCH SAVED','history':'HISTORY','date':'MATCH DATE','mode':'MODE','map':'MAP',
       'score':'SCORE','kills':'KILLS','deaths':'DEATHS','assists':'ASSISTS','accuracy':'ACCURACY (%)',
       'impact':'IMPACT','result':'RESULT','win':'WIN','loss':'LOSS','incomplete':'INCOMPLETE',
       'complete':'COMPLETE','noMatches':'NO MATCHES RECORDED','player':'PLAYER','editName':'PLAYER NAME',
@@ -32,7 +32,7 @@ class AppStrings {
     },
     'es': {
       'matches':'PARTIDAS','profile':'PERFIL','analysis':'ANÁLISIS','backups':'COPIAS','about':'ACERCA DE',
-      'save':'GUARDAR PARTIDA','history':'HISTORIAL','date':'FECHA DE LA PARTIDA','mode':'MODO','map':'MAPA',
+      'save':'GUARDAR PARTIDA','saved':'PARTIDA GUARDADA','history':'HISTORIAL','date':'FECHA DE LA PARTIDA','mode':'MODO','map':'MAPA',
       'score':'MARCADOR','kills':'BAJAS','deaths':'MUERTES','assists':'ASISTENCIAS','accuracy':'PRECISIÓN (%)',
       'impact':'IMPACTO','result':'RESULTADO','win':'VICTORIA','loss':'DERROTA','incomplete':'INCOMPLETA',
       'complete':'COMPLETA','noMatches':'NO HAY PARTIDAS REGISTRADAS','player':'JUGADOR','editName':'NOMBRE DEL JUGADOR',
