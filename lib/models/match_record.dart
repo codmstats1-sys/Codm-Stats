@@ -79,21 +79,29 @@ class MatchRecord {
         'missingFields': missingFields,
       };
 
-  Map<String, Object?> toLegacyJson() => {
-        'id': id,
-        'dateISO': date.toIso8601String().split('T').first,
-        'date': date.toIso8601String().split('T').first,
-        'mode': mode,
-        'map': map,
-        'score': score,
-        'k': kills,
-        'd': deaths,
-        'a': assists,
-        'acc': accuracy ?? 0,
-        'impact': impact ?? 0,
-        'o': outcome,
-        'camposEmBranco': missingFields,
-        if (printPartida != null) 'printPartida': printPartida,
-        if (printIncompleto != null) 'printIncompleto': printIncompleto,
-      };
+  Map<String, Object?> toLegacyJson() {
+    final hasDate = !missingFields.contains('date');
+    final iso = hasDate ? date.toIso8601String().split('T').first : '';
+    final br = hasDate
+        ? '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year.toString().padLeft(4, '0')}'
+        : '';
+    return {
+      'id': id,
+      'dateISO': iso,
+      'date': br,
+      'mode': mode,
+      'map': map,
+      'score': score,
+      'k': kills,
+      'd': deaths,
+      'a': assists,
+      'acc': accuracy ?? 0,
+      'impact': impact ?? 0,
+      'o': outcome,
+      'kd': ((kills + assists) / (deaths > 0 ? deaths : 1)).toStringAsFixed(2),
+      'camposEmBranco': missingFields,
+      if (printPartida != null) 'printPartida': printPartida,
+      if (printIncompleto != null) 'printIncompleto': printIncompleto,
+    };
+  }
 }
