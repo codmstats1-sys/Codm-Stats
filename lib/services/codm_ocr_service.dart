@@ -238,10 +238,11 @@ class CodmOcrService {
   static String? detectMap(String source) {
     final text = _normalize(source);
     const aliases = <String, List<String>>{
-      'CROSSROADS STRIKE': ['CROSSROADS STRIKE'],
+      // Os prints podem mostrar "CROSSROADS STRIKE", mas o nome oficial
+      // usado no formulário e nos registros é sempre apenas "CROSSROADS".
+      'CROSSROADS': ['CROSSROADS STRIKE', 'CROSSROADS'],
       'FIRING RANGE': ['FIRING RANGE', 'ESTANDE DE TIRO', 'ESTANDE TIRO'],
       'RAID': ['RAID', 'INCURSAO'],
-      'CROSSROADS': ['CROSSROADS'],
       'STANDOFF': ['STANDOFF'], 'MELTDOWN': ['MELTDOWN'], 'SLUMS': ['SLUMS'],
       'TUNISIA': ['TUNISIA'], 'COASTAL': ['COASTAL'], 'HACIENDA': ['HACIENDA'],
       'SUMMIT': ['SUMMIT'], 'COMBINE': ['COMBINE'], 'ARSENAL': ['ARSENAL'],
