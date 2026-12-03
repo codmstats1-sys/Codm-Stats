@@ -133,7 +133,10 @@ class CodmOcrService {
     codec.dispose();
     final sorted = [...counts]..sort((a, b) => b.compareTo(a));
     if (sorted.first < 5) return null;
-    if (sorted.length > 1 && sorted.first - sorted[1] < 3) return null;
+    // Mais de uma linha com muitos pixels amarelos indica medalha/ícone ou
+    // realce ambíguo. Nesses casos, não escolher a maior por pequena margem.
+    // Só aceitar quando a linha líder for claramente isolada.
+    if (sorted.length > 1 && sorted[1] >= sorted.first * 0.35) return null;
     final index = counts.indexOf(sorted.first);
     return index + 1;
   }
