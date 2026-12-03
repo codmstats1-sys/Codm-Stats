@@ -103,6 +103,19 @@ jobs:
       - name: Run tests
         run: flutter test --reporter expanded
 
+      - name: Verify bundled Latin OCR artifact before release build
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd android
+          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath
+          AAR="$(find "$HOME/.gradle/caches/modules-2/files-2.1/com.google.mlkit/text-recognition/16.0.1" -name '*.aar' -print -quit)"
+          if [ -z "$AAR" ]; then
+            echo "Bundled Latin ML Kit AAR was not resolved" >&2
+            exit 1
+          fi
+          echo "Resolved Latin OCR artifact: $AAR"
+          unzip -l "$AAR" | grep -E 'com/google/mlkit/vision/text/latin/TextRecognizerOptions.class'
       - name: Build release APK
         run: flutter build apk --release
 
