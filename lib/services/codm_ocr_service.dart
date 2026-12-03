@@ -54,6 +54,11 @@ class CodmOcrService {
     if (!await file.exists()) throw const FileSystemException('Imagem não encontrada.');
     final bytes = await file.readAsBytes();
     final result = await _recognizer.processImage(InputImage.fromFilePath(path));
+    // O placar fica no cabeçalho superior esquerdo do relatório detalhado.
+    // O OCR da imagem inteira pode separar "DERROTA" dos dígitos; quando isso
+    // ocorrer, fazemos uma segunda leitura somente desse recorte.
+    final scoreFromFullImage = detectScore(result.text);
+    final headerScore = scoreFromFullImage ?? await _readHeaderScore(bytes);
     final lines = <OcrLine>[];
     for (final block in result.blocks) {
       for (final line in block.lines) {
@@ -76,7 +81,7 @@ class CodmOcrService {
       lines: lines,
       detectedMap: detectMap(result.text),
       detectedOutcome: detectOutcome(result.text),
-      detectedScore: detectScore(result.text),
+      detectedScore: headerScore,
       highlightedBlueRow: row,
       rowDetectionConfident: row != null,
       kills: bma == null ? null : bma ~/ 1000000,
@@ -206,16 +211,99 @@ class CodmOcrService {
   /// Placar do cabeçalho do relatório. O jogo exibe dois pontos;
   /// o formulário usa hífen. Mantém a ordem azul:vermelho.
   static String? detectScore(String source) {
-    final normalized = source.replaceAll('：', ':');
-    final match = RegExp(
-      r'(?:DERROTA|VITORIA|VITÓRIA|VICTORY|DEFEAT)\s*(\d{1,3})\s*[:：-]\s*(\d{1,3})',
+    var normalized = source
+        .replaceAll('：', ':')
+        .replaceAll('：', ':')
+        .replaceAll(RegExp(r'[–—−]'), '-');
+
+    // O ML Kit às vezes lê o 5 azul como "S" e o 0 como "O".
+    final resultLabel = RegExp(
+      r'(DERROTA|DEFEAT|VIT[ÓO]RIA|VICTORIA|VICTORY)',
       caseSensitive: false,
     ).firstMatch(normalized);
+    if (resultLabel == null) return null;
+
+    var tail = normalized.substring(resultLabel.end);
+    tail = tail.replaceFirst(
+      RegExp(r'^\s*S(?=\s*[:xX|/\-]\s*[0-9OQ])', caseSensitive: false),
+      '5',
+    );
+    tail = tail
+        .replaceAll(RegExp(r'[OQ]', caseSensitive: false), '0')
+        .replaceAll(RegExp(r'[IL|]', caseSensitive: false), '1');
+
+    // Permite pontuação entre a palavra do resultado e os números porque
+    // alguns motores dividem o cabeçalho em blocos independentes.
+    final match = RegExp(
+      r'\D{0,18}(\d{1,3})\s*[:xX|/\-]\s*(\d{1,3})',
+      caseSensitive: false,
+    ).firstMatch(tail);
     if (match == null) return null;
+
     final left = int.tryParse(match.group(1)!);
     final right = int.tryParse(match.group(2)!);
     if (left == null || right == null || left == right) return null;
+    if (left > 250 || right > 250) return null;
     return '$left-$right';
+  }
+
+  Future<String?> _readHeaderScore(Uint8List bytes) async {
+    ui.Codec? codec;
+    ui.Image? source;
+    ui.Image? cropImage;
+    Directory? tempDir;
+    try {
+      codec = await ui.instantiateImageCodec(bytes);
+      final frame = await codec.getNextFrame();
+      source = frame.image;
+
+      // Mesmo recorte usado no relatório HTML oficial: placar no canto
+      // superior esquerdo, acima da linha de modo e mapa.
+      final sourceRect = ui.Rect.fromLTWH(
+        0,
+        source.height * 0.065,
+        source.width * 0.39,
+        source.height * 0.085,
+      );
+      const scale = 4.0;
+      final targetWidth = (sourceRect.width * scale).round().clamp(1, 4096);
+      final targetHeight = (sourceRect.height * scale).round().clamp(1, 2048);
+      final recorder = ui.PictureRecorder();
+      final canvas = ui.Canvas(recorder);
+      canvas.drawImageRect(
+        source,
+        sourceRect,
+        ui.Rect.fromLTWH(0, 0, targetWidth.toDouble(), targetHeight.toDouble()),
+        ui.Paint()..filterQuality = ui.FilterQuality.high,
+      );
+      final picture = recorder.endRecording();
+      cropImage = await picture.toImage(targetWidth, targetHeight);
+      picture.dispose();
+
+      final png = await cropImage.toByteData(format: ui.ImageByteFormat.png);
+      if (png == null) return null;
+
+      tempDir = await Directory.systemTemp.createTemp('codm_score_header_');
+      final cropFile = File('${tempDir.path}/score_header.png');
+      await cropFile.writeAsBytes(png.buffer.asUint8List(), flush: true);
+
+      final headerText = await _recognizer.processImage(
+        InputImage.fromFilePath(cropFile.path),
+      );
+      return detectScore(headerText.text);
+    } catch (_) {
+      // O restante da leitura deve continuar mesmo se o recorte falhar.
+      return null;
+    } finally {
+      cropImage?.dispose();
+      source?.dispose();
+      codec?.dispose();
+      if (tempDir != null) {
+        try {
+          await tempDir.delete(recursive: true);
+        } catch (_) {}
+      }
+    }
   }
 
   static String? detectOutcome(String source) {
