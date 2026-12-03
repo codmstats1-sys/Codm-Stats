@@ -148,7 +148,7 @@ class CodmOcrService {
       if ((line.centerY - center).abs() > tolerance) continue;
       final x = line.left / w;
       if (x >= 0.28 && x <= 0.38) {
-        final match = RegExp(r'^(\\d{1,3})\\s*[/|]\\s*(\\d{1,3})\\s*[/|]\\s*(\\d{1,3})$').firstMatch(line.text.replaceAll(' ', ''));
+        final match = RegExp(r'^(\d{1,3})\s*[/|]\s*(\d{1,3})\s*[/|]\s*(\d{1,3})$').firstMatch(line.text.replaceAll(' ', ''));
         if (match != null) {
           final k = int.parse(match.group(1)!);
           final d = int.parse(match.group(2)!);
@@ -156,7 +156,7 @@ class CodmOcrService {
           if (k <= 200 && d <= 200 && a <= 200) packed = k * 1000000 + d * 1000 + a;
         }
       } else if (x >= 0.405 && x <= 0.49) {
-        final match = RegExp(r'\\b(\\d{1,3})\\b').firstMatch(line.text);
+        final match = RegExp(r'\b(\d{1,3})\b').firstMatch(line.text);
         if (match != null) {
           final value = int.parse(match.group(1)!);
           if (value >= 0 && value <= 200) impact = value;
@@ -169,7 +169,7 @@ class CodmOcrService {
   static double? _readAccuracy(List<OcrLine> lines, ui.Size size) {
     for (final line in lines) {
       if (line.left / size.width < 0.78 || line.centerY / size.height > 0.28) continue;
-      final match = RegExp(r'(\\d{1,3}(?:[.,]\\d+)?)\\s*%').firstMatch(line.text);
+      final match = RegExp(r'(\d{1,3}(?:[.,]\d+)?)\s*%').firstMatch(line.text);
       if (match != null) {
         final value = double.tryParse(match.group(1)!.replaceAll(',', '.'));
         if (value != null && value >= 0 && value <= 100) return value;
@@ -198,8 +198,8 @@ class CodmOcrService {
 
   static String? detectOutcome(String source) {
     final text = _normalize(source);
-    final win = RegExp(r'\\b(VICTORY|VICTORIA|VITORIA|VENCEU|WIN)\\b').hasMatch(text);
-    final loss = RegExp(r'\\b(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)\\b').hasMatch(text);
+    final win = RegExp(r'\b(VICTORY|VICTORIA|VITORIA|VENCEU|WIN)\b').hasMatch(text);
+    final loss = RegExp(r'\b(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)\b').hasMatch(text);
     if (win == loss) return null;
     return win ? 'VITÓRIA' : 'DERROTA';
   }
@@ -214,7 +214,7 @@ class CodmOcrService {
       .replaceAll(RegExp(r'[ÓÒÔÕÖ]'), 'O')
       .replaceAll(RegExp(r'[ÚÙÛÜ]'), 'U')
       .replaceAll(RegExp(r'[^A-Z0-9 ]'), ' ')
-      .replaceAll(RegExp(r'\\s+'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
       .trim();
 
   Future<void> dispose() => _recognizer.close();
