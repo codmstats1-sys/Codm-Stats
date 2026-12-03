@@ -108,6 +108,8 @@ jobs:
         run: |
           set -euo pipefail
           cat > /tmp/verify-latin.gradle <<'EOF'
+          import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
           allprojects {
               afterEvaluate { project ->
                   if (project.path == ':app') {
@@ -115,9 +117,22 @@ jobs:
                           doLast {
                               def dep = project.dependencies.create('com.google.mlkit:text-recognition:16.0.1')
                               def cfg = project.configurations.detachedConfiguration(dep)
-                              def aar = cfg.singleFile
-                              println("LATIN_AAR=" + aar)
-                              def jar = project.zipTree(aar).matching { include 'classes.jar' }.singleFile
+                              def view = cfg.incoming.artifactView {
+                                  componentFilter { id ->
+                                      id instanceof ModuleComponentIdentifier &&
+                                      id.group == 'com.google.mlkit' &&
+                                      id.module == 'text-recognition'
+                                  }
+                              }
+                              def aar = view.files.files.find { it.name.endsWith('.aar') }
+                              if (aar == null) {
+                                  throw new GradleException('Could not resolve the Latin ML Kit AAR artifact')
+                              }
+                              println("LATIN_AAR=" + aar.absolutePath)
+                              def jar = project.zipTree(aar).matching { include 'classes.jar' }.files.find()
+                              if (jar == null) {
+                                  throw new GradleException('Latin ML Kit AAR has no classes.jar')
+                              }
                               def found = project.zipTree(jar).matching {
                                   include '**/TextRecognizerOptions.class'
                               }.files
