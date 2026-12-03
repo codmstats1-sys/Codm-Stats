@@ -68,6 +68,8 @@ void main() {
 
     test('recognizes defeat and does not guess on ambiguous text', () {
       expect(CodmOcrService.detectOutcome('DERROTA'), 'DERROTA');
+      expect(CodmOcrService.detectOutcome('DERROTA208:250'), 'DERROTA');
+      expect(CodmOcrService.detectOutcome('VITÓRIA250:226'), 'VITÓRIA');
       expect(CodmOcrService.detectOutcome('DEFEAT'), 'DERROTA');
       expect(CodmOcrService.detectOutcome('MVP 25 KILLS 8 DEATHS'), isNull);
       expect(CodmOcrService.detectOutcome('VICTORY DEFEAT'), isNull);
