@@ -192,7 +192,7 @@ class CodmOcrService {
     );
     if (text == null) return null;
     final digits = text.replaceAll(RegExp(r'[^0-9]'), ' ');
-    final matches = RegExp(r'\\b(\\d{1,3})\\b').allMatches(digits).toList();
+    final matches = RegExp(r'\b(\d{1,3})\b').allMatches(digits).toList();
     if (matches.length != 1) return null;
     final value = int.tryParse(matches.single.group(1)!);
     return value != null && value >= 0 && value <= 200 ? value : null;
@@ -478,8 +478,10 @@ class CodmOcrService {
 
   static String? detectOutcome(String source) {
     final text = _normalize(source);
-    final win = RegExp(r'\b(VICTORY|VICTORIA|VITORIA|VENCEU|WIN)\b').hasMatch(text);
-    final loss = RegExp(r'\b(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)\b').hasMatch(text);
+    // O cabeçalho pode colar o resultado ao placar: DERROTA208:250.
+    // O limite alfabético aceita dígitos imediatamente após a palavra.
+    final win = RegExp(r'(^|[^A-Z])(VICTORY|VICTORIA|VITORIA|VENCEU|WIN)(?=$|[^A-Z])').hasMatch(text);
+    final loss = RegExp(r'(^|[^A-Z])(DEFEAT|DEFEATED|DERROTA|DERROTADO|LOSS|LOST)(?=$|[^A-Z])').hasMatch(text);
     if (win == loss) return null;
     return win ? 'VITÓRIA' : 'DERROTA';
   }
