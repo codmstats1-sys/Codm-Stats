@@ -24,6 +24,8 @@ IDs de interface confirmados no HTML: `screenshot`, `shotPreview`, `analyzeButto
 Requisitos funcionais já definidos para a migração:
 - localizar o jogador destacado no placar, sem selecionar automaticamente MVP ou primeiro jogador;
 - preencher os dados do jogador destacado;
+- **preencher Mapa e Resultado automaticamente em todas as leituras**, sem exigir digitação manual quando a informação estiver visível no print;
+- identificar Vitória/Derrota a partir do texto ou indicador de resultado do print; essas palavras não devem ser descartadas durante a leitura nem confundidas com valores numéricos;
 - ler Impacto; não preencher Pontuação automaticamente;
 - manter revisão manual antes de salvar;
 - preservar registros individuais, lote e histórico.
