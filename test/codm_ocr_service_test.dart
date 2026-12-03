@@ -46,6 +46,14 @@ void main() {
       expect(CodmOcrService.detectScore('DEFEAT 5 : 9'), '5-9');
     });
 
+    test('Search and Destroy parser never accepts a score above 20', () {
+      expect(CodmOcrService.detectSearchDestroyScore('5:9'), '5-9');
+      expect(CodmOcrService.detectSearchDestroyScore('S:9'), '5-9');
+      expect(CodmOcrService.detectSearchDestroyScore('20:19'), '20-19');
+      expect(CodmOcrService.detectSearchDestroyScore('21:15'), isNull);
+      expect(CodmOcrService.detectSearchDestroyScore('215'), isNull);
+    });
+
     test('does not guess when score is missing or tied', () {
       expect(CodmOcrService.detectScore('DERROTA'), isNull);
       expect(CodmOcrService.detectScore('VITÓRIA 3:3'), isNull);
