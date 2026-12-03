@@ -333,15 +333,19 @@ class CodmOcrService {
     String source, {
     int maxScore = 20,
   }) {
-    var normalized = source.toUpperCase().replaceAll(RegExp(r'\\s+'), '');
-    normalized = normalized
+    var normalized = source
+        .toUpperCase()
+        .replaceAll(' ', '')
+        .replaceAll('\n', '')
+        .replaceAll('\r', '')
+        .replaceAll('\t', '')
         .replaceAll('：', ':')
         .replaceAll(RegExp(r'[;,.]'), ':')
         .replaceAll(RegExp(r'[–—−]'), '-');
 
     // Confusões de OCR em algarismos grandes/coloridos.
     normalized = normalized.replaceFirst(
-      RegExp(r'^S(?=[:X|/\\-])'),
+      RegExp(r'^S(?=[:X|/-])'),
       '5',
     );
     normalized = normalized
@@ -350,8 +354,10 @@ class CodmOcrService {
         .replaceAll('I', '1')
         .replaceAll('L', '1');
 
+    // Só aceita um par numérico separado; não tenta adivinhar números
+    // quando o cabeçalho não foi reconhecido claramente.
     final match = RegExp(
-      r'(?<![0-9])([0-9]{1,3})[:X|/\\-]([0-9]{1,3})(?![0-9])',
+      r'([0-9]{1,3})[:X|/-]([0-9]{1,3})',
     ).firstMatch(normalized);
     if (match == null) return null;
 
