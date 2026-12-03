@@ -33,6 +33,21 @@ jobs:
             flutter create --platforms=android .
           fi
 
+      - name: Set exact Android app display name
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          if not manifest.exists():
+              raise SystemExit("AndroidManifest.xml not found")
+          content = manifest.read_text()
+          updated, count = re.subn(r'android:label="[^"]*"', 'android:label="CODM STATS"', content, count=1)
+          if count != 1:
+              raise SystemExit("Could not find application android:label")
+          manifest.write_text(updated)
+          PY
+
       - name: Add ML Kit language models required by release shrinker
         run: |
           # The Flutter ML Kit plugin references all script builders at runtime.
