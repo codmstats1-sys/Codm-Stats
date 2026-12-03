@@ -242,11 +242,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       if (!mounted) return;
       final detectedMap = result.detectedMap;
       final detectedOutcome = result.detectedOutcome;
+      final detectedScore = result.detectedScore;
       setState(() {
         if (detectedMap != null && _maps.contains(detectedMap)) {
           _map = detectedMap;
         }
         if (detectedOutcome != null) _outcome = detectedOutcome;
+        if (detectedScore != null) _score.text = detectedScore;
         // Estatísticas só são aceitas quando a linha destacada do time azul
         // foi identificada com confiança. Nunca usar a tabela vermelha.
         if (result.rowDetectionConfident) {
@@ -262,6 +264,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       final found = <String>[
         if (detectedMap != null) 'MAPA: $detectedMap',
         if (detectedOutcome != null) 'RESULTADO: $detectedOutcome',
+        if (detectedScore != null) 'PLACAR: $detectedScore',
         if (result.rowDetectionConfident) 'LINHA AZUL: ${result.highlightedBlueRow}',
         if (result.kills != null && result.deaths != null && result.assists != null)
           'B/M/A: ${result.kills}/${result.deaths}/${result.assists}',
