@@ -48,22 +48,18 @@ jobs:
           manifest.write_text(updated)
           PY
 
-      - name: Bundle ML Kit text recognition models for offline OCR
+      - name: Add the Latin ML Kit API required by the Flutter plugin
         run: |
-          # Bundle every script implementation referenced by the Flutter plugin.
-          # This avoids Play Services dynamic-module initialization failures.
+          # The Flutter plugin directly references TextRecognizerOptions from
+          # the Play Services Latin API. Do not exclude this artifact.
           cat >> android/app/build.gradle.kts <<'EOF'
 
-          configurations.configureEach {
-              exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition")
-          }
-
           dependencies {
-              implementation("com.google.mlkit:text-recognition:16.0.1")
-              implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
-              implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
-              implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
-              implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+              implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.2")
+              implementation("com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.2")
+              implementation("com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.1")
+              implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.1")
+              implementation("com.google.android.gms:play-services-mlkit-text-recognition-korean:16.0.1")
           }
           EOF
 
