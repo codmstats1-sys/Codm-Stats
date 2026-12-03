@@ -37,6 +37,18 @@ void main() {
       );
     });
 
+    test('detects the fifth highlighted row from the real TAKEOFF screenshot brightness', () {
+      // Médias RGB somadas aproximadas da faixa vazia entre jogador e pontuação.
+      // A quinta linha é claramente mais clara; a antiga segunda amostra
+      // atravessava a coluna de impacto e distorcia essa comparação.
+      expect(
+        CodmOcrService.selectHighlightedBlueRow(
+          [185.1, 185.4, 181.5, 174.0, 229.5],
+        ),
+        5,
+      );
+    });
+
     test('returns null when no row has a clear background highlight', () {
       expect(
         CodmOcrService.selectHighlightedBlueRow(
