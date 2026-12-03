@@ -1,19 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:codm_stats/main.dart';
 
 void main() {
-  testWidgets('abre a estrutura nativa e navega entre as cinco abas', (tester) async {
-    await tester.pumpWidget(const CodmStatsApp());
+  testWidgets('abre a estrutura nativa e exibe as cinco abas', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
 
     expect(find.text('CODM STATS'), findsOneWidget);
-    expect(find.text('Partidas'), findsOneWidget);
-    expect(find.text('Perfil'), findsOneWidget);
-    expect(find.text('Análise'), findsOneWidget);
-    expect(find.text('Backups'), findsOneWidget);
-    expect(find.text('Sobre'), findsOneWidget);
+    expect(find.text('PARTIDAS'), findsOneWidget);
+    expect(find.text('PERFIL'), findsOneWidget);
+    expect(find.text('ANÁLISE'), findsOneWidget);
+    expect(find.text('BACKUPS'), findsOneWidget);
+    expect(find.text('SOBRE'), findsOneWidget);
 
-    await tester.tap(find.text('Análise'));
+    await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
-    expect(find.text('MÓDULO EM MIGRAÇÃO'), findsOneWidget);
+    expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
   });
 }
