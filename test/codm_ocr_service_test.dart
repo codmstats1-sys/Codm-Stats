@@ -19,6 +19,34 @@ void main() {
     });
   });
 
+  group('highlighted blue player row detection', () {
+    test('selects the lighter highlighted background, not the MVP or first row', () {
+      // Valores medidos nos dois relatórios antigos/novos já enviados:
+      // um print destaca a 3ª linha e o outro destaca a 1ª linha.
+      expect(
+        CodmOcrService.selectHighlightedBlueRow(
+          [190.5, 184.0, 240.5, 174.0, 168.0],
+        ),
+        3,
+      );
+      expect(
+        CodmOcrService.selectHighlightedBlueRow(
+          [249.0, 184.0, 181.0, 174.0, 168.0],
+        ),
+        1,
+      );
+    });
+
+    test('returns null when no row has a clear background highlight', () {
+      expect(
+        CodmOcrService.selectHighlightedBlueRow(
+          [190.0, 185.0, 188.0, 174.0, 168.0],
+        ),
+        isNull,
+      );
+    });
+  });
+
   group('CODM OCR outcome detection', () {
     test('recognizes victory in Portuguese, English and Spanish', () {
       expect(CodmOcrService.detectOutcome('VITÓRIA'), 'VITÓRIA');

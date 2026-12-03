@@ -256,9 +256,11 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           if (result.deaths != null) _deaths.text = result.deaths.toString();
           if (result.assists != null) _assists.text = result.assists.toString();
           if (result.impact != null) _impact.text = result.impact.toString();
-          if (result.accuracy != null) {
-            _accuracy.text = result.accuracy!.toString().replaceAll('.', ',');
-          }
+        }
+        // Precisão vem do cabeçalho geral da partida, não depende da
+        // identificação da linha destacada do time azul.
+        if (result.accuracy != null) {
+          _accuracy.text = result.accuracy!.toString().replaceAll('.', ',');
         }
       });
       // Exibir e revisar exclusivamente os oito campos autorizados,

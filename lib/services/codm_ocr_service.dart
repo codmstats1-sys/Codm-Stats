@@ -114,75 +114,116 @@ class CodmOcrService {
 
   /// Procura o nome amarelo somente na coluna de jogadores do time azul.
   /// Exclui medalhas/MVP e a tabela vermelha por usar uma faixa estreita do nome.
+  /// Seleciona a linha azul pelo fundo destacado atrás do apelido.
+  /// As cinco linhas têm fundos alternados; a selecionada fica visivelmente
+  /// mais clara. Não usa MVP, posição da linha ou cor amarela do texto.
+  static int? selectHighlightedBlueRow(List<double> brightness) {
+    if (brightness.length != 5) return null;
+    final ranked = List<int>.generate(5, (i) => i)
+      ..sort((a, b) => brightness[b].compareTo(brightness[a]));
+    final top = brightness[ranked[0]];
+    final second = brightness[ranked[1]];
+    if (top - second < 24 || top < second * 1.12) return null;
+    return ranked[0] + 1;
+  }
+
   static Future<int?> _findHighlightedBlueRow(Uint8List bytes) async {
-    final codec = await ui.instantiateImageCodec(bytes);
-    final frame = await codec.getNextFrame();
-    final image = frame.image;
-    final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
-    if (data == null) {
-      image.dispose();
-      codec.dispose();
-      return null;
-    }
-    final w = image.width;
-    final h = image.height;
-    final pixels = data.buffer.asUint8List();
-    final counts = <int>[];
-    for (var row = 0; row < 5; row++) {
-      final y0 = (h * (0.337 + row * 0.102 + 0.018)).round().clamp(0, h - 1);
-      final y1 = (h * (0.337 + row * 0.102 + 0.061)).round().clamp(0, h - 1);
-      final x0 = (w * 0.09).round().clamp(0, w - 1);
-      final x1 = (w * 0.17).round().clamp(0, w - 1);
-      var count = 0;
-      for (var y = y0; y <= y1; y += 1) {
-        for (var x = x0; x <= x1; x += 1) {
-          final p = (y * w + x) * 4;
-          final r = pixels[p], g = pixels[p + 1], b = pixels[p + 2];
-          if (r >= 165 && g >= 145 && b <= 135 && (r - b) >= 65 && (g - b) >= 45) {
-            count++;
+    ui.Codec? codec;
+    ui.Image? image;
+    try {
+      codec = await ui.instantiateImageCodec(bytes);
+      final frame = await codec.getNextFrame();
+      image = frame.image;
+      final data = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+      if (data == null) return null;
+
+      final w = image.width;
+      final h = image.height;
+      final pixels = data.buffer.asUint8List();
+      final brightness = <double>[];
+
+      // Duas faixas vazias do lado azul, fora dos textos de nome, B/M/A
+      // e impacto. O fundo selecionado aparece mais claro nas duas faixas.
+      final sampleRanges = <(double, double)>[
+        (0.175, 0.205),
+        (0.455, 0.485),
+      ];
+
+      for (var row = 0; row < 5; row++) {
+        final rowTop = 0.337 + row * 0.102;
+        final y0 = (h * (rowTop + 0.018)).round().clamp(0, h - 1);
+        final y1 = (h * (rowTop + 0.084)).round().clamp(0, h - 1);
+        var total = 0;
+        var count = 0;
+
+        for (final range in sampleRanges) {
+          final x0 = (w * range.$1).round().clamp(0, w - 1);
+          final x1 = (w * range.$2).round().clamp(0, w - 1);
+          for (var y = y0; y <= y1; y += 1) {
+            for (var x = x0; x <= x1; x += 1) {
+              final p = (y * w + x) * 4;
+              total += pixels[p] + pixels[p + 1] + pixels[p + 2];
+              count++;
+            }
           }
         }
+        brightness.add(count == 0 ? 0 : total / count);
       }
-      counts.add(count);
+
+      return selectHighlightedBlueRow(brightness);
+    } finally {
+      image?.dispose();
+      codec?.dispose();
     }
-    image.dispose();
-    codec.dispose();
-    final sorted = [...counts]..sort((a, b) => b.compareTo(a));
-    if (sorted.first < 5) return null;
-    // Mais de uma linha com muitos pixels amarelos indica medalha/ícone ou
-    // realce ambíguo. Nesses casos, não escolher a maior por pequena margem.
-    // Só aceitar quando a linha líder for claramente isolada.
-    if (sorted.length > 1 && sorted[1] >= sorted.first * 0.35) return null;
-    final index = counts.indexOf(sorted.first);
-    return index + 1;
   }
 
   /// Extrai B/M/A e impacto apenas na linha azul já identificada.
   /// Codifica o trio em inteiro para transportar os três valores sem aceitar
   /// texto de outra linha/time. Faixas X relativas ao relatório horizontal.
-  static Map<String, int?> _readBlueRowStats(List<OcrLine> lines, int row, ui.Size size) {
+  static Map<String, int?> _readBlueRowStats(
+    List<OcrLine> lines,
+    int row,
+    ui.Size size,
+  ) {
     final h = size.height;
     final w = size.width;
-    final center = (h * (0.337 + (row - 1) * 0.102 + 0.032)).round();
-    final tolerance = (h * 0.045).round();
+    final center = (h * (0.337 + (row - 1) * 0.102 + 0.05)).round();
+    final tolerance = (h * 0.035).round();
     int? packed;
     int? impact;
+
     for (final line in lines) {
       if ((line.centerY - center).abs() > tolerance) continue;
       final x = line.left / w;
-      if (x >= 0.28 && x <= 0.38) {
-        final match = RegExp(r'^(\d{1,3})\s*[/|]\s*(\d{1,3})\s*[/|]\s*(\d{1,3})$').firstMatch(line.text.replaceAll(' ', ''));
-        if (match != null) {
-          final k = int.parse(match.group(1)!);
-          final d = int.parse(match.group(2)!);
-          final a = int.parse(match.group(3)!);
-          if (k <= 200 && d <= 200 && a <= 200) packed = k * 1000000 + d * 1000 + a;
+      final compact = line.text.replaceAll(RegExp(r'\\s+'), '');
+      final bmaMatch = RegExp(
+        r'(\\d{1,3})[/|](\\d{1,3})[/|](\\d{1,3})',
+      ).firstMatch(compact);
+
+      if (bmaMatch != null && x >= 0.22 && x <= 0.42) {
+        final k = int.tryParse(bmaMatch.group(1)!);
+        final d = int.tryParse(bmaMatch.group(2)!);
+        final a = int.tryParse(bmaMatch.group(3)!);
+        if (k != null && d != null && a != null &&
+            k <= 200 && d <= 200 && a <= 200) {
+          packed = k * 1000000 + d * 1000 + a;
         }
-      } else if (x >= 0.405 && x <= 0.49) {
-        final match = RegExp(r'\b(\d{1,3})\b').firstMatch(line.text);
+
+        // Caso o ML Kit agrupe B/M/A e impacto na mesma linha, lê o
+        // primeiro número isolado que vem depois do trio.
+        final suffix = compact.substring(bmaMatch.end);
+        final suffixImpact = RegExp(r'(\\d{1,3})').firstMatch(suffix);
+        if (suffixImpact != null) {
+          final value = int.tryParse(suffixImpact.group(1)!);
+          if (value != null && value <= 200) impact = value;
+        }
+      }
+
+      if (x >= 0.39 && x <= 0.52) {
+        final match = RegExp(r'\\b(\\d{1,3})\\b').firstMatch(line.text);
         if (match != null) {
-          final value = int.parse(match.group(1)!);
-          if (value >= 0 && value <= 200) impact = value;
+          final value = int.tryParse(match.group(1)!);
+          if (value != null && value <= 200) impact = value;
         }
       }
     }
