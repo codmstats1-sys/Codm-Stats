@@ -474,14 +474,13 @@ class _Input extends StatelessWidget {
   final bool numeric;
   final String? hint;
   @override
-  Widget build(BuildContext context) => Expanded(
-    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _FieldLabel(label),
       TextField(controller: controller,
         keyboardType: numeric ? const TextInputType.numberWithOptions(decimal:true) : TextInputType.text,
         decoration: InputDecoration(hintText: hint, isDense: true,
           contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12))),
-    ]));
+    ]);
 }
 
 class _MetricCard extends StatelessWidget {
