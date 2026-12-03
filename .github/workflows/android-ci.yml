@@ -33,63 +33,19 @@ jobs:
             flutter create --platforms=android .
           fi
 
-      - name: Set exact Android app display name
+      - name: Add ML Kit language models required by release shrinker
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          if not manifest.exists():
-              raise SystemExit("AndroidManifest.xml not found")
-          content = manifest.read_text()
-          updated, count = re.subn(r'android:label="[^"]*"', 'android:label="CODM STATS"', content, count=1)
-          if count != 1:
-              raise SystemExit("Could not find application android:label")
-          manifest.write_text(updated)
-          PY
-
-      - name: Configure ML Kit dependencies in the actual Android app module
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -f android/app/build.gradle.kts ]; then
-            GRADLE_FILE="android/app/build.gradle.kts"
-            cat >> "$GRADLE_FILE" <<'EOF'
-
-          configurations.configureEach {
-              exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition")
-          }
-
-          dependencies {
-              implementation("com.google.mlkit:text-recognition:16.0.1")
-              implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
-              implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
-              implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
-              implementation("com.google.mlkit:text-recognition-korean:16.0.1")
-          }
-          EOF
-          elif [ -f android/app/build.gradle ]; then
-            GRADLE_FILE="android/app/build.gradle"
-            cat >> "$GRADLE_FILE" <<'EOF'
-
-          configurations.configureEach {
-              exclude group: "com.google.android.gms", module: "play-services-mlkit-text-recognition"
-          }
-
-          dependencies {
-              implementation "com.google.mlkit:text-recognition:16.0.1"
-              implementation "com.google.mlkit:text-recognition-chinese:16.0.1"
-              implementation "com.google.mlkit:text-recognition-devanagari:16.0.1"
-              implementation "com.google.mlkit:text-recognition-japanese:16.0.1"
-              implementation "com.google.mlkit:text-recognition-korean:16.0.1"
-          }
-          EOF
-          else
-            echo "No app Gradle file found" >&2
-            exit 1
+          # The Flutter ML Kit plugin references all script builders at runtime.
+          for model in chinese devanagari japanese korean; do
+            if ! grep -q "text-recognition-${model}" android/app/build.gradle.kts; then
+              version=16.0.1
+              if [ "$model" = "devanagari" ]; then version=16.0.0; fi
+              printf '\nimplementation("com.google.mlkit:text-recognition-%s:%s")\n' "$model" "$version" >> /tmp/mlkit-deps.txt
+            fi
+          done
+          if [ -s /tmp/mlkit-deps.txt ]; then
+            { echo 'dependencies {'; cat /tmp/mlkit-deps.txt; echo '}'; } >> android/app/build.gradle.kts
           fi
-          echo "ML Kit dependencies added to $GRADLE_FILE"
-          tail -n 24 "$GRADLE_FILE"
 
       - name: Install dependencies
         run: flutter pub get
@@ -102,65 +58,6 @@ jobs:
 
       - name: Run tests
         run: flutter test --reporter expanded
-
-      - name: Inspect ML Kit artifacts and locate required Latin class
-        shell: bash
-        run: |
-          set -euo pipefail
-          cat > /tmp/inspect-mlkit.gradle <<'EOF'
-          import org.gradle.api.artifacts.component.ModuleComponentIdentifier
-
-          allprojects {
-              afterEvaluate { project ->
-                  if (project.path == ':app') {
-                      project.tasks.register('inspectMlKitArtifacts') {
-                          doLast {
-                              def cfg = project.configurations.getByName('releaseRuntimeClasspath')
-                              def artifacts = cfg.incoming.artifacts.artifacts
-                              def foundAny = false
-                              artifacts.each { artifact ->
-                                  def id = artifact.id.componentIdentifier
-                                  if (id instanceof ModuleComponentIdentifier &&
-                                      (id.group.contains('mlkit') || id.module.contains('text-recognition'))) {
-                                      println("MLKIT_ARTIFACT=" + id.displayName + " FILE=" + artifact.file.name)
-                                      if (artifact.file.name.endsWith('.aar')) {
-                                          def jars = project.zipTree(artifact.file).matching {
-                                              include 'classes.jar'
-                                              include 'libs/*.jar'
-                                          }.files
-                                          jars.each { jar ->
-                                              def hits = project.zipTree(jar).matching {
-                                                  include '**/TextRecognizerOptions.class'
-                                                  include '**/TextRecognizer.class'
-                                              }.files
-                                              hits.each { hit ->
-                                                  foundAny = true
-                                                  println("REQUIRED_OCR_CLASS=" + id.displayName + " -> " + hit.name)
-                                              }
-                                          }
-                                      } else if (artifact.file.name.endsWith('.jar')) {
-                                          def hits = project.zipTree(artifact.file).matching {
-                                              include '**/TextRecognizerOptions.class'
-                                              include '**/TextRecognizer.class'
-                                          }.files
-                                          hits.each { hit ->
-                                              foundAny = true
-                                              println("REQUIRED_OCR_CLASS=" + id.displayName + " -> " + hit.name)
-                                          }
-                                      }
-                                  }
-                              }
-                              if (!foundAny) {
-                                  println('REQUIRED_OCR_CLASS_NOT_FOUND_IN_ML_KIT_ARTIFACTS')
-                              }
-                          }
-                      }
-                  }
-              }
-          }
-          EOF
-          cd android
-          ./gradlew -I /tmp/inspect-mlkit.gradle :app:inspectMlKitArtifacts
 
       - name: Build release APK
         run: flutter build apk --release
