@@ -98,7 +98,7 @@ class CodmOcrService {
 
   /// Procura o nome amarelo somente na coluna de jogadores do time azul.
   /// Exclui medalhas/MVP e a tabela vermelha por usar uma faixa estreita do nome.
-  static Future<int?> _findHighlightedBlueRow(List<int> bytes) async {
+  static Future<int?> _findHighlightedBlueRow(Uint8List bytes) async {
     final codec = await ui.instantiateImageCodec(bytes);
     final frame = await codec.getNextFrame();
     final image = frame.image;
