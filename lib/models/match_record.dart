@@ -8,8 +8,6 @@ class MatchRecord {
     required this.kills,
     required this.deaths,
     required this.assists,
-    this.points,
-    this.objectiveTime,
     this.impact,
     this.accuracy,
     this.outcome = '',
@@ -26,8 +24,6 @@ class MatchRecord {
   final int kills;
   final int deaths;
   final int assists;
-  final int? points;
-  final String? objectiveTime;
   final int? impact;
   final double? accuracy;
   final String outcome;
@@ -117,8 +113,6 @@ class MatchRecord {
       kills: ((json['kills'] ?? json['k']) as num?)?.toInt() ?? 0,
       deaths: ((json['deaths'] ?? json['d']) as num?)?.toInt() ?? 0,
       assists: ((json['assists'] ?? json['a']) as num?)?.toInt() ?? 0,
-      points: (json['points'] as num?)?.toInt(),
-      objectiveTime: json['objectiveTime'] as String?,
       impact: (json['impact'] as num?)?.toInt(),
       accuracy: ((json['accuracy'] ?? json['acc']) as num?)?.toDouble(),
       outcome: json['outcome'] as String? ?? json['o'] as String? ?? '',
@@ -154,8 +148,6 @@ class MatchRecord {
         'kills': kills,
         'deaths': deaths,
         'assists': assists,
-        'points': points,
-        'objectiveTime': objectiveTime,
         'impact': impact,
         'accuracy': accuracy,
         'outcome': outcome,
