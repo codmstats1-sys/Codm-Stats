@@ -127,3 +127,13 @@ A referência lê B/M/A e Impacto da linha selecionada; Precisão é lida do ind
 ### Implementação Flutter atual versus referência
 
 O serviço Flutter atual usa ML Kit e detecta mapa/resultado em texto, mas ainda não implementa a orientação do relatório, seleção visual da linha, regiões geométricas, extração de B/M/A, Precisão e Impacto, nem as regras de confiança/releitura acima. Portanto, o OCR nativo ainda não está equivalente ao HTML. Esta seção é a especificação de portabilidade, não uma declaração de implementação concluída.
+
+
+## Regra obrigatória de seleção de equipe no OCR
+
+- O jogador destacado sempre pertence ao **time azul**.
+- O leitor deve restringir a busca de linhas e a extração de estatísticas exclusivamente à área/time azul.
+- Nunca analisar, selecionar ou combinar estatísticas do time vermelho.
+- Dentro do time azul, identificar a linha visualmente destacada do jogador; não assumir que é o MVP nem a primeira linha.
+- Se não for possível distinguir com segurança a área azul ou a linha destacada dentro dela, não preencher estatísticas automaticamente e solicitar revisão manual.
+- Esta regra tem prioridade sobre heurísticas genéricas de seleção de jogador e deve ser aplicada tanto na leitura individual quanto na leitura em lote.
