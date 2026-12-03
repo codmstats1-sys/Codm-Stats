@@ -48,11 +48,13 @@ jobs:
           manifest.write_text(updated)
           PY
 
-      - name: Bundle Latin ML Kit model for offline OCR
+      - name: Configure ML Kit dependencies in the actual Android app module
+        shell: bash
         run: |
-          # The Latin model must be packaged inside the APK. Do not use
-          # the Play Services dynamic-module recognizer on this device.
-          cat >> android/app/build.gradle.kts <<'EOF'
+          set -euo pipefail
+          if [ -f android/app/build.gradle.kts ]; then
+            GRADLE_FILE="android/app/build.gradle.kts"
+            cat >> "$GRADLE_FILE" <<'EOF'
 
           configurations.configureEach {
               exclude(group = "com.google.android.gms", module = "play-services-mlkit-text-recognition")
@@ -60,8 +62,34 @@ jobs:
 
           dependencies {
               implementation("com.google.mlkit:text-recognition:16.0.1")
+              implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+              implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+              implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+              implementation("com.google.mlkit:text-recognition-korean:16.0.1")
           }
           EOF
+          elif [ -f android/app/build.gradle ]; then
+            GRADLE_FILE="android/app/build.gradle"
+            cat >> "$GRADLE_FILE" <<'EOF'
+
+          configurations.configureEach {
+              exclude group: "com.google.android.gms", module: "play-services-mlkit-text-recognition"
+          }
+
+          dependencies {
+              implementation "com.google.mlkit:text-recognition:16.0.1"
+              implementation "com.google.mlkit:text-recognition-chinese:16.0.1"
+              implementation "com.google.mlkit:text-recognition-devanagari:16.0.1"
+              implementation "com.google.mlkit:text-recognition-japanese:16.0.1"
+              implementation "com.google.mlkit:text-recognition-korean:16.0.1"
+          }
+          EOF
+          else
+            echo "No app Gradle file found" >&2
+            exit 1
+          fi
+          echo "ML Kit dependencies added to $GRADLE_FILE"
+          tail -n 24 "$GRADLE_FILE"
 
       - name: Install dependencies
         run: flutter pub get
