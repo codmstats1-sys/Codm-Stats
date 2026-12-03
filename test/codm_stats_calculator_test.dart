@@ -1,0 +1,85 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:codm_stats/models/match_record.dart';
+import 'package:codm_stats/services/codm_stats_calculator.dart';
+
+void main() {
+  group('KD normal', () {
+    test('uses kills plus assists divided by deaths', () {
+      expect(
+        CodmStatsCalculator.normalKd(kills: 20, assists: 10, deaths: 10),
+        3.0,
+      );
+    });
+
+    test('returns null when deaths are zero', () {
+      expect(
+        CodmStatsCalculator.normalKd(kills: 20, assists: 10, deaths: 0),
+        isNull,
+      );
+    });
+
+    test('applies the approved profile ranges', () {
+      expect(CodmStatsCalculator.kdLevel(1.49), IndicatorLevel.bad);
+      expect(CodmStatsCalculator.kdLevel(1.50), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.kdLevel(1.69), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.kdLevel(1.70), IndicatorLevel.good);
+      expect(CodmStatsCalculator.kdLevel(null), IndicatorLevel.noData);
+    });
+  });
+
+  group('Impact', () {
+    test('applies the approved ranges', () {
+      expect(CodmStatsCalculator.impactLevel(159), IndicatorLevel.bad);
+      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(179), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(180), IndicatorLevel.good);
+      expect(CodmStatsCalculator.impactLevel(200), IndicatorLevel.good);
+      expect(CodmStatsCalculator.impactLevel(null), IndicatorLevel.noData);
+      expect(CodmStatsCalculator.impactLevel(201), IndicatorLevel.noData);
+    });
+  });
+
+  test('groups map performance across modes', () {
+    final records = [
+      MatchRecord(
+        id: '1', date: DateTime(2026, 1, 1), mode: 'DOMINAÇÃO',
+        map: 'RAID', score: '250-100', kills: 20, deaths: 10, assists: 5,
+      ),
+      MatchRecord(
+        id: '2', date: DateTime(2026, 1, 2), mode: 'PONTO ESTRATÉGICO',
+        map: 'RAID', score: '150-120', kills: 10, deaths: 5, assists: 5,
+      ),
+    ];
+
+    final result = CodmStatsCalculator.byMap(records);
+    expect(result, hasLength(1));
+    expect(result.single.map, 'RAID');
+    expect(result.single.matches, 2);
+    expect(result.single.kills, 30);
+    expect(result.single.deaths, 15);
+    expect(result.single.assists, 10);
+    expect(result.single.normalKd, closeTo(2.6666667, 0.000001));
+  });
+
+  test('serializes and restores a match record', () {
+    final original = MatchRecord(
+      id: 'match-1',
+      date: DateTime(2026, 12, 3, 13, 30),
+      mode: 'DOMINAÇÃO',
+      map: 'RAID',
+      score: '250-100',
+      kills: 25,
+      deaths: 10,
+      assists: 8,
+      impact: 185,
+      accuracy: 22.5,
+    );
+
+    final restored = MatchRecord.fromJson(original.toJson());
+    expect(restored.id, original.id);
+    expect(restored.date, original.date);
+    expect(restored.kills, original.kills);
+    expect(restored.impact, original.impact);
+    expect(restored.accuracy, original.accuracy);
+  });
+}
