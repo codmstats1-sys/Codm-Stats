@@ -43,11 +43,13 @@ void main() {
     final records = [
       MatchRecord(
         id: '1', date: DateTime(2026, 1, 1), mode: 'DOMINAÇÃO',
-        map: 'RAID', score: '250-100', kills: 20, deaths: 10, assists: 5,
+        map: 'RAID', score: '3-1', kills: 20, deaths: 10, assists: 5,
+        accuracy: 30, impact: 180, outcome: 'VITÓRIA',
       ),
       MatchRecord(
         id: '2', date: DateTime(2026, 1, 2), mode: 'PONTO ESTRATÉGICO',
-        map: 'RAID', score: '150-120', kills: 10, deaths: 5, assists: 5,
+        map: 'RAID', score: '3-0', kills: 10, deaths: 5, assists: 5,
+        accuracy: 25, impact: 175, outcome: 'DERROTA',
       ),
     ];
 
@@ -92,7 +94,7 @@ void main() {
       date: DateTime(2026, 12, 3),
       mode: 'CONTROLE',
       map: 'RAID',
-      score: '250-100',
+      score: '3-1',
       kills: 20,
       deaths: 10,
       assists: 5,
