@@ -154,9 +154,11 @@ void main() {
     expect(MatchRecord.isValidScoreForMap('HACIENDA', '249-180'), isFalse);
     expect(MatchRecord.isValidScoreForMap('RAID', '3-2'), isTrue);
     expect(MatchRecord.isValidScoreForMap('RAID', '4-2'), isFalse);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '5-9'), isTrue);
     expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '9-7'), isTrue);
     expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '10-8'), isTrue);
-    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '10-9'), isFalse);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '20-19'), isTrue);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '21-15'), isFalse);
   });
 
 }
