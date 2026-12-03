@@ -222,16 +222,18 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   String _dateText(DateTime d) =>
       '${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
 
-  String _modeForMap(String map) {
-    if (const ['MELTDOWN','SLUMS','TUNISIA','COASTAL','FIRING RANGE'].contains(map)) return 'LOCALIZAR E DESTRUIR';
-    if (const ['STANDOFF','RAID','CROSSROADS'].contains(map)) return 'CONTROLE';
-    if (const ['HACIENDA','COMBINE','SUMMIT','ARSENAL'].contains(map)) return 'ZONA DE CONFLITO';
-    return '';
-  }
+  String _modeForMap(String map) => MatchRecord.modeForMap(map);
 
   void _save() {
     final missing = <String>[];
     if (_map.isEmpty || _map == 'DESCONHECIDO') missing.add('map');
+    final mode = _modeForMap(_map);
+    if (mode.isNotEmpty && !MatchRecord.isValidScoreForMap(_map, _score.text.trim())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.strings('invalidScore'))),
+      );
+      return;
+    }
     if (_score.text.trim().isEmpty) missing.add('score');
     if (_kills.text.trim().isEmpty) missing.add('k');
     if (_deaths.text.trim().isEmpty) missing.add('d');
@@ -243,7 +245,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     final record = MatchRecord(
       id: 'm${DateTime.now().microsecondsSinceEpoch}',
       date: _date ?? DateTime.now(),
-      mode: _modeForMap(_map),
+      mode: mode,
       map: _map,
       score: _score.text.trim().isEmpty ? '-' : _score.text.trim(),
       kills: int.tryParse(_kills.text) ?? 0,
