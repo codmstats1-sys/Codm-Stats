@@ -258,6 +258,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     _formKey.currentState?.reset();
     _score.clear(); _kills.clear(); _deaths.clear(); _assists.clear();
     _accuracy.clear(); _impact.clear();
+    setState(() { _map = ''; _outcome = ''; _date = null; });
   }
 
   @override
