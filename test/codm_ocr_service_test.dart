@@ -1,0 +1,36 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:codm_stats/services/codm_ocr_service.dart';
+
+void main() {
+  group('CODM OCR map detection', () {
+    test('translates Portuguese map aliases', () {
+      expect(CodmOcrService.detectMap('MAPA: INCURSÃO'), 'RAID');
+      expect(CodmOcrService.detectMap('ESTANDE DE TIRO'), 'FIRING RANGE');
+    });
+
+    test('prefers longer map names before shorter overlapping names', () {
+      expect(CodmOcrService.detectMap('CROSSROADS STRIKE'), 'CROSSROADS STRIKE');
+      expect(CodmOcrService.detectMap('CROSSROADS'), 'CROSSROADS');
+    });
+
+    test('detects known map names and returns null for unknown text', () {
+      expect(CodmOcrService.detectMap('HACIENDA'), 'HACIENDA');
+      expect(CodmOcrService.detectMap('PLAYER MVP 25 10 4'), isNull);
+    });
+  });
+
+  group('CODM OCR outcome detection', () {
+    test('recognizes victory in Portuguese, English and Spanish', () {
+      expect(CodmOcrService.detectOutcome('VITÓRIA'), 'VITÓRIA');
+      expect(CodmOcrService.detectOutcome('VICTORY'), 'VITÓRIA');
+      expect(CodmOcrService.detectOutcome('VICTORIA'), 'VITÓRIA');
+    });
+
+    test('recognizes defeat and does not guess on ambiguous text', () {
+      expect(CodmOcrService.detectOutcome('DERROTA'), 'DERROTA');
+      expect(CodmOcrService.detectOutcome('DEFEAT'), 'DERROTA');
+      expect(CodmOcrService.detectOutcome('MVP 25 KILLS 8 DEATHS'), isNull);
+      expect(CodmOcrService.detectOutcome('VICTORY DEFEAT'), isNull);
+    });
+  });
+}
