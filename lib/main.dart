@@ -56,6 +56,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
   late String _playerName;
   late List<MatchRecord> _records;
   late int _avatarId;
+  late double _kdGoal;
 
   @override
   void initState() {
@@ -64,6 +65,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
     if (!AppStrings.supported.contains(_language)) _language = 'pt';
     _playerName = widget.repository.profileName;
     _avatarId = widget.repository.avatarId;
+    _kdGoal = widget.repository.kdGoal;
     _records = widget.repository.getAll();
   }
 
@@ -88,6 +90,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
       _records = widget.repository.getAll();
       _playerName = widget.repository.profileName;
       _avatarId = widget.repository.avatarId;
+      _kdGoal = widget.repository.kdGoal;
       _language = widget.repository.language;
       if (!AppStrings.supported.contains(_language)) _language = 'pt';
     });
@@ -108,6 +111,11 @@ class _CodmHomePageState extends State<CodmHomePage> {
     if (mounted) setState(() => _avatarId = value);
   }
 
+  Future<void> _setKdGoal(double value) async {
+    await widget.repository.saveKdGoal(value);
+    if (mounted) setState(() => _kdGoal = value);
+  }
+
   @override
   Widget build(BuildContext context) {
     final labels = [s('matches'), s('profile'), s('analysis'), s('backups'), s('about')];
@@ -115,7 +123,8 @@ class _CodmHomePageState extends State<CodmHomePage> {
       MatchEntryScreen(strings: s, records: _records, onSave: _saveMatch),
       ProfileScreen(strings: s, name: _playerName, records: _records,
           onNameChanged: _setName, avatarId: _avatarId, onAvatarChanged: _setAvatar,
-          language: _language, onLanguageChanged: _setLanguage),
+          language: _language, onLanguageChanged: _setLanguage,
+          kdGoal: _kdGoal, onKdGoalChanged: _setKdGoal),
       AnalysisScreen(strings: s, records: _records),
       BackupScreen(strings: s, repository: widget.repository, onRestored: _afterBackupRestore),
       AboutScreen(strings: s),
@@ -434,10 +443,11 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 }
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.avatarId, required this.onAvatarChanged, required this.language, required this.onLanguageChanged});
+  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.avatarId, required this.onAvatarChanged, required this.language, required this.onLanguageChanged, required this.kdGoal, required this.onKdGoalChanged});
   final AppStrings strings; final String name; final List<MatchRecord> records;
   final ValueChanged<String> onNameChanged; final int avatarId; final ValueChanged<int> onAvatarChanged;
   final String language; final ValueChanged<String> onLanguageChanged;
+  final double kdGoal; final ValueChanged<double> onKdGoalChanged;
   @override Widget build(BuildContext context) {
     final valid = records.where((r) => r.isComplete).toList();
     final kills = valid.fold<int>(0, (v,r) => v+r.kills);
@@ -483,11 +493,8 @@ class ProfileScreen extends StatelessWidget {
         _IndicatorHelp(title:strings('impactKd'),description:strings('impactKdHelp'),ranges:const [('0–159',CodmColors.bad),('160–179',CodmColors.medium),('180–200',CodmColors.good)]),
         _IndicatorHelp(title:strings('wins'),description:strings('winRateHelp'),ranges:const []),
       ]))), const SizedBox(height:8),
-      _Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text(strings('competitiveGoal'),style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:CodmColors.text)),const SizedBox(height:6),
-        Text(strings('kd')+': '+(kd?.toStringAsFixed(2)??'—'),style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),
-        Text(strings('completeMatchesCount')+valid.length.toString(),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
-      ])), const SizedBox(height:8),
+      _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
+        onGoalChanged: onKdGoalChanged), const SizedBox(height:8),
       _Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         TextFormField(initialValue:name,decoration:InputDecoration(labelText:strings('editName')),onFieldSubmitted:onNameChanged),
         const SizedBox(height:12),
@@ -497,6 +504,133 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
+
+
+class _CompetitivePanel extends StatelessWidget {
+  const _CompetitivePanel({required this.strings, required this.records,
+    required this.kdGoal, required this.onGoalChanged});
+  final AppStrings strings;
+  final List<MatchRecord> records;
+  final double kdGoal;
+  final ValueChanged<double> onGoalChanged;
+  double _kd(List<MatchRecord> list) {
+    final k = list.fold<int>(0, (s, r) => s + r.kills);
+    final a = list.fold<int>(0, (s, r) => s + r.assists);
+    final d = list.fold<int>(0, (s, r) => s + r.deaths);
+    return (k + a) / (d > 0 ? d : 1);
+  }
+  bool _won(MatchRecord r) => RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY|\\bWIN\\b', caseSensitive: false).hasMatch(r.outcome);
+  bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\\bLOSS\\b', caseSensitive: false).hasMatch(r.outcome);
+  Future<void> _editGoal(BuildContext context) async {
+    final controller = TextEditingController(text: kdGoal.toStringAsFixed(2));
+    final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
+      backgroundColor: CodmColors.panel, title: Text(strings('editKdGoal')),
+      content: TextField(controller: controller, autofocus: true,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: const InputDecoration(hintText: '1,50')),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(strings('cancel'))),
+        FilledButton(onPressed: () => Navigator.pop(ctx, controller.text), child: Text(strings('save'))),
+      ],
+    ));
+    controller.dispose();
+    if (raw == null) return;
+    final value = double.tryParse(raw.trim().replaceAll(',', '.'));
+    if (value != null && value.isFinite && value >= .1 && value <= 20) onGoalChanged(value);
+  }
+  @override
+  Widget build(BuildContext context) {
+    final recent = records.take(5).toList();
+    final previous = records.skip(5).take(5).toList();
+    final recentKd = _kd(recent), previousKd = _kd(previous), delta = recentKd - previousKd;
+    final currentType = records.isEmpty ? '' : _won(records.first) ? 'win' : _lost(records.first) ? 'loss' : '';
+    var currentStreak = 0;
+    if (currentType.isNotEmpty) {
+      for (final r in records) {
+        final result = _won(r) ? 'win' : _lost(r) ? 'loss' : '';
+        if (result != currentType) break;
+        currentStreak++;
+      }
+    }
+    var bestWin = 0, runWin = 0;
+    for (final r in records.reversed) {
+      if (_won(r)) { runWin++; if (runWin > bestWin) bestWin = runWin; } else { runWin = 0; }
+    }
+    final overall = _kd(records);
+    final progress = records.isEmpty ? 0 : ((overall / kdGoal) * 100).round().clamp(0, 100);
+    final hasComparison = recent.length == 5 && previous.length == 5;
+    final trend = !hasComparison ? '—' : delta > .05 ? strings('upTrend') : delta < -.05 ? strings('downTrend') : strings('stableTrend');
+    final trendColor = delta > .05 ? CodmColors.good : delta < -.05 ? CodmColors.bad : CodmColors.muted;
+    return _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        Expanded(child: Text(strings('competitiveGoal'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: CodmColors.text))),
+        TextButton.icon(onPressed: () => _editGoal(context), icon: const Icon(Icons.edit_outlined, size: 14),
+          label: Text(strings('editGoal'), style: const TextStyle(fontSize: 10))),
+      ]),
+      Text('${strings('kd')}: ${overall.toStringAsFixed(2)}', style: const TextStyle(color: CodmColors.accent, fontSize: 20, fontWeight: FontWeight.w900)),
+      Text(strings('completeMatchesCount') + records.length.toString(), style: const TextStyle(color: CodmColors.muted, fontSize: 11)),
+      const SizedBox(height: 10),
+      Row(children: [
+        Expanded(child: _PremiumMetric(strings('recentKd'), recent.isEmpty ? '—' : recentKd.toStringAsFixed(2), '${recent.length} / 5')),
+        const SizedBox(width: 7),
+        Expanded(child: _PremiumMetric(strings('recentDelta'), hasComparison ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}' : '—', strings('lastFiveVsPrevious'))),
+      ]),
+      const SizedBox(height: 7),
+      Row(children: [
+        Expanded(child: _PremiumMetric(strings('currentStreak'), currentStreak > 0 ? '$currentStreak' : '—',
+          currentType == 'win' ? strings('winStreak') : currentType == 'loss' ? strings('lossStreak') : strings('noStreak'))),
+        const SizedBox(width: 7),
+        Expanded(child: _PremiumMetric(strings('bestStreak'), bestWin > 0 ? '$bestWin' : '—', bestWin > 0 ? strings('bestWinStreak') : strings('noBestWinStreak'))),
+      ]),
+      const SizedBox(height: 7),
+      _PremiumMetric(strings('trend'), trend, hasComparison ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} ${strings('deltaComparison')}' : strings('recordMore'), valueColor: trendColor),
+      const SizedBox(height: 12),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        Text('${strings('goalTarget')} ${kdGoal.toStringAsFixed(2)}', style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+        Text('$progress%', style: const TextStyle(color: CodmColors.accent, fontWeight: FontWeight.w900)),
+      ]),
+      const SizedBox(height: 6),
+      ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(minHeight: 8, value: progress / 100,
+        backgroundColor: CodmColors.line, valueColor: AlwaysStoppedAnimation(overall >= kdGoal && records.isNotEmpty ? CodmColors.good : CodmColors.accent))),
+      const SizedBox(height: 5),
+      Text(records.isEmpty ? strings('goalEmpty') : overall >= kdGoal ? strings('goalAchieved') :
+        '${strings('goalGap')} ${(kdGoal - overall).toStringAsFixed(2)} ${strings('goalReachedSuffix')}', style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
+      const SizedBox(height: 12),
+      Text(strings('lastFive'), style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w900, fontSize: 11)),
+      const SizedBox(height: 7),
+      Row(children: [for (var i = 0; i < 5; i++) Expanded(child: Padding(
+        padding: EdgeInsets.only(right: i == 4 ? 0 : 5),
+        child: _RecentResult(record: i < recent.length ? recent[recent.length - 1 - i] : null,
+          won: i < recent.length && _won(recent[recent.length - 1 - i]),
+          lost: i < recent.length && _lost(recent[recent.length - 1 - i]))))]),
+    ]));
+  }
+}
+class _PremiumMetric extends StatelessWidget {
+  const _PremiumMetric(this.label, this.value, this.detail, {this.valueColor});
+  final String label, value, detail; final Color? valueColor;
+  @override Widget build(BuildContext context) => Container(padding: const EdgeInsets.all(9),
+    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(10), border: Border.all(color: CodmColors.line)),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(label.toUpperCase(), style: const TextStyle(color: CodmColors.muted, fontSize: 8, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 4),
+      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: valueColor ?? CodmColors.text, fontSize: 17, fontWeight: FontWeight.w900)),
+      Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: CodmColors.muted, fontSize: 8)),
+    ]));
+}
+class _RecentResult extends StatelessWidget {
+  const _RecentResult({required this.record, required this.won, required this.lost});
+  final MatchRecord? record; final bool won, lost;
+  @override Widget build(BuildContext context) {
+    final color = record == null ? CodmColors.noData : won ? CodmColors.good : lost ? CodmColors.bad : CodmColors.medium;
+    return Container(height: 58, padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(9), border: Border.all(color: color.withValues(alpha: .8))),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Text(record == null ? '—' : won ? 'V' : lost ? 'D' : '•', style: TextStyle(color: color, fontSize: 17, fontWeight: FontWeight.w900)),
+        if (record != null) Text(record!.map, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: CodmColors.text, fontSize: 7, fontWeight: FontWeight.w700)),
+      ]));
+  }
+}
 
 const _codmAvatars = <(int, String)>[
   (1, 'Urban Tracker'), (2, 'Artery'), (3, 'Manta Ray'),
