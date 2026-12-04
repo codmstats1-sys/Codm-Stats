@@ -665,7 +665,8 @@ class _PremiumMetric extends StatelessWidget {
       Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: CodmColors.muted, fontSize: 8)),
     ]));
 }
-// Miniaturas oficiais: extraídas de FOTOS_MAPAS no index.html original, sem duplicar assets.\nclass _MapArtwork {
+// Miniaturas oficiais: extraídas de FOTOS_MAPAS no index.html original, sem duplicar assets.
+class _MapArtwork {
   static Future<Map<String, Uint8List>>? _cache;
 
   static Future<Map<String, Uint8List>> load() =>
