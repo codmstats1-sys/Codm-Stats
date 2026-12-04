@@ -425,65 +425,106 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 }
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.strings, required this.name,
-    required this.records, required this.onNameChanged, required this.language,
-    required this.onLanguageChanged});
-  final AppStrings strings;
-  final String name;
-  final List<MatchRecord> records;
-  final ValueChanged<String> onNameChanged;
-  final String language;
-  final ValueChanged<String> onLanguageChanged;
-
-  @override
-  Widget build(BuildContext context) {
+  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.language, required this.onLanguageChanged});
+  final AppStrings strings; final String name; final List<MatchRecord> records;
+  final ValueChanged<String> onNameChanged; final String language; final ValueChanged<String> onLanguageChanged;
+  @override Widget build(BuildContext context) {
     final valid = records.where((r) => r.isComplete).toList();
-    final kills = valid.fold<int>(0, (v, r) => v + r.kills);
-    final deaths = valid.fold<int>(0, (v, r) => v + r.deaths);
-    final assists = valid.fold<int>(0, (v, r) => v + r.assists);
-    final kd = CodmStatsCalculator.normalKd(kills: kills, deaths: deaths, assists: assists);
-    final impacts = valid.where((r) => r.impact != null && r.impact! > 0).map((r) => r.impact!).toList();
-    final impactAverage = impacts.isEmpty ? null : impacts.reduce((a,b) => a+b) / impacts.length / 100;
-    final wins = valid.where((r) => const ['WIN', 'VITÓRIA', 'VICTORIA', 'VICTORY'].contains(r.outcome.trim().toUpperCase())).length;
+    final kills = valid.fold<int>(0, (v,r) => v+r.kills);
+    final deaths = valid.fold<int>(0, (v,r) => v+r.deaths);
+    final assists = valid.fold<int>(0, (v,r) => v+r.assists);
+    final wins = valid.where((r) => const ['WIN','VITÓRIA','VICTORIA','VICTORY'].contains(r.outcome.trim().toUpperCase())).length;
+    final losses = valid.length-wins;
+    final rate = valid.isEmpty ? 0.0 : wins*100/valid.length;
+    final kd = CodmStatsCalculator.normalKd(kills:kills, assists:assists, deaths:deaths);
+    final impacts = valid.where((r)=>r.impact!=null && r.impact!>=0 && r.impact!<=200).map((r)=>r.impact!).toList();
+    final impactAvg = impacts.isEmpty ? null : impacts.reduce((a,b)=>a+b)/impacts.length;
+    final impactKd = impactAvg==null ? null : impactAvg/100;
+    final accs = valid.where((r)=>r.accuracy!=null && r.accuracy!.isFinite && r.accuracy!>=0 && r.accuracy!<=100).map((r)=>r.accuracy!).toList();
+    final accuracy = accs.isEmpty ? null : accs.reduce((a,b)=>a+b)/accs.length;
+    final winColor = rate>50 ? CodmColors.good : CodmColors.medium;
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
-    final impactColor = _indicatorColor(impacts.isEmpty ? IndicatorLevel.noData : CodmStatsCalculator.impactLevel(impacts.reduce((a, b) => a + b) ~/ impacts.length));
-    return ListView(padding: const EdgeInsets.all(14), children: [
-      _SectionTitle(strings('profile')),
-      _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(name.isEmpty ? strings('player') : name,
-          style: const TextStyle(fontSize: 20, color: CodmColors.text, fontWeight: FontWeight.w900)),
-        const SizedBox(height: 8),
-        TextFormField(initialValue: name,
-          decoration: InputDecoration(labelText: strings('editName')),
-          onFieldSubmitted: onNameChanged),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<String>(
-          value: language, dropdownColor: CodmColors.panel2,
-          decoration: InputDecoration(labelText: strings('language')),
-          items: const [
-            DropdownMenuItem(value:'pt', child:Text('PORTUGUÊS')),
-            DropdownMenuItem(value:'en', child:Text('ENGLISH')),
-            DropdownMenuItem(value:'es', child:Text('ESPAÑOL')),
-          ],
-          onChanged: (v) { if (v != null) onLanguageChanged(v); },
-        ),
+    final impactColor = _indicatorColor(impactAvg==null ? IndicatorLevel.noData : CodmStatsCalculator.impactLevel(impactAvg.round()));
+    return ListView(padding: const EdgeInsets.fromLTRB(12,10,12,24), children: [
+      _SectionTitle(strings('profile')), const SizedBox(height:8),
+      _Panel(child: Row(children:[
+        Container(width:58,height:58,decoration:BoxDecoration(shape:BoxShape.circle,color:CodmColors.panel2,border:Border.all(color:CodmColors.accent,width:2)),child:const Icon(Icons.person,size:32,color:CodmColors.accent)),
+        const SizedBox(width:12), Expanded(child:Text(name.trim().isEmpty?strings('player'):name.trim(),maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900,color:CodmColors.text))),
+      ])), const SizedBox(height:8),
+      _Panel(child:Column(children:[
+        Row(children:[
+          Expanded(child:_ProfileRing(value:rate/100,label:strings('wins'),display:rate.toStringAsFixed(0)+'%',color:winColor)),
+          Expanded(child:_ProfileRing(value:((kd??0)/3).clamp(0.0,1.0),label:strings('kd'),display:kd?.toStringAsFixed(2)??'—',color:kdColor)),
+          Expanded(child:_ProfileRing(value:((impactKd??0)/2).clamp(0.0,1.0),label:strings('impactKd'),display:impactKd?.toStringAsFixed(2)??'—',color:impactColor)),
+        ]), const SizedBox(height:12),
+        Row(children:[
+          Expanded(child:_ProfileNumber(value:wins.toString(),label:strings('wins'),color:CodmColors.good)),const SizedBox(width:6),
+          Expanded(child:_ProfileNumber(value:losses.toString(),label:strings('losses'),color:CodmColors.bad)),const SizedBox(width:6),
+          Expanded(child:_ProfileNumber(value:kills.toString(),label:strings('totalKills'))),const SizedBox(width:6),
+          Expanded(child:_ProfileNumber(value:deaths.toString(),label:strings('totalDeaths'))),
+        ]), const SizedBox(height:8),
+        Row(children:[
+          Expanded(child:_ProfileMini(value:valid.length.toString(),label:strings('matches'))),const SizedBox(width:6),
+          Expanded(child:_ProfileMini(value:assists.toString(),label:strings('totalAssists'))),const SizedBox(width:6),
+          Expanded(child:_ProfileMini(value:accuracy==null?'—':accuracy.toStringAsFixed(1)+'%',label:strings('accuracy'))),
+        ]),
+      ])), const SizedBox(height:8),
+      _Panel(child:ExpansionTile(tilePadding:EdgeInsets.zero,childrenPadding:const EdgeInsets.only(top:4,bottom:4),iconColor:CodmColors.accent,collapsedIconColor:CodmColors.accent,title:const Text('ENTENDA CADA INDICADOR',style:TextStyle(fontSize:12,fontWeight:FontWeight.w900,letterSpacing:.35,color:CodmColors.accent)),children:[
+        _IndicatorHelp(title:strings('kd'),description:'(Baixas + assistências) ÷ mortes.',ranges:const [('0,00–1,49',CodmColors.bad),('1,50–1,69',CodmColors.medium),('1,70 ou mais',CodmColors.good)]),
+        _IndicatorHelp(title:strings('impactKd'),description:'Média dos valores de Impacto preenchidos ÷ 100. Não depende do K/D normal.',ranges:const [('0–159',CodmColors.bad),('160–179',CodmColors.medium),('180–200',CodmColors.good)]),
+        _IndicatorHelp(title:strings('wins'),description:'Vitórias ÷ partidas completas × 100. Verde acima de 50%; amarelo em 50% ou menos.',ranges:const []),
+      ])), const SizedBox(height:8),
+      _Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        const Text('OBJETIVO COMPETITIVO',style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:CodmColors.text)),const SizedBox(height:6),
+        Text(strings('kd')+': '+(kd?.toStringAsFixed(2)??'—'),style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),
+        Text('Partidas completas consideradas: '+valid.length.toString(),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+      ])), const SizedBox(height:8),
+      _Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        TextFormField(initialValue:name,decoration:InputDecoration(labelText:strings('editName')),onFieldSubmitted:onNameChanged),
+        const SizedBox(height:12),
+        DropdownButtonFormField<String>(value:language,dropdownColor:CodmColors.panel2,decoration:InputDecoration(labelText:strings('language')),items:const [DropdownMenuItem(value:'pt',child:Text('PORTUGUÊS')),DropdownMenuItem(value:'en',child:Text('ENGLISH')),DropdownMenuItem(value:'es',child:Text('ESPAÑOL'))],onChanged:(v){if(v!=null)onLanguageChanged(v);}),
       ])),
-      const SizedBox(height: 12),
-      Row(children: [
-        Expanded(child: _MetricCard(label: strings('kd'), value: kd?.toStringAsFixed(2) ?? '—', valueColor: kdColor)),
-        const SizedBox(width: 8),
-        Expanded(child: _MetricCard(label: strings('impactKd'), value: impactAverage?.toStringAsFixed(2) ?? '—', valueColor: impactColor)),
-      ]),
-      const SizedBox(height: 8),
-      Row(children: [
-        Expanded(child: _MetricCard(label: strings('wins'), value: '$wins')),
-        const SizedBox(width: 8),
-        Expanded(child: _MetricCard(label: strings('matches'), value: '${valid.length}')),
-      ]),
     ]);
   }
 }
 
+class _ProfileRing extends StatelessWidget {
+  const _ProfileRing({required this.value,required this.label,required this.display,required this.color});
+  final double value; final String label; final String display; final Color color;
+  @override Widget build(BuildContext context)=>Column(children:[
+    SizedBox(width:88,height:88,child:TweenAnimationBuilder<double>(tween:Tween(begin:0,end:value.clamp(0.0,1.0)),duration:const Duration(milliseconds:1100),curve:Curves.easeOutCubic,builder:(context,p,_)=>Stack(alignment:Alignment.center,children:[
+      SizedBox.expand(child:CircularProgressIndicator(value:1,strokeWidth:7,backgroundColor:Colors.transparent,valueColor:const AlwaysStoppedAnimation(CodmColors.line))),
+      SizedBox.expand(child:CircularProgressIndicator(value:p,strokeWidth:7,strokeCap:StrokeCap.round,backgroundColor:Colors.transparent,valueColor:AlwaysStoppedAnimation(color))),
+      Text(display,style:const TextStyle(color:CodmColors.text,fontSize:16,fontWeight:FontWeight.w900)),
+    ]))), const SizedBox(height:6),
+    Text(label.toUpperCase(),textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9,fontWeight:FontWeight.w800)),
+  ]);
+}
+
+class _ProfileNumber extends StatelessWidget {
+  const _ProfileNumber({required this.value,required this.label,this.color}); final String value; final String label; final Color? color;
+  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(vertical:10,horizontal:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(12),border:Border.all(color:CodmColors.line)),child:Column(children:[
+    Text(value,maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:color??CodmColors.text)),const SizedBox(height:3),
+    Text(label.toUpperCase(),textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:8,color:CodmColors.muted)),
+  ]));
+}
+
+class _ProfileMini extends StatelessWidget {
+  const _ProfileMini({required this.value,required this.label}); final String value; final String label;
+  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(vertical:9,horizontal:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(11),border:Border.all(color:CodmColors.line)),child:Column(children:[
+    Text(value,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:CodmColors.text)),const SizedBox(height:3),
+    Text(label.toUpperCase(),textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:8,color:CodmColors.muted)),
+  ]));
+}
+
+class _IndicatorHelp extends StatelessWidget {
+  const _IndicatorHelp({required this.title,required this.description,required this.ranges}); final String title; final String description; final List<(String,Color)> ranges;
+  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Text(title.toUpperCase(),style:const TextStyle(color:CodmColors.text,fontSize:11,fontWeight:FontWeight.w900)),const SizedBox(height:4),
+    Text(description,style:const TextStyle(color:CodmColors.muted,fontSize:10,height:1.45)),
+    if(ranges.isNotEmpty)...[const SizedBox(height:6),Wrap(spacing:6,runSpacing:5,children:[for(final range in ranges)Container(padding:const EdgeInsets.symmetric(horizontal:7,vertical:4),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(7)),child:Row(mainAxisSize:MainAxisSize.min,children:[Container(width:7,height:7,decoration:BoxDecoration(color:range.$2,shape:BoxShape.circle)),const SizedBox(width:5),Text(range.$1,style:const TextStyle(color:CodmColors.text,fontSize:9))]))])],
+  ]));
+}
 class AnalysisScreen extends StatelessWidget {
   const AnalysisScreen({super.key, required this.strings, required this.records});
   final AppStrings strings;
