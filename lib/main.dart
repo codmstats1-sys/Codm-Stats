@@ -628,11 +628,17 @@ class _MapArtwork {
 
   static Future<Map<String, Uint8List>> _loadFromOriginalHtml() async {
     final html = await rootBundle.loadString('index.html');
+    final declaration = html.indexOf('var FOTOS_MAPAS=');
+    if (declaration < 0) return <String, Uint8List>{};
+    final objectStart = html.indexOf('{', declaration);
+    final objectEnd = html.indexOf('};', objectStart);
+    if (objectStart < 0 || objectEnd < 0) return <String, Uint8List>{};
+    final mapSource = html.substring(objectStart, objectEnd + 1);
     final images = <String, Uint8List>{};
     final pattern = RegExp(
       r'"([^"]+)"\s*:\s*"data:image/[^;]+;base64,([^"]+)"',
     );
-    for (final match in pattern.allMatches(html)) {
+    for (final match in pattern.allMatches(mapSource)) {
       final name = match.group(1);
       final encoded = match.group(2);
       if (name == null || encoded == null) continue;
