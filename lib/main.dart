@@ -545,8 +545,8 @@ class _ProfileHero extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 20),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('ESCOLHER AVATAR',
-              style: TextStyle(color: CodmColors.text, fontWeight: FontWeight.w900)),
+            Text(strings('avatarTitle'),
+              style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w900)),
             const SizedBox(height: 12),
             GridView.count(
               crossAxisCount: 3, shrinkWrap: true, mainAxisSpacing: 10,
