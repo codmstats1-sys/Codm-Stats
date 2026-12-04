@@ -627,7 +627,7 @@ class _GoalProgressRing extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: 78, height: 78,
     child: TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0)),
+      tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0).toDouble()),
       duration: const Duration(milliseconds: 900),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Stack(
