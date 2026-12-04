@@ -55,6 +55,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
   late String _language;
   late String _playerName;
   late List<MatchRecord> _records;
+  late int _avatarId;
 
   @override
   void initState() {
@@ -62,6 +63,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
     _language = widget.repository.language;
     if (!AppStrings.supported.contains(_language)) _language = 'pt';
     _playerName = widget.repository.profileName;
+    _avatarId = widget.repository.avatarId;
     _records = widget.repository.getAll();
   }
 
@@ -85,6 +87,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
     setState(() {
       _records = widget.repository.getAll();
       _playerName = widget.repository.profileName;
+      _avatarId = widget.repository.avatarId;
       _language = widget.repository.language;
       if (!AppStrings.supported.contains(_language)) _language = 'pt';
     });
@@ -100,13 +103,19 @@ class _CodmHomePageState extends State<CodmHomePage> {
     if (mounted) setState(() => _playerName = value);
   }
 
+  Future<void> _setAvatar(int value) async {
+    await widget.repository.saveAvatarId(value);
+    if (mounted) setState(() => _avatarId = value);
+  }
+
   @override
   Widget build(BuildContext context) {
     final labels = [s('matches'), s('profile'), s('analysis'), s('backups'), s('about')];
     final pages = <Widget>[
       MatchEntryScreen(strings: s, records: _records, onSave: _saveMatch),
       ProfileScreen(strings: s, name: _playerName, records: _records,
-          onNameChanged: _setName, language: _language, onLanguageChanged: _setLanguage),
+          onNameChanged: _setName, avatarId: _avatarId, onAvatarChanged: _setAvatar,
+          language: _language, onLanguageChanged: _setLanguage),
       AnalysisScreen(strings: s, records: _records),
       BackupScreen(strings: s, repository: widget.repository, onRestored: _afterBackupRestore),
       AboutScreen(strings: s),
@@ -425,9 +434,10 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 }
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.language, required this.onLanguageChanged});
+  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.avatarId, required this.onAvatarChanged, required this.language, required this.onLanguageChanged});
   final AppStrings strings; final String name; final List<MatchRecord> records;
-  final ValueChanged<String> onNameChanged; final String language; final ValueChanged<String> onLanguageChanged;
+  final ValueChanged<String> onNameChanged; final int avatarId; final ValueChanged<int> onAvatarChanged;
+  final String language; final ValueChanged<String> onLanguageChanged;
   @override Widget build(BuildContext context) {
     final valid = records.where((r) => r.isComplete).toList();
     final kills = valid.fold<int>(0, (v,r) => v+r.kills);
@@ -447,10 +457,9 @@ class ProfileScreen extends StatelessWidget {
     final impactColor = _indicatorColor(impactAvg==null ? IndicatorLevel.noData : CodmStatsCalculator.impactLevel(impactAvg.round()));
     return ListView(padding: const EdgeInsets.fromLTRB(12,10,12,24), children: [
       _SectionTitle(strings('profile')), const SizedBox(height:8),
-      _Panel(child: Row(children:[
-        Container(width:58,height:58,decoration:BoxDecoration(shape:BoxShape.circle,color:CodmColors.panel2,border:Border.all(color:CodmColors.accent,width:2)),child:const Icon(Icons.person,size:32,color:CodmColors.accent)),
-        const SizedBox(width:12), Expanded(child:Text(name.trim().isEmpty?strings('player'):name.trim(),maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:19,fontWeight:FontWeight.w900,color:CodmColors.text))),
-      ])), const SizedBox(height:8),
+      _ProfileHero(name: name, avatarId: avatarId, strings: strings,
+          onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged),
+      const SizedBox(height:6),
       _Panel(child:Column(children:[
         Row(children:[
           Expanded(child:_ProfileRing(value:rate/100,label:strings('winRate'),display:rate.toStringAsFixed(0)+'%',color:winColor)),
@@ -488,31 +497,175 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
+
+const _codmAvatars = <(int, String)>[
+  (1, 'Urban Tracker'), (2, 'Artery'), (3, 'Manta Ray'),
+  (4, 'Vivian Harris'), (5, 'Kestrel'), (6, 'Alias'),
+  (7, 'Outrider'), (8, 'Scylla'), (9, 'Siren'),
+];
+
+class _ProfileHero extends StatelessWidget {
+  const _ProfileHero({
+    required this.name, required this.avatarId, required this.strings,
+    required this.onNameChanged, required this.onAvatarChanged,
+  });
+  final String name;
+  final int avatarId;
+  final AppStrings strings;
+  final ValueChanged<String> onNameChanged;
+  final ValueChanged<int> onAvatarChanged;
+
+  Future<void> _editName(BuildContext context) async {
+    final controller = TextEditingController(text: name);
+    final value = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(strings('editName')),
+        content: TextField(controller: controller, maxLength: 24, autofocus: true),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(strings('cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, controller.text.trim()), child: Text(strings('save'))),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (value != null) onNameChanged(value);
+  }
+
+  Future<void> _chooseAvatar(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: CodmColors.panel,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 20),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('ESCOLHER AVATAR',
+              style: TextStyle(color: CodmColors.text, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: 3, shrinkWrap: true, mainAxisSpacing: 10,
+              crossAxisSpacing: 10, childAspectRatio: 1,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                for (final avatar in _codmAvatars)
+                  InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () { onAvatarChanged(avatar.$1); Navigator.pop(sheetContext); },
+                    child: Container(
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: avatarId == avatar.$1 ? CodmColors.accent : CodmColors.line,
+                          width: avatarId == avatar.$1 ? 2 : 1,
+                        ),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(9),
+                        child: Image.asset('assets/avatars/${avatar.$1}.jpg', fit: BoxFit.cover),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+    decoration: BoxDecoration(
+      color: CodmColors.panel,
+      border: Border.all(color: CodmColors.line.withValues(alpha: .65)),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Row(children: [
+      InkWell(
+        onTap: () => _chooseAvatar(context),
+        borderRadius: BorderRadius.circular(30),
+        child: Stack(clipBehavior: Clip.none, children: [
+          Container(
+            width: 42, height: 42,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: CodmColors.accent, width: 2),
+            ),
+            child: ClipOval(
+              child: Image.asset('assets/avatars/$avatarId.jpg',
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.accent),
+              ),
+            ),
+          ),
+          Positioned(
+            right: -2, bottom: -2,
+            child: Container(
+              width: 16, height: 16,
+              decoration: const BoxDecoration(color: CodmColors.accent, shape: BoxShape.circle),
+              child: const Icon(Icons.add, size: 12, color: CodmColors.background),
+            ),
+          ),
+        ]),
+      ),
+      const SizedBox(width: 9),
+      Expanded(child: Text(
+        name.trim().isEmpty ? strings('player') : name.trim(),
+        maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: CodmColors.text, fontSize: 16, fontWeight: FontWeight.w900),
+      )),
+      const SizedBox(width: 6),
+      InkWell(
+        onTap: () => _editName(context),
+        borderRadius: BorderRadius.circular(10),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: .06),
+            border: Border.all(color: CodmColors.line),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(strings('editName').toUpperCase(),
+            style: const TextStyle(color: CodmColors.text, fontSize: 9, fontWeight: FontWeight.w700)),
+        ),
+      ),
+    ]),
+  );
+}
+
 class _ProfileRing extends StatelessWidget {
   const _ProfileRing({required this.value,required this.label,required this.display,required this.color});
   final double value; final String label; final String display; final Color color;
   @override Widget build(BuildContext context)=>Column(children:[
-    SizedBox(width:88,height:88,child:TweenAnimationBuilder<double>(tween:Tween(begin:0,end:value.clamp(0.0,1.0)),duration:const Duration(milliseconds:1100),curve:Curves.easeOutCubic,builder:(context,p,_)=>Stack(alignment:Alignment.center,children:[
-      SizedBox.expand(child:CircularProgressIndicator(value:1,strokeWidth:7,backgroundColor:Colors.transparent,valueColor:const AlwaysStoppedAnimation(CodmColors.line))),
-      SizedBox.expand(child:CircularProgressIndicator(value:p,strokeWidth:7,strokeCap:StrokeCap.round,backgroundColor:Colors.transparent,valueColor:AlwaysStoppedAnimation(color))),
+    SizedBox(width:70,height:70,child:TweenAnimationBuilder<double>(tween:Tween(begin:0,end:value.clamp(0.0,1.0)),duration:const Duration(milliseconds:1100),curve:Curves.easeOutCubic,builder:(context,p,_)=>Stack(alignment:Alignment.center,children:[
+      SizedBox.expand(child:CircularProgressIndicator(value:1,strokeWidth:6,backgroundColor:Colors.transparent,valueColor:const AlwaysStoppedAnimation(CodmColors.line))),
+      SizedBox.expand(child:CircularProgressIndicator(value:p,strokeWidth:6,strokeCap:StrokeCap.round,backgroundColor:Colors.transparent,valueColor:AlwaysStoppedAnimation(color))),
       Text(display,style:const TextStyle(color:CodmColors.text,fontSize:16,fontWeight:FontWeight.w900)),
     ]))), const SizedBox(height:6),
-    Text(label.toUpperCase(),textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9,fontWeight:FontWeight.w800)),
+    Text(label.toUpperCase(),textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:8,fontWeight:FontWeight.w800)),
   ]);
 }
 
 class _ProfileNumber extends StatelessWidget {
   const _ProfileNumber({required this.value,required this.label,this.color}); final String value; final String label; final Color? color;
-  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(vertical:10,horizontal:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(12),border:Border.all(color:CodmColors.line)),child:Column(children:[
-    Text(value,maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:17,fontWeight:FontWeight.w900,color:color??CodmColors.text)),const SizedBox(height:3),
+  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(vertical:6,horizontal:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(12),border:Border.all(color:CodmColors.line)),child:Column(children:[
+    Text(value,maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:color??CodmColors.text)),const SizedBox(height:3),
     Text(label.toUpperCase(),textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:8,color:CodmColors.muted)),
   ]));
 }
 
 class _ProfileMini extends StatelessWidget {
   const _ProfileMini({required this.value,required this.label}); final String value; final String label;
-  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(vertical:9,horizontal:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(11),border:Border.all(color:CodmColors.line)),child:Column(children:[
-    Text(value,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:CodmColors.text)),const SizedBox(height:3),
+  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.symmetric(vertical:5,horizontal:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(11),border:Border.all(color:CodmColors.line)),child:Column(children:[
+    Text(value,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,color:CodmColors.text)),const SizedBox(height:3),
     Text(label.toUpperCase(),textAlign:TextAlign.center,maxLines:2,overflow:TextOverflow.ellipsis,style:const TextStyle(fontSize:8,color:CodmColors.muted)),
   ]));
 }
