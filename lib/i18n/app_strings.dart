@@ -7,6 +7,7 @@ class AppStrings {
 
   static const _values = <String, Map<String, String>>{
     'pt': {
+      'winRate':'TAXA DE VITÓRIAS','understandIndicators':'ENTENDA CADA INDICADOR','normalKdHelp':'Mostra sua relação entre eliminações e mortes, considerando também as assistências. Cálculo: (baixas + assistências) ÷ mortes.','impactKdHelp':'Mede seu impacto médio registrado nas partidas, independentemente de baixas, mortes, assistências ou K/D normal. Média dos Impactos preenchidos ÷ 100. Partidas sem Impacto são excluídas.','winRateHelp':'Vitórias ÷ partidas completas × 100. O anel fica verde acima de 50% e amarelo em 50% ou menos.','competitiveGoal':'OBJETIVO COMPETITIVO','completeMatchesCount':'PARTIDAS COMPLETAS CONSIDERADAS: ',
       'matches':'PARTIDAS','profile':'PERFIL','analysis':'ANÁLISE','backups':'BACKUPS','about':'SOBRE',
       'save':'SALVAR PARTIDA','saved':'PARTIDA SALVA','history':'HISTÓRICO','date':'DATA DA PARTIDA','chooseDate':'ESCOLHER DATA','unknownMap':'MAPA NÃO IDENTIFICADO','mode':'MODO','map':'MAPA',
       'score':'PLACAR','kills':'BAIXAS','deaths':'MORTES','assists':'ASSISTÊNCIAS','accuracy':'PRECISÃO (%)',
@@ -19,6 +20,7 @@ class AppStrings {
       'independence':'Este aplicativo é um projeto independente e não oficial. Não possui vínculo com Activision, Tencent ou TiMi Studios.',
     },
     'en': {
+      'winRate':'WIN RATE','understandIndicators':'UNDERSTAND EACH METRIC','normalKdHelp':'Shows your ratio of kills to deaths, also counting assists. Formula: (kills + assists) ÷ deaths.','impactKdHelp':'Measures your average recorded impact per match, independently of kills, deaths, assists, or normal K/D. Average of entered Impact values ÷ 100. Matches without Impact are excluded.','winRateHelp':'Wins ÷ complete matches × 100. The ring is green above 50% and yellow at 50% or below.','competitiveGoal':'COMPETITIVE GOAL','completeMatchesCount':'COMPLETE MATCHES CONSIDERED: ',
       'matches':'MATCHES','profile':'PROFILE','analysis':'ANALYSIS','backups':'BACKUPS','about':'ABOUT',
       'save':'SAVE MATCH','saved':'MATCH SAVED','history':'HISTORY','date':'MATCH DATE','chooseDate':'CHOOSE DATE','unknownMap':'UNKNOWN MAP','mode':'MODE','map':'MAP',
       'score':'SCORE','kills':'KILLS','deaths':'DEATHS','assists':'ASSISTS','accuracy':'ACCURACY (%)',
@@ -31,6 +33,7 @@ class AppStrings {
       'independence':'This is an independent, unofficial app. It is not affiliated with Activision, Tencent or TiMi Studios.',
     },
     'es': {
+      'winRate':'TASA DE VICTORIAS','understandIndicators':'ENTIENDE CADA INDICADOR','normalKdHelp':'Muestra tu relación entre bajas y muertes, contando también las asistencias. Fórmula: (bajas + asistencias) ÷ muertes.','impactKdHelp':'Mide tu impacto promedio registrado por partida, independientemente de bajas, muertes, asistencias o K/D normal. Promedio de los valores de Impacto registrados ÷ 100. Se excluyen las partidas sin Impacto.','winRateHelp':'Victorias ÷ partidas completas × 100. El anillo es verde por encima del 50% y amarillo en 50% o menos.','competitiveGoal':'OBJETIVO COMPETITIVO','completeMatchesCount':'PARTIDAS COMPLETAS CONSIDERADAS: ',
       'matches':'PARTIDAS','profile':'PERFIL','analysis':'ANÁLISIS','backups':'COPIAS','about':'ACERCA DE',
       'save':'GUARDAR PARTIDA','saved':'PARTIDA GUARDADA','history':'HISTORIAL','date':'FECHA DE LA PARTIDA','chooseDate':'ELEGIR FECHA','unknownMap':'MAPA DESCONOCIDO','mode':'MODO','map':'MAPA',
       'score':'MARCADOR','kills':'BAJAS','deaths':'MUERTES','assists':'ASISTENCIAS','accuracy':'PRECISIÓN (%)',
