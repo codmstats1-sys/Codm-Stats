@@ -453,9 +453,9 @@ class ProfileScreen extends StatelessWidget {
       ])), const SizedBox(height:8),
       _Panel(child:Column(children:[
         Row(children:[
-          Expanded(child:_ProfileRing(value:rate/100,label:strings('wins'),display:rate.toStringAsFixed(0)+'%',color:winColor)),
+          Expanded(child:_ProfileRing(value:rate/100,label:strings('winRate'),display:rate.toStringAsFixed(0)+'%',color:winColor)),
           Expanded(child:_ProfileRing(value:((kd??0)/3).clamp(0.0,1.0),label:strings('kd'),display:kd?.toStringAsFixed(2)??'—',color:kdColor)),
-          Expanded(child:_ProfileRing(value:((impactKd??0)/2).clamp(0.0,1.0),label:strings('impactKd'),display:impactKd?.toStringAsFixed(2)??'—',color:impactColor)),
+          Expanded(child:_ProfileRing(value:((impactKd??0)/3).clamp(0.0,1.0),label:strings('impactKd'),display:impactKd?.toStringAsFixed(2)??'—',color:impactColor)),
         ]), const SizedBox(height:12),
         Row(children:[
           Expanded(child:_ProfileNumber(value:wins.toString(),label:strings('wins'),color:CodmColors.good)),const SizedBox(width:6),
@@ -469,15 +469,15 @@ class ProfileScreen extends StatelessWidget {
           Expanded(child:_ProfileMini(value:accuracy==null?'—':accuracy.toStringAsFixed(1)+'%',label:strings('accuracy'))),
         ]),
       ])), const SizedBox(height:8),
-      _Panel(child:Material(color:Colors.transparent,child:ExpansionTile(tilePadding:EdgeInsets.zero,childrenPadding:const EdgeInsets.only(top:4,bottom:4),iconColor:CodmColors.accent,collapsedIconColor:CodmColors.accent,title:const Text('ENTENDA CADA INDICADOR',style:TextStyle(fontSize:12,fontWeight:FontWeight.w900,letterSpacing:.35,color:CodmColors.accent)),children:[
-        _IndicatorHelp(title:strings('kd'),description:'(Baixas + assistências) ÷ mortes.',ranges:const [('0,00–1,49',CodmColors.bad),('1,50–1,69',CodmColors.medium),('1,70 ou mais',CodmColors.good)]),
-        _IndicatorHelp(title:strings('impactKd'),description:'Média dos valores de Impacto preenchidos ÷ 100. Não depende do K/D normal.',ranges:const [('0–159',CodmColors.bad),('160–179',CodmColors.medium),('180–200',CodmColors.good)]),
-        _IndicatorHelp(title:strings('wins'),description:'Vitórias ÷ partidas completas × 100. Verde acima de 50%; amarelo em 50% ou menos.',ranges:const []),
+      _Panel(child:Material(color:Colors.transparent,child:ExpansionTile(tilePadding:EdgeInsets.zero,childrenPadding:const EdgeInsets.only(top:4,bottom:4),iconColor:CodmColors.accent,collapsedIconColor:CodmColors.accent,title:Text(strings('understandIndicators'),style:const TextStyle(fontSize:12,fontWeight:FontWeight.w900,letterSpacing:.35,color:CodmColors.accent)),children:[
+        _IndicatorHelp(title:strings('kd'),description:strings('normalKdHelp'),ranges:const [('0,00–1,49',CodmColors.bad),('1,50–1,69',CodmColors.medium),('1,70 ou mais',CodmColors.good)]),
+        _IndicatorHelp(title:strings('impactKd'),description:strings('impactKdHelp'),ranges:const [('0–159',CodmColors.bad),('160–179',CodmColors.medium),('180–200',CodmColors.good)]),
+        _IndicatorHelp(title:strings('wins'),description:strings('winRateHelp'),ranges:const []),
       ]))), const SizedBox(height:8),
       _Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        const Text('OBJETIVO COMPETITIVO',style:TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:CodmColors.text)),const SizedBox(height:6),
+        Text(strings('competitiveGoal'),style:const TextStyle(fontSize:14,fontWeight:FontWeight.w900,color:CodmColors.text)),const SizedBox(height:6),
         Text(strings('kd')+': '+(kd?.toStringAsFixed(2)??'—'),style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),
-        Text('Partidas completas consideradas: '+valid.length.toString(),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+        Text(strings('completeMatchesCount')+valid.length.toString(),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
       ])), const SizedBox(height:8),
       _Panel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         TextFormField(initialValue:name,decoration:InputDecoration(labelText:strings('editName')),onFieldSubmitted:onNameChanged),
