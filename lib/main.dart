@@ -520,7 +520,7 @@ class _CompetitivePanel extends StatelessWidget {
     return (k + a) / (d > 0 ? d : 1);
   }
   bool _won(MatchRecord r) => RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY|\bWIN\b', caseSensitive: false).hasMatch(r.outcome);
-  bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\\bLOSS\\b', caseSensitive: false).hasMatch(r.outcome);
+  bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\bLOSS\b', caseSensitive: false).hasMatch(r.outcome);
   Future<void> _editGoal(BuildContext context) async {
     final controller = TextEditingController(text: kdGoal.toStringAsFixed(2));
     final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
