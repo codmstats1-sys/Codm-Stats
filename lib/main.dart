@@ -587,11 +587,20 @@ class _CompetitivePanel extends StatelessWidget {
       const SizedBox(height: 7),
       _PremiumMetric(strings('trend'), trend, hasComparison ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} ${strings('deltaComparison')}' : strings('recordMore'), valueColor: trendColor),
       const SizedBox(height: 12),
-      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        Text('${strings('goalTarget')} ${kdGoal.toStringAsFixed(2)}', style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
-        Text('$progress%', style: const TextStyle(color: CodmColors.accent, fontWeight: FontWeight.w900)),
+      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(strings('kd'), style: const TextStyle(color: CodmColors.muted, fontSize: 9, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 3),
+          Text(overall.toStringAsFixed(2), style: const TextStyle(color: CodmColors.accent, fontSize: 24, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 10),
+          Text(strings('goalTarget'), style: const TextStyle(color: CodmColors.muted, fontSize: 9, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 3),
+          Text(kdGoal.toStringAsFixed(2), style: const TextStyle(color: CodmColors.text, fontSize: 20, fontWeight: FontWeight.w900)),
+        ])),
+        _GoalProgressRing(progress: progress / 100, label: '$progress%',
+          complete: records.isNotEmpty && overall >= kdGoal),
       ]),
-      const SizedBox(height: 6),
+      const SizedBox(height: 10),
       ClipRRect(borderRadius: BorderRadius.circular(20), child: LinearProgressIndicator(minHeight: 8, value: progress / 100,
         backgroundColor: CodmColors.line, valueColor: AlwaysStoppedAnimation(overall >= kdGoal && records.isNotEmpty ? CodmColors.good : CodmColors.accent))),
       const SizedBox(height: 5),
@@ -607,6 +616,42 @@ class _CompetitivePanel extends StatelessWidget {
           lost: i < recent.length && _lost(recent[recent.length - 1 - i]))))]),
     ]));
   }
+}
+class _GoalProgressRing extends StatelessWidget {
+  const _GoalProgressRing({required this.progress, required this.label, required this.complete});
+  final double progress;
+  final String label;
+  final bool complete;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 78, height: 78,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0)),
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Stack(
+        alignment: Alignment.center,
+        children: [
+          SizedBox.expand(child: CircularProgressIndicator(
+            value: 1, strokeWidth: 7,
+            backgroundColor: Colors.transparent,
+            valueColor: AlwaysStoppedAnimation(CodmColors.line),
+          )),
+          SizedBox.expand(child: CircularProgressIndicator(
+            value: value, strokeWidth: 7,
+            strokeCap: StrokeCap.round,
+            backgroundColor: Colors.transparent,
+            valueColor: AlwaysStoppedAnimation(complete ? CodmColors.good : CodmColors.accent),
+          )),
+          Text(label, style: TextStyle(
+            color: complete ? CodmColors.good : CodmColors.text,
+            fontSize: 16, fontWeight: FontWeight.w900,
+          )),
+        ],
+      ),
+    ),
+  );
 }
 class _PremiumMetric extends StatelessWidget {
   const _PremiumMetric(this.label, this.value, this.detail, {this.valueColor});
