@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -619,17 +620,132 @@ class _PremiumMetric extends StatelessWidget {
       Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: CodmColors.muted, fontSize: 8)),
     ]));
 }
+class _MapArtwork {
+  static Future<Map<String, Uint8List>>? _cache;
+
+  static Future<Map<String, Uint8List>> load() =>
+      _cache ??= _loadFromOriginalHtml();
+
+  static Future<Map<String, Uint8List>> _loadFromOriginalHtml() async {
+    final html = await rootBundle.loadString('index.html');
+    final images = <String, Uint8List>{};
+    final pattern = RegExp(
+      r'"([^"]+)"\s*:\s*"data:image/[^;]+;base64,([^"]+)"',
+    );
+    for (final match in pattern.allMatches(html)) {
+      final name = match.group(1);
+      final encoded = match.group(2);
+      if (name == null || encoded == null) continue;
+      try {
+        images[name.toUpperCase()] = base64Decode(encoded);
+      } on FormatException {
+        // Ignora somente uma imagem inválida; as demais continuam disponíveis.
+      }
+    }
+    return images;
+  }
+
+  static String _canonical(String value) {
+    final key = value.trim().toUpperCase();
+    const aliases = <String, String>{
+      'ESTANDE DE TIRO': 'FIRING RANGE',
+      'CAMPO DE TIRO': 'FIRING RANGE',
+      'INCURSÃO': 'RAID',
+      'INCURSAO': 'RAID',
+      'BASE DE LANÇAMENTO': 'TAKEOFF',
+      'BASE DE LANCAMENTO': 'TAKEOFF',
+      'DECOLAGEM': 'TAKEOFF',
+      'DESPEGUE': 'TAKEOFF',
+      'ENCRUZILHADA': 'CROSSROADS',
+      'ENCRUZILHADA STRIKE': 'CROSSROADS',
+      'CRUCE': 'CROSSROADS',
+      'CRUCE STRIKE': 'CROSSROADS',
+      'CROSSROADS STRIKE': 'CROSSROADS',
+    };
+    return aliases[key] ?? key;
+  }
+
+  static Future<Uint8List?> imageFor(String map) async =>
+      (await load())[_canonical(map)];
+}
+
 class _RecentResult extends StatelessWidget {
   const _RecentResult({required this.record, required this.won, required this.lost});
-  final MatchRecord? record; final bool won, lost;
-  @override Widget build(BuildContext context) {
-    final color = record == null ? CodmColors.noData : won ? CodmColors.good : lost ? CodmColors.bad : CodmColors.medium;
-    return Container(height: 58, padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(9), border: Border.all(color: color.withValues(alpha: .8))),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(record == null ? '—' : won ? 'V' : lost ? 'D' : '•', style: TextStyle(color: color, fontSize: 17, fontWeight: FontWeight.w900)),
-        if (record != null) Text(record!.map, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: CodmColors.text, fontSize: 7, fontWeight: FontWeight.w700)),
-      ]));
+  final MatchRecord? record;
+  final bool won, lost;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = record == null
+        ? CodmColors.noData
+        : won
+            ? CodmColors.good
+            : lost
+                ? CodmColors.bad
+                : CodmColors.medium;
+    final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
+
+    return Container(
+      height: 64,
+      decoration: BoxDecoration(
+        color: CodmColors.panel2,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: color.withValues(alpha: .8)),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (record != null)
+              FutureBuilder<Uint8List?>(
+                future: _MapArtwork.imageFor(record!.map),
+                builder: (context, snapshot) => snapshot.data == null
+                    ? const ColoredBox(color: CodmColors.panel2)
+                    : Image.memory(snapshot.data!, fit: BoxFit.cover),
+              ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x33030A11), Color(0xE6030A11)],
+                ),
+              ),
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  result,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w900,
+                    shadows: const [Shadow(color: Colors.black, blurRadius: 5)],
+                  ),
+                ),
+                if (record != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Text(
+                      record!.map,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: CodmColors.text,
+                        fontSize: 7,
+                        fontWeight: FontWeight.w800,
+                        shadows: [Shadow(color: Colors.black, blurRadius: 5)],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
