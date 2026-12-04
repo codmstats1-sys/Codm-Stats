@@ -23,6 +23,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/avatars/
+    - index.html
 
 flutter_launcher_icons:
   android: true
