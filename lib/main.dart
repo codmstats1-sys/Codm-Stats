@@ -749,17 +749,6 @@ Color _indicatorColor(IndicatorLevel level) => switch (level) {
   IndicatorLevel.noData => CodmColors.noData,
 };
 
-class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.label, required this.value, this.valueColor = CodmColors.accent});
-  final String label; final String value; final Color valueColor;
-  @override
-  Widget build(BuildContext context) => _Panel(child: Column(
-    crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(color: CodmColors.muted, fontSize: 9, fontWeight: FontWeight.w800)),
-      const SizedBox(height: 6),
-      Text(value, style: TextStyle(color: valueColor, fontSize: 22, fontWeight: FontWeight.w900)),
-    ]));
-}
 
 class _MetricLine extends StatelessWidget {
   const _MetricLine(this.label, this.value);
