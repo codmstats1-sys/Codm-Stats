@@ -558,8 +558,9 @@ class _CompetitivePanel extends StatelessWidget {
     }
     final overall = _kd(records);
     final progress = records.isEmpty ? 0 : ((overall / kdGoal) * 100).round().clamp(0, 100);
-    final hasComparison = recent.length == 5 && previous.length == 5;
-    final trend = !hasComparison ? '—' : delta > .05 ? strings('upTrend') : delta < -.05 ? strings('downTrend') : strings('stableTrend');
+    final hasComparison = recent.isNotEmpty && previous.length >= 3;
+    final hasTrend = recent.length >= 3 && previous.length >= 3;
+    final trend = !hasTrend ? '—' : delta > .05 ? strings('upTrend') : delta < -.05 ? strings('downTrend') : strings('stableTrend');
     final trendColor = delta > .05 ? CodmColors.good : delta < -.05 ? CodmColors.bad : CodmColors.muted;
     return _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
