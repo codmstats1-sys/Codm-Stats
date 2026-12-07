@@ -32,10 +32,10 @@ void main() {
 
     // Header and Profile layout must retain the official HTML dimensions and grid.
     expect(tester.getSize(find.byKey(const Key('codm-header'))).height, 60);
-    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(42, 42));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(70, 70));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(70, 70));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(70, 70));
+    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(72, 72));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(72, 72));
     final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
     expect(metricsRow, findsOneWidget);
     expect(tester.widget<Row>(metricsRow).children.whereType<Expanded>().length, 4);
@@ -110,7 +110,7 @@ void main() {
     expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
   });
 
-  testWidgets('mantém os anéis oficiais em 70 px em celulares estreitos', (tester) async {
+  testWidgets('mantém as dimensões responsivas oficiais em celulares estreitos', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.resetPhysicalSize);
@@ -121,9 +121,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(70, 70));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(70, 70));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(70, 70));
+    expect(tester.getSize(find.byKey(const Key('codm-header'))).height, 60);
+    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(40, 40));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(68, 68));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(68, 68));
     expect(tester.takeException(), isNull);
   });
 
