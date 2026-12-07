@@ -462,17 +462,19 @@ class ProfileScreen extends StatelessWidget {
     final losses = valid.length - wins;
     final rate = valid.isEmpty ? 0.0 : wins * 100 / valid.length;
     final kd = CodmStatsCalculator.normalKd(kills: kills, assists: assists, deaths: deaths);
-    final impacts = valid.where((r) => r.impact != null && r.impact! >= 0 && r.impact! <= 200)
+    // O HTML oficial exclui Impacto zero da média e exibe 0,00 quando não há valores.
+    final impacts = valid.where((r) => r.impact != null && r.impact! > 0 && r.impact! <= 200)
         .map((r) => r.impact!).toList();
-    final impactAvg = impacts.isEmpty ? null : impacts.reduce((a, b) => a + b) / impacts.length;
-    final impactKd = impactAvg == null ? null : impactAvg / 100;
+    final impactAvg = impacts.isEmpty ? 0.0 : impacts.reduce((a, b) => a + b) / impacts.length;
+    final impactKd = impactAvg / 100;
     final accs = valid.where((r) => r.accuracy != null && r.accuracy!.isFinite &&
         r.accuracy! >= 0 && r.accuracy! <= 100).map((r) => r.accuracy!).toList();
-    final accuracy = accs.isEmpty ? null : accs.reduce((a, b) => a + b) / accs.length;
+    // O HTML apresenta a média da precisão arredondada para inteiro (Math.round).
+    final accuracy = accs.isEmpty ? 0 : (accs.reduce((a, b) => a + b) / accs.length).round();
     final winColor = rate > 50 ? CodmColors.good : CodmColors.medium;
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
-    final impactColor = _indicatorColor(impactAvg == null
-        ? IndicatorLevel.noData : CodmStatsCalculator.impactLevel(impactAvg.round()));
+    final impactColor = impacts.isEmpty ? CodmColors.line
+        : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg.round()));
 
     return ListView(padding: const EdgeInsets.fromLTRB(7, 7, 7, 8), children: [
       _ProfileHero(name: name, avatarId: avatarId, strings: strings,
@@ -489,11 +491,11 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(width: 8),
               _ProfileRing(circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
-                  display: kd?.toStringAsFixed(2) ?? '—', color: kdColor),
+                  display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
               const SizedBox(width: 8),
               _ProfileRing(circleKey: const Key('profile-ring-impact'),
                   value: ((impactKd ?? 0) / 3).clamp(0.0, 1.0), label: strings('impactKd'),
-                  display: impactKd?.toStringAsFixed(2) ?? '—', color: impactColor),
+                  display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics'), children: [
@@ -511,8 +513,7 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(width: 5),
             Expanded(child: _ProfileMini(value: assists.toString(), label: strings('totalAssists'))),
             const SizedBox(width: 5),
-            Expanded(child: _ProfileMini(value: accuracy == null ? '—' : '${accuracy.toStringAsFixed(1)}%',
-                label: strings('accuracy'))),
+            Expanded(child: _ProfileMini(value: '$accuracy%', label: strings('accuracy'))),
           ]),
         ]),
       )),
