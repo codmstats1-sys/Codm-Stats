@@ -136,3 +136,5 @@ Começar com:
 - `test/widget_test.dart`: teste adicional valida a cor verde do destaque no título e a proporção dos cartões.
 - Commits sequenciais publicados na branch `flutter-migration`: `642645a7ad48171c3ac05ca06ed8cbd4cee13cbd`, `a31de943a5fbf9bd34174bf3063e1a4c44492368`, `0220f58c1827b22b6fdc4ea9ea29e96451238a76`.
 - Aguardando validação integral da GitHub Actions para esta revisão. A aprovação visual depende de nova gravação do APK instalado.
+
+- Correção do teste após a primeira execução: a busca antiga `find.text('ESCOLHER AVATAR')` não funciona com título composto por `RichText`; substituída pela chave estável `avatar-picker-title`. A execução #267 (run ID `47946857851`) passou em Analyze, mas falhou em Run tests por esse matcher antigo; não chegou a compilar APK. Commit de correção do teste: `ecef32e73396f7a7413b0f96160588a5a5319d07`. Nova execução acionada pelo push está pendente.
