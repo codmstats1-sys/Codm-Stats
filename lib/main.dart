@@ -639,7 +639,7 @@ class _CompetitivePanel extends StatelessWidget {
     return _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         const Icon(Icons.emoji_events_outlined, color: CodmColors.good, size: 22),
-        const SizedBox(width: 9),
+        const SizedBox(width: 10),
         Expanded(child: Text(strings('premiumTitle'),
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900,
                 letterSpacing: .55, color: CodmColors.text))),
@@ -998,7 +998,7 @@ class _ProfileHero extends StatelessWidget {
     child: Row(children: [
       InkWell(onTap: () => _chooseAvatar(context), borderRadius: BorderRadius.circular(32),
         child: Stack(clipBehavior: Clip.none, children: [
-          Container(key: const Key('profile-avatar-image'), width: 42, height: 42,
+          Container(key: const Key('profile-avatar-image'), width: 52, height: 52,
             decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.accent, width: 2)),
             child: ClipOval(child: Image.asset('assets/avatars/$avatarId.jpg', fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.accent)))),
@@ -1009,14 +1009,14 @@ class _ProfileHero extends StatelessWidget {
       const SizedBox(width: 9),
       Expanded(child: Text(name.trim().isEmpty ? strings('player') : name.trim(),
         maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: CodmColors.text, fontSize: 16, fontWeight: FontWeight.w900))),
+        style: const TextStyle(color: CodmColors.text, fontSize: 19, height: 1.15, fontWeight: FontWeight.w900))),
       const SizedBox(width: 6),
       InkWell(onTap: () => _editName(context), borderRadius: BorderRadius.circular(10),
-        child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: .06),
             border: Border.all(color: CodmColors.line), borderRadius: BorderRadius.circular(10)),
           child: Text(strings('editProfile').toUpperCase(),
-            style: const TextStyle(color: CodmColors.text, fontSize: 10, fontWeight: FontWeight.w700)))),
+            style: const TextStyle(color: CodmColors.text, fontSize: 11, fontWeight: FontWeight.w700)))),
     ]),
   );
 }
@@ -1027,8 +1027,10 @@ class _ProfileRing extends StatelessWidget {
   final Key? circleKey;
   final double value; final String label; final String display; final Color color;
   @override
-  Widget build(BuildContext context) => SizedBox(
-    key: circleKey, width: 70, height: 70,
+  Widget build(BuildContext context) {
+    final diameter = MediaQuery.sizeOf(context).width <= 380 ? 68.0 : 72.0;
+    return SizedBox(
+    key: circleKey, width: diameter, height: diameter,
     child: TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
       duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
@@ -1042,7 +1044,7 @@ class _ProfileRing extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             FittedBox(fit: BoxFit.scaleDown, child: Text(display,
-              style: const TextStyle(color: CodmColors.text, fontSize: 16, height: 1,
+              style: const TextStyle(color: CodmColors.text, fontSize: 19, height: 1,
                 fontWeight: FontWeight.w900))),
             const SizedBox(height: 2),
             Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2,
@@ -1054,6 +1056,7 @@ class _ProfileRing extends StatelessWidget {
       ]),
     ),
   );
+  }
 }
 class _ProfileNumber extends StatelessWidget {
   const _ProfileNumber({required this.value, required this.label, this.color});
@@ -1065,7 +1068,7 @@ class _ProfileNumber extends StatelessWidget {
       border: Border.all(color: CodmColors.line)),
     child: Column(children: [
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: color ?? CodmColors.text)),
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: color ?? CodmColors.text)),
       const SizedBox(height: 2),
       Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 8, height: 1.1, color: CodmColors.muted)),
@@ -1077,12 +1080,12 @@ class _ProfileMini extends StatelessWidget {
   final String value; final String label;
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 3),
+    padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
     decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(9),
       border: Border.all(color: CodmColors.line)),
     child: Column(children: [
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: CodmColors.text)),
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: CodmColors.text)),
       const SizedBox(height: 1),
       Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 8, color: CodmColors.muted)),
