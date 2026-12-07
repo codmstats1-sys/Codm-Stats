@@ -128,12 +128,15 @@ jobs:
           for attempt in 1 2 3; do
             echo "Installing Android NDK $NDK_VERSION (attempt $attempt/3)"
             rm -rf "$SDK_ROOT/ndk/$NDK_VERSION"
-            if yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "ndk;$NDK_VERSION"; then
-              test -f "$SDK_ROOT/ndk/$NDK_VERSION/source.properties"
+            set +o pipefail
+            yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "ndk;$NDK_VERSION"
+            install_status=${PIPESTATUS[1]}
+            set -o pipefail
+            if [ "$install_status" -eq 0 ] && [ -f "$SDK_ROOT/ndk/$NDK_VERSION/source.properties" ]; then
               echo "Android NDK installed successfully."
               exit 0
             fi
-            echo "NDK installation failed; retrying after cleanup."
+            echo "NDK installation failed (sdkmanager exit: $install_status); retrying after cleanup."
             sleep 10
           done
           echo "Could not install Android NDK after 3 attempts."
