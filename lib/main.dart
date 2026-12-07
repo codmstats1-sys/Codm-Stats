@@ -1002,6 +1002,21 @@ class AnalysisScreen extends StatelessWidget {
       ...maps.map((m) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: _Panel(child: Row(children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: FutureBuilder<Uint8List?>(
+              future: _MapArtwork.imageFor(m.map),
+              builder: (context, snapshot) => SizedBox(
+                width: 76,
+                height: 58,
+                child: snapshot.data == null
+                    ? const ColoredBox(color: CodmColors.panel2,
+                        child: Icon(Icons.map_outlined, color: CodmColors.muted))
+                    : Image.memory(snapshot.data!, fit: BoxFit.cover),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
             Text('${m.matches} partidas · ${m.kills} K · ${m.deaths} D · ${m.assists} A',
