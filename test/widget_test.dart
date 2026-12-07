@@ -7,7 +7,8 @@ void main() {
   testWidgets('abre a estrutura nativa e exibe as cinco abas', (tester) async {
     // Use a phone-sized viewport so the full avatar picker is visible.
     tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 1;
+    // 1080 px at 2.75 DPR is a phone-sized logical viewport (~393 x 873).
+    tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
@@ -18,6 +19,16 @@ void main() {
     expect(find.text('CODM STATS'), findsOneWidget);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
     expect(find.text('PERFIL'), findsOneWidget);
+
+    // Profile layout must retain the official HTML dimensions and grid.
+    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(58, 58));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(104, 104));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(104, 104));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(104, 104));
+    expect(find.descendant(
+      of: find.byKey(const Key('profile-main-metrics')),
+      matching: find.byType(Row),
+    ), findsNWidgets(2));
     expect(find.text('ANÁLISE'), findsOneWidget);
     expect(find.text('BACKUPS'), findsOneWidget);
     expect(find.text('SOBRE'), findsOneWidget);
@@ -61,6 +72,21 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+
+
+    // The competitive panel follows the HTML order: last five + recent K/D,
+    // a three-card trend row, and the goal card.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('competitive-goal-card')),
+      260,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('competitive-top-row')), findsOneWidget);
+    expect(find.byKey(const Key('competitive-last-five')), findsOneWidget);
+    expect(find.byKey(const Key('competitive-recent-kd')), findsOneWidget);
+    expect(find.byKey(const Key('competitive-stats-grid')), findsOneWidget);
+    expect(find.byKey(const Key('competitive-goal-card')), findsOneWidget);
 
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
