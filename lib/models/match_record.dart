@@ -91,9 +91,17 @@ class MatchRecord {
     final loser = a < b ? a : b;
     if (mode == 'ZONA DE CONFLITO') return winner == 250 && loser < 250;
     if (mode == 'LOCALIZAR E DESTRUIR') {
-      // O placar desse modo usa escala de até 20. Aceita o resultado
-      // final sem empate (por exemplo 5-9 ou 20-19), mas nunca >20.
-      return a <= 20 && b <= 20;
+      // Paridade com codmValidarPlacarModo() do HTML oficial:
+      // tempo normal: vencedor chega a 9 com pelo menos 2 de vantagem;
+      // prorrogação: 10–20, diferença exata de 2, perdedor entre 8 e 18.
+      final difference = winner - loser;
+      final wonInRegulation = winner == 9 && difference >= 2;
+      final wonInOvertime = winner >= 10 &&
+          winner <= 20 &&
+          difference == 2 &&
+          loser >= 8 &&
+          loser <= 18;
+      return wonInRegulation || wonInOvertime;
     }
     return winner == 3 && loser <= 2;
   }
