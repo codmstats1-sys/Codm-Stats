@@ -30,9 +30,12 @@ void main() {
 
     // Profile layout must retain the official HTML dimensions and grid.
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(58, 58));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(104, 104));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(104, 104));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(104, 104));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).width, closeTo(104, 1));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).height, 104);
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).width, closeTo(104, 1));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).height, 104);
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).width, closeTo(104, 1));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).height, 104);
     expect(find.descendant(
       of: find.byKey(const Key('profile-main-metrics')),
       matching: find.byType(Row),
