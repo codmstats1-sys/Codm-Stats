@@ -473,7 +473,7 @@ class ProfileScreen extends StatelessWidget {
     final accuracy = accs.isEmpty ? 0 : (accs.reduce((a, b) => a + b) / accs.length).round();
     final winColor = rate > 50 ? CodmColors.good : CodmColors.medium;
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
-    final impactColor = impacts.isEmpty ? CodmColors.line
+    final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg.round()));
 
     return ListView(padding: const EdgeInsets.fromLTRB(7, 7, 7, 8), children: [
@@ -1037,7 +1037,7 @@ class _ProfileRing extends StatelessWidget {
       duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
       builder: (context, progress, _) => Stack(alignment: Alignment.center, children: [
         SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 9,
-          backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.line))),
+          backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
         SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
           strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
           valueColor: AlwaysStoppedAnimation(color))),
