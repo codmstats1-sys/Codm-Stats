@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:file_picker/file_picker.dart';
 
 import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
@@ -1772,6 +1773,35 @@ class _BackupScreenState extends State<BackupScreen> {
     );
   }
 
+  Future<void> _selectBackupFile(TextEditingController controller) async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['json'],
+        withData: true,
+      );
+      if (result == null || result.files.isEmpty || !mounted) return;
+      final bytes = result.files.single.bytes;
+      if (bytes == null || bytes.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(widget.strings('backupFileReadError'))),
+        );
+        return;
+      }
+      controller.text = utf8.decode(bytes, allowMalformed: false);
+    } on FormatException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.strings('backupFileReadError'))),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.strings('backupFileReadError'))),
+      );
+    }
+  }
+
   Future<void> _restoreBackup() async {
     final controller = TextEditingController();
     final source = await showDialog<String>(
@@ -1781,14 +1811,25 @@ class _BackupScreenState extends State<BackupScreen> {
         title: Text(widget.strings('restoreBackup')),
         content: SizedBox(
           width: double.maxFinite,
-          child: TextField(
-            controller: controller,
-            minLines: 5,
-            maxLines: 9,
-            decoration: InputDecoration(
-              hintText: widget.strings('pasteBackup'),
-              alignLabelWithHint: true,
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => _selectBackupFile(controller),
+                icon: const Icon(Icons.folder_open),
+                label: Text(widget.strings('selectBackupFile')),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: controller,
+                minLines: 5,
+                maxLines: 9,
+                decoration: InputDecoration(
+                  hintText: widget.strings('pasteBackup'),
+                  alignLabelWithHint: true,
+                ),
+              ),
+            ],
           ),
         ),
         actions: [
