@@ -33,6 +33,38 @@ jobs:
             flutter create --platforms=android .
           fi
 
+      - name: Configure Android compile SDK 36 for file picker
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -perm -u+x 2>/dev/null | sort | tail -n 1)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "sdkmanager not found"
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "platforms;android-36"
+          install_status=${PIPESTATUS[1]}
+          set -o pipefail
+          if [ "$install_status" -ne 0 ] && [ ! -d "$SDK_ROOT/platforms/android-36" ]; then
+            exit "$install_status"
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("android/app/build.gradle.kts")
+          source = path.read_text()
+          updated, count = re.subn(r'compileSdk\\s*=\\s*flutter\\.compileSdkVersion', 'compileSdk = 36', source, count=1)
+          if count != 1:
+              updated, count = re.subn(r'compileSdkVersion\\s+flutter\\.compileSdkVersion', 'compileSdkVersion 36', source, count=1)
+          if count != 1:
+              raise SystemExit("Could not set app compileSdk to 36")
+          path.write_text(updated)
+          print("Android app compileSdk set to 36.")
+          PY
+
       - name: Set exact Android app display name
         run: |
           python3 - <<'PY'
