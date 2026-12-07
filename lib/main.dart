@@ -480,9 +480,7 @@ class ProfileScreen extends StatelessWidget {
       _ProfileHero(name: name, avatarId: avatarId, strings: strings,
           onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged),
       const SizedBox(height: 6),
-      _Panel(child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(children: [
+      _Panel(padding: const EdgeInsets.all(8), radius: 16, child: Column(children: [
           Row(key: const Key('profile-rings-row'), mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _ProfileRing(circleKey: const Key('profile-ring-wins'),
@@ -515,10 +513,8 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(width: 5),
             Expanded(child: _ProfileMini(value: '$accuracy%', label: strings('accuracy'))),
           ]),
-        ]),
-      )),
-      const SizedBox(height: 10),
-      _Panel(child: Material(color: Colors.transparent, child: ExpansionTile(
+          const SizedBox(height: 7),
+          Material(color: Colors.transparent, child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 4),
         childrenPadding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
         iconColor: CodmColors.accent,
@@ -533,7 +529,7 @@ class ProfileScreen extends StatelessWidget {
               ranges: const [('0–159', CodmColors.bad), ('160–179', CodmColors.medium), ('180–200', CodmColors.good)]),
           _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
         ],
-      ))),
+      )),
       const SizedBox(height: 10),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           onGoalChanged: onKdGoalChanged),
@@ -1295,14 +1291,16 @@ class _SectionTitle extends StatelessWidget {
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({required this.child});
+  const _Panel({required this.child, this.padding = const EdgeInsets.all(14), this.radius = 14});
   final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double radius;
   @override
   Widget build(BuildContext context) => Container(
-    width: double.infinity, padding: const EdgeInsets.all(14),
+    width: double.infinity, padding: padding,
     decoration: BoxDecoration(color: CodmColors.panel,
       border: Border.all(color: CodmColors.line.withValues(alpha:.65)),
-      borderRadius: BorderRadius.circular(14)),
+      borderRadius: BorderRadius.circular(radius)),
     child: child);
 }
 
