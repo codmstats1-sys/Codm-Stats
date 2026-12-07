@@ -77,6 +77,20 @@ void main() {
     expect(tester.takeException(), isNull);
 
 
+    // The PREMIUM badge opens the informational modal defined by the HTML source.
+    await tester.scrollUntilVisible(
+      find.text('PREMIUM'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('PREMIUM'));
+    await tester.pumpAndSettle();
+    expect(find.text('CODM STATS — INFORMAÇÕES'), findsOneWidget);
+    expect(find.text('Registre e acompanhe suas partidas.'), findsOneWidget);
+    await tester.tap(find.text('FECHAR'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
     // The competitive panel follows the HTML order: last five + recent K/D,
     // a three-card trend row, and the goal card.
     await tester.scrollUntilVisible(
