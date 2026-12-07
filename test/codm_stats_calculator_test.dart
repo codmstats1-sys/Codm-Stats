@@ -166,11 +166,16 @@ void main() {
     expect(MatchRecord.isValidScoreForMap('HACIENDA', '249-180'), isFalse);
     expect(MatchRecord.isValidScoreForMap('RAID', '3-2'), isTrue);
     expect(MatchRecord.isValidScoreForMap('RAID', '4-2'), isFalse);
+    // Tempo normal: vencedor chega a 9 com pelo menos 2 rounds de vantagem.
     expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '5-9'), isTrue);
     expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '9-7'), isTrue);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '9-8'), isFalse);
+    // Prorrogação: diferença exata de 2, placar entre 10-8 e 20-18.
     expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '10-8'), isTrue);
-    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '20-19'), isTrue);
-    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '21-15'), isFalse);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '10-7'), isFalse);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '20-18'), isTrue);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '20-19'), isFalse);
+    expect(MatchRecord.isValidScoreForMap('FIRING RANGE', '21-19'), isFalse);
   });
 
 }
