@@ -55,6 +55,9 @@ void main() {
       (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
+    expect(find.text('ESCOLHER AVATAR'), findsOneWidget);
+    expect(find.text('ESCOLHA UM DOS 9 AVATARES DISPONÍVEIS'), findsOneWidget);
+    expect(find.byKey(const Key('avatar-picker-close')), findsOneWidget);
 
     // Inspect all nine assets while the picker remains open.
     for (var id = 1; id <= 9; id++) {

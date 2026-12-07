@@ -116,3 +116,13 @@ Começar com:
 - Nenhuma cor, funcionalidade, avatar ou comportamento de cálculo foi alterado nesta correção. A primeira revisão intermediária de 60 px fixos foi substituída pela regra responsiva correta antes da validação final.
 - Commit GO 261 será validado pela GitHub Actions na branch `flutter-migration`; só considerar concluído após Analyze, testes, Build Release e Upload APK aprovados.
 - A validação visual final no RedMagic 7 continua necessária após instalar o APK desta revisão.
+
+
+## 11. GO 262 — Seleção de avatares fiel ao HTML oficial
+- Vídeo de referência: `VID_20261207_193805.mp4`, tela de seleção de avatar observada por volta de 42 s.
+- Divergência confirmada: Flutter usava uma folha inferior simples, enquanto o HTML exibe uma tela escura dedicada, título/subtítulo, grade 3×3, molduras coloridas, numeração, nomes, marca verde de seleção, botão X e botão verde FECHAR.
+- Implementação em `lib/main.dart`: seletor em tela cheia, preservando os nove assets e IDs oficiais (Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren). Nenhum avatar novo foi adicionado ou removido.
+- Traduções novas em `lib/i18n/app_strings.dart` para português, inglês e espanhol.
+- Teste de widget atualizado para validar título, subtítulo, botão FECHAR e os nove assets, mantendo o fluxo de seleção existente.
+- A validação da alteração depende de nova execução completa da GitHub Actions; aprovação visual final depende de instalar o APK no RedMagic 7 e comparar com o vídeo.
+- Commit GO 262 será registrado após publicação e validação do workflow.
