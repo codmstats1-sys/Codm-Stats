@@ -20,6 +20,14 @@ void main() {
     expect(find.text('PARTIDAS'), findsNWidgets(2));
     expect(find.text('PERFIL'), findsOneWidget);
 
+    expect(find.text('ANÁLISE'), findsOneWidget);
+    expect(find.text('BACKUPS'), findsOneWidget);
+    expect(find.text('SOBRE'), findsOneWidget);
+
+    // Open the Profile tab before checking its dimensions.
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+
     // Profile layout must retain the official HTML dimensions and grid.
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(58, 58));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(104, 104));
@@ -29,14 +37,8 @@ void main() {
       of: find.byKey(const Key('profile-main-metrics')),
       matching: find.byType(Row),
     ), findsNWidgets(2));
-    expect(find.text('ANÁLISE'), findsOneWidget);
-    expect(find.text('BACKUPS'), findsOneWidget);
-    expect(find.text('SOBRE'), findsOneWidget);
 
-    // Exercise the profile's expandable indicator panel. This guards against
-    // the ListTile/DecoratedBox Material assertion seen in the previous run.
-    await tester.tap(find.text('PERFIL'));
-    await tester.pumpAndSettle();
+    // Exercise the profile's expandable indicator panel.
     expect(find.text('ENTENDA CADA INDICADOR'), findsOneWidget);
     await tester.tap(find.text('ENTENDA CADA INDICADOR'));
     await tester.pumpAndSettle();
