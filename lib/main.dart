@@ -668,6 +668,7 @@ class _CompetitivePanel extends StatelessWidget {
                       record: i < recent.length ? recent[recent.length - 1 - i] : null,
                       won: i < recent.length && _won(recent[recent.length - 1 - i]),
                       lost: i < recent.length && _lost(recent[recent.length - 1 - i]),
+                      compact: compact,
                     ),
                   )),
               ]),
@@ -761,31 +762,32 @@ class _CompetitivePanel extends StatelessWidget {
 }
 
 class _PremiumLabel extends StatelessWidget {
-  const _PremiumLabel(this.value);
+  const _PremiumLabel(this.value, {this.compact = false});
   final String value;
+  final bool compact;
   @override
   Widget build(BuildContext context) => Text(value.toUpperCase(),
-      style: const TextStyle(fontSize: 10, letterSpacing: .65,
-          color: CodmColors.muted, height: 1.35));
+      style: TextStyle(fontSize: compact ? 8 : 10, letterSpacing: compact ? .2 : .65,
+          color: CodmColors.muted, height: compact ? 1.2 : 1.35));
 }
 
 class _GoalValue extends StatelessWidget {
-  const _GoalValue(this.label, this.value, {this.valueColor, this.showDivider = true});
+  const _GoalValue(this.label, this.value, {this.valueColor, this.showDivider = true, this.compact = false});
   final String label, value;
   final Color? valueColor;
-  final bool showDivider;
+  final bool showDivider, compact;
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.only(right: 8),
+    padding: EdgeInsets.only(right: compact ? 4 : 8),
     decoration: BoxDecoration(border: Border(
       right: BorderSide(color: showDivider ? CodmColors.line : Colors.transparent, width: .6))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label.toUpperCase(), style: const TextStyle(color: CodmColors.muted,
-          fontSize: 10, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 4),
+      Text(label.toUpperCase(), style: TextStyle(color: CodmColors.muted,
+          fontSize: compact ? 8 : 10, fontWeight: FontWeight.w700)),
+      SizedBox(height: compact ? 2 : 4),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
           style: TextStyle(color: valueColor ?? CodmColors.text,
-              fontSize: 24, height: 1.1, fontWeight: FontWeight.w900)),
+              fontSize: compact ? 16 : 24, height: 1.1, fontWeight: FontWeight.w900)),
     ]),
   );
 }
@@ -798,8 +800,10 @@ class _GoalProgressRing extends StatelessWidget {
   final bool complete;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 76, height: 76,
+  Widget build(BuildContext context) {
+    final diameter = MediaQuery.sizeOf(context).width <= 380 ? 50.0 : 56.0;
+    return SizedBox(
+    width: diameter, height: diameter,
     child: TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0).toDouble()),
       duration: const Duration(milliseconds: 900),
@@ -820,33 +824,34 @@ class _GoalProgressRing extends StatelessWidget {
           )),
           Text(label, style: TextStyle(
             color: complete ? CodmColors.good : CodmColors.text,
-            fontSize: 16, fontWeight: FontWeight.w900,
+            fontSize: diameter <= 50 ? 12 : 13, fontWeight: FontWeight.w900,
           )),
         ],
       ),
     ),
   );
+  }
 }
 class _PremiumMetric extends StatelessWidget {
-  const _PremiumMetric(this.label, this.value, this.detail, {this.valueColor});
-  final String label, value, detail; final Color? valueColor;
+  const _PremiumMetric(this.label, this.value, this.detail, {this.valueColor, this.compact = false});
+  final String label, value, detail; final Color? valueColor; final bool compact;
   @override
   Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minHeight: 91),
-    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(15),
+    constraints: BoxConstraints(minHeight: compact ? 0 : 91),
+    padding: EdgeInsets.symmetric(vertical: compact ? 6 : 10, horizontal: compact ? 5 : 8),
+    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 10 : 15),
       border: Border.all(color: CodmColors.line)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: CodmColors.muted, fontSize: 10, letterSpacing: .45,
-          height: 1.35, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 8),
+        style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, letterSpacing: .45,
+          height: 1.2, fontWeight: FontWeight.w700)),
+      SizedBox(height: compact ? 4 : 8),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: valueColor ?? CodmColors.text, fontSize: 19,
+        style: TextStyle(color: valueColor ?? CodmColors.text, fontSize: compact ? 16 : 19,
           height: 1.2, fontWeight: FontWeight.w900)),
-      const SizedBox(height: 5),
+      SizedBox(height: compact ? 3 : 5),
       Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: CodmColors.muted, fontSize: 10, height: 1.35)),
+        style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, height: 1.2)),
     ]),
   );
 }
@@ -907,17 +912,17 @@ class _MapArtwork {
 }
 
 class _RecentResult extends StatelessWidget {
-  const _RecentResult({required this.record, required this.won, required this.lost});
-  final MatchRecord? record; final bool won, lost;
+  const _RecentResult({required this.record, required this.won, required this.lost, this.compact = false});
+  final MatchRecord? record; final bool won, lost; final bool compact;
   @override
   Widget build(BuildContext context) {
     final color = record == null ? CodmColors.good :
         won ? CodmColors.good : lost ? CodmColors.bad : CodmColors.medium;
     final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
-    return Container(height: 38,
-      decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(8),
+    return Container(height: compact ? 28 : 38,
+      decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 6 : 8),
         border: Border.all(color: color.withValues(alpha: .85))),
-      child: ClipRRect(borderRadius: BorderRadius.circular(8),
+      child: ClipRRect(borderRadius: BorderRadius.circular(compact ? 6 : 8),
         child: Stack(fit: StackFit.expand, children: [
           if (record != null)
             FutureBuilder<Uint8List?>(future: _MapArtwork.imageFor(record!.map),
@@ -927,7 +932,7 @@ class _RecentResult extends StatelessWidget {
           const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
             begin: Alignment.topCenter, end: Alignment.bottomCenter,
             colors: [Color(0x33020C16), Color(0x99020C16)]))),
-          Center(child: Text(result, style: TextStyle(color: color, fontSize: 20, height: 1,
+          Center(child: Text(result, style: TextStyle(color: color, fontSize: compact ? 15 : 20, height: 1,
             fontWeight: FontWeight.w900, shadows: const [Shadow(color: Colors.black, blurRadius: 5)]))),
         ]),
       ),
