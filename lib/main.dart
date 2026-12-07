@@ -499,7 +499,7 @@ class ProfileScreen extends StatelessWidget {
           Row(key: const Key('profile-main-metrics'), children: [
             Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.good)),
             const SizedBox(width: 5),
-            Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.bad)),
+            Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.loss)),
             const SizedBox(width: 5),
             Expanded(child: _ProfileNumber(value: kills.toString(), label: strings('totalKills'))),
             const SizedBox(width: 5),
@@ -994,18 +994,18 @@ class _ProfileHero extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
     decoration: BoxDecoration(color: CodmColors.panel,
-      gradient: LinearGradient(colors: [CodmColors.good.withValues(alpha: .16), CodmColors.panel.withValues(alpha: .15)]),
+      gradient: LinearGradient(colors: [CodmColors.accent.withValues(alpha: .16), CodmColors.panel.withValues(alpha: .15)]),
       border: Border.all(color: CodmColors.line.withValues(alpha: .65)),
       borderRadius: BorderRadius.circular(16)),
     child: Row(children: [
       InkWell(onTap: () => _chooseAvatar(context), borderRadius: BorderRadius.circular(32),
         child: Stack(clipBehavior: Clip.none, children: [
           Container(key: const Key('profile-avatar-image'), width: 42, height: 42,
-            decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.good, width: 2)),
+            decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.accent, width: 2)),
             child: ClipOval(child: Image.asset('assets/avatars/$avatarId.jpg', fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.good)))),
+              errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.accent)))),
           Positioned(right: -2, bottom: -2, child: Container(width: 16, height: 16,
-            decoration: BoxDecoration(color: CodmColors.good, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: CodmColors.accent, shape: BoxShape.circle),
             child: const Icon(Icons.add, size: 10, color: CodmColors.background))),
         ])),
       const SizedBox(width: 9),
