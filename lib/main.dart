@@ -474,7 +474,7 @@ class ProfileScreen extends StatelessWidget {
     final winColor = rate > 50 ? CodmColors.good : CodmColors.medium;
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
-        : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg.round()));
+        : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
 
     return ListView(padding: const EdgeInsets.fromLTRB(7, 7, 7, 8), children: [
       _ProfileHero(name: name, avatarId: avatarId, strings: strings,
