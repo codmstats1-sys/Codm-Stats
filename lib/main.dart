@@ -689,18 +689,28 @@ class _CompetitivePanel extends StatelessWidget {
     final trend = !hasTrend ? '—' :
         delta > .05 ? strings('upTrend') :
         delta < -.05 ? strings('downTrend') : strings('stableTrend');
-    final trendColor = delta > .05 ? CodmColors.good :
-        delta < -.05 ? CodmColors.bad : CodmColors.muted;
+    final trendColor = delta > .05 ? CodmColors.accent :
+        delta < -.05 ? CodmColors.loss : CodmColors.muted;
     final goalComplete = records.isNotEmpty && overall >= kdGoal;
     final goalNote = records.isEmpty ? strings('goalEmpty') :
         goalComplete ? strings('goalAchieved') :
         '${strings('goalGap')} ${(kdGoal - overall).toStringAsFixed(2)} ${strings('goalReachedSuffix')}';
 
-    return _Panel(padding: compact ? const EdgeInsets.all(8) : const EdgeInsets.all(14),
-      radius: compact ? 16 : 14,
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(compact ? 8 : 15),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft, end: Alignment.bottomRight,
+          colors: [Color(0xFF071B10), Color(0xFF041109), Color(0xFF020A05)],
+        ),
+        border: Border.all(color: const Color(0xB8009B3B)),
+        borderRadius: BorderRadius.circular(compact ? 16 : 22),
+        boxShadow: const [BoxShadow(color: Color(0x0B00B43C), blurRadius: 16)],
+      ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Icon(Icons.emoji_events_outlined, color: CodmColors.good, size: compact ? 17 : 22),
+        Icon(Icons.emoji_events_outlined, color: CodmColors.accent, size: compact ? 17 : 22),
         SizedBox(width: compact ? 6 : 10),
         Expanded(child: Text(strings('premiumTitle'),
             style: TextStyle(fontSize: compact ? 13 : 15, fontWeight: FontWeight.w900,
@@ -708,7 +718,7 @@ class _CompetitivePanel extends StatelessWidget {
         InkWell(onTap: () => _showPremiumInfo(context),
           borderRadius: BorderRadius.circular(999),
           child: Container(padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 10, vertical: compact ? 5 : 7),
-            decoration: BoxDecoration(color: CodmColors.good, borderRadius: BorderRadius.circular(999)),
+            decoration: BoxDecoration(color: CodmColors.accent, borderRadius: BorderRadius.circular(999)),
             child: Text(strings('premiumBadge'), style: TextStyle(
                 color: CodmColors.background, fontSize: compact ? 8 : 9, fontWeight: FontWeight.w900, letterSpacing: 1)))),
       ]),
@@ -717,8 +727,10 @@ class _CompetitivePanel extends StatelessWidget {
         children: [
           Expanded(flex: compact ? 13 : 15, child: Container(key: const Key('competitive-last-five'),
             padding: EdgeInsets.all(compact ? 6 : 11),
-            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 10 : 15),
-                border: Border.all(color: CodmColors.line)),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFF0A1D13), Color(0xFF07170D)]),
+              borderRadius: BorderRadius.circular(compact ? 10 : 16),
+              border: Border.all(color: const Color(0xB30D5B2B))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               _PremiumLabel(strings('lastFive'), compact: compact), SizedBox(height: compact ? 4 : 8),
               Row(children: [
@@ -738,8 +750,10 @@ class _CompetitivePanel extends StatelessWidget {
           SizedBox(width: compact ? 6 : 8),
           Expanded(flex: 9, child: Container(key: const Key('competitive-recent-kd'),
             padding: EdgeInsets.all(compact ? 6 : 11),
-            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 10 : 15),
-                border: Border.all(color: CodmColors.line)),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFF0A1D13), Color(0xFF07170D)]),
+              borderRadius: BorderRadius.circular(compact ? 10 : 16),
+              border: Border.all(color: const Color(0xB30D5B2B))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               _PremiumLabel(strings('recentKd'), compact: compact), SizedBox(height: compact ? 5 : 10),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
@@ -774,13 +788,14 @@ class _CompetitivePanel extends StatelessWidget {
       Container(key: const Key('competitive-goal-card'),
         padding: EdgeInsets.all(compact ? 7 : 13),
         decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 12 : 19),
-            border: Border.all(color: CodmColors.good.withValues(alpha: .65))),
+            border: Border.all(color: const Color(0xC700A53D)),
+            gradient: const LinearGradient(colors: [Color(0xFF06190E), Color(0xFF030D07)])),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(child: Row(children: [
               const Text('🎯', style: TextStyle(fontSize: 15)), const SizedBox(width: 7),
               Expanded(child: Text(strings('competitiveGoal'), style: TextStyle(
-                  color: CodmColors.good, fontWeight: FontWeight.w900, fontSize: compact ? 10 : 13, letterSpacing: .2))),
+                  color: CodmColors.accent, fontWeight: FontWeight.w900, fontSize: compact ? 10 : 13, letterSpacing: .2))),
             ])),
             TextButton(onPressed: () => _editGoal(context),
               style: TextButton.styleFrom(minimumSize: Size.zero,
@@ -810,7 +825,7 @@ class _CompetitivePanel extends StatelessWidget {
           ClipRRect(borderRadius: BorderRadius.circular(20),
             child: LinearProgressIndicator(minHeight: compact ? 5 : 8, value: progress / 100,
               backgroundColor: CodmColors.line,
-              valueColor: AlwaysStoppedAnimation(goalComplete ? CodmColors.good : CodmColors.accent))),
+              valueColor: const AlwaysStoppedAnimation(CodmColors.accent))),
           SizedBox(height: compact ? 4 : 10),
           Text(goalNote, style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 11, height: 1.25)),
         ]),
@@ -875,13 +890,13 @@ class _GoalProgressRing extends StatelessWidget {
           SizedBox.expand(child: CircularProgressIndicator(
             value: 1, strokeWidth: 7,
             backgroundColor: Colors.transparent,
-            valueColor: AlwaysStoppedAnimation(CodmColors.line),
+            valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
           )),
           SizedBox.expand(child: CircularProgressIndicator(
             value: value, strokeWidth: 7,
             strokeCap: StrokeCap.round,
             backgroundColor: Colors.transparent,
-            valueColor: AlwaysStoppedAnimation(complete ? CodmColors.good : CodmColors.accent),
+            valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
           )),
           Text(label, style: TextStyle(
             color: complete ? CodmColors.good : CodmColors.text,
@@ -900,8 +915,10 @@ class _PremiumMetric extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     constraints: BoxConstraints(minHeight: compact ? 0 : 91),
     padding: EdgeInsets.symmetric(vertical: compact ? 6 : 10, horizontal: compact ? 5 : 8),
-    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 10 : 15),
-      border: Border.all(color: CodmColors.line)),
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(colors: [Color(0xFF0A1D13), Color(0xFF07170D)]),
+      borderRadius: BorderRadius.circular(compact ? 10 : 16),
+      border: Border.all(color: const Color(0xB30D5B2B))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis,
         style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, letterSpacing: .45,
@@ -977,8 +994,8 @@ class _RecentResult extends StatelessWidget {
   final MatchRecord? record; final bool won, lost; final bool compact;
   @override
   Widget build(BuildContext context) {
-    final color = record == null ? CodmColors.good :
-        won ? CodmColors.good : lost ? CodmColors.bad : CodmColors.medium;
+    final color = record == null ? CodmColors.muted :
+        won ? CodmColors.accent : lost ? CodmColors.loss : CodmColors.muted;
     final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
     return Container(height: compact ? 28 : 38,
       decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 6 : 8),
