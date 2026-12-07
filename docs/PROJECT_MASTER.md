@@ -53,7 +53,6 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - A auditoria estrutural do Perfil foi concluída; a validação visual no aparelho continua pendente.
 - O Perfil Flutter contém três indicadores circulares (vitórias, KD normal e KD de impacto), quatro métricas principais, três métricas complementares, painel de explicação dos indicadores e painel competitivo com meta, tendência, sequências e cinco resultados recentes.
 - O elenco oficial confirmado pelo usuário contém **nove avatares**, não dez: Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren.
-- O usuário esclareceu em 2026-12-07: “Nem existe esse avatar do Ghost”. Não adicionar Ghost, não criar avatar 10 e não pedir imagem do Ghost.
 - O código atual em `lib/main.dart` contém os IDs 1–9 e carrega `assets/avatars/<id>.jpg`; os nove arquivos correspondentes foram conferidos no repositório.
 - O APK da execução #161 foi baixado e extraído para entrega; ainda não foi instalado nem aprovado visualmente no aparelho do usuário.
 
