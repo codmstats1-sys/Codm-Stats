@@ -35,14 +35,7 @@ void main() {
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
 
-    final selectedAvatar = find.descendant(
-      of: find.byType(GridView),
-      matching: find.byWidgetPredicate((widget) =>
-        widget is Image &&
-        widget.image is AssetImage &&
-        (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg'));
-    await tester.tap(selectedAvatar);
-    await tester.pumpAndSettle();
+    // Inspect all nine assets while the picker remains open.
     for (var id = 1; id <= 9; id++) {
       final avatarAsset = find.descendant(
         of: find.byType(GridView),
