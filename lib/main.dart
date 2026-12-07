@@ -1080,6 +1080,26 @@ class _RecentResult extends StatelessWidget {
   }
 }
 
+class _AvatarButtonClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    const cut = 13.0;
+    return Path()
+      ..moveTo(cut, 0)
+      ..lineTo(size.width - cut, 0)
+      ..lineTo(size.width, cut)
+      ..lineTo(size.width, size.height - cut)
+      ..lineTo(size.width - cut, size.height)
+      ..lineTo(cut, size.height)
+      ..lineTo(0, size.height - cut)
+      ..lineTo(0, cut)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+}
+
 const _codmAvatars = <(int, String)>[
   (1, 'Urban Tracker'), (2, 'Artery'), (3, 'Manta Ray'),
   (4, 'Vivian Harris'), (5, 'Kestrel'), (6, 'Alias'),
@@ -1118,7 +1138,7 @@ class _ProfileHero extends StatelessWidget {
     await showDialog<void>(
       context: context,
       barrierDismissible: true,
-      barrierColor: Colors.black.withValues(alpha: .94),
+      barrierColor: Colors.black.withValues(alpha: .96),
       builder: (dialogContext) => Dialog.fullscreen(
         backgroundColor: const Color(0xFF02070D),
         child: SafeArea(child: Padding(
@@ -1127,22 +1147,38 @@ class _ProfileHero extends StatelessWidget {
             Row(children: [
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(strings('avatarTitle'), style: const TextStyle(
-                    color: CodmColors.text, fontSize: 17, fontWeight: FontWeight.w900,
-                    letterSpacing: .35)),
+                  Builder(builder: (context) {
+                    final title = strings('avatarTitle');
+                    final split = title.lastIndexOf(' ');
+                    return RichText(text: TextSpan(
+                      style: const TextStyle(fontSize: 17,
+                        fontWeight: FontWeight.w900, letterSpacing: .35),
+                      children: [
+                        TextSpan(text: split < 0 ? '' : title.substring(0, split + 1),
+                          style: const TextStyle(color: CodmColors.text)),
+                        TextSpan(text: split < 0 ? title : title.substring(split + 1),
+                          style: const TextStyle(color: Color(0xFF00F52B))),
+                      ],
+                    ));
+                  }),
                   const SizedBox(height: 3),
                   Text(strings('avatarSubtitle'), style: const TextStyle(
                     color: CodmColors.muted, fontSize: 9, fontWeight: FontWeight.w800,
                     letterSpacing: .25)),
                 ])),
-              IconButton(
-                tooltip: strings('closeAvatar'),
-                onPressed: () => Navigator.pop(dialogContext),
-                icon: const Icon(Icons.close_rounded, color: CodmColors.text, size: 24),
-                style: IconButton.styleFrom(
-                  backgroundColor: const Color(0xFF0B1B29),
-                  side: const BorderSide(color: Color(0xFF00DFFF), width: 1),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9))),
+              Material(
+                color: const Color(0xFF06111B),
+                shape: const BeveledRectangleBorder(
+                  side: BorderSide(color: Color(0xFF00E94F), width: 1.5),
+                  borderRadius: BorderRadius.all(Radius.circular(7))),
+                clipBehavior: Clip.antiAlias,
+                child: IconButton(
+                  tooltip: strings('closeAvatar'),
+                  onPressed: () => Navigator.pop(dialogContext),
+                  icon: const Icon(Icons.close_rounded, color: Colors.white, size: 22),
+                  constraints: const BoxConstraints.tightFor(width: 40, height: 38),
+                  padding: EdgeInsets.zero,
+                ),
               ),
             ]),
             const SizedBox(height: 12),
@@ -1152,65 +1188,74 @@ class _ProfileHero extends StatelessWidget {
               itemCount: _codmAvatars.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3, mainAxisSpacing: 9, crossAxisSpacing: 8,
-                childAspectRatio: .80),
+                childAspectRatio: .92),
               itemBuilder: (context, index) {
                 final avatar = _codmAvatars[index];
                 final selected = avatarId == avatar.$1;
                 final color = selected ? const Color(0xFF00F52B) : rarityColors[index];
-                return InkWell(
-                  key: Key('avatar-option-${avatar.$1}'),
+                final shape = BeveledRectangleBorder(
                   borderRadius: BorderRadius.circular(9),
-                  onTap: () { onAvatarChanged(avatar.$1); Navigator.pop(dialogContext); },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(9),
-                      border: Border.all(color: color, width: selected ? 2.5 : 1.4),
-                      boxShadow: selected ? [BoxShadow(
-                        color: color.withValues(alpha: .42), blurRadius: 11, spreadRadius: 1)] : null,
-                    ),
-                    child: ClipRRect(borderRadius: BorderRadius.circular(7),
-                      child: Stack(fit: StackFit.expand, children: [
-                        Image.asset('assets/avatars/${avatar.$1}.jpg', fit: BoxFit.cover),
-                        const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-                          begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                          colors: [Color(0x22000000), Colors.transparent, Color(0xDD000000)],
-                          stops: [0, .48, 1]))),
-                        Positioned(left: 5, top: 5, child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                          decoration: BoxDecoration(color: const Color(0xCC06111B),
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(color: color.withValues(alpha: .8))),
-                          child: Text(avatar.$1.toString().padLeft(2, '0'),
-                            style: TextStyle(color: color, fontSize: 8, fontWeight: FontWeight.w900)))),
-                        Positioned(left: 5, right: 5, bottom: 6, child: Text(
-                          avatar.$2.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white, fontSize: 8,
-                            fontWeight: FontWeight.w900, shadows: [
-                              Shadow(color: Colors.black, blurRadius: 5)]))),
-                        if (selected) Positioned(right: 5, top: 5, child: Container(
-                          width: 19, height: 19,
-                          decoration: const BoxDecoration(color: Color(0xFF00F52B),
-                            shape: BoxShape.circle),
-                          child: const Icon(Icons.check, color: Color(0xFF031007), size: 14))),
-                      ]),
-                    ),
+                  side: BorderSide(color: color, width: selected ? 2.2 : 1.25));
+                return Material(
+                  key: Key('avatar-option-${avatar.$1}'),
+                  color: CodmColors.panel2,
+                  shape: shape,
+                  elevation: selected ? 9 : 1,
+                  shadowColor: color.withValues(alpha: selected ? .85 : .18),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () { onAvatarChanged(avatar.$1); Navigator.pop(dialogContext); },
+                    child: Stack(fit: StackFit.expand, children: [
+                      Image.asset('assets/avatars/${avatar.$1}.jpg', fit: BoxFit.cover),
+                      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+                        begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                        colors: [Color(0x18000000), Colors.transparent, Color(0x66000000)],
+                        stops: [0, .56, 1]))),
+                      Positioned(left: 7, top: 6, child: Text(
+                        avatar.$1.toString().padLeft(2, '0'),
+                        style: TextStyle(color: selected ? const Color(0xFF00F52B) : Colors.white,
+                          fontSize: 9, fontWeight: FontWeight.w900,
+                          shadows: const [Shadow(color: Colors.black, blurRadius: 4)]))),
+                      Positioned(left: 0, right: 0, bottom: 0, height: 22,
+                        child: Container(
+                          alignment: Alignment.centerLeft,
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          decoration: const BoxDecoration(color: Color(0xF000060B)),
+                          child: Text(avatar.$2.toUpperCase(), maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Colors.white, fontSize: 8,
+                              fontWeight: FontWeight.w900, letterSpacing: .15)))),
+                      if (selected) Positioned(right: 5, top: 5, child: Container(
+                        width: 19, height: 19,
+                        decoration: const BoxDecoration(color: Color(0xFF00F52B)),
+                        child: const Icon(Icons.check, color: Color(0xFF031007), size: 15))),
+                    ]),
                   ),
                 );
               },
             )),
             const SizedBox(height: 8),
-            SizedBox(width: double.infinity, height: 48,
-              child: FilledButton(
-                key: const Key('avatar-picker-close'),
-                onPressed: () => Navigator.pop(dialogContext),
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF00F52B),
-                  foregroundColor: const Color(0xFF031007),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
-                  elevation: 0),
-                child: Text(strings('closeAvatar'), style: const TextStyle(
-                  fontSize: 14, fontWeight: FontWeight.w900, letterSpacing: .6)),
-              )),
+            Container(
+              width: double.infinity,
+              height: 50,
+              decoration: BoxDecoration(boxShadow: [
+                BoxShadow(color: const Color(0xFF00F52B).withValues(alpha: .38),
+                  blurRadius: 16, spreadRadius: 1),
+              ]),
+              child: ClipPath(
+                clipper: _AvatarButtonClipper(),
+                child: Material(
+                  color: const Color(0xFF00F52B),
+                  child: InkWell(
+                    key: const Key('avatar-picker-close'),
+                    onTap: () => Navigator.pop(dialogContext),
+                    child: Center(child: Text(strings('closeAvatar').toUpperCase(),
+                      style: const TextStyle(color: Color(0xFF031007),
+                        fontSize: 14, fontWeight: FontWeight.w900, letterSpacing: .6))),
+                  ),
+                ),
+              ),
+            ),
           ]),
         )),
       ),
