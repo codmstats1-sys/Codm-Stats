@@ -111,8 +111,8 @@ Começar com:
 ## 10. GO 261 — Auditoria de fidelidade do Perfil
 - A referência HTML oficial enviada pelo usuário fixa o cabeçalho `.top` em 60 px e determina que ele permaneça no fluxo normal da página.
 - A implementação Flutter tinha `_CodmHeader` com 100 px, divergindo em 40 px da referência.
-- Correção aplicada em `lib/main.dart`: cabeçalho nativo ajustado para 60 px e recebeu a chave de teste `codm-header`.
-- `test/widget_test.dart` agora valida a altura de 60 px, preservando os testes já existentes para avatar de 42 px, três anéis de 70 px, quatro métricas principais em uma linha, nove avatares e painel competitivo com cinco partidas recentes.
-- Nenhuma outra dimensão, cor, funcionalidade, avatar ou comportamento foi alterado nesta correção.
+- Correção responsiva aplicada em `lib/main.dart`: cabeçalho de 60 px em telas de até 600 px e 100 px acima disso; avatar de 44 px (40 px até 380 px); anéis de 72 px (68 px até 380 px); botão de edição com 25 px (24 px até 380 px).
+- `test/widget_test.dart` valida as dimensões reais em viewport móvel de aproximadamente 393 px e em viewport estreita de 360 px, além dos quatro cartões principais em uma linha, nove avatares e painel competitivo com cinco partidas recentes.
+- Nenhuma cor, funcionalidade, avatar ou comportamento de cálculo foi alterado nesta correção. A primeira revisão intermediária de 60 px fixos foi substituída pela regra responsiva correta antes da validação final.
 - Commit GO 261 será validado pela GitHub Actions na branch `flutter-migration`; só considerar concluído após Analyze, testes, Build Release e Upload APK aprovados.
 - A validação visual final no RedMagic 7 continua necessária após instalar o APK desta revisão.

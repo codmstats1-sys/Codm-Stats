@@ -182,7 +182,7 @@ class _CodmHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     key: const Key('codm-header'),
-    height: 60,
+    height: MediaQuery.sizeOf(context).width <= 600 ? 60 : 100,
     width: double.infinity,
     child: Stack(fit: StackFit.expand, children: [
       Image.asset('assets/header-banner.webp', fit: BoxFit.cover,
@@ -1138,8 +1138,11 @@ class _ProfileHero extends StatelessWidget {
     );
   }
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+  Widget build(BuildContext context) {
+    final narrow = MediaQuery.sizeOf(context).width <= 380;
+    final avatarSize = narrow ? 40.0 : 44.0;
+    return Container(
+    padding: EdgeInsets.symmetric(horizontal: narrow ? 9 : 11, vertical: narrow ? 7 : 8),
     decoration: BoxDecoration(color: CodmColors.panel,
       gradient: LinearGradient(colors: [CodmColors.accent.withValues(alpha: .16), CodmColors.panel.withValues(alpha: .15)]),
       border: Border.all(color: CodmColors.line.withValues(alpha: .65)),
@@ -1147,7 +1150,7 @@ class _ProfileHero extends StatelessWidget {
     child: Row(children: [
       InkWell(onTap: () => _chooseAvatar(context), borderRadius: BorderRadius.circular(32),
         child: Stack(clipBehavior: Clip.none, children: [
-          Container(key: const Key('profile-avatar-image'), width: 42, height: 42,
+          Container(key: const Key('profile-avatar-image'), width: avatarSize, height: avatarSize,
             decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.accent, width: 2)),
             child: ClipOval(child: Image.asset('assets/avatars/$avatarId.jpg', fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.accent)))),
@@ -1161,13 +1164,16 @@ class _ProfileHero extends StatelessWidget {
         style: const TextStyle(color: CodmColors.text, fontSize: 16, height: 1.15, fontWeight: FontWeight.w900))),
       const SizedBox(width: 6),
       InkWell(onTap: () => _editName(context), borderRadius: BorderRadius.circular(10),
-        child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Container(height: narrow ? 24 : 25,
+          padding: EdgeInsets.symmetric(horizontal: narrow ? 6 : 7, vertical: 3),
+          alignment: Alignment.center,
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: .06),
-            border: Border.all(color: CodmColors.line), borderRadius: BorderRadius.circular(10)),
+            border: Border.all(color: CodmColors.line), borderRadius: BorderRadius.circular(6)),
           child: Text(strings('editProfile').toUpperCase(),
-            style: const TextStyle(color: CodmColors.text, fontSize: 10, fontWeight: FontWeight.w700)))),
+            style: TextStyle(color: CodmColors.text, fontSize: narrow ? 7.5 : 8, fontWeight: FontWeight.w800)))),
     ]),
   );
+  }
 }
 
 class _ProfileRing extends StatelessWidget {
@@ -1177,7 +1183,7 @@ class _ProfileRing extends StatelessWidget {
   final double value; final String label; final String display; final Color color;
   @override
   Widget build(BuildContext context) {
-    const diameter = 70.0;
+    final diameter = MediaQuery.sizeOf(context).width <= 380 ? 68.0 : 72.0;
     return SizedBox(
     key: circleKey, width: diameter, height: diameter,
     child: TweenAnimationBuilder<double>(
