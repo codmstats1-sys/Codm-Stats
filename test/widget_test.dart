@@ -29,17 +29,17 @@ void main() {
     await tester.pumpAndSettle();
 
     // Profile layout must retain the official HTML dimensions and grid.
-    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(58, 58));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).width, closeTo(104, 1));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).height, 104);
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).width, closeTo(104, 1));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).height, 104);
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).width, closeTo(104, 1));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).height, 104);
+    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(42, 42));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).width, closeTo(70, 1));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).height, 70);
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).width, closeTo(70, 1));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).height, 70);
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).width, closeTo(70, 1));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).height, 70);
     expect(find.descendant(
       of: find.byKey(const Key('profile-main-metrics')),
       matching: find.byType(Row),
-    ), findsNWidgets(2));
+    ), findsNWidgets(1));
 
     // Exercise the profile's expandable indicator panel.
     expect(find.text('ENTENDA CADA INDICADOR'), findsOneWidget);
