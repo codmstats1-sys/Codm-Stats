@@ -78,15 +78,13 @@ void main() {
 
 
     // The PREMIUM badge opens the informational modal defined by the HTML source.
-    await tester.scrollUntilVisible(
-      find.text('PREMIUM'),
-      240,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('PREMIUM'));
+    final premiumBadge = find.text('PREMIUM');
+    await tester.ensureVisible(premiumBadge);
+    await tester.pumpAndSettle();
+    await tester.tap(premiumBadge);
     await tester.pumpAndSettle();
     expect(find.text('CODM STATS — INFORMAÇÕES'), findsOneWidget);
-    expect(find.text('Registre e acompanhe suas partidas.'), findsOneWidget);
+    expect(find.text('Conheça os recursos disponíveis no CODM STATS.'), findsOneWidget);
     await tester.tap(find.text('FECHAR'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
