@@ -109,4 +109,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
   });
+
+  testWidgets('reduz os anéis para 68 px em celulares estreitos', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(68, 68));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(68, 68));
+    expect(tester.takeException(), isNull);
+  });
 }
