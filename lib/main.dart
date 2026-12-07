@@ -527,14 +527,18 @@ class ProfileScreen extends StatelessWidget {
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
             ]),
           const SizedBox(height: 7),
-          Row(key: const Key('profile-main-metrics'), children: [
-            Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.accent)),
-            const SizedBox(width: 6),
-            Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.loss)),
-            const SizedBox(width: 6),
-            Expanded(child: _ProfileNumber(value: kills.toString(), label: strings('totalKills'))),
-            const SizedBox(width: 6),
-            Expanded(child: _ProfileNumber(value: deaths.toString(), label: strings('totalDeaths'))),
+          Column(key: const Key('profile-main-metrics'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(key: const Key('profile-main-metrics-row-1'), children: [
+              Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.accent)),
+              const SizedBox(width: 8),
+              Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.loss)),
+            ]),
+            const SizedBox(height: 8),
+            Row(key: const Key('profile-main-metrics-row-2'), children: [
+              Expanded(child: _ProfileNumber(value: kills.toString(), label: strings('totalKills'))),
+              const SizedBox(width: 8),
+              Expanded(child: _ProfileNumber(value: deaths.toString(), label: strings('totalDeaths'))),
+            ]),
           ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-secondary-metrics'), children: [
@@ -1181,15 +1185,15 @@ class _ProfileNumber extends StatelessWidget {
   final String value; final String label; final Color? color;
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 3),
-    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(10),
+    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
+    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(14),
       border: Border.all(color: CodmColors.line)),
     child: Column(children: [
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: color ?? CodmColors.text)),
-      const SizedBox(height: 2),
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: color ?? CodmColors.text)),
+      const SizedBox(height: 3),
       Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 8, height: 1.1, color: CodmColors.muted)),
+        style: const TextStyle(fontSize: 10.5, height: 1.1, color: CodmColors.muted)),
     ]),
   );
 }
