@@ -126,3 +126,13 @@ Começar com:
 - Teste de widget atualizado para validar título, subtítulo, botão FECHAR e os nove assets, mantendo o fluxo de seleção existente.
 - A validação da alteração depende de nova execução completa da GitHub Actions; aprovação visual final depende de instalar o APK no RedMagic 7 e comparar com o vídeo.
 - Commit GO 262 será registrado após publicação e validação do workflow.
+
+
+## 12. GO 264 — Ajuste fino do seletor de avatares
+- Vídeo de validação recebido: `Screenrecorder-2026-12-07-20-36-35-561.mp4`; comparado diretamente com `VID_20261207_193805.mp4` (referência HTML oficial, tela de avatar por volta de 43–46 s).
+- Divergências visuais confirmadas: proporção dos cartões, recorte dos cantos, destaque verde da palavra AVATAR, forma do indicador de seleção, acabamento do botão X e botão FECHAR.
+- `lib/main.dart`: cartões passaram a usar proporção 0,92 (mais largos, como no HTML), molduras chanfradas, realce luminoso do selecionado, numeração simples, faixa inferior escura para o nome, marca de seleção quadrada, título com a última palavra verde, botão X com moldura verde chanfrada e botão FECHAR verde com recortes diagonais e brilho.
+- Os nove IDs/assets e o comportamento de seleção/fechamento foram preservados. Nenhuma regra de cálculo, OCR ou navegação foi alterada.
+- `test/widget_test.dart`: teste adicional valida a cor verde do destaque no título e a proporção dos cartões.
+- Commits sequenciais publicados na branch `flutter-migration`: `642645a7ad48171c3ac05ca06ed8cbd4cee13cbd`, `a31de943a5fbf9bd34174bf3063e1a4c44492368`, `0220f58c1827b22b6fdc4ea9ea29e96451238a76`.
+- Aguardando validação integral da GitHub Actions para esta revisão. A aprovação visual depende de nova gravação do APK instalado.
