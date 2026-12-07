@@ -497,7 +497,7 @@ class ProfileScreen extends StatelessWidget {
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics'), children: [
-            Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.good)),
+            Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.accent)),
             const SizedBox(width: 6),
             Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.loss)),
             const SizedBox(width: 6),
