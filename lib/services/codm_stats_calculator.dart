@@ -111,3 +111,5 @@ class CodmStatsCalculator {
     return result;
   }
 }
+
+// GO 222 final validation: HTML calculation parity.
