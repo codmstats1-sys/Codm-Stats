@@ -16,7 +16,8 @@ void main() {
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
-    expect(find.text('CODM STATS'), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) =>
+      widget is MaterialApp && widget.title == 'CODM STATS'), findsOneWidget);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
     expect(find.text('PERFIL'), findsOneWidget);
 
