@@ -138,3 +138,7 @@ Começar com:
 - Aguardando validação integral da GitHub Actions para esta revisão. A aprovação visual depende de nova gravação do APK instalado.
 
 - Correção do teste após a primeira execução: a busca antiga `find.text('ESCOLHER AVATAR')` não funciona com título composto por `RichText`; substituída pela chave estável `avatar-picker-title`. A execução #267 (run ID `47946857851`) passou em Analyze, mas falhou em Run tests por esse matcher antigo; não chegou a compilar APK. Commit de correção do teste: `ecef32e73396f7a7413b0f96160588a5a5319d07`. Nova execução acionada pelo push está pendente.
+
+- Validação final GO 264: GitHub Actions #269, run ID `47947079734`, commit `35722c469c9c664f2bec2436943a75d7b366aba1`, branch `flutter-migration`, conclusão `success`. Analyze, Run tests, Build release APK e Upload APK aprovados.
+- Artefato #269: artifact ID `16117106750`, `codm-stats-android-release`, ZIP `CODM_STATS_GA269.zip`; APK extraído em `app-release.apk`, 87 MB, SHA-256 `2ca995e65fa6ffa21ad65d6e3e45d1825e56f926977f817a4e9b91968bb96fa8`. APK disponibilizado ao usuário em `/mnt/data/ga269_extract/app-release.apk`.
+- O APK está compilado e os testes automatizados passaram; a validação visual no aparelho ainda está pendente. Não marcar seletor nem Perfil como visualmente aprovados antes de nova gravação comparativa.
