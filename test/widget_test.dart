@@ -176,4 +176,62 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+
+  testWidgets('partidas completas aparecem no mapa e nas recentes; incompletas ficam fora', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final records = [
+      {
+        'id': 'complete-raid',
+        'dateISO': '2026-12-07',
+        'mode': 'CONTROLE',
+        'map': 'RAID',
+        'score': '3-1',
+        'k': 18,
+        'd': 7,
+        'a': 4,
+        'acc': 28.5,
+        'impact': 175,
+        'o': 'VITÓRIA',
+        'camposEmBranco': <String>[],
+      },
+      {
+        'id': 'incomplete-standoff',
+        'dateISO': '2026-12-06',
+        'mode': 'CONTROLE',
+        'map': 'STANDOFF',
+        'score': '3-2',
+        'k': 12,
+        'd': 9,
+        'a': 3,
+        'acc': 24.0,
+        'impact': null,
+        'o': 'DERROTA',
+        'camposEmBranco': <String>['impact'],
+      },
+    ];
+    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('DESEMPENHO POR MAPAS'), 220,
+      scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(find.text('RAID'), findsWidgets);
+    expect(find.text('STANDOFF'), findsNothing);
+
+    await tester.scrollUntilVisible(find.text('ÚLTIMAS PARTIDAS'), 220,
+      scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('profile-edit-complete-raid')), findsOneWidget);
+    expect(find.byKey(const Key('profile-edit-incomplete-standoff')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
 }
