@@ -648,7 +648,7 @@ class _CompetitivePanel extends StatelessWidget {
                 letterSpacing: .55, color: CodmColors.text))),
         Container(padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 10, vertical: compact ? 5 : 7),
           decoration: BoxDecoration(color: CodmColors.good, borderRadius: BorderRadius.circular(999)),
-          child: Text(strings('premiumBadge'), style: const TextStyle(
+          child: Text(strings('premiumBadge'), style: TextStyle(
               color: CodmColors.background, fontSize: compact ? 8 : 9, fontWeight: FontWeight.w900, letterSpacing: 1))),
       ]),
       SizedBox(height: compact ? 6 : 13),
