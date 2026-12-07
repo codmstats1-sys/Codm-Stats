@@ -47,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    // Guard the official avatar roster: exactly nine assets, no Ghost/tenth slot.
+    // Guard the official avatar roster: exactly nine approved assets.
     // Open the avatar picker by tapping the currently selected profile avatar.
     final profileAvatar = find.byWidgetPredicate((widget) =>
       widget is Image &&
