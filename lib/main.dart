@@ -381,6 +381,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           const SizedBox(height: 10),
           _FieldLabel(s('map')),
           DropdownButtonFormField<String>(
+            isExpanded: true,
             initialValue: _map.isEmpty ? null : _map,
             dropdownColor: CodmColors.panel2,
             items: _maps.map((m) => DropdownMenuItem(value: m,
