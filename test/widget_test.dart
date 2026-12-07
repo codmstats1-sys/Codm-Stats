@@ -5,6 +5,11 @@ import 'package:codm_stats/main.dart';
 
 void main() {
   testWidgets('abre a estrutura nativa e exibe as cinco abas', (tester) async {
+    // Use a phone-sized viewport so the full avatar picker is visible.
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
