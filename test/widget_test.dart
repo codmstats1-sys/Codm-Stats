@@ -27,13 +27,20 @@ void main() {
     expect(tester.takeException(), isNull);
 
     // Guard the official avatar roster: exactly nine assets, no Ghost/tenth slot.
+    // Open the avatar picker by tapping the currently selected profile avatar.
+    final profileAvatar = find.byWidgetPredicate((widget) =>
+      widget is Image &&
+      widget.image is AssetImage &&
+      (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
+    await tester.tap(profileAvatar);
+    await tester.pumpAndSettle();
+
     final selectedAvatar = find.descendant(
       of: find.byType(GridView),
       matching: find.byWidgetPredicate((widget) =>
-      widget is Image &&
-      widget.image is AssetImage &&
-      (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg'));
-
+        widget is Image &&
+        widget.image is AssetImage &&
+        (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg'));
     await tester.tap(selectedAvatar);
     await tester.pumpAndSettle();
     for (var id = 1; id <= 9; id++) {
