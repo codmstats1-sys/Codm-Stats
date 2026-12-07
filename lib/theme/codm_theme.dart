@@ -3,19 +3,21 @@ import 'package:flutter/material.dart';
 /// Paleta extraída da camada global final do index.html oficial.
 /// Não substituir por verde nem por cores presumidas.
 abstract final class CodmColors {
-  static const background = Color(0xFF030A11);
-  static const panel = Color(0xFF071522);
-  static const panel2 = Color(0xFF0B2030);
-  static const line = Color(0xFF15506A);
-  static const text = Color(0xFFEFFAFF);
-  static const muted = Color(0xFF9BB8C8);
-  static const accent = Color(0xFF00DFFF);
-  static const blue = Color(0xFF00BCE9);
+  // Paleta oficial extraída do tema final do HTML enviado pelo usuário.
+  static const background = Color(0xFF020805);
+  static const panel = Color(0xFF06110A);
+  static const panel2 = Color(0xFF09170D);
+  static const line = Color(0xFF124D27);
+  static const text = Color(0xFFF2FFF5);
+  static const muted = Color(0xFFA0B8A7);
+  static const accent = Color(0xFF00F044);
+  static const blue = Color(0xFF58A6FF);
 
-  // Cores semânticas usadas nos indicadores dos cartões de mapas.
-  static const bad = Color(0xFFFF294F);
-  static const medium = Color(0xFFFFD52A);
-  static const good = Color(0xFF00EF83);
+  // Faixas oficiais dos indicadores do Perfil.
+  static const bad = Color(0xFFC62828);
+  static const medium = Color(0xFFFFD600);
+  static const good = Color(0xFF00CB53);
+  static const loss = Color(0xFFFF5264);
   static const noData = Color(0xFF64748B);
 }
 
