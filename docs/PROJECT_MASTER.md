@@ -58,7 +58,8 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - Correção publicada na branch `flutter-migration`: `lib/main.dart` agora organiza vitórias/derrotas na primeira linha e baixas/mortes na segunda, com espaçamento, padding, raio e tipografia aproximados aos estilos oficiais do HTML.
 - Teste de widget atualizado em `test/widget_test.dart` para exigir as duas linhas e impedir regressão para quatro cartões em uma única linha.
 - Commits desta correção: `6c5b97bf8686ef8dd00f7deae96f21b6073d57a5` (código) e `f664dbac822e7058a3add8c4c6d94d3877fa68b1` (teste).
-- O workflow da nova revisão ainda precisa ser confirmado; não declarar APK novo até verificar execução e artefato.
+- A execução #222 (run ID `47900868031`) foi iniciada para o commit `6577fe9d`, mas terminou como `startup_failure` antes de criar qualquer job; não validou o APK nem a correção desta etapa.
+- Os commits da correção atual estão na branch, mas ainda não há execução associada aos commits `f664dbac` ou `35a01709`. O workflow está ativo; é necessário iniciar `workflow_dispatch` manualmente na branch `flutter-migration` ou realizar um push normal que dispare o workflow. Não declarar APK novo até verificar execução e artefato.
 - A execução #221 (run ID `47899413194`) foi verificada como sucesso para o commit `5530e119`, mas antecede a correção visual mais recente. Seu artefato não deve ser confundido com o APK da revisão atual.
 
 ## 5. Próximas etapas — ordem de execução
