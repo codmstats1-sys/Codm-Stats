@@ -1150,7 +1150,7 @@ class _ProfileHero extends StatelessWidget {
                   Builder(builder: (context) {
                     final title = strings('avatarTitle');
                     final split = title.lastIndexOf(' ');
-                    return RichText(text: TextSpan(
+                    return RichText(key: const Key('avatar-picker-title'), text: TextSpan(
                       style: const TextStyle(fontSize: 17,
                         fontWeight: FontWeight.w900, letterSpacing: .35),
                       children: [
