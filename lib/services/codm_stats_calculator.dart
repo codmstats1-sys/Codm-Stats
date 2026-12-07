@@ -45,8 +45,9 @@ class CodmStatsCalculator {
     if (impact == null || impact < 1 || impact > 200) {
       return IndicatorLevel.noData;
     }
-    if (impact <= 159) return IndicatorLevel.bad;
-    if (impact <= 179) return IndicatorLevel.medium;
+    // Reproduz as faixas do HTML oficial: <1,30 vermelho; 1,30–1,59 amarelo; >=1,60 verde.
+    if (impact < 130) return IndicatorLevel.bad;
+    if (impact < 160) return IndicatorLevel.medium;
     return IndicatorLevel.good;
   }
 
