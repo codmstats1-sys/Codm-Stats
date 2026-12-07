@@ -55,7 +55,7 @@ void main() {
       (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
-    expect(find.text('ESCOLHER AVATAR'), findsOneWidget);
+    expect(find.byKey(const Key('avatar-picker-title')), findsOneWidget);
     expect(find.text('ESCOLHA UM DOS 9 AVATARES DISPONÍVEIS'), findsOneWidget);
     expect(find.byKey(const Key('avatar-picker-close')), findsOneWidget);
     final pickerTitle = tester.widget<RichText>(
