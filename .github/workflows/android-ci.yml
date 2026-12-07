@@ -116,11 +116,20 @@ jobs:
         run: |
           set -euo pipefail
           NDK_VERSION="28.2.13676358"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -perm -u+x 2>/dev/null | sort | tail -n 1)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "sdkmanager not found under $SDK_ROOT"
+            exit 1
+          fi
           for attempt in 1 2 3; do
             echo "Installing Android NDK $NDK_VERSION (attempt $attempt/3)"
-            rm -rf "$ANDROID_SDK_ROOT/ndk/$NDK_VERSION" "$ANDROID_HOME/ndk/$NDK_VERSION" || true
-            if yes | sdkmanager --install "ndk;$NDK_VERSION"; then
-              test -f "$ANDROID_SDK_ROOT/ndk/$NDK_VERSION/source.properties" -o -f "$ANDROID_HOME/ndk/$NDK_VERSION/source.properties"
+            rm -rf "$SDK_ROOT/ndk/$NDK_VERSION"
+            if yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "ndk;$NDK_VERSION"; then
+              test -f "$SDK_ROOT/ndk/$NDK_VERSION/source.properties"
               echo "Android NDK installed successfully."
               exit 0
             fi
