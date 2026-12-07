@@ -111,6 +111,25 @@ jobs:
       - name: Run tests
         run: flutter test --reporter expanded
 
+      - name: Preinstall Android NDK with retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          NDK_VERSION="28.2.13676358"
+          for attempt in 1 2 3; do
+            echo "Installing Android NDK $NDK_VERSION (attempt $attempt/3)"
+            rm -rf "$ANDROID_SDK_ROOT/ndk/$NDK_VERSION" "$ANDROID_HOME/ndk/$NDK_VERSION" || true
+            if yes | sdkmanager --install "ndk;$NDK_VERSION"; then
+              test -f "$ANDROID_SDK_ROOT/ndk/$NDK_VERSION/source.properties" -o -f "$ANDROID_HOME/ndk/$NDK_VERSION/source.properties"
+              echo "Android NDK installed successfully."
+              exit 0
+            fi
+            echo "NDK installation failed; retrying after cleanup."
+            sleep 10
+          done
+          echo "Could not install Android NDK after 3 attempts."
+          exit 1
+
       - name: Build release APK
         run: flutter build apk --release
 
