@@ -36,10 +36,8 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).height, 70);
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).width, closeTo(70, 1));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).height, 70);
-    expect(find.descendant(
-      of: find.byKey(const Key('profile-main-metrics')),
-      matching: find.byType(Row),
-    ), findsNWidgets(1));
+    expect(find.byKey(const Key('profile-main-metrics')), findsOneWidget);
+    expect(find.byKey(const Key('profile-secondary-metrics')), findsOneWidget);
 
     // Exercise the profile's expandable indicator panel.
     expect(find.text('ENTENDA CADA INDICADOR'), findsOneWidget);
