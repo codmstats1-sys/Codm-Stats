@@ -25,6 +25,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
+    // Guard the official avatar roster: exactly nine assets, no Ghost/tenth slot.
+    final selectedAvatar = find.byWidgetPredicate((widget) =>
+      widget is Image &&
+      widget.image is AssetImage &&
+      (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
+    await tester.tap(selectedAvatar);
+    await tester.pumpAndSettle();
+    for (var id = 1; id <= 9; id++) {
+      final avatarAsset = find.byWidgetPredicate((widget) =>
+        widget is Image &&
+        widget.image is AssetImage &&
+        (widget.image as AssetImage).assetName == 'assets/avatars/$id.jpg');
+      expect(avatarAsset, findsOneWidget, reason: 'Avatar $id deve estar disponível uma única vez.');
+    }
+    expect(find.byType(Image), findsNWidgets(9));
+    await tester.tap(find.byWidgetPredicate((widget) =>
+      widget is Image &&
+      widget.image is AssetImage &&
+      (widget.image as AssetImage).assetName == 'assets/avatars/9.jpg'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
     expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
