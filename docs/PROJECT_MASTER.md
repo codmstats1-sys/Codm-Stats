@@ -39,7 +39,7 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - Workflow: `.github/workflows/android-ci.yml` — **CODM STATS - Flutter Android**.
 - Dispara em push para `flutter-migration` e por `workflow_dispatch`.
 - O workflow executa `flutter pub get`, `flutter analyze --no-fatal-infos`, `flutter test` e `flutter build apk --release`, e publica o APK como artefato.
-- Execução mais recente verificada: #161, run ID `47869102401`.
+- Execução de referência anterior: #221, run ID `47899413194` (commit `5530e119`), sucesso.\n- Correção visual seguinte publicada em `6577fe9d712a15352792c8c1867a3ddf66ac1624`; build dessa revisão ainda precisa ser confirmado.
 - Commit associado: `e649c496aa77d190fe1227a61e0e9f1319e804f4`.
 - Resultado: sucesso; `flutter analyze`, `flutter test`, `flutter build apk --release` e upload do artefato concluídos.
 - Artefato `codm-stats-android-release`: 45.950.163 bytes (ZIP), não expirado na verificação.
@@ -64,10 +64,10 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 5. Executar novamente `flutter analyze`, `flutter test` e GitHub Actions após as correções.
 6. Só então marcar a reconstrução visual do Perfil como concluída.
 
-## 6. Regras e decisões de produto a preservar
+## 7. Regras e decisões de produto a preservar
 - KD normal: 0,00–1,49 vermelho; 1,50–1,69 amarelo; 1,70 ou mais verde.
 - KD normal é calculado apenas como (baixas + assistências) ÷ mortes, conforme regra aprovada.
-- Impacto: 1–159 ruim/vermelho; 160–179 médio/amarelo; 180–200 bom/verde.
+- KD de Impacto no Perfil: média dos valores de Impacto válidos, excluindo zero, dividida por 100; faixas do anel: abaixo de 1,30 vermelho, 1,30 a <1,60 amarelo, 1,60 ou mais verde (conferir sempre a camada final do HTML).
 - Círculo/seta do indicador de meta: versão aprovada com seta reduzida a 18 px.
 - Miniaturas de mapas Coastal e Crossroads devem permanecer corrigidas.
 - Em regras de mapas: exatamente 13 mapas selecionáveis; usar CROSSROADS, nunca CROSSROADS STRIKE; TAKEOFF somente em Zona de Conflito.
@@ -75,7 +75,7 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - Traduções suportadas: português, inglês e espanhol; não alterar português aprovado ao adicionar traduções.
 - Não preencher automaticamente Pontuação ou Impacto via OCR quando a regra aprovada exigir campos em branco.
 
-## 7. Relatório obrigatório ao final de cada GO
+## 8. Relatório obrigatório ao final de cada GO
 Usar sempre esta estrutura:
 - Etapa/GO:
 - Arquivos alterados:
@@ -87,6 +87,6 @@ Usar sempre esta estrutura:
 - Pendências:
 - Próxima etapa:
 
-## 8. Como retomar em uma nova conversa
+## 9. Como retomar em uma nova conversa
 Começar com:
 “Continue o CODM STATS usando o Documento Mestre em `docs/PROJECT_MASTER.md` e as regras em `docs/CONTINUITY_RULES.md`. Leia o estado atual da branch `flutter-migration`, preserve as decisões aprovadas e continue pela próxima etapa pendente. Não suponha que o estado do documento substitui a verificação do repositório.”
