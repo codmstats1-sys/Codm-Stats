@@ -23,6 +23,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/avatars/
+    - assets/header-banner.webp
     - index.html
 
 flutter_launcher_icons:

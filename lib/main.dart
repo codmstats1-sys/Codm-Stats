@@ -136,7 +136,7 @@ class _CodmHomePageState extends State<CodmHomePage> {
         bottom: false,
         child: Column(
           children: [
-            const _CodmHeader(),
+            _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
             Expanded(child: IndexedStack(index: _selectedIndex, children: pages)),
           ],
         ),
@@ -151,25 +151,56 @@ class _CodmHomePageState extends State<CodmHomePage> {
 }
 
 class _CodmHeader extends StatelessWidget {
-  const _CodmHeader();
+  const _CodmHeader({required this.language, required this.onLanguageChanged});
+  final String language;
+  final ValueChanged<String> onLanguageChanged;
 
   @override
-  Widget build(BuildContext context) => Container(
-        height: 66,
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 18),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(colors: [
-            Color(0xFF0B2030), Color(0xFF071522), Color(0xFF030A11),
-          ]),
-          border: Border(bottom: BorderSide(color: CodmColors.line)),
+  Widget build(BuildContext context) => SizedBox(
+    height: 100,
+    width: double.infinity,
+    child: Stack(fit: StackFit.expand, children: [
+      Image.asset('assets/header-banner.webp', fit: BoxFit.cover,
+        alignment: const Alignment(0, .02)),
+      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+        begin: Alignment.topCenter, end: Alignment.bottomCenter,
+        colors: [Color(0x33000000), Color(0x11000000), Color(0x99000000)],
+      ))),
+      Positioned(top: 7, right: 12, child: PopupMenuButton<String>(
+        tooltip: 'IDIOMA',
+        initialValue: language,
+        onSelected: onLanguageChanged,
+        color: CodmColors.panel2,
+        itemBuilder: (context) => const [
+          PopupMenuItem(value: 'pt', child: Text('🇧🇷 Português')),
+          PopupMenuItem(value: 'es', child: Text('🇪🇸 Español')),
+          PopupMenuItem(value: 'en', child: Text('🇺🇸 English')),
+        ],
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+          decoration: BoxDecoration(
+            color: const Color(0xCC071522),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: CodmColors.line),
+          ),
+          child: Text(language.toUpperCase(), style: const TextStyle(
+            color: CodmColors.text, fontSize: 10, fontWeight: FontWeight.w800,
+          )),
         ),
-        alignment: Alignment.centerLeft,
-        child: const Text('CODM STATS', style: TextStyle(
-          color: CodmColors.text, fontSize: 17, fontWeight: FontWeight.w900,
-          letterSpacing: 1.4,
+      )),
+      Positioned(left: 13, bottom: 8, child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: const Color(0xCC071522),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: const Color(0x99E1306C)),
+        ),
+        child: const Text('@revenfpss', style: TextStyle(
+          color: Color(0xFFF0A0C0), fontSize: 10, fontWeight: FontWeight.w700,
         )),
-      );
+      )),
+    ]),
+  );
 }
 
 class _CodmBottomNavigation extends StatelessWidget {
@@ -702,11 +733,11 @@ class _CompetitivePanel extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topLeft, end: Alignment.bottomRight,
-          colors: [Color(0xFF071B10), Color(0xFF041109), Color(0xFF020A05)],
+          colors: [Color(0xFF10283B), Color(0xFF091927), Color(0xFF030A11)],
         ),
-        border: Border.all(color: const Color(0xB8009B3B)),
+        border: Border.all(color: const Color(0xB800BCE9)),
         borderRadius: BorderRadius.circular(compact ? 16 : 22),
-        boxShadow: const [BoxShadow(color: Color(0x0B00B43C), blurRadius: 16)],
+        boxShadow: const [BoxShadow(color: Color(0x1600DFFF), blurRadius: 16)],
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
@@ -728,9 +759,9 @@ class _CompetitivePanel extends StatelessWidget {
           Expanded(flex: compact ? 13 : 15, child: Container(key: const Key('competitive-last-five'),
             padding: EdgeInsets.all(compact ? 6 : 11),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF0A1D13), Color(0xFF07170D)]),
+              gradient: const LinearGradient(colors: [Color(0xFF10283B), Color(0xFF091927)]),
               borderRadius: BorderRadius.circular(compact ? 10 : 16),
-              border: Border.all(color: const Color(0xB30D5B2B))),
+              border: Border.all(color: const Color(0xB315506A))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               _PremiumLabel(strings('lastFive'), compact: compact), SizedBox(height: compact ? 4 : 8),
               Row(children: [
@@ -751,9 +782,9 @@ class _CompetitivePanel extends StatelessWidget {
           Expanded(flex: 9, child: Container(key: const Key('competitive-recent-kd'),
             padding: EdgeInsets.all(compact ? 6 : 11),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF0A1D13), Color(0xFF07170D)]),
+              gradient: const LinearGradient(colors: [Color(0xFF10283B), Color(0xFF091927)]),
               borderRadius: BorderRadius.circular(compact ? 10 : 16),
-              border: Border.all(color: const Color(0xB30D5B2B))),
+              border: Border.all(color: const Color(0xB315506A))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               _PremiumLabel(strings('recentKd'), compact: compact), SizedBox(height: compact ? 5 : 10),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
@@ -788,8 +819,8 @@ class _CompetitivePanel extends StatelessWidget {
       Container(key: const Key('competitive-goal-card'),
         padding: EdgeInsets.all(compact ? 7 : 13),
         decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 12 : 19),
-            border: Border.all(color: const Color(0xC700A53D)),
-            gradient: const LinearGradient(colors: [Color(0xFF06190E), Color(0xFF030D07)])),
+            border: Border.all(color: const Color(0xC700DFFF)),
+            gradient: const LinearGradient(colors: [Color(0xFF0B2030), Color(0xFF071522)])),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(child: Row(children: [
@@ -916,9 +947,9 @@ class _PremiumMetric extends StatelessWidget {
     constraints: BoxConstraints(minHeight: compact ? 0 : 91),
     padding: EdgeInsets.symmetric(vertical: compact ? 6 : 10, horizontal: compact ? 5 : 8),
     decoration: BoxDecoration(
-      gradient: const LinearGradient(colors: [Color(0xFF0A1D13), Color(0xFF07170D)]),
+      gradient: const LinearGradient(colors: [Color(0xFF10283B), Color(0xFF091927)]),
       borderRadius: BorderRadius.circular(compact ? 10 : 16),
-      border: Border.all(color: const Color(0xB30D5B2B))),
+      border: Border.all(color: const Color(0xB315506A))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis,
         style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, letterSpacing: .45,
@@ -995,7 +1026,7 @@ class _RecentResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = record == null ? CodmColors.muted :
-        won ? CodmColors.accent : lost ? CodmColors.loss : CodmColors.muted;
+        won ? CodmColors.good : lost ? CodmColors.loss : CodmColors.muted;
     final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
     return Container(height: compact ? 28 : 38,
       decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 6 : 8),
