@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -124,4 +125,56 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(70, 70));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('perfil mostra tres partidas recentes e permite editar e excluir', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final records = List.generate(3, (index) => {
+      'id': 'recent-' + index.toString(),
+      'dateISO': '2026-12-' + (7-index).toString().padLeft(2, '0'),
+      'mode': 'CONTROLE',
+      'map': 'RAID',
+      'score': '3-1',
+      'k': 10 + index,
+      'd': 5,
+      'a': 2,
+      'acc': 30.0,
+      'impact': 170,
+      'o': 'VITÓRIA',
+      'camposEmBranco': <String>[],
+    });
+    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('ÚLTIMAS PARTIDAS'), 260,
+      scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('profile-edit-recent-0')), findsOneWidget);
+    expect(find.byKey(const Key('profile-edit-recent-1')), findsOneWidget);
+    expect(find.byKey(const Key('profile-edit-recent-2')), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('profile-edit-recent-0')));
+    await tester.tap(find.byKey(const Key('profile-edit-recent-0')));
+    await tester.pumpAndSettle();
+    expect(find.text('EDITAR PARTIDA'), findsOneWidget);
+    await tester.tap(find.text('SALVAR PARTIDA'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('profile-edit-recent-0')), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('profile-delete-recent-0')));
+    await tester.tap(find.byKey(const Key('profile-delete-recent-0')));
+    await tester.pumpAndSettle();
+    expect(find.text('EXCLUIR ESTA PARTIDA?'), findsOneWidget);
+    await tester.tap(find.text('EXCLUIR').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('profile-edit-recent-0')), findsNothing);
+    expect(find.byKey(const Key('profile-edit-recent-1')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
 }
