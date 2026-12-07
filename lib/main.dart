@@ -530,6 +530,7 @@ class ProfileScreen extends StatelessWidget {
           _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
         ],
       )),
+      ])),
       const SizedBox(height: 10),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           onGoalChanged: onKdGoalChanged),
