@@ -492,17 +492,17 @@ class ProfileScreen extends StatelessWidget {
         .contains(r.outcome.trim().toUpperCase())).length;
     final losses = valid.length - wins;
     final rate = valid.isEmpty ? 0.0 : wins * 100 / valid.length;
+    final roundedRate = CodmStatsCalculator.roundedWinRate(wins: wins, total: valid.length);
     final kd = CodmStatsCalculator.normalKd(kills: kills, assists: assists, deaths: deaths);
-    // O HTML oficial exclui Impacto zero da média e exibe 0,00 quando não há valores.
-    final impacts = valid.where((r) => r.impact != null && r.impact! > 0 && r.impact! <= 200)
+    // O HTML inclui todo Impacto finito positivo, sem teto artificial de 200.
+    final impacts = valid.where((r) => r.impact != null && r.impact!.isFinite && r.impact! > 0)
         .map((r) => r.impact!).toList();
-    final impactAvg = impacts.isEmpty ? 0.0 : impacts.reduce((a, b) => a + b) / impacts.length;
+    final impactAvg = CodmStatsCalculator.averageImpact(valid.map((r) => r.impact));
     final impactKd = impactAvg / 100;
-    final accs = valid.where((r) => r.accuracy != null && r.accuracy!.isFinite &&
-        r.accuracy! >= 0 && r.accuracy! <= 100).map((r) => r.accuracy!).toList();
-    // O HTML apresenta a média da precisão arredondada para inteiro (Math.round).
-    final accuracy = accs.isEmpty ? 0 : (accs.reduce((a, b) => a + b) / accs.length).round();
-    final winColor = rate > 50 ? CodmColors.good : CodmColors.medium;
+    // O HTML inclui toda Precisão finita não negativa, sem teto adicional de 100.
+    final accuracy = CodmStatsCalculator.averageAccuracy(valid.map((r) => r.accuracy));
+    final winColor = roundedRate > 50
+        ? CodmColors.indicatorGood : CodmColors.indicatorMedium;
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
@@ -515,8 +515,8 @@ class ProfileScreen extends StatelessWidget {
           Row(key: const Key('profile-rings-row'), mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _ProfileRing(circleKey: const Key('profile-ring-wins'),
-                  value: rate / 100, label: strings('winRate'),
-                  display: '${rate.toStringAsFixed(0)}%', color: winColor),
+                  value: roundedRate / 100, label: strings('winRate'),
+                  display: '$roundedRate%', color: winColor),
               const SizedBox(width: 8),
               _ProfileRing(circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
@@ -555,9 +555,9 @@ class ProfileScreen extends StatelessWidget {
                 letterSpacing: .35, color: CodmColors.accent))),
         children: [
           _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
-              ranges: const [('0,00–1,49', CodmColors.bad), ('1,50–1,69', CodmColors.medium), ('1,70 ou mais', CodmColors.good)]),
+              ranges: const [('0,00–1,49', CodmColors.indicatorBad), ('1,50–1,69', CodmColors.indicatorMedium), ('1,70 ou mais', CodmColors.indicatorGood)]),
           _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
-              ranges: const [('0–129', CodmColors.bad), ('130–159', CodmColors.medium), ('160–200', CodmColors.good)]),
+              ranges: const [('0–129', CodmColors.indicatorBad), ('130–159', CodmColors.indicatorMedium), ('160 ou mais', CodmColors.indicatorGood)]),
           _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
         ],
       )),
@@ -1260,7 +1260,7 @@ class AnalysisScreen extends StatelessWidget {
             Text('${m.matches} partidas · ${m.kills} K · ${m.deaths} D · ${m.assists} A',
               style: const TextStyle(color: CodmColors.muted, fontSize: 11)),
           ])),
-          Text(m.normalKd?.toStringAsFixed(2) ?? '—',
+          Text(m.mapKd.toStringAsFixed(2),
             style: const TextStyle(color: CodmColors.accent, fontWeight: FontWeight.w900)),
         ])),
       )),
@@ -1454,9 +1454,9 @@ class _Input extends StatelessWidget {
 }
 
 Color _indicatorColor(IndicatorLevel level) => switch (level) {
-  IndicatorLevel.bad => CodmColors.bad,
-  IndicatorLevel.medium => CodmColors.medium,
-  IndicatorLevel.good => CodmColors.good,
+  IndicatorLevel.bad => CodmColors.indicatorBad,
+  IndicatorLevel.medium => CodmColors.indicatorMedium,
+  IndicatorLevel.good => CodmColors.indicatorGood,
   IndicatorLevel.noData => CodmColors.noData,
 };
 
