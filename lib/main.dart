@@ -491,7 +491,6 @@ class ProfileScreen extends StatelessWidget {
     final wins = valid.where((r) => const ['WIN', 'VITÓRIA', 'VICTORIA', 'VICTORY']
         .contains(r.outcome.trim().toUpperCase())).length;
     final losses = valid.length - wins;
-    final rate = valid.isEmpty ? 0.0 : wins * 100 / valid.length;
     final roundedRate = CodmStatsCalculator.roundedWinRate(wins: wins, total: valid.length);
     final kd = CodmStatsCalculator.normalKd(kills: kills, assists: assists, deaths: deaths);
     // O HTML inclui todo Impacto finito positivo, sem teto artificial de 200.
