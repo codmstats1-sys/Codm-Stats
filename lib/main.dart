@@ -494,7 +494,7 @@ class ProfileScreen extends StatelessWidget {
                   display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
               const SizedBox(width: 8),
               _ProfileRing(circleKey: const Key('profile-ring-impact'),
-                  value: ((impactKd ?? 0) / 3).clamp(0.0, 1.0), label: strings('impactKd'),
+                  value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
             ]),
           const SizedBox(height: 7),
