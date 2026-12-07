@@ -8,6 +8,7 @@ abstract final class CodmColors {
   static const panel = Color(0xFF06110A);
   static const panel2 = Color(0xFF09170D);
   static const line = Color(0xFF124D27);
+  static const ringTrack = Color(0xFF20362A);
   static const text = Color(0xFFF2FFF5);
   static const muted = Color(0xFFA0B8A7);
   static const accent = Color(0xFF00F044);
