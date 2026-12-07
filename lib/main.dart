@@ -597,6 +597,7 @@ class _CompetitivePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width <= 600;
     final recent = records.take(5).toList();
     final previous = records.skip(5).take(5).toList();
     final recentKd = _kd(recent);
@@ -636,31 +637,33 @@ class _CompetitivePanel extends StatelessWidget {
         goalComplete ? strings('goalAchieved') :
         '${strings('goalGap')} ${(kdGoal - overall).toStringAsFixed(2)} ${strings('goalReachedSuffix')}';
 
-    return _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return _Panel(padding: compact ? const EdgeInsets.all(8) : const EdgeInsets.all(14),
+      radius: compact ? 16 : 14,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        const Icon(Icons.emoji_events_outlined, color: CodmColors.good, size: 22),
-        const SizedBox(width: 10),
+        Icon(Icons.emoji_events_outlined, color: CodmColors.good, size: compact ? 17 : 22),
+        SizedBox(width: compact ? 6 : 10),
         Expanded(child: Text(strings('premiumTitle'),
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900,
+            style: TextStyle(fontSize: compact ? 13 : 15, fontWeight: FontWeight.w900,
                 letterSpacing: .55, color: CodmColors.text))),
-        Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        Container(padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 10, vertical: compact ? 5 : 7),
           decoration: BoxDecoration(color: CodmColors.good, borderRadius: BorderRadius.circular(999)),
           child: Text(strings('premiumBadge'), style: const TextStyle(
-              color: CodmColors.background, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1))),
+              color: CodmColors.background, fontSize: compact ? 8 : 9, fontWeight: FontWeight.w900, letterSpacing: 1))),
       ]),
-      const SizedBox(height: 13),
+      SizedBox(height: compact ? 6 : 13),
       Row(key: const Key('competitive-top-row'),
         children: [
-          Expanded(flex: 15, child: Container(key: const Key('competitive-last-five'),
-            padding: const EdgeInsets.all(11),
-            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(15),
+          Expanded(flex: compact ? 13 : 15, child: Container(key: const Key('competitive-last-five'),
+            padding: EdgeInsets.all(compact ? 6 : 11),
+            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 10 : 15),
                 border: Border.all(color: CodmColors.line)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _PremiumLabel(strings('lastFive')), const SizedBox(height: 8),
+              _PremiumLabel(strings('lastFive'), compact: compact), SizedBox(height: compact ? 4 : 8),
               Row(children: [
                 for (var i = 0; i < 5; i++)
                   Expanded(child: Padding(
-                    padding: EdgeInsets.only(right: i == 4 ? 0 : 5),
+                    padding: EdgeInsets.only(right: i == 4 ? 0 : (compact ? 3 : 5)),
                     child: _RecentResult(
                       record: i < recent.length ? recent[recent.length - 1 - i] : null,
                       won: i < recent.length && _won(recent[recent.length - 1 - i]),
@@ -670,88 +673,89 @@ class _CompetitivePanel extends StatelessWidget {
               ]),
             ]),
           )),
-          const SizedBox(width: 8),
+          SizedBox(width: compact ? 6 : 8),
           Expanded(flex: 9, child: Container(key: const Key('competitive-recent-kd'),
-            padding: const EdgeInsets.all(11),
-            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(15),
+            padding: EdgeInsets.all(compact ? 6 : 11),
+            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 10 : 15),
                 border: Border.all(color: CodmColors.line)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _PremiumLabel(strings('recentKd')), const SizedBox(height: 10),
+              _PremiumLabel(strings('recentKd'), compact: compact), SizedBox(height: compact ? 5 : 10),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
                 Text(recent.isEmpty ? '—' : recentKd.toStringAsFixed(2),
-                    style: const TextStyle(fontSize: 25, height: 1.05, fontWeight: FontWeight.w900,
+                    style: TextStyle(fontSize: compact ? 20 : 25, height: 1.05, fontWeight: FontWeight.w900,
                         color: CodmColors.text)),
                 if (hasComparison)
                   Text('${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: trendColor)),
+                      style: TextStyle(fontSize: compact ? 9 : 12, fontWeight: FontWeight.w800, color: trendColor)),
               ]),
               const SizedBox(height: 5),
               Text(recent.isEmpty ? strings('noMatches') : '${recent.length}${strings('recentAvailable')}',
-                  style: const TextStyle(color: CodmColors.muted, fontSize: 10, height: 1.35)),
+                  style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, height: 1.35)),
             ]),
           )),
         ]),
-      const SizedBox(height: 9),
+      SizedBox(height: compact ? 5 : 9),
       Row(key: const Key('competitive-stats-grid'), children: [
         Expanded(child: _PremiumMetric(strings('currentStreak'),
             currentStreak > 0 ? '$currentStreak' : '—',
             currentStreak > 0 ? currentType == 'win' ? strings('winStreak') : strings('lossStreak')
-                : strings('noStreak'))),
-        const SizedBox(width: 8),
+                : strings('noStreak'), compact: compact)),
+        SizedBox(width: compact ? 5 : 8),
         Expanded(child: _PremiumMetric(strings('bestStreak'), bestWin > 0 ? '$bestWin' : '—',
-            bestWin > 0 ? strings('bestWinStreak') : strings('noBestWinStreak'))),
-        const SizedBox(width: 8),
+            bestWin > 0 ? strings('bestWinStreak') : strings('noBestWinStreak'), compact: compact)),
+        SizedBox(width: compact ? 5 : 8),
         Expanded(child: _PremiumMetric(strings('trend'), trend,
             hasTrend ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} ${strings('deltaComparison')}'
-                : strings('recordMore'), valueColor: trendColor)),
+                : strings('recordMore'), valueColor: trendColor, compact: compact)),
       ]),
-      const SizedBox(height: 10),
-      Container(key: const Key('competitive-goal-card'), padding: const EdgeInsets.all(13),
-        decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(19),
+      SizedBox(height: compact ? 5 : 10),
+      Container(key: const Key('competitive-goal-card'),
+        padding: EdgeInsets.all(compact ? 7 : 13),
+        decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 12 : 19),
             border: Border.all(color: CodmColors.good.withValues(alpha: .65))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(child: Row(children: [
               const Text('🎯', style: TextStyle(fontSize: 15)), const SizedBox(width: 7),
-              Expanded(child: Text(strings('competitiveGoal'), style: const TextStyle(
-                  color: CodmColors.good, fontWeight: FontWeight.w900, fontSize: 13, letterSpacing: .2))),
+              Expanded(child: Text(strings('competitiveGoal'), style: TextStyle(
+                  color: CodmColors.good, fontWeight: FontWeight.w900, fontSize: compact ? 10 : 13, letterSpacing: .2))),
             ])),
             TextButton(onPressed: () => _editGoal(context),
               style: TextButton.styleFrom(minimumSize: Size.zero,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 12, vertical: compact ? 4 : 7),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999),
                     side: const BorderSide(color: CodmColors.line))),
-              child: Text(strings('editGoal').toUpperCase(), style: const TextStyle(
-                  fontSize: 10, fontWeight: FontWeight.w800, color: CodmColors.text))),
+              child: Text(strings('editGoal').toUpperCase(), style: TextStyle(
+                  fontSize: compact ? 8 : 10, fontWeight: FontWeight.w800, color: CodmColors.text))),
           ]),
-          const SizedBox(height: 10),
-          RichText(text: TextSpan(style: const TextStyle(color: CodmColors.text,
-              fontSize: 14, fontWeight: FontWeight.w700),
+          SizedBox(height: compact ? 4 : 10),
+          RichText(text: TextSpan(style: TextStyle(color: CodmColors.text,
+              fontSize: compact ? 11 : 14, fontWeight: FontWeight.w700),
             children: [TextSpan(text: strings('goalPrefix')), TextSpan(text: kdGoal.toStringAsFixed(2))])),
-          const SizedBox(height: 12),
+          SizedBox(height: compact ? 4 : 12),
           Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Expanded(child: Row(children: [
               Expanded(child: _GoalValue(strings('currentKd'), overall.toStringAsFixed(2),
-                  valueColor: const Color(0xFFFFB4BB))),
-              const SizedBox(width: 10),
-              Expanded(child: _GoalValue(strings('target'), kdGoal.toStringAsFixed(2), showDivider: false)),
+                  valueColor: const Color(0xFFFFB4BB), compact: compact)),
+              SizedBox(width: compact ? 5 : 10),
+              Expanded(child: _GoalValue(strings('target'), kdGoal.toStringAsFixed(2), showDivider: false, compact: compact)),
             ])),
-            const SizedBox(width: 12),
+            SizedBox(width: compact ? 6 : 12),
             _GoalProgressRing(progress: progress / 100, label: '$progress%', complete: goalComplete),
           ]),
-          const SizedBox(height: 12),
+          SizedBox(height: compact ? 5 : 12),
           ClipRRect(borderRadius: BorderRadius.circular(20),
-            child: LinearProgressIndicator(minHeight: 8, value: progress / 100,
+            child: LinearProgressIndicator(minHeight: compact ? 5 : 8, value: progress / 100,
               backgroundColor: CodmColors.line,
               valueColor: AlwaysStoppedAnimation(goalComplete ? CodmColors.good : CodmColors.accent))),
-          const SizedBox(height: 10),
-          Text(goalNote, style: const TextStyle(color: CodmColors.muted, fontSize: 11, height: 1.45)),
+          SizedBox(height: compact ? 4 : 10),
+          Text(goalNote, style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 11, height: 1.25)),
         ]),
       ),
-      const SizedBox(height: 10),
-      Text(strings('premiumFootnote'), style: const TextStyle(
-          color: CodmColors.muted, fontSize: 10, height: 1.45)),
+      SizedBox(height: compact ? 4 : 10),
+      Text(strings('premiumFootnote'), style: TextStyle(
+          color: CodmColors.muted, fontSize: compact ? 10 : 10, height: compact ? 1.2 : 1.45)),
     ]));
   }
 }
