@@ -35,8 +35,9 @@ void main() {
       expect(CodmStatsCalculator.impactLevel(159.99), IndicatorLevel.medium);
       expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(200), IndicatorLevel.good);
+      expect(CodmStatsCalculator.impactLevel(201), IndicatorLevel.good);
+      expect(CodmStatsCalculator.impactLevel(250), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(null), IndicatorLevel.noData);
-      expect(CodmStatsCalculator.impactLevel(201), IndicatorLevel.noData);
     });
   });
 
@@ -61,7 +62,17 @@ void main() {
     expect(result.single.kills, 30);
     expect(result.single.deaths, 15);
     expect(result.single.assists, 10);
-    expect(result.single.normalKd, closeTo(2.6666667, 0.000001));
+    // O KD por mapa do HTML usa somente baixas / mortes; assistências não entram.
+    expect(result.single.mapKd, closeTo(2.0, 0.000001));
+  });
+
+  test('matches HTML averaging and win-rate rounding rules', () {
+    expect(CodmStatsCalculator.averageImpact([null, 0, 150, 250]), 200);
+    expect(CodmStatsCalculator.averageAccuracy([null, 50, 101]), 76);
+    expect(CodmStatsCalculator.averageAccuracy([null, -1]), 0);
+    expect(CodmStatsCalculator.roundedWinRate(wins: 1, total: 2), 50);
+    expect(CodmStatsCalculator.roundedWinRate(wins: 2, total: 3), 67);
+    expect(CodmStatsCalculator.roundedWinRate(wins: 0, total: 0), 0);
   });
 
   test('serializes and restores a match record', () {
