@@ -480,25 +480,21 @@ class ProfileScreen extends StatelessWidget {
           onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged),
       const SizedBox(height: 10),
       _Panel(child: Padding(
-        // The HTML reference uses an 18 px inset for this complete statistics card.
         padding: const EdgeInsets.all(4),
         child: Column(children: [
-          Row(
-            key: const Key('profile-rings-row'),
-            children: [
-              Expanded(child: _ProfileRing(key: const Key('profile-ring-wins'),
+          Row(key: const Key('profile-rings-row'), children: [
+            Expanded(child: _ProfileRing(key: const Key('profile-ring-wins'),
                 value: rate / 100, label: strings('winRate'),
                 display: '${rate.toStringAsFixed(0)}%', color: winColor)),
-              const SizedBox(width: 10),
-              Expanded(child: _ProfileRing(key: const Key('profile-ring-kd'),
+            const SizedBox(width: 10),
+            Expanded(child: _ProfileRing(key: const Key('profile-ring-kd'),
                 value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
                 display: kd?.toStringAsFixed(2) ?? '—', color: kdColor)),
-              const SizedBox(width: 10),
-              Expanded(child: _ProfileRing(key: const Key('profile-ring-impact'),
+            const SizedBox(width: 10),
+            Expanded(child: _ProfileRing(key: const Key('profile-ring-impact'),
                 value: ((impactKd ?? 0) / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                 display: impactKd?.toStringAsFixed(2) ?? '—', color: impactColor)),
-            ],
-          ),
+          ]),
           const SizedBox(height: 20),
           Column(key: const Key('profile-main-metrics'), children: [
             Row(children: [
@@ -525,26 +521,22 @@ class ProfileScreen extends StatelessWidget {
         ]),
       )),
       const SizedBox(height: 10),
-      _Panel(child: Material(
-        color: Colors.transparent,
-        child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 4),
-          childrenPadding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-          iconColor: CodmColors.accent,
-          collapsedIconColor: CodmColors.accent,
-          title: Center(child: Text(strings('understandIndicators'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900,
-                  letterSpacing: .35, color: CodmColors.accent))),
-          children: [
-            _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
-                ranges: const [('0,00–1,49', CodmColors.bad), ('1,50–1,69', CodmColors.medium), ('1,70 ou mais', CodmColors.good)]),
-            _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
-                ranges: const [('0–159', CodmColors.bad), ('160–179', CodmColors.medium), ('180–200', CodmColors.good)]),
-            _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
-          ],
-        ),
-      )),
+      _Panel(child: Material(color: Colors.transparent, child: ExpansionTile(
+        tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+        childrenPadding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+        iconColor: CodmColors.accent,
+        collapsedIconColor: CodmColors.accent,
+        title: Center(child: Text(strings('understandIndicators'), textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900,
+                letterSpacing: .35, color: CodmColors.accent))),
+        children: [
+          _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
+              ranges: const [('0,00–1,49', CodmColors.bad), ('1,50–1,69', CodmColors.medium), ('1,70 ou mais', CodmColors.good)]),
+          _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
+              ranges: const [('0–159', CodmColors.bad), ('160–179', CodmColors.medium), ('180–200', CodmColors.good)]),
+          _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
+        ],
+      ))),
       const SizedBox(height: 10),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           onGoalChanged: onKdGoalChanged),
@@ -555,8 +547,7 @@ class ProfileScreen extends StatelessWidget {
             onFieldSubmitted: onNameChanged),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(
-          value: language,
-          dropdownColor: CodmColors.panel2,
+          value: language, dropdownColor: CodmColors.panel2,
           decoration: InputDecoration(labelText: strings('language')),
           items: const [
             DropdownMenuItem(value: 'pt', child: Text('PORTUGUÊS')),
@@ -586,7 +577,6 @@ class _CompetitivePanel extends StatelessWidget {
     final d = list.fold<int>(0, (s, r) => s + r.deaths);
     return (k + a) / (d > 0 ? d : 1);
   }
-
   bool _won(MatchRecord r) => RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY|\\bWIN\\b',
       caseSensitive: false).hasMatch(r.outcome);
   bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\\bLOSS\\b',
@@ -595,8 +585,7 @@ class _CompetitivePanel extends StatelessWidget {
   Future<void> _editGoal(BuildContext context) async {
     final controller = TextEditingController(text: kdGoal.toStringAsFixed(2));
     final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
-      backgroundColor: CodmColors.panel,
-      title: Text(strings('editKdGoal')),
+      backgroundColor: CodmColors.panel, title: Text(strings('editKdGoal')),
       content: TextField(controller: controller, autofocus: true,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         decoration: const InputDecoration(hintText: '1,50')),
@@ -608,20 +597,16 @@ class _CompetitivePanel extends StatelessWidget {
     controller.dispose();
     if (raw == null) return;
     final value = double.tryParse(raw.trim().replaceAll(',', '.'));
-    if (value != null && value.isFinite && value >= .1 && value <= 20) {
-      onGoalChanged(value);
-    }
+    if (value != null && value.isFinite && value >= .1 && value <= 20) onGoalChanged(value);
   }
 
   @override
   Widget build(BuildContext context) {
-    // MatchRepository returns newest first, like the official HTML history.
     final recent = records.take(5).toList();
     final previous = records.skip(5).take(5).toList();
     final recentKd = _kd(recent);
     final previousKd = _kd(previous);
     final delta = recentKd - previousKd;
-
     final currentType = records.isEmpty ? '' :
         _won(records.first) ? 'win' : _lost(records.first) ? 'loss' : '';
     var currentStreak = 0;
@@ -632,7 +617,6 @@ class _CompetitivePanel extends StatelessWidget {
         currentStreak++;
       }
     }
-
     var bestWin = 0;
     var runWin = 0;
     for (final record in records.reversed) {
@@ -643,7 +627,6 @@ class _CompetitivePanel extends StatelessWidget {
         runWin = 0;
       }
     }
-
     final overall = _kd(records);
     final progress = records.isEmpty ? 0 : ((overall / kdGoal) * 100).round().clamp(0, 100);
     final hasComparison = recent.isNotEmpty && previous.length >= 3;
@@ -658,169 +641,123 @@ class _CompetitivePanel extends StatelessWidget {
         goalComplete ? strings('goalAchieved') :
         '${strings('goalGap')} ${(kdGoal - overall).toStringAsFixed(2)} ${strings('goalReachedSuffix')}';
 
-    return _Panel(child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(children: [
-          const Icon(Icons.emoji_events_outlined, color: CodmColors.good, size: 22),
-          const SizedBox(width: 9),
-          Expanded(child: Text(strings('premiumTitle'),
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900,
-                  letterSpacing: .55, color: CodmColors.text))),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-            decoration: BoxDecoration(color: CodmColors.good,
-                borderRadius: BorderRadius.circular(999)),
-            child: Text(strings('premiumBadge'),
-                style: const TextStyle(color: CodmColors.background,
-                    fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1)),
-          ),
-        ]),
-        const SizedBox(height: 13),
-        Row(
-          key: const Key('competitive-top-row'),
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(flex: 15, child: Container(
-              key: const Key('competitive-last-five'),
-              padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(color: CodmColors.panel2,
-                  borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: CodmColors.line)),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _PremiumLabel(strings('lastFive')),
-                const SizedBox(height: 8),
-                Row(children: [
-                  for (var i = 0; i < 5; i++)
-                    Expanded(child: Padding(
-                      padding: EdgeInsets.only(right: i == 4 ? 0 : 5),
-                      child: _RecentResult(
-                        record: i < recent.length ? recent[recent.length - 1 - i] : null,
-                        won: i < recent.length && _won(recent[recent.length - 1 - i]),
-                        lost: i < recent.length && _lost(recent[recent.length - 1 - i]),
-                      ),
-                    )),
-                ]),
+    return _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        const Icon(Icons.emoji_events_outlined, color: CodmColors.good, size: 22),
+        const SizedBox(width: 9),
+        Expanded(child: Text(strings('premiumTitle'),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900,
+                letterSpacing: .55, color: CodmColors.text))),
+        Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          decoration: BoxDecoration(color: CodmColors.good, borderRadius: BorderRadius.circular(999)),
+          child: Text(strings('premiumBadge'), style: const TextStyle(
+              color: CodmColors.background, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1))),
+      ]),
+      const SizedBox(height: 13),
+      Row(key: const Key('competitive-top-row'), crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(flex: 15, child: Container(key: const Key('competitive-last-five'),
+            padding: const EdgeInsets.all(11),
+            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(15),
+                border: Border.all(color: CodmColors.line)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              _PremiumLabel(strings('lastFive')), const SizedBox(height: 8),
+              Row(children: [
+                for (var i = 0; i < 5; i++)
+                  Expanded(child: Padding(
+                    padding: EdgeInsets.only(right: i == 4 ? 0 : 5),
+                    child: _RecentResult(
+                      record: i < recent.length ? recent[recent.length - 1 - i] : null,
+                      won: i < recent.length && _won(recent[recent.length - 1 - i]),
+                      lost: i < recent.length && _lost(recent[recent.length - 1 - i]),
+                    ),
+                  )),
               ]),
-            )),
-            const SizedBox(width: 8),
-            Expanded(flex: 9, child: Container(
-              key: const Key('competitive-recent-kd'),
-              padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(color: CodmColors.panel2,
-                  borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: CodmColors.line)),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _PremiumLabel(strings('recentKd')),
-                const SizedBox(height: 10),
-                Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
-                  Text(recent.isEmpty ? '—' : recentKd.toStringAsFixed(2),
-                      style: const TextStyle(fontSize: 25, height: 1.05,
-                          fontWeight: FontWeight.w900, color: CodmColors.text)),
-                  if (hasComparison)
-                    Text('${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800,
-                            color: trendColor)),
-                ]),
-                const SizedBox(height: 5),
-                Text(recent.isEmpty ? strings('noMatches') : '${recent.length} ${strings('recentAvailable')}',
-                    style: const TextStyle(color: CodmColors.muted, fontSize: 10,
-                        height: 1.35)),
-              ]),
-            )),
-          ],
-        ),
-        const SizedBox(height: 9),
-        Row(
-          key: const Key('competitive-stats-grid'),
-          children: [
-            Expanded(child: _PremiumMetric(strings('currentStreak'),
-                currentStreak > 0 ? '$currentStreak' : '—',
-                currentStreak > 0
-                    ? currentType == 'win' ? strings('winStreak') : strings('lossStreak')
-                    : strings('noStreak'))),
-            const SizedBox(width: 8),
-            Expanded(child: _PremiumMetric(strings('bestStreak'),
-                bestWin > 0 ? '$bestWin' : '—',
-                bestWin > 0 ? strings('bestWinStreak') : strings('noBestWinStreak'))),
-            const SizedBox(width: 8),
-            Expanded(child: _PremiumMetric(strings('trend'), trend,
-                hasTrend ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} ${strings('deltaComparison')}'
-                    : strings('recordMore'), valueColor: trendColor)),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Container(
-          key: const Key('competitive-goal-card'),
-          padding: const EdgeInsets.all(13),
-          decoration: BoxDecoration(
-            color: CodmColors.panel2,
-            borderRadius: BorderRadius.circular(19),
-            border: Border.all(color: CodmColors.good.withValues(alpha: .65)),
-          ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Expanded(child: Row(children: [
-                const Text('🎯', style: TextStyle(fontSize: 15)),
-                const SizedBox(width: 7),
-                Expanded(child: Text(strings('competitiveGoal'),
-                    style: const TextStyle(color: CodmColors.good, fontWeight: FontWeight.w900,
-                        fontSize: 13, letterSpacing: .2))),
-              ])),
-              TextButton(
-                onPressed: () => _editGoal(context),
-                style: TextButton.styleFrom(
-                  minimumSize: Size.zero,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                    side: const BorderSide(color: CodmColors.line),
-                  ),
-                ),
-                child: Text(strings('editGoal').toUpperCase(),
-                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800,
+            ]),
+          )),
+          const SizedBox(width: 8),
+          Expanded(flex: 9, child: Container(key: const Key('competitive-recent-kd'),
+            padding: const EdgeInsets.all(11),
+            decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(15),
+                border: Border.all(color: CodmColors.line)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              _PremiumLabel(strings('recentKd')), const SizedBox(height: 10),
+              Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
+                Text(recent.isEmpty ? '—' : recentKd.toStringAsFixed(2),
+                    style: const TextStyle(fontSize: 25, height: 1.05, fontWeight: FontWeight.w900,
                         color: CodmColors.text)),
-              ),
+                if (hasComparison)
+                  Text('${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: trendColor)),
+              ]),
+              const SizedBox(height: 5),
+              Text(recent.isEmpty ? strings('noMatches') : '${recent.length}${strings('recentAvailable')}',
+                  style: const TextStyle(color: CodmColors.muted, fontSize: 10, height: 1.35)),
             ]),
-            const SizedBox(height: 10),
-            RichText(text: TextSpan(
-              style: const TextStyle(color: CodmColors.text, fontSize: 14,
-                  fontWeight: FontWeight.w700),
-              children: [
-                TextSpan(text: strings('goalPrefix')),
-                TextSpan(text: kdGoal.toStringAsFixed(2)),
-              ],
-            )),
-            const SizedBox(height: 12),
-            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-              Expanded(child: Row(children: [
-                Expanded(child: _GoalValue(strings('currentKd'), overall.toStringAsFixed(2),
-                    valueColor: const Color(0xFFFFB4BB))),
-                const SizedBox(width: 10),
-                Expanded(child: _GoalValue(strings('target'), kdGoal.toStringAsFixed(2))),
-              ])),
-              const SizedBox(width: 12),
-              _GoalProgressRing(progress: progress / 100, label: '$progress%',
-                  complete: goalComplete),
-            ]),
-            const SizedBox(height: 12),
-            ClipRRect(borderRadius: BorderRadius.circular(20),
-              child: LinearProgressIndicator(
-                minHeight: 8, value: progress / 100,
-                backgroundColor: CodmColors.line,
-                valueColor: AlwaysStoppedAnimation(goalComplete ? CodmColors.good : CodmColors.accent),
-              )),
-            const SizedBox(height: 10),
-            Text(goalNote, style: const TextStyle(color: CodmColors.muted,
-                fontSize: 11, height: 1.45)),
+          )),
+        ]),
+      const SizedBox(height: 9),
+      Row(key: const Key('competitive-stats-grid'), children: [
+        Expanded(child: _PremiumMetric(strings('currentStreak'),
+            currentStreak > 0 ? '$currentStreak' : '—',
+            currentStreak > 0 ? currentType == 'win' ? strings('winStreak') : strings('lossStreak')
+                : strings('noStreak'))),
+        const SizedBox(width: 8),
+        Expanded(child: _PremiumMetric(strings('bestStreak'), bestWin > 0 ? '$bestWin' : '—',
+            bestWin > 0 ? strings('bestWinStreak') : strings('noBestWinStreak'))),
+        const SizedBox(width: 8),
+        Expanded(child: _PremiumMetric(strings('trend'), trend,
+            hasTrend ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} ${strings('deltaComparison')}'
+                : strings('recordMore'), valueColor: trendColor)),
+      ]),
+      const SizedBox(height: 10),
+      Container(key: const Key('competitive-goal-card'), padding: const EdgeInsets.all(13),
+        decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(19),
+            border: Border.all(color: CodmColors.good.withValues(alpha: .65))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(child: Row(children: [
+              const Text('🎯', style: TextStyle(fontSize: 15)), const SizedBox(width: 7),
+              Expanded(child: Text(strings('competitiveGoal'), style: const TextStyle(
+                  color: CodmColors.good, fontWeight: FontWeight.w900, fontSize: 13, letterSpacing: .2))),
+            ])),
+            TextButton(onPressed: () => _editGoal(context),
+              style: TextButton.styleFrom(minimumSize: Size.zero,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999),
+                    side: const BorderSide(color: CodmColors.line))),
+              child: Text(strings('editGoal').toUpperCase(), style: const TextStyle(
+                  fontSize: 10, fontWeight: FontWeight.w800, color: CodmColors.text))),
           ]),
-        ),
-        const SizedBox(height: 10),
-        Text(strings('premiumFootnote'),
-            style: const TextStyle(color: CodmColors.muted, fontSize: 10, height: 1.45)),
-      ],
-    ));
+          const SizedBox(height: 10),
+          RichText(text: TextSpan(style: const TextStyle(color: CodmColors.text,
+              fontSize: 14, fontWeight: FontWeight.w700),
+            children: [TextSpan(text: strings('goalPrefix')), TextSpan(text: kdGoal.toStringAsFixed(2))])),
+          const SizedBox(height: 12),
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            Expanded(child: Row(children: [
+              Expanded(child: _GoalValue(strings('currentKd'), overall.toStringAsFixed(2),
+                  valueColor: const Color(0xFFFFB4BB))),
+              const SizedBox(width: 10),
+              Expanded(child: _GoalValue(strings('target'), kdGoal.toStringAsFixed(2), showDivider: false)),
+            ])),
+            const SizedBox(width: 12),
+            _GoalProgressRing(progress: progress / 100, label: '$progress%', complete: goalComplete),
+          ]),
+          const SizedBox(height: 12),
+          ClipRRect(borderRadius: BorderRadius.circular(20),
+            child: LinearProgressIndicator(minHeight: 8, value: progress / 100,
+              backgroundColor: CodmColors.line,
+              valueColor: AlwaysStoppedAnimation(goalComplete ? CodmColors.good : CodmColors.accent))),
+          const SizedBox(height: 10),
+          Text(goalNote, style: const TextStyle(color: CodmColors.muted, fontSize: 11, height: 1.45)),
+        ]),
+      ),
+      const SizedBox(height: 10),
+      Text(strings('premiumFootnote'), style: const TextStyle(
+          color: CodmColors.muted, fontSize: 10, height: 1.45)),
+    ]));
   }
 }
 
@@ -834,14 +771,15 @@ class _PremiumLabel extends StatelessWidget {
 }
 
 class _GoalValue extends StatelessWidget {
-  const _GoalValue(this.label, this.value, {this.valueColor});
+  const _GoalValue(this.label, this.value, {this.valueColor, this.showDivider = true});
   final String label, value;
   final Color? valueColor;
+  final bool showDivider;
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.only(right: 8),
-    decoration: const BoxDecoration(border: Border(
-      right: BorderSide(color: CodmColors.line, width: .6))),
+    decoration: BoxDecoration(border: Border(
+      right: BorderSide(color: showDivider ? CodmColors.line : Colors.transparent, width: .6))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label.toUpperCase(), style: const TextStyle(color: CodmColors.muted,
           fontSize: 10, fontWeight: FontWeight.w700)),
@@ -892,23 +830,21 @@ class _GoalProgressRing extends StatelessWidget {
 }
 class _PremiumMetric extends StatelessWidget {
   const _PremiumMetric(this.label, this.value, this.detail, {this.valueColor});
-  final String label, value, detail;
-  final Color? valueColor;
+  final String label, value, detail; final Color? valueColor;
   @override
   Widget build(BuildContext context) => Container(
     constraints: const BoxConstraints(minHeight: 91),
     padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-    decoration: BoxDecoration(color: CodmColors.panel2,
-      borderRadius: BorderRadius.circular(15),
+    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(15),
       border: Border.all(color: CodmColors.line)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: CodmColors.muted, fontSize: 10,
-            letterSpacing: .45, height: 1.35, fontWeight: FontWeight.w700)),
+        style: const TextStyle(color: CodmColors.muted, fontSize: 10, letterSpacing: .45,
+          height: 1.35, fontWeight: FontWeight.w700)),
       const SizedBox(height: 8),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: valueColor ?? CodmColors.text,
-            fontSize: 19, height: 1.2, fontWeight: FontWeight.w900)),
+        style: TextStyle(color: valueColor ?? CodmColors.text, fontSize: 19,
+          height: 1.2, fontWeight: FontWeight.w900)),
       const SizedBox(height: 5),
       Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis,
         style: const TextStyle(color: CodmColors.muted, fontSize: 10, height: 1.35)),
@@ -916,49 +852,430 @@ class _PremiumMetric extends StatelessWidget {
   );
 }
 
+class _MapArtwork {
+  static Future<Map<String, Uint8List>>? _cache;
+
+  static Future<Map<String, Uint8List>> load() =>
+      _cache ??= _loadFromOriginalHtml();
+
+  static Future<Map<String, Uint8List>> _loadFromOriginalHtml() async {
+    final html = await rootBundle.loadString('index.html');
+    final declaration = html.indexOf('var FOTOS_MAPAS=');
+    if (declaration < 0) return <String, Uint8List>{};
+    final objectStart = html.indexOf('{', declaration);
+    final objectEnd = html.indexOf('};', objectStart);
+    if (objectStart < 0 || objectEnd < 0) return <String, Uint8List>{};
+    final mapSource = html.substring(objectStart, objectEnd + 1);
+    final images = <String, Uint8List>{};
+    final pattern = RegExp(
+      r'"([^"]+)"\s*:\s*"data:image/[^;]+;base64,([^"]+)"',
+    );
+    for (final match in pattern.allMatches(mapSource)) {
+      final name = match.group(1);
+      final encoded = match.group(2);
+      if (name == null || encoded == null) continue;
+      try {
+        images[name.toUpperCase()] = base64Decode(encoded);
+      } on FormatException {
+        // Ignora somente uma imagem inválida; as demais continuam disponíveis.
+      }
+    }
+    return images;
+  }
+
+  static String _canonical(String value) {
+    final key = value.trim().toUpperCase();
+    const aliases = <String, String>{
+      'ESTANDE DE TIRO': 'FIRING RANGE',
+      'CAMPO DE TIRO': 'FIRING RANGE',
+      'INCURSÃO': 'RAID',
+      'INCURSAO': 'RAID',
+      'BASE DE LANÇAMENTO': 'TAKEOFF',
+      'BASE DE LANCAMENTO': 'TAKEOFF',
+      'DECOLAGEM': 'TAKEOFF',
+      'DESPEGUE': 'TAKEOFF',
+      'ENCRUZILHADA': 'CROSSROADS',
+      'ENCRUZILHADA STRIKE': 'CROSSROADS',
+      'CRUCE': 'CROSSROADS',
+      'CRUCE STRIKE': 'CROSSROADS',
+      'CROSSROADS STRIKE': 'CROSSROADS',
+    };
+    return aliases[key] ?? key;
+  }
+
+  static Future<Uint8List?> imageFor(String map) async =>
+      (await load())[_canonical(map)];
+}
+
 class _RecentResult extends StatelessWidget {
   const _RecentResult({required this.record, required this.won, required this.lost});
-  final MatchRecord? record;
-  final bool won, lost;
-
+  final MatchRecord? record; final bool won, lost;
   @override
   Widget build(BuildContext context) {
-    final color = record == null
-        ? CodmColors.good
-        : won ? CodmColors.good : lost ? CodmColors.bad : CodmColors.medium;
+    final color = record == null ? CodmColors.good :
+        won ? CodmColors.good : lost ? CodmColors.bad : CodmColors.medium;
     final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
-
-    return Container(
-      height: 38,
-      decoration: BoxDecoration(
-        color: CodmColors.panel2,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: .85)),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+    return Container(height: 38,
+      decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: color.withValues(alpha: .85))),
+      child: ClipRRect(borderRadius: BorderRadius.circular(8),
         child: Stack(fit: StackFit.expand, children: [
           if (record != null)
-            FutureBuilder<Uint8List?>(
-              future: _MapArtwork.imageFor(record!.map),
+            FutureBuilder<Uint8List?>(future: _MapArtwork.imageFor(record!.map),
               builder: (context, snapshot) => snapshot.data == null
                   ? const ColoredBox(color: CodmColors.panel2)
-                  : Image.memory(snapshot.data!, fit: BoxFit.cover),
-            ),
-          const DecoratedBox(decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [Color(0x33020C16), Color(0x99020C16)],
-            ),
-          )),
-          Center(child: Text(result, style: TextStyle(
-            color: color, fontSize: 20, height: 1, fontWeight: FontWeight.w900,
-            shadows: const [Shadow(color: Colors.black, blurRadius: 5)],
-          ))),
+                  : Image.memory(snapshot.data!, fit: BoxFit.cover)),
+          const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+            begin: Alignment.topCenter, end: Alignment.bottomCenter,
+            colors: [Color(0x33020C16), Color(0x99020C16)]))),
+          Center(child: Text(result, style: TextStyle(color: color, fontSize: 20, height: 1,
+            fontWeight: FontWeight.w900, shadows: const [Shadow(color: Colors.black, blurRadius: 5)]))),
         ]),
       ),
     );
   }
+}
+
+const _codmAvatars = <(int, String)>[
+  (1, 'Urban Tracker'), (2, 'Artery'), (3, 'Manta Ray'),
+  (4, 'Vivian Harris'), (5, 'Kestrel'), (6, 'Alias'),
+  (7, 'Outrider'), (8, 'Scylla'), (9, 'Siren'),
+];
+
+class _ProfileHero extends StatelessWidget {
+  const _ProfileHero({
+    required this.name, required this.avatarId, required this.strings,
+    required this.onNameChanged, required this.onAvatarChanged,
+  });
+  final String name;
+  final int avatarId;
+  final AppStrings strings;
+  final ValueChanged<String> onNameChanged;
+  final ValueChanged<int> onAvatarChanged;
+  Future<void> _editName(BuildContext context) async {
+    final controller = TextEditingController(text: name);
+    final value = await showDialog<String>(context: context, builder: (dialogContext) => AlertDialog(
+      backgroundColor: CodmColors.panel, title: Text(strings('editName')),
+      content: TextField(controller: controller, maxLength: 24, autofocus: true),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(strings('cancel'))),
+        FilledButton(onPressed: () => Navigator.pop(dialogContext, controller.text.trim()), child: Text(strings('save'))),
+      ],
+    ));
+    controller.dispose();
+    if (value != null) onNameChanged(value);
+  }
+  Future<void> _chooseAvatar(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context, backgroundColor: CodmColors.panel, isScrollControlled: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(18))),
+      builder: (sheetContext) => SafeArea(child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 20),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(strings('avatarTitle'), style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 12),
+          GridView.count(crossAxisCount: 3, shrinkWrap: true, mainAxisSpacing: 10,
+            crossAxisSpacing: 10, childAspectRatio: 1, physics: const NeverScrollableScrollPhysics(),
+            children: [
+              for (final avatar in _codmAvatars)
+                InkWell(borderRadius: BorderRadius.circular(12),
+                  onTap: () { onAvatarChanged(avatar.$1); Navigator.pop(sheetContext); },
+                  child: Container(padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: avatarId == avatar.$1 ? CodmColors.accent : CodmColors.line,
+                          width: avatarId == avatar.$1 ? 2 : 1)),
+                    child: ClipRRect(borderRadius: BorderRadius.circular(9),
+                      child: Image.asset('assets/avatars/${avatar.$1}.jpg', fit: BoxFit.cover))),
+                ),
+            ],
+          ),
+        ]),
+      )),
+    );
+  }
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(color: CodmColors.panel,
+      gradient: LinearGradient(colors: [CodmColors.good.withValues(alpha: .16), CodmColors.panel.withValues(alpha: .15)]),
+      border: Border.all(color: CodmColors.line.withValues(alpha: .65)),
+      borderRadius: BorderRadius.circular(16)),
+    child: Row(children: [
+      InkWell(onTap: () => _chooseAvatar(context), borderRadius: BorderRadius.circular(32),
+        child: Stack(clipBehavior: Clip.none, children: [
+          Container(key: const Key('profile-avatar-image'), width: 58, height: 58,
+            decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.good, width: 2)),
+            child: ClipOval(child: Image.asset('assets/avatars/$avatarId.jpg', fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.good)))),
+          Positioned(right: -2, bottom: -2, child: Container(width: 20, height: 20,
+            decoration: BoxDecoration(color: CodmColors.good, shape: BoxShape.circle),
+            child: const Icon(Icons.add, size: 13, color: CodmColors.background))),
+        ])),
+      const SizedBox(width: 14),
+      Expanded(child: Text(name.trim().isEmpty ? strings('player') : name.trim(),
+        maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: CodmColors.text, fontSize: 19, fontWeight: FontWeight.w900))),
+      const SizedBox(width: 6),
+      InkWell(onTap: () => _editName(context), borderRadius: BorderRadius.circular(10),
+        child: Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+          decoration: BoxDecoration(color: Colors.white.withValues(alpha: .06),
+            border: Border.all(color: CodmColors.line), borderRadius: BorderRadius.circular(10)),
+          child: Text(strings('editName').toUpperCase(),
+            style: const TextStyle(color: CodmColors.text, fontSize: 11.5, fontWeight: FontWeight.w700)))),
+    ]),
+  );
+}
+
+class _ProfileRing extends StatelessWidget {
+  const _ProfileRing({super.key, required this.value, required this.label,
+    required this.display, required this.color});
+  final double value; final String label; final String display; final Color color;
+  @override
+  Widget build(BuildContext context) => Column(children: [
+    SizedBox(width: 104, height: 104,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
+        duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
+        builder: (context, progress, _) => Stack(alignment: Alignment.center, children: [
+          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 9,
+            backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.line))),
+          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
+            strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
+            valueColor: AlwaysStoppedAnimation(color))),
+          Text(display, style: const TextStyle(color: CodmColors.text, fontSize: 22, fontWeight: FontWeight.w900)),
+        ]),
+      )),
+    const SizedBox(height: 2),
+    Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+      style: const TextStyle(color: CodmColors.muted, fontSize: 10, fontWeight: FontWeight.w800)),
+  ]);
+}
+class _ProfileNumber extends StatelessWidget {
+  const _ProfileNumber({required this.value, required this.label, this.color});
+  final String value; final String label; final Color? color;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(11),
+    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: CodmColors.line)),
+    child: Column(children: [
+      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: color ?? CodmColors.text)),
+      const SizedBox(height: 3),
+      Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 10.5, color: CodmColors.muted)),
+    ]),
+  );
+}
+class _ProfileMini extends StatelessWidget {
+  const _ProfileMini({required this.value, required this.label});
+  final String value; final String label;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 6),
+    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: CodmColors.line)),
+    child: Column(children: [
+      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: CodmColors.text)),
+      const SizedBox(height: 3),
+      Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 9.5, color: CodmColors.muted)),
+    ]),
+  );
+}
+
+class _IndicatorHelp extends StatelessWidget {
+  const _IndicatorHelp({required this.title,required this.description,required this.ranges}); final String title; final String description; final List<(String,Color)> ranges;
+  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Text(title.toUpperCase(),style:const TextStyle(color:CodmColors.text,fontSize:11,fontWeight:FontWeight.w900)),const SizedBox(height:4),
+    Text(description,style:const TextStyle(color:CodmColors.muted,fontSize:10,height:1.45)),
+    if(ranges.isNotEmpty)...[const SizedBox(height:6),Wrap(spacing:6,runSpacing:5,children:[for(final range in ranges)Container(padding:const EdgeInsets.symmetric(horizontal:7,vertical:4),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(7)),child:Row(mainAxisSize:MainAxisSize.min,children:[Container(width:7,height:7,decoration:BoxDecoration(color:range.$2,shape:BoxShape.circle)),const SizedBox(width:5),Text(range.$1,style:const TextStyle(color:CodmColors.text,fontSize:9))]))])],
+  ]));
+}
+class AnalysisScreen extends StatelessWidget {
+  const AnalysisScreen({super.key, required this.strings, required this.records});
+  final AppStrings strings;
+  final List<MatchRecord> records;
+
+  @override
+  Widget build(BuildContext context) {
+    final complete = records.where((r) => r.isComplete).toList();
+    final maps = CodmStatsCalculator.byMap(complete);
+    return ListView(padding: const EdgeInsets.all(14), children: [
+      _SectionTitle(strings('analysis')),
+      _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _MetricLine(strings('totalKills'), complete.fold<int>(0,(v,r)=>v+r.kills).toString()),
+        _MetricLine(strings('totalDeaths'), complete.fold<int>(0,(v,r)=>v+r.deaths).toString()),
+        _MetricLine(strings('totalAssists'), complete.fold<int>(0,(v,r)=>v+r.assists).toString()),
+      ])),
+      const SizedBox(height: 14),
+      _SectionTitle(strings('maps')),
+      ...maps.map((m) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: _Panel(child: Row(children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: FutureBuilder<Uint8List?>(
+              future: _MapArtwork.imageFor(m.map),
+              builder: (context, snapshot) => SizedBox(
+                width: 76,
+                height: 58,
+                child: snapshot.data == null
+                    ? const ColoredBox(color: CodmColors.panel2,
+                        child: Icon(Icons.map_outlined, color: CodmColors.muted))
+                    : Image.memory(snapshot.data!, fit: BoxFit.cover),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+            Text('${m.matches} partidas · ${m.kills} K · ${m.deaths} D · ${m.assists} A',
+              style: const TextStyle(color: CodmColors.muted, fontSize: 11)),
+          ])),
+          Text(m.normalKd?.toStringAsFixed(2) ?? '—',
+            style: const TextStyle(color: CodmColors.accent, fontWeight: FontWeight.w900)),
+        ])),
+      )),
+    ]);
+  }
+}
+
+class BackupScreen extends StatefulWidget {
+  const BackupScreen({super.key, required this.strings, required this.repository, required this.onRestored});
+  final AppStrings strings;
+  final MatchRepository repository;
+  final Future<void> Function() onRestored;
+
+  @override
+  State<BackupScreen> createState() => _BackupScreenState();
+}
+
+class _BackupScreenState extends State<BackupScreen> {
+  bool _busy = false;
+
+  Future<void> _copyBackup() async {
+    setState(() => _busy = true);
+    final backup = jsonEncode(widget.repository.createLegacyBackup());
+    await Clipboard.setData(ClipboardData(text: backup));
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(widget.strings('backupCopied'))),
+    );
+  }
+
+  Future<void> _restoreBackup() async {
+    final controller = TextEditingController();
+    final source = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(widget.strings('restoreBackup')),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: TextField(
+            controller: controller,
+            minLines: 5,
+            maxLines: 9,
+            decoration: InputDecoration(
+              hintText: widget.strings('pasteBackup'),
+              alignLabelWithHint: true,
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(widget.strings('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            child: Text(widget.strings('restore')),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (source == null || source.trim().isEmpty || !mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(widget.strings('restoreBackup')),
+        content: Text(widget.strings('backupConfirm'),
+          style: const TextStyle(color: CodmColors.muted)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(widget.strings('cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(widget.strings('restore')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _busy = true);
+    final restored = await widget.repository.restoreLegacyBackup(source);
+    if (!mounted) return;
+    if (restored) await widget.onRestored();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(widget.strings(restored ? 'backupRestored' : 'backupInvalid'))),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(14),
+    children: [
+      _SectionTitle(widget.strings('backups')),
+      const SizedBox(height: 12),
+      _Panel(child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(widget.strings('backupDescription'),
+            style: const TextStyle(color: CodmColors.muted, height: 1.5)),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            onPressed: _busy ? null : _copyBackup,
+            icon: const Icon(Icons.copy),
+            label: Text(widget.strings('exportBackup')),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _busy ? null : _restoreBackup,
+            icon: const Icon(Icons.restore),
+            label: Text(widget.strings('restoreBackup')),
+          ),
+          if (_busy) const Padding(
+            padding: EdgeInsets.only(top: 12),
+            child: LinearProgressIndicator(minHeight: 2),
+          ),
+        ],
+      )),
+    ],
+  );
+}
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key, required this.strings});
+  final AppStrings strings;
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(14), children: [
+    _SectionTitle(strings('about')),
+    _Panel(child: Text(strings('independence'),
+      style: const TextStyle(color: CodmColors.muted, height: 1.6))),
+    const SizedBox(height: 8),
+    _Panel(child: Text(strings('online'),
+      style: const TextStyle(color: CodmColors.muted, height: 1.6))),
+  ]);
 }
 
 class _SectionTitle extends StatelessWidget {
