@@ -181,7 +181,8 @@ class _CodmHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 100,
+    key: const Key('codm-header'),
+    height: 60,
     width: double.infinity,
     child: Stack(fit: StackFit.expand, children: [
       Image.asset('assets/header-banner.webp', fit: BoxFit.cover,

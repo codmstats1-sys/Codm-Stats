@@ -30,7 +30,8 @@ void main() {
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
 
-    // Profile layout must retain the official HTML dimensions and grid.
+    // Header and Profile layout must retain the official HTML dimensions and grid.
+    expect(tester.getSize(find.byKey(const Key('codm-header'))).height, 60);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(42, 42));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(70, 70));
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(70, 70));

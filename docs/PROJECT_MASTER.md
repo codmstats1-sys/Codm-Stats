@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-07 — GO 222 (auditoria de cálculos; commit de código final `d65ff024eb13b0e3ea898f72103e15060076744b`).
+> Última atualização: 2026-12-07 — GO 261 (auditoria do cabeçalho do Perfil; validação de CI pendente).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -106,3 +106,13 @@ Usar sempre esta estrutura:
 ## 9. Como retomar em uma nova conversa
 Começar com:
 “Continue o CODM STATS usando o Documento Mestre em `docs/PROJECT_MASTER.md` e as regras em `docs/CONTINUITY_RULES.md`. Leia o estado atual da branch `flutter-migration`, preserve as decisões aprovadas e continue pela próxima etapa pendente. Não suponha que o estado do documento substitui a verificação do repositório.”
+
+
+## 10. GO 261 — Auditoria de fidelidade do Perfil
+- A referência HTML oficial enviada pelo usuário fixa o cabeçalho `.top` em 60 px e determina que ele permaneça no fluxo normal da página.
+- A implementação Flutter tinha `_CodmHeader` com 100 px, divergindo em 40 px da referência.
+- Correção aplicada em `lib/main.dart`: cabeçalho nativo ajustado para 60 px e recebeu a chave de teste `codm-header`.
+- `test/widget_test.dart` agora valida a altura de 60 px, preservando os testes já existentes para avatar de 42 px, três anéis de 70 px, quatro métricas principais em uma linha, nove avatares e painel competitivo com cinco partidas recentes.
+- Nenhuma outra dimensão, cor, funcionalidade, avatar ou comportamento foi alterado nesta correção.
+- Commit GO 261 será validado pela GitHub Actions na branch `flutter-migration`; só considerar concluído após Analyze, testes, Build Release e Upload APK aprovados.
+- A validação visual final no RedMagic 7 continua necessária após instalar o APK desta revisão.
