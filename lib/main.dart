@@ -578,9 +578,9 @@ class _CompetitivePanel extends StatelessWidget {
     final d = list.fold<int>(0, (s, r) => s + r.deaths);
     return (k + a) / (d > 0 ? d : 1);
   }
-  bool _won(MatchRecord r) => RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY|\\bWIN\\b',
+  bool _won(MatchRecord r) => RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY|\bWIN\b',
       caseSensitive: false).hasMatch(r.outcome);
-  bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\\bLOSS\\b',
+  bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\bLOSS\b',
       caseSensitive: false).hasMatch(r.outcome);
 
   Future<void> _editGoal(BuildContext context) async {
