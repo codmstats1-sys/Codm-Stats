@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-07.
+> Última atualização: 2026-12-07 — GO 222 (auditoria de cálculos).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -39,12 +39,11 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - Workflow: `.github/workflows/android-ci.yml` — **CODM STATS - Flutter Android**.
 - Dispara em push para `flutter-migration` e por `workflow_dispatch`.
 - O workflow executa `flutter pub get`, `flutter analyze --no-fatal-infos`, `flutter test` e `flutter build apk --release`, e publica o APK como artefato.
-- Execução de referência anterior: #221, run ID `47899413194` (commit `5530e119`), sucesso.\n- Correção visual seguinte publicada em `6577fe9d712a15352792c8c1867a3ddf66ac1624`; build dessa revisão ainda precisa ser confirmado.
-- Commit associado: `e649c496aa77d190fe1227a61e0e9f1319e804f4`.
-- Resultado: sucesso; `flutter analyze`, `flutter test`, `flutter build apk --release` e upload do artefato concluídos.
-- Artefato `codm-stats-android-release`: 45.950.163 bytes (ZIP), não expirado na verificação.
-- APK extraído e conferido: `app-release.apk`, 90.045.184 bytes.
-- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/47869102401
+- Execução #221 confirmada: run ID `47899413194`, commit `5530e119d1e431d5b5fea19fa3884337ec55b255`, branch `flutter-migration`, sucesso.
+- Passos confirmados: Analyze, Run tests, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`: artifact ID `16094009313`, ZIP de 46.001.503 bytes, SHA-256 `d513c9c3aa1566f546e7ffb5f63c076b0acc5e888a6a1b58fca73b30f0139f06`, não expirado.
+- APK baixado e extraído: `app-release.apk`, 90.159.980 bytes; arquivo local `/mnt/data/run221/app-release.apk`.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/47899413194
 
 ### Análise
 - Alteração das miniaturas na área Análise foi publicada, conforme estado confirmado na execução #160.
@@ -62,11 +61,20 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - A execução #222 (run ID `47900868031`) terminou como `startup_failure` antes de criar qualquer job; não validou APK. O GO 171 foi enviado à branch `flutter-migration` no commit `c7e360933442bc718ad722c0150e20a063735d79`; a consulta de execuções associadas ao evento `push` para esse commit retornou vazia até a verificação atual. O workflow precisa ser iniciado manualmente por `workflow_dispatch` para validar esta revisão.
 - O commit do GO 171 (`c7e360933442bc718ad722c0150e20a063735d79`) contém as alterações de código, teste e este documento. Ainda não há APK validado para esta revisão; não reutilizar o APK #221 como se incluísse as alterações do GO 171.
 
-## 5. Próximas etapas — ordem de execução
-1. Iniciar `workflow_dispatch` na branch `flutter-migration` para validar o commit `c7e360933442bc718ad722c0150e20a063735d79`; confirmar `flutter analyze`, `flutter test`, `flutter build apk --release` e upload do artefato.
-2. Baixar e disponibilizar o APK dessa revisão (não reutilizar o APK #221 como se contivesse a correção).
-3. Instalar o APK no RedMagic 7 e comparar novamente o Perfil completo com o HTML oficial, incluindo painel competitivo.
-4. Confirmar em teste funcional os nove avatares, os três indicadores circulares e o painel competitivo.
+## 5. Auditoria de cálculos — GO 222 (em andamento)
+- A camada final do HTML confirma a paleta global azul/ciano: `#030A11`, `#071522`, `#0B2030`, `#15506A`, `#00DFFF` e `#00BCE9`. Blocos verdes antigos aparecem antes da camada final e são sobrescritos.
+- Os anéis do Perfil usam cores literais próprias no HTML: vermelho `#C62828`, amarelo `#FFD600` e verde `#00CB53`.
+- KD normal geral = (baixas + assistências) / max(mortes, 1). Impacto médio considera valores finitos positivos. Precisão média considera valores finitos não negativos. A taxa de vitória é arredondada antes de atualizar texto, progresso e cor do anel.
+- KD acumulado por mapa = baixas / max(mortes, 1), sem assistências. Não confundir com o KD normal geral.
+- Correções publicadas nesta etapa: filtros superiores indevidos de Impacto (>200) e Precisão (>100), teto indevido na classificação de Impacto, fórmula do KD por mapa, arredondamento/cor do anel de vitórias e tons literais dos anéis.
+- Testes unitários ampliados para os limites de Impacto, médias, arredondamento da taxa de vitórias e KD por mapa.
+- Compilação e testes desta revisão aguardam confirmação do GitHub Actions. Aprovação visual no aparelho permanece pendente.
+
+## 6. Próximas etapas — ordem de execução
+1. Confirmar a compilação Release da revisão GO 222 e disponibilizar o novo APK.
+2. Instalar o APK no RedMagic 7 e comparar o Perfil completo com o HTML oficial, incluindo paleta global, cores dos anéis e painel competitivo.
+3. Confirmar em teste funcional os nove avatares, os três indicadores circulares e o painel competitivo.
+4. Auditar as métricas detalhadas por mapa ainda não reproduzidas integralmente na tela Análise Flutter.
 5. Corrigir somente novas divergências comprovadas, sem redesenhar nem remover funcionalidades.
 6. Só então marcar a reconstrução visual do Perfil como concluída.
 
