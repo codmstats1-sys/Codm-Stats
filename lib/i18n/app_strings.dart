@@ -7,6 +7,7 @@ class AppStrings {
 
   static const _values = <String, Map<String, String>>{
     'pt': {
+      'showAll':'VER TODOS','showLess':'VER MENOS','noMapData':'Registre partidas completas para ver o desempenho por mapa.','lastMatchesKd':'KD DAS ÚLTIMAS PARTIDAS',
       'premiumInfoTitle':'CODM STATS — INFORMAÇÕES',
       'premiumInfoDescription':'Conheça os recursos disponíveis no CODM STATS.',
       'premiumInfoStatus':'✓ RECURSOS DO APLICATIVO',
@@ -52,6 +53,7 @@ class AppStrings {
       'lastFive':'ÚLTIMAS 5 PARTIDAS',
     },
     'en': {
+      'showAll':'VIEW ALL','showLess':'SHOW LESS','noMapData':'Record complete matches to view map performance.','lastMatchesKd':'LAST MATCHES K/D',
       'premiumInfoTitle':'CODM STATS — INFORMATION',
       'premiumInfoDescription':'Explore the features available in CODM STATS.',
       'premiumInfoStatus':'✓ APP FEATURES',
@@ -97,6 +99,7 @@ class AppStrings {
       'lastFive':'LAST 5 MATCHES',
     },
     'es': {
+      'showAll':'VER TODOS','showLess':'VER MENOS','noMapData':'Registra partidas completas para ver el rendimiento por mapa.','lastMatchesKd':'K/D DE LAS ÚLTIMAS PARTIDAS',
       'premiumInfoTitle':'CODM STATS — INFORMACIÓN',
       'premiumInfoDescription':'Conoce las funciones disponibles en CODM STATS.',
       'premiumInfoStatus':'✓ FUNCIONES DE LA APLICACIÓN',
