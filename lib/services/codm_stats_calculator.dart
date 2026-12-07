@@ -9,7 +9,7 @@ class MapPerformance {
     required this.kills,
     required this.deaths,
     required this.assists,
-    required this.normalKd,
+    required this.mapKd,
   });
 
   final String map;
@@ -17,7 +17,7 @@ class MapPerformance {
   final int kills;
   final int deaths;
   final int assists;
-  final double? normalKd;
+  final double mapKd;
 }
 
 class CodmStatsCalculator {
@@ -41,11 +41,45 @@ class CodmStatsCalculator {
     return IndicatorLevel.good;
   }
 
+  /// KD exibido por mapa no HTML: baixas / mortes (assistências não entram).
+  static double mapKd({required int kills, required int deaths}) {
+    if (kills < 0 || deaths < 0) return 0;
+    return kills / (deaths > 0 ? deaths : 1);
+  }
+
+  /// Média de Impacto do HTML: somente valores numéricos finitos maiores que zero.
+  /// Não impõe limite superior que não exista na regra da fonte.
+  static double averageImpact(Iterable<num?> values) {
+    final valid = values
+        .where((value) => value != null && value.isFinite && value > 0)
+        .map((value) => value!.toDouble())
+        .toList();
+    if (valid.isEmpty) return 0;
+    return valid.reduce((a, b) => a + b) / valid.length;
+  }
+
+  /// Média de Precisão do HTML: valores numéricos finitos não negativos,
+  /// arredondada para inteiro como Math.round().
+  static int averageAccuracy(Iterable<num?> values) {
+    final valid = values
+        .where((value) => value != null && value.isFinite && value >= 0)
+        .map((value) => value!.toDouble())
+        .toList();
+    if (valid.isEmpty) return 0;
+    return (valid.reduce((a, b) => a + b) / valid.length).round();
+  }
+
+  /// Percentual arredondado antes de ser exibido e desenhado no anel do HTML.
+  static int roundedWinRate({required int wins, required int total}) {
+    if (total <= 0 || wins <= 0) return 0;
+    return ((wins / total) * 100).round();
+  }
+
   static IndicatorLevel impactLevel(num? impact) {
-    if (impact == null || impact <= 0 || impact > 200) {
+    if (impact == null || !impact.isFinite || impact <= 0) {
       return IndicatorLevel.noData;
     }
-    // Reproduz as faixas do HTML oficial: <1,30 vermelho; 1,30–1,59 amarelo; >=1,60 verde.
+    // O HTML classifica todo valor >=160 como verde, sem teto de 200.
     if (impact < 130) return IndicatorLevel.bad;
     if (impact < 160) return IndicatorLevel.medium;
     return IndicatorLevel.good;
@@ -69,7 +103,7 @@ class CodmStatsCalculator {
         kills: kills,
         deaths: deaths,
         assists: assists,
-        normalKd: normalKd(kills: kills, assists: assists, deaths: deaths),
+        mapKd: mapKd(kills: kills, deaths: deaths),
       );
     }).toList();
 
