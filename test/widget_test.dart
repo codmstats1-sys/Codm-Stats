@@ -16,6 +16,15 @@ void main() {
     expect(find.text('BACKUPS'), findsOneWidget);
     expect(find.text('SOBRE'), findsOneWidget);
 
+    // Exercise the profile's expandable indicator panel. This guards against
+    // the ListTile/DecoratedBox Material assertion seen in the previous run.
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+    expect(find.text('ENTENDA CADA INDICADOR'), findsOneWidget);
+    await tester.tap(find.text('ENTENDA CADA INDICADOR'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
     expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
