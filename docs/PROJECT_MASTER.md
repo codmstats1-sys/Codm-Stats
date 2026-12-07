@@ -54,13 +54,13 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - O Perfil Flutter contém três indicadores circulares (vitórias, KD normal e KD de impacto), quatro métricas principais, três métricas complementares, painel de explicação dos indicadores e painel competitivo com meta, tendência, sequências e cinco resultados recentes.
 - O elenco oficial confirmado pelo usuário contém **nove avatares**, não dez: Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren.
 - O código atual em `lib/main.dart` contém os IDs 1–9 e carrega `assets/avatars/<id>.jpg`; os nove arquivos correspondentes foram conferidos no repositório.
-- A comparação dos vídeos enviados em 2026-12-07 confirmou uma divergência no cartão de métricas principais: o Flutter mostrava quatro cartões em uma única linha, enquanto o HTML oficial, na largura de referência do aparelho, apresenta duas colunas por duas linhas.
-- Correção publicada na branch `flutter-migration`: `lib/main.dart` agora organiza vitórias/derrotas na primeira linha e baixas/mortes na segunda, com espaçamento, padding, raio e tipografia aproximados aos estilos oficiais do HTML.
-- Teste de widget atualizado em `test/widget_test.dart` para exigir as duas linhas e impedir regressão para quatro cartões em uma única linha.
-- Commits desta correção: `6c5b97bf8686ef8dd00f7deae96f21b6073d57a5` (código) e `f664dbac822e7058a3add8c4c6d94d3877fa68b1` (teste).
-- A execução #222 (run ID `47900868031`) foi iniciada para o commit `6577fe9d`, mas terminou como `startup_failure` antes de criar qualquer job; não validou o APK nem a correção desta etapa.
-- Os commits da correção atual estão na branch, mas ainda não há execução associada aos commits `f664dbac` ou `35a01709`. O workflow está ativo; é necessário iniciar `workflow_dispatch` manualmente na branch `flutter-migration` ou realizar um push normal que dispare o workflow. Não declarar APK novo até verificar execução e artefato.
-- A execução #221 (run ID `47899413194`) foi verificada como sucesso para o commit `5530e119`, mas antecede a correção visual mais recente. Seu artefato não deve ser confundido com o APK da revisão atual.
+- A comparação direta do HTML oficial e dos dois vídeos enviados em 2026-12-07 confirmou que, em telas móveis (media query até 500 px), os quatro cartões principais do Perfil ficam em uma única linha; a nota anterior que descrevia duas linhas estava incorreta.
+- A revisão anterior do Flutter havia sido alterada para duas linhas (vitórias/derrotas e baixas/mortes), contrariando o HTML. O GO 171 restaura os quatro cartões em uma linha, com espaçamento de 5 px, padding de 6×3 px, raio de 10 px, valores de 14 px e rótulos de 8 px.
+- O HTML oficial define avatar do Perfil em 42×42 px, três anéis em 70×70 px, nome em 16 px e botão de edição em 10 px. O GO 171 alinha essas dimensões no Flutter.
+- O elenco permanece com nove avatares oficiais: Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren. Ghost não consta no HTML oficial atualmente usado como referência; não adicionar um décimo avatar nesta etapa.
+- Testes de widget atualizados para exigir os quatro cartões em uma linha, avatar 42×42 px e anéis 70×70 px, inclusive em telas estreitas.
+- A execução #222 (run ID `47900868031`) terminou como `startup_failure` antes de criar qualquer job; não validou APK. O GO 171 precisa gerar um novo push para disparar o workflow novamente.
+- A execução #221 (run ID `47899413194`) foi sucesso para o commit `5530e119`, mas antecede a correção visual atual; seu APK não deve ser tratado como contendo as alterações do GO 171.
 
 ## 5. Próximas etapas — ordem de execução
 1. Confirmar que o GitHub Actions executou para o commit `f664dbac822e7058a3add8c4c6d94d3877fa68b1` e que `flutter analyze`, `flutter test`, `flutter build apk --release` e upload terminaram com sucesso.

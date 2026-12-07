@@ -29,22 +29,13 @@ void main() {
     await tester.pumpAndSettle();
 
     // Profile layout must retain the official HTML dimensions and grid.
-    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(52, 52));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).width, closeTo(72, 1));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).height, 72);
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).width, closeTo(72, 1));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).height, 72);
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).width, closeTo(72, 1));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).height, 72);
-    expect(find.byKey(const Key('profile-main-metrics')), findsOneWidget);
-    final firstMetricsRow = find.byKey(const Key('profile-main-metrics-row-1'));
-    final secondMetricsRow = find.byKey(const Key('profile-main-metrics-row-2'));
-    expect(firstMetricsRow, findsOneWidget);
-    expect(secondMetricsRow, findsOneWidget);
-    expect(tester.getTopLeft(secondMetricsRow).dy,
-        greaterThan(tester.getTopLeft(firstMetricsRow).dy));
-    expect(tester.getSize(firstMetricsRow).width,
-        closeTo(tester.getSize(secondMetricsRow).width, 0.1));
+    expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(42, 42));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(70, 70));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(70, 70));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(70, 70));
+    final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
+    expect(metricsRow, findsOneWidget);
+    expect(tester.widget<Row>(metricsRow).children.whereType<Expanded>().length, 4);
     expect(find.byKey(const Key('profile-secondary-metrics')), findsOneWidget);
 
     // Exercise the profile's expandable indicator panel.
@@ -118,7 +109,7 @@ void main() {
     expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
   });
 
-  testWidgets('reduz os anéis para 68 px em celulares estreitos', (tester) async {
+  testWidgets('mantém os anéis oficiais em 70 px em celulares estreitos', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.resetPhysicalSize);
@@ -129,9 +120,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(68, 68));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(68, 68));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(70, 70));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(70, 70));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(70, 70));
     expect(tester.takeException(), isNull);
   });
 }
