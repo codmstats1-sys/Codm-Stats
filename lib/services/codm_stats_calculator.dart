@@ -41,8 +41,8 @@ class CodmStatsCalculator {
     return IndicatorLevel.good;
   }
 
-  static IndicatorLevel impactLevel(int? impact) {
-    if (impact == null || impact < 1 || impact > 200) {
+  static IndicatorLevel impactLevel(num? impact) {
+    if (impact == null || impact <= 0 || impact > 200) {
       return IndicatorLevel.noData;
     }
     // Reproduz as faixas do HTML oficial: <1,30 vermelho; 1,30–1,59 amarelo; >=1,60 verde.
