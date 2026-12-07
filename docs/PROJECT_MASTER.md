@@ -59,14 +59,13 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - Depois de obter o arquivo original: preparar o asset, adicionar ao repositório, atualizar a lista e validar caminho, formato, dimensão e carregamento no app.
 
 ## 5. Próximas etapas — ordem de execução
-1. Recuperar/identificar a imagem original Ghost (Stealth/Caveira), sem recriá-la nem substituí-la por outro personagem.
-2. Publicar os assets binários necessários em `assets/avatars/` no repositório.
-3. Atualizar `lib/main.dart` para incluir o avatar 10 e garantir compatibilidade dos IDs já salvos.
-4. Conferir todos os dez avatares e os caminhos dos assets.
-5. Rodar análise e testes; disparar GitHub Actions na branch `flutter-migration`.
-6. Disponibilizar o APK gerado e relatório da execução.
-7. Instalar/testar no aparelho do usuário e comparar visualmente o Perfil com as referências aprovadas.
-8. Só então marcar a reconstrução visual do Perfil como concluída.
+1. Auditar a tela Perfil Flutter contra o layout e os elementos do HTML oficial e as referências visuais já fornecidas.
+2. Corrigir apenas divergências comprovadas, preservando a identidade visual aprovada.
+3. Confirmar os nove avatares oficiais (IDs 1–9) e as 14 miniaturas de mapas; não adicionar Ghost.
+4. Rodar `flutter analyze` e `flutter test` pelo workflow na branch `flutter-migration` após alterações de código.
+5. Disponibilizar o APK gerado e o relatório da execução.
+6. Instalar/testar no aparelho do usuário e comparar visualmente o Perfil com as referências aprovadas.
+7. Só então marcar a reconstrução visual do Perfil como concluída.
 
 ## 6. Regras e decisões de produto a preservar
 - KD normal: 0,00–1,49 vermelho; 1,50–1,69 amarelo; 1,70 ou mais verde.
