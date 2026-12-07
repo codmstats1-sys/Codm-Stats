@@ -565,6 +565,8 @@ class ProfileScreen extends StatelessWidget {
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           onGoalChanged: onKdGoalChanged),
       const SizedBox(height: 10),
+      ProfileMapSection(strings: strings, records: records),
+      const SizedBox(height: 10),
       _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         TextFormField(initialValue: name,
             decoration: InputDecoration(labelText: strings('editName')),
@@ -1218,6 +1220,212 @@ class _IndicatorHelp extends StatelessWidget {
     if(ranges.isNotEmpty)...[const SizedBox(height:6),Wrap(spacing:6,runSpacing:5,children:[for(final range in ranges)Container(padding:const EdgeInsets.symmetric(horizontal:7,vertical:4),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(7)),child:Row(mainAxisSize:MainAxisSize.min,children:[Container(width:7,height:7,decoration:BoxDecoration(color:range.$2,shape:BoxShape.circle)),const SizedBox(width:5),Text(range.$1,style:const TextStyle(color:CodmColors.text,fontSize:9))]))])],
   ]));
 }
+class ProfileMapSection extends StatefulWidget {
+  const ProfileMapSection({super.key, required this.strings, required this.records});
+  final AppStrings strings;
+  final List<MatchRecord> records;
+  @override
+  State<ProfileMapSection> createState() => _ProfileMapSectionState();
+}
+
+class _ProfileMapSectionState extends State<ProfileMapSection> {
+  bool _showAll = false;
+  String? _expandedMap;
+  @override
+  Widget build(BuildContext context) {
+    final complete = widget.records.where((r) => r.isComplete).toList();
+    final performance = CodmStatsCalculator.byMap(complete);
+    final latest = <String, DateTime>{};
+    for (final record in widget.records) {
+      final prior = latest[record.map];
+      if (prior == null || record.date.isAfter(prior)) latest[record.map] = record.date;
+    }
+    performance.sort((a, b) => (latest[b.map] ?? DateTime(0))
+        .compareTo(latest[a.map] ?? DateTime(0)));
+    final visible = _showAll ? performance : performance.take(3).toList();
+    return _Panel(padding: const EdgeInsets.all(9), child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.query_stats, color: CodmColors.accent, size: 17),
+          const SizedBox(width: 7),
+          Expanded(child: Text(widget.strings('maps'),
+            style: const TextStyle(color: CodmColors.text, fontSize: 13,
+              fontWeight: FontWeight.w900))),
+          if (performance.length > 3)
+            TextButton(key: const Key('profile-maps-toggle'),
+              onPressed: () => setState(() => _showAll = !_showAll),
+              child: Text(_showAll ? widget.strings('showLess') :
+                widget.strings('showAll'), style: const TextStyle(fontSize: 10,
+                  fontWeight: FontWeight.w900, color: CodmColors.accent))),
+        ]),
+        if (performance.isEmpty)
+          Padding(padding: const EdgeInsets.symmetric(vertical: 18),
+            child: Text(widget.strings('noMapData'), textAlign: TextAlign.center,
+              style: const TextStyle(color: CodmColors.muted, fontSize: 11))),
+        for (final map in visible)
+          _ProfileMapCard(key: ValueKey('profile-map-' + map.map),
+            strings: widget.strings, performance: map,
+            records: complete.where((r) => r.map == map.map).toList(),
+            expanded: _expandedMap == map.map,
+            onTap: () => setState(() => _expandedMap =
+              _expandedMap == map.map ? null : map.map)),
+      ],
+    ));
+  }
+}
+
+class _ProfileMapCard extends StatelessWidget {
+  const _ProfileMapCard({super.key, required this.strings,
+    required this.performance, required this.records,
+    required this.expanded, required this.onTap});
+  final AppStrings strings;
+  final MapPerformance performance;
+  final List<MatchRecord> records;
+  final bool expanded;
+  final VoidCallback onTap;
+  bool _won(MatchRecord r) => RegExp(
+    r'VIT[ÓO]RIA|VICTORIA|VICTORY|\bWIN\b', caseSensitive: false)
+    .hasMatch(r.outcome);
+  @override
+  Widget build(BuildContext context) {
+    final wins = records.where(_won).length;
+    final losses = records.length - wins;
+    final rate = records.isEmpty ? 0 : (wins / records.length * 100).round();
+    final color = rate < 40 ? CodmColors.loss :
+      rate < 60 ? CodmColors.medium : CodmColors.good;
+    final kd = performance.mapKd;
+    final kdColor = kd < 1.30 ? CodmColors.indicatorBad :
+      kd < 1.60 ? CodmColors.indicatorMedium : CodmColors.indicatorGood;
+    double average(int Function(MatchRecord) get) => records.isEmpty ? 0 :
+      records.fold<int>(0, (sum, r) => sum + get(r)) / records.length;
+    final lastFive = records.take(5).toList().reversed.toList();
+    return Padding(padding: const EdgeInsets.only(top: 7),
+      child: Container(decoration: BoxDecoration(color: CodmColors.panel2,
+        border: Border.all(color: color.withValues(alpha: .7)),
+        borderRadius: BorderRadius.circular(11),
+        boxShadow: [BoxShadow(color: color.withValues(alpha: .08), blurRadius: 8)]),
+        child: Column(children: [
+          InkWell(onTap: onTap, borderRadius: BorderRadius.circular(11),
+            child: SizedBox(height: 86, child: Row(children: [
+              ClipRRect(borderRadius: const BorderRadius.horizontal(
+                left: Radius.circular(10)),
+                child: FutureBuilder<Uint8List?>(
+                  future: _MapArtwork.imageFor(performance.map),
+                  builder: (context, snapshot) => SizedBox(width: 92, height: 86,
+                    child: snapshot.data == null
+                      ? const ColoredBox(color: CodmColors.panel,
+                        child: Icon(Icons.map_outlined, color: CodmColors.muted))
+                      : Image.memory(snapshot.data!, fit: BoxFit.cover)))),
+              const SizedBox(width: 9),
+              Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(performance.map.toUpperCase(), maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: CodmColors.text,
+                      fontSize: 12, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 4),
+                  Text(performance.matches.toString() + ' ' +
+                    strings('matches').toLowerCase(),
+                    style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                  const SizedBox(height: 4),
+                  Text('KD ' + kd.toStringAsFixed(2),
+                    style: TextStyle(color: kdColor, fontSize: 12,
+                      fontWeight: FontWeight.w900)),
+                ])),
+              Padding(padding: const EdgeInsets.symmetric(horizontal: 9),
+                child: Column(mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(children: List.generate(5, (index) => Container(
+                      width: 4, height: 17 + index * 2,
+                      margin: const EdgeInsets.only(left: 2),
+                      decoration: BoxDecoration(color: color,
+                        borderRadius: BorderRadius.circular(3),
+                        boxShadow: [BoxShadow(color: color.withValues(alpha: .4),
+                          blurRadius: 4)])))),
+                    const SizedBox(height: 5),
+                    Text('$rate%', style: TextStyle(color: color,
+                      fontSize: 10, fontWeight: FontWeight.w900)),
+                  ])),
+              Icon(expanded ? Icons.keyboard_arrow_up :
+                Icons.keyboard_arrow_down, color: CodmColors.accent, size: 19),
+              const SizedBox(width: 5),
+            ]))),
+          if (expanded)
+            Container(width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+              decoration: BoxDecoration(border: Border(top:
+                BorderSide(color: CodmColors.line.withValues(alpha: .8)))),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(spacing: 6, runSpacing: 6, children: [
+                    _MapDetailChip(label: strings('wins'), value: wins.toString(),
+                      color: CodmColors.good),
+                    _MapDetailChip(label: strings('losses'), value: losses.toString(),
+                      color: CodmColors.loss),
+                    _MapDetailChip(label: strings('winRate'), value: '$rate%',
+                      color: color),
+                    _MapDetailChip(label: strings('totalKills'),
+                      value: average((r) => r.kills).toStringAsFixed(1)),
+                    _MapDetailChip(label: strings('totalDeaths'),
+                      value: average((r) => r.deaths).toStringAsFixed(1)),
+                    _MapDetailChip(label: strings('totalAssists'),
+                      value: average((r) => r.assists).toStringAsFixed(1)),
+                  ]),
+                  const SizedBox(height: 9),
+                  Text(strings('lastMatchesKd'),
+                    style: const TextStyle(color: CodmColors.muted,
+                      fontSize: 9, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 6),
+                  Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                    for (final record in lastFive)
+                      Expanded(child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: Column(children: [
+                          Text(CodmStatsCalculator.mapKd(kills: record.kills,
+                            deaths: record.deaths).toStringAsFixed(1),
+                            style: const TextStyle(color: CodmColors.text,
+                              fontSize: 8, fontWeight: FontWeight.w800)),
+                          const SizedBox(height: 3),
+                          Container(height: 12 + CodmStatsCalculator.mapKd(
+                            kills: record.kills, deaths: record.deaths)
+                            .clamp(0.0, 4.0) * 10,
+                            decoration: BoxDecoration(
+                              color: _won(record) ? CodmColors.good : CodmColors.loss,
+                              borderRadius: BorderRadius.circular(3))),
+                        ]))),
+                  ]),
+                  const SizedBox(height: 4),
+                  Text('KD ' + kd.toStringAsFixed(2) + ' · ' +
+                    performance.kills.toString() + ' ' +
+                    strings('totalKills').toLowerCase() + ' · ' +
+                    performance.deaths.toString() + ' ' +
+                    strings('totalDeaths').toLowerCase(),
+                    style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                ])),
+        ])));
+  }
+}
+
+class _MapDetailChip extends StatelessWidget {
+  const _MapDetailChip({required this.label, required this.value,
+    this.color = CodmColors.text});
+  final String label;
+  final String value;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+    decoration: BoxDecoration(color: CodmColors.panel,
+      border: Border.all(color: CodmColors.line),
+      borderRadius: BorderRadius.circular(7)),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(value, style: TextStyle(color: color, fontSize: 11,
+        fontWeight: FontWeight.w900)),
+      Text(label.toUpperCase(), style: const TextStyle(
+        color: CodmColors.muted, fontSize: 7)),
+    ]));
+}
+
 class AnalysisScreen extends StatelessWidget {
   const AnalysisScreen({super.key, required this.strings, required this.records});
   final AppStrings strings;
