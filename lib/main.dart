@@ -1512,7 +1512,7 @@ class ProfileRecentMatches extends StatelessWidget {
               borderRadius: BorderRadius.circular(11)),
               child: Column(children: [
                 Padding(padding: const EdgeInsets.all(8),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch,
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ClipRRect(borderRadius: BorderRadius.circular(7),
                         child: FutureBuilder<Uint8List?>(
