@@ -29,10 +29,11 @@ void main() {
 
   group('Impact', () {
     test('applies the approved ranges', () {
-      expect(CodmStatsCalculator.impactLevel(159), IndicatorLevel.bad);
-      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(179), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(180), IndicatorLevel.good);
+      // Faixas do HTML final: abaixo de 130 vermelho, 130–159 amarelo, 160+ verde.
+      expect(CodmStatsCalculator.impactLevel(129), IndicatorLevel.bad);
+      expect(CodmStatsCalculator.impactLevel(130), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(159), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(200), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(null), IndicatorLevel.noData);
       expect(CodmStatsCalculator.impactLevel(201), IndicatorLevel.noData);
