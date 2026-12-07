@@ -1017,7 +1017,7 @@ class _ProfileHero extends StatelessWidget {
         child: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: .06),
             border: Border.all(color: CodmColors.line), borderRadius: BorderRadius.circular(10)),
-          child: Text(strings('editName').toUpperCase(),
+          child: Text(strings('editProfile').toUpperCase(),
             style: const TextStyle(color: CodmColors.text, fontSize: 10, fontWeight: FontWeight.w700)))),
     ]),
   );
