@@ -483,15 +483,15 @@ class ProfileScreen extends StatelessWidget {
         padding: const EdgeInsets.all(4),
         child: Column(children: [
           Row(key: const Key('profile-rings-row'), children: [
-            Expanded(child: _ProfileRing(key: const Key('profile-ring-wins'),
+            Expanded(child: _ProfileRing(circleKey: const Key('profile-ring-wins'),
                 value: rate / 100, label: strings('winRate'),
                 display: '${rate.toStringAsFixed(0)}%', color: winColor)),
             const SizedBox(width: 10),
-            Expanded(child: _ProfileRing(key: const Key('profile-ring-kd'),
+            Expanded(child: _ProfileRing(circleKey: const Key('profile-ring-kd'),
                 value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
                 display: kd?.toStringAsFixed(2) ?? '—', color: kdColor)),
             const SizedBox(width: 10),
-            Expanded(child: _ProfileRing(key: const Key('profile-ring-impact'),
+            Expanded(child: _ProfileRing(circleKey: const Key('profile-ring-impact'),
                 value: ((impactKd ?? 0) / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                 display: impactKd?.toStringAsFixed(2) ?? '—', color: impactColor)),
           ]),
@@ -1027,12 +1027,13 @@ class _ProfileHero extends StatelessWidget {
 }
 
 class _ProfileRing extends StatelessWidget {
-  const _ProfileRing({super.key, required this.value, required this.label,
+  const _ProfileRing({this.circleKey, required this.value, required this.label,
     required this.display, required this.color});
+  final Key? circleKey;
   final double value; final String label; final String display; final Color color;
   @override
   Widget build(BuildContext context) => Column(children: [
-    SizedBox(width: 104, height: 104,
+    SizedBox(key: circleKey, width: 104, height: 104,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
         duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
