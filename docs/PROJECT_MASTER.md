@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-07 — GO 222 (auditoria de cálculos).
+> Última atualização: 2026-12-07 — GO 222 (auditoria de cálculos; commit de código final `d65ff024eb13b0e3ea898f72103e15060076744b`).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -68,7 +68,9 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - KD acumulado por mapa = baixas / max(mortes, 1), sem assistências. Não confundir com o KD normal geral.
 - Correções publicadas nesta etapa: filtros superiores indevidos de Impacto (>200) e Precisão (>100), teto indevido na classificação de Impacto, fórmula do KD por mapa, arredondamento/cor do anel de vitórias e tons literais dos anéis.
 - Testes unitários ampliados para os limites de Impacto, médias, arredondamento da taxa de vitórias e KD por mapa.
-- Compilação e testes desta revisão aguardam confirmação do GitHub Actions. Aprovação visual no aparelho permanece pendente.
+- Commit final do código GO 222: `d65ff024eb13b0e3ea898f72103e15060076744b` (removeu uma variável local obsoleta identificada pelo Analyze de execuções intermediárias).
+- Execuções intermediárias #229–#232 analisaram commits parciais anteriores ao commit final; falharam no Analyze por incompatibilidade temporária entre as alterações sequenciais ou variável `rate` ainda não removida. Não representam a revisão final `d65ff024`.
+- Nova validação completa deve ser confirmada em execução disparada após o commit final. Aprovação visual no aparelho permanece pendente.
 
 ## 6. Próximas etapas — ordem de execução
 1. Confirmar a compilação Release da revisão GO 222 e disponibilizar o novo APK.
