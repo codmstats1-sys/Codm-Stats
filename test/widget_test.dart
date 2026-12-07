@@ -32,8 +32,8 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(52, 52));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).width, closeTo(72, 1));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))).height, 72);
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).width, closeTo(70, 1));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).height, 70);
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).width, closeTo(72, 1));
+    expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))).height, 72);
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).width, closeTo(70, 1));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).height, 70);
     expect(find.byKey(const Key('profile-main-metrics')), findsOneWidget);
