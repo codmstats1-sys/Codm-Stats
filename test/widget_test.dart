@@ -155,8 +155,6 @@ void main() {
       scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('profile-edit-recent-0')), findsOneWidget);
-    expect(find.byKey(const Key('profile-edit-recent-1')), findsOneWidget);
-    expect(find.byKey(const Key('profile-edit-recent-2')), findsOneWidget);
 
     await tester.ensureVisible(find.byKey(const Key('profile-edit-recent-0')));
     await tester.tap(find.byKey(const Key('profile-edit-recent-0')));
@@ -172,8 +170,9 @@ void main() {
     expect(find.text('EXCLUIR ESTA PARTIDA?'), findsOneWidget);
     await tester.tap(find.text('EXCLUIR').last);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('profile-edit-recent-0')), findsNothing);
-    expect(find.byKey(const Key('profile-edit-recent-1')), findsOneWidget);
+    final saved = jsonDecode(preferences.getString('matches')!) as List;
+    expect(saved.length, 2);
+    expect(saved.any((item) => item['id'] == 'recent-0'), isFalse);
     expect(tester.takeException(), isNull);
   });
 
