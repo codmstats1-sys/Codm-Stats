@@ -85,6 +85,28 @@ class _CodmHomePageState extends State<CodmHomePage> {
     );
   }
 
+  Future<void> _updateMatch(MatchRecord updated) async {
+    final current = widget.repository.getAll();
+    final index = current.indexWhere((item) => item.id == updated.id);
+    if (index < 0) return;
+    current[index] = updated;
+    final ok = await widget.repository.replaceAll(current);
+    if (!mounted) return;
+    if (ok) await _refresh();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? s('matchUpdated') : s('saveError'))),
+    );
+  }
+
+  Future<void> _deleteMatch(String id) async {
+    final ok = await widget.repository.delete(id);
+    if (!mounted) return;
+    if (ok) await _refresh();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? s('matchDeleted') : s('saveError'))),
+    );
+  }
+
   Future<void> _afterBackupRestore() async {
     if (!mounted) return;
     setState(() {
@@ -125,7 +147,8 @@ class _CodmHomePageState extends State<CodmHomePage> {
       ProfileScreen(strings: s, name: _playerName, records: _records,
           onNameChanged: _setName, avatarId: _avatarId, onAvatarChanged: _setAvatar,
           language: _language, onLanguageChanged: _setLanguage,
-          kdGoal: _kdGoal, onKdGoalChanged: _setKdGoal),
+          kdGoal: _kdGoal, onKdGoalChanged: _setKdGoal,
+          onEditMatch: _updateMatch, onDeleteMatch: _deleteMatch),
       AnalysisScreen(strings: s, records: _records),
       BackupScreen(strings: s, repository: widget.repository, onRestored: _afterBackupRestore),
       AboutScreen(strings: s),
@@ -476,11 +499,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 }
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.avatarId, required this.onAvatarChanged, required this.language, required this.onLanguageChanged, required this.kdGoal, required this.onKdGoalChanged});
+  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.avatarId, required this.onAvatarChanged, required this.language, required this.onLanguageChanged, required this.kdGoal, required this.onKdGoalChanged, required this.onEditMatch, required this.onDeleteMatch});
   final AppStrings strings; final String name; final List<MatchRecord> records;
   final ValueChanged<String> onNameChanged; final int avatarId; final ValueChanged<int> onAvatarChanged;
   final String language; final ValueChanged<String> onLanguageChanged;
   final double kdGoal; final ValueChanged<double> onKdGoalChanged;
+  final Future<void> Function(MatchRecord) onEditMatch;
+  final Future<void> Function(String) onDeleteMatch;
 
   @override
   Widget build(BuildContext context) {
@@ -566,6 +591,9 @@ class ProfileScreen extends StatelessWidget {
           onGoalChanged: onKdGoalChanged),
       const SizedBox(height: 10),
       ProfileMapSection(strings: strings, records: records),
+      const SizedBox(height: 10),
+      ProfileRecentMatches(strings: strings, records: records,
+        onEdit: onEditMatch, onDelete: onDeleteMatch),
       const SizedBox(height: 10),
       _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         TextFormField(initialValue: name,
@@ -1424,6 +1452,251 @@ class _MapDetailChip extends StatelessWidget {
       Text(label.toUpperCase(), style: const TextStyle(
         color: CodmColors.muted, fontSize: 7)),
     ]));
+}
+
+class ProfileRecentMatches extends StatelessWidget {
+  const ProfileRecentMatches({super.key, required this.strings,
+    required this.records, required this.onEdit, required this.onDelete});
+  final AppStrings strings;
+  final List<MatchRecord> records;
+  final Future<void> Function(MatchRecord) onEdit;
+  final Future<void> Function(String) onDelete;
+  bool _won(MatchRecord r) => RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY',
+    caseSensitive: false).hasMatch(r.outcome);
+  bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|LOSS',
+    caseSensitive: false).hasMatch(r.outcome);
+  Future<void> _edit(BuildContext context, MatchRecord record) async {
+    final edited = await _showProfileMatchEditor(context, strings, record);
+    if (edited != null) await onEdit(edited);
+  }
+  Future<void> _delete(BuildContext context, MatchRecord record) async {
+    final confirmed = await showDialog<bool>(context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(strings('confirmDelete')),
+        content: Text(strings('deleteWarning')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(strings('cancel'))),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(strings('delete'))),
+        ],
+      ));
+    if (confirmed == true) await onDelete(record.id);
+  }
+  @override
+  Widget build(BuildContext context) {
+    final latest = records.where((r) => r.isComplete).take(3).toList();
+    return _Panel(padding: const EdgeInsets.all(9), child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.history, color: CodmColors.accent, size: 17),
+          const SizedBox(width: 7),
+          Expanded(child: Text(strings('recentMatches'),
+            style: const TextStyle(color: CodmColors.text, fontSize: 13,
+              fontWeight: FontWeight.w900))),
+        ]),
+        if (latest.isEmpty)
+          Padding(padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Text(strings('noRecentMatches'), textAlign: TextAlign.center,
+              style: const TextStyle(color: CodmColors.muted, fontSize: 11))),
+        for (final record in latest)
+          Padding(padding: const EdgeInsets.only(top: 8),
+            child: Container(decoration: BoxDecoration(
+              color: CodmColors.panel2,
+              border: Border.all(color: _won(record)
+                ? CodmColors.good.withValues(alpha: .8)
+                : _lost(record) ? CodmColors.loss.withValues(alpha: .8)
+                  : CodmColors.line),
+              borderRadius: BorderRadius.circular(11)),
+              child: Column(children: [
+                Padding(padding: const EdgeInsets.all(8),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ClipRRect(borderRadius: BorderRadius.circular(7),
+                        child: FutureBuilder<Uint8List?>(
+                          future: _MapArtwork.imageFor(record.map),
+                          builder: (context, snapshot) => SizedBox(
+                            width: 68, height: 94,
+                            child: snapshot.data == null
+                              ? const ColoredBox(color: CodmColors.panel,
+                                child: Icon(Icons.map_outlined, color: CodmColors.muted))
+                              : Image.memory(snapshot.data!, fit: BoxFit.cover)))),
+                      const SizedBox(width: 9),
+                      Expanded(child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(record.outcome.toUpperCase(),
+                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900,
+                              color: _won(record) ? CodmColors.good :
+                                _lost(record) ? CodmColors.loss : CodmColors.text)),
+                          const SizedBox(height: 4),
+                          Text(record.map.toUpperCase() + ' · ' +
+                            record.mode.toUpperCase() + ' · ' + record.score,
+                            maxLines: 2, overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: CodmColors.text,
+                              fontSize: 10, fontWeight: FontWeight.w800)),
+                          const SizedBox(height: 6),
+                          Wrap(spacing: 9, runSpacing: 4, children: [
+                            _RecentStat(label: 'K', value: record.kills.toString()),
+                            _RecentStat(label: 'D', value: record.deaths.toString()),
+                            _RecentStat(label: 'A', value: record.assists.toString()),
+                            _RecentStat(label: 'KD', value:
+                              (CodmStatsCalculator.normalKd(kills: record.kills,
+                                assists: record.assists, deaths: record.deaths) ?? 0)
+                                .toStringAsFixed(2)),
+                            _RecentStat(label: '%', value:
+                              (record.accuracy ?? 0).toStringAsFixed(0)),
+                          ]),
+                          const SizedBox(height: 6),
+                          Wrap(spacing: 10, runSpacing: 3, children: [
+                            Text(_profileDate(record.date),
+                              style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                            Text(strings('impact') + ': ' + (record.impact ?? 0).toString(),
+                              style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                          ]),
+                        ])),
+                    ])),
+                Padding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                  child: Row(children: [
+                    Expanded(child: OutlinedButton.icon(
+                      key: Key('profile-edit-' + record.id),
+                      onPressed: () => _edit(context, record),
+                      icon: const Icon(Icons.edit_outlined, size: 14),
+                      label: Text(strings('edit')),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: CodmColors.accent,
+                        side: BorderSide(color: CodmColors.accent.withValues(alpha: .65)),
+                        padding: const EdgeInsets.symmetric(vertical: 7),
+                        textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)))),
+                    const SizedBox(width: 7),
+                    Expanded(child: OutlinedButton.icon(
+                      key: Key('profile-delete-' + record.id),
+                      onPressed: () => _delete(context, record),
+                      icon: const Icon(Icons.delete_outline, size: 14),
+                      label: Text(strings('delete')),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: CodmColors.loss,
+                        side: BorderSide(color: CodmColors.loss.withValues(alpha: .65)),
+                        padding: const EdgeInsets.symmetric(vertical: 7),
+                        textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)))),
+                  ])),
+              ]))),
+      ],
+    ));
+  }
+}
+
+class _RecentStat extends StatelessWidget {
+  const _RecentStat({required this.label, required this.value});
+  final String label;
+  final String value;
+  @override
+  Widget build(BuildContext context) => Text('$label $value',
+    style: const TextStyle(color: CodmColors.text, fontSize: 9,
+      fontWeight: FontWeight.w800));
+}
+
+String _profileDate(DateTime d) => d.day.toString().padLeft(2, '0') + '/' +
+  d.month.toString().padLeft(2, '0') + '/' + d.year.toString();
+
+Future<MatchRecord?> _showProfileMatchEditor(
+  BuildContext context, AppStrings strings, MatchRecord record) async {
+  final score = TextEditingController(text: record.score);
+  final kills = TextEditingController(text: record.kills.toString());
+  final deaths = TextEditingController(text: record.deaths.toString());
+  final assists = TextEditingController(text: record.assists.toString());
+  final accuracy = TextEditingController(text: (record.accuracy ?? 0).toString());
+  final impact = TextEditingController(text: (record.impact ?? 0).toString());
+  const maps = ['FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS',
+    'MELTDOWN','HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL'];
+  var map = maps.contains(record.map) ? record.map : maps.first;
+  var outcome = record.outcome;
+  var date = record.date;
+  MatchRecord? result;
+  await showDialog<void>(context: context,
+    builder: (dialogContext) => StatefulBuilder(
+      builder: (dialogContext, setDialogState) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(strings('editMatch')),
+        content: SingleChildScrollView(child: Column(
+          mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DropdownButtonFormField<String>(
+              initialValue: map, isExpanded: true,
+              decoration: InputDecoration(labelText: strings('map')),
+              dropdownColor: CodmColors.panel2,
+              items: maps.map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(),
+              onChanged: (v) { if (v != null) setDialogState(() => map = v); }),
+            const SizedBox(height: 8),
+            TextField(controller: score, decoration: InputDecoration(labelText: strings('score'))),
+            Row(children: [
+              Expanded(child: TextField(controller: kills, keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: strings('kills')))),
+              const SizedBox(width: 7),
+              Expanded(child: TextField(controller: deaths, keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: strings('deaths')))),
+              const SizedBox(width: 7),
+              Expanded(child: TextField(controller: assists, keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: strings('assists')))),
+            ]),
+            Row(children: [
+              Expanded(child: TextField(controller: impact, keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: strings('impact')))),
+              const SizedBox(width: 7),
+              Expanded(child: TextField(controller: accuracy,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(labelText: strings('accuracy')))),
+            ]),
+            DropdownButtonFormField<String>(
+              initialValue: outcome,
+              decoration: InputDecoration(labelText: strings('result')),
+              dropdownColor: CodmColors.panel2,
+              items: [
+                DropdownMenuItem(value: 'VITÓRIA', child: Text(strings('win'))),
+                DropdownMenuItem(value: 'DERROTA', child: Text(strings('loss')))],
+              onChanged: (v) { if (v != null) setDialogState(() => outcome = v); }),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () async {
+                final picked = await showDatePicker(context: dialogContext,
+                  initialDate: date, firstDate: DateTime(2018), lastDate: DateTime.now());
+                if (picked != null) setDialogState(() => date = picked);
+              },
+              icon: const Icon(Icons.calendar_today, size: 15),
+              label: Text(_profileDate(date))),
+          ],
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext),
+            child: Text(strings('cancel'))),
+          FilledButton(onPressed: () {
+            final k = int.tryParse(kills.text.trim());
+            final d = int.tryParse(deaths.text.trim());
+            final a = int.tryParse(assists.text.trim());
+            final imp = int.tryParse(impact.text.trim());
+            final acc = double.tryParse(accuracy.text.trim().replaceAll(',', '.'));
+            if (k == null || d == null || a == null || imp == null || acc == null ||
+                k < 0 || d < 0 || a < 0 || imp < 0 || acc < 0 || acc > 100 ||
+                score.text.trim().isEmpty ||
+                !MatchRecord.isValidScoreForMap(map, score.text.trim())) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(strings('editValidationError'))));
+              return;
+            }
+            result = MatchRecord(id: record.id, date: date,
+              mode: MatchRecord.modeForMap(map), map: map,
+              score: score.text.trim(), kills: k, deaths: d, assists: a,
+              impact: imp, accuracy: acc, outcome: outcome, missingFields: const [],
+              printPartida: record.printPartida, printIncompleto: record.printIncompleto);
+            Navigator.pop(dialogContext);
+          }, child: Text(strings('save'))),
+        ],
+      ),
+    ));
+  score.dispose(); kills.dispose(); deaths.dispose(); assists.dispose();
+  accuracy.dispose(); impact.dispose();
+  return result;
 }
 
 class AnalysisScreen extends StatelessWidget {
