@@ -1000,13 +1000,13 @@ class _ProfileHero extends StatelessWidget {
     child: Row(children: [
       InkWell(onTap: () => _chooseAvatar(context), borderRadius: BorderRadius.circular(32),
         child: Stack(clipBehavior: Clip.none, children: [
-          Container(key: const Key('profile-avatar-image'), width: 58, height: 58,
+          Container(key: const Key('profile-avatar-image'), width: 42, height: 42,
             decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.good, width: 2)),
             child: ClipOval(child: Image.asset('assets/avatars/$avatarId.jpg', fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.good)))),
-          Positioned(right: -2, bottom: -2, child: Container(width: 20, height: 20,
+          Positioned(right: -2, bottom: -2, child: Container(width: 16, height: 16,
             decoration: BoxDecoration(color: CodmColors.good, shape: BoxShape.circle),
-            child: const Icon(Icons.add, size: 13, color: CodmColors.background))),
+            child: const Icon(Icons.add, size: 10, color: CodmColors.background))),
         ])),
       const SizedBox(width: 9),
       Expanded(child: Text(name.trim().isEmpty ? strings('player') : name.trim(),
@@ -1029,24 +1029,33 @@ class _ProfileRing extends StatelessWidget {
   final Key? circleKey;
   final double value; final String label; final String display; final Color color;
   @override
-  Widget build(BuildContext context) => Column(children: [
-    SizedBox(key: circleKey, width: 70, height: 70,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
-        duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
-        builder: (context, progress, _) => Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 9,
-            backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.line))),
-          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
-            strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
-            valueColor: AlwaysStoppedAnimation(color))),
-          Text(display, style: const TextStyle(color: CodmColors.text, fontSize: 16, fontWeight: FontWeight.w900)),
-        ]),
-      )),
-    const SizedBox(height: 2),
-    Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-      style: const TextStyle(color: CodmColors.muted, fontSize: 8, fontWeight: FontWeight.w800)),
-  ]);
+  Widget build(BuildContext context) => SizedBox(
+    key: circleKey, width: 70, height: 70,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
+      duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
+      builder: (context, progress, _) => Stack(alignment: Alignment.center, children: [
+        SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 9,
+          backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.line))),
+        SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
+          strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
+          valueColor: AlwaysStoppedAnimation(color))),
+        Padding(padding: const EdgeInsets.all(9), child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FittedBox(fit: BoxFit.scaleDown, child: Text(display,
+              style: const TextStyle(color: CodmColors.text, fontSize: 16, height: 1,
+                fontWeight: FontWeight.w900))),
+            const SizedBox(height: 2),
+            Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: CodmColors.muted, fontSize: 8, height: 1.05,
+                fontWeight: FontWeight.w800)),
+          ],
+        )),
+      ]),
+    ),
+  );
 }
 class _ProfileNumber extends StatelessWidget {
   const _ProfileNumber({required this.value, required this.label, this.color});
