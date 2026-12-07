@@ -58,6 +58,13 @@ void main() {
     expect(find.text('ESCOLHER AVATAR'), findsOneWidget);
     expect(find.text('ESCOLHA UM DOS 9 AVATARES DISPONÍVEIS'), findsOneWidget);
     expect(find.byKey(const Key('avatar-picker-close')), findsOneWidget);
+    final pickerTitle = tester.widget<RichText>(
+      find.byKey(const Key('avatar-picker-title')));
+    final titleSpans = pickerTitle.text as TextSpan;
+    expect(titleSpans.children!.last.style!.color, const Color(0xFF00F52B));
+    final firstAvatarCard = find.byKey(const Key('avatar-option-1'));
+    final firstCardSize = tester.getSize(firstAvatarCard);
+    expect(firstCardSize.width / firstCardSize.height, closeTo(.92, .03));
 
     // Inspect all nine assets while the picker remains open.
     for (var id = 1; id <= 9; id++) {
