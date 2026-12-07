@@ -547,6 +547,7 @@ class ProfileScreen extends StatelessWidget {
             onFieldSubmitted: onNameChanged),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           value: language, dropdownColor: CodmColors.panel2,
           decoration: InputDecoration(labelText: strings('language')),
           items: const [
