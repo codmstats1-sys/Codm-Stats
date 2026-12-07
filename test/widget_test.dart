@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:codm_stats/main.dart';
@@ -26,24 +27,33 @@ void main() {
     expect(tester.takeException(), isNull);
 
     // Guard the official avatar roster: exactly nine assets, no Ghost/tenth slot.
-    final selectedAvatar = find.byWidgetPredicate((widget) =>
+    final selectedAvatar = find.descendant(
+      of: find.byType(GridView),
+      matching: find.byWidgetPredicate((widget) =>
       widget is Image &&
       widget.image is AssetImage &&
-      (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
+      (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg'));
+
     await tester.tap(selectedAvatar);
     await tester.pumpAndSettle();
     for (var id = 1; id <= 9; id++) {
-      final avatarAsset = find.byWidgetPredicate((widget) =>
+      final avatarAsset = find.descendant(
+        of: find.byType(GridView),
+        matching: find.byWidgetPredicate((widget) =>
         widget is Image &&
         widget.image is AssetImage &&
-        (widget.image as AssetImage).assetName == 'assets/avatars/$id.jpg');
+        (widget.image as AssetImage).assetName == 'assets/avatars/$id.jpg'));
+
       expect(avatarAsset, findsOneWidget, reason: 'Avatar $id deve estar disponível uma única vez.');
     }
-    expect(find.byType(Image), findsNWidgets(9));
-    await tester.tap(find.byWidgetPredicate((widget) =>
+    expect(find.descendant(of: find.byType(GridView), matching: find.byType(Image)), findsNWidgets(9));
+    await tester.tap(find.descendant(
+      of: find.byType(GridView),
+      matching: find.byWidgetPredicate((widget) =>
       widget is Image &&
       widget.image is AssetImage &&
-      (widget.image as AssetImage).assetName == 'assets/avatars/9.jpg'));
+      (widget.image as AssetImage).assetName == 'assets/avatars/9.jpg')));
+
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
