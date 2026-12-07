@@ -577,6 +577,65 @@ class _CompetitivePanel extends StatelessWidget {
   bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\bLOSS\b',
       caseSensitive: false).hasMatch(r.outcome);
 
+  Future<void> _showPremiumInfo(BuildContext context) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+          side: BorderSide(color: CodmColors.accent.withValues(alpha: .55)),
+        ),
+        title: Row(children: [
+          const Text('🏆', style: TextStyle(fontSize: 25)),
+          const SizedBox(width: 10),
+          Expanded(child: Text(strings('premiumInfoTitle'),
+            style: const TextStyle(color: CodmColors.text, fontSize: 17,
+              fontWeight: FontWeight.w900))),
+        ]),
+        content: SingleChildScrollView(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(strings('premiumInfoDescription'),
+              style: const TextStyle(color: CodmColors.muted, height: 1.5)),
+            const SizedBox(height: 12),
+            Container(padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+              decoration: BoxDecoration(
+                color: CodmColors.accent.withValues(alpha: .08),
+                border: Border.all(color: CodmColors.accent.withValues(alpha: .4)),
+                borderRadius: BorderRadius.circular(999)),
+              child: Text(strings('premiumInfoStatus'),
+                style: const TextStyle(color: CodmColors.good, fontSize: 10,
+                  fontWeight: FontWeight.w900, letterSpacing: .4))),
+            const SizedBox(height: 8),
+            for (final key in const ['premiumInfoFeature1','premiumInfoFeature2','premiumInfoFeature3'])
+              Padding(padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const Text('• ', style: TextStyle(color: CodmColors.accent, fontSize: 15)),
+                  Expanded(child: Text(strings(key),
+                    style: const TextStyle(color: CodmColors.text, height: 1.45))),
+                ])),
+            const SizedBox(height: 10),
+            Container(width: double.infinity, padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: CodmColors.medium.withValues(alpha: .06),
+                border: Border.all(color: CodmColors.medium.withValues(alpha: .32)),
+                borderRadius: BorderRadius.circular(12)),
+              child: Text(strings('premiumInfoNote'),
+                style: const TextStyle(color: CodmColors.medium, height: 1.45))),
+          ],
+        )),
+        actions: [
+          SizedBox(width: double.infinity, child: FilledButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(strings('premiumInfoClose').toUpperCase()),
+          )),
+        ],
+      ),
+    );
+  }
+
   Future<void> _editGoal(BuildContext context) async {
     final controller = TextEditingController(text: kdGoal.toStringAsFixed(2));
     final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
@@ -646,10 +705,12 @@ class _CompetitivePanel extends StatelessWidget {
         Expanded(child: Text(strings('premiumTitle'),
             style: TextStyle(fontSize: compact ? 13 : 15, fontWeight: FontWeight.w900,
                 letterSpacing: .55, color: CodmColors.text))),
-        Container(padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 10, vertical: compact ? 5 : 7),
-          decoration: BoxDecoration(color: CodmColors.good, borderRadius: BorderRadius.circular(999)),
-          child: Text(strings('premiumBadge'), style: TextStyle(
-              color: CodmColors.background, fontSize: compact ? 8 : 9, fontWeight: FontWeight.w900, letterSpacing: 1))),
+        InkWell(onTap: () => _showPremiumInfo(context),
+          borderRadius: BorderRadius.circular(999),
+          child: Container(padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 10, vertical: compact ? 5 : 7),
+            decoration: BoxDecoration(color: CodmColors.good, borderRadius: BorderRadius.circular(999)),
+            child: Text(strings('premiumBadge'), style: TextStyle(
+                color: CodmColors.background, fontSize: compact ? 8 : 9, fontWeight: FontWeight.w900, letterSpacing: 1)))),
       ]),
       SizedBox(height: compact ? 6 : 13),
       Row(key: const Key('competitive-top-row'),
