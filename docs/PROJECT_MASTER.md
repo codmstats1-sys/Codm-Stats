@@ -59,11 +59,11 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - O HTML oficial define avatar do Perfil em 42×42 px, três anéis em 70×70 px, nome em 16 px e botão de edição em 10 px. O GO 171 alinha essas dimensões no Flutter.
 - O elenco permanece com nove avatares oficiais: Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren. Ghost não consta no HTML oficial atualmente usado como referência; não adicionar um décimo avatar nesta etapa.
 - Testes de widget atualizados para exigir os quatro cartões em uma linha, avatar 42×42 px e anéis 70×70 px, inclusive em telas estreitas.
-- A execução #222 (run ID `47900868031`) terminou como `startup_failure` antes de criar qualquer job; não validou APK. O GO 171 precisa gerar um novo push para disparar o workflow novamente.
-- A execução #221 (run ID `47899413194`) foi sucesso para o commit `5530e119`, mas antecede a correção visual atual; seu APK não deve ser tratado como contendo as alterações do GO 171.
+- A execução #222 (run ID `47900868031`) terminou como `startup_failure` antes de criar qualquer job; não validou APK. O GO 171 foi enviado à branch `flutter-migration` no commit `c7e360933442bc718ad722c0150e20a063735d79`; a consulta de execuções associadas ao evento `push` para esse commit retornou vazia até a verificação atual. O workflow precisa ser iniciado manualmente por `workflow_dispatch` para validar esta revisão.
+- O commit do GO 171 (`c7e360933442bc718ad722c0150e20a063735d79`) contém as alterações de código, teste e este documento. Ainda não há APK validado para esta revisão; não reutilizar o APK #221 como se incluísse as alterações do GO 171.
 
 ## 5. Próximas etapas — ordem de execução
-1. Confirmar que o GitHub Actions executou para o commit `f664dbac822e7058a3add8c4c6d94d3877fa68b1` e que `flutter analyze`, `flutter test`, `flutter build apk --release` e upload terminaram com sucesso.
+1. Iniciar `workflow_dispatch` na branch `flutter-migration` para validar o commit `c7e360933442bc718ad722c0150e20a063735d79`; confirmar `flutter analyze`, `flutter test`, `flutter build apk --release` e upload do artefato.
 2. Baixar e disponibilizar o APK dessa revisão (não reutilizar o APK #221 como se contivesse a correção).
 3. Instalar o APK no RedMagic 7 e comparar novamente o Perfil completo com o HTML oficial, incluindo painel competitivo.
 4. Confirmar em teste funcional os nove avatares, os três indicadores circulares e o painel competitivo.
