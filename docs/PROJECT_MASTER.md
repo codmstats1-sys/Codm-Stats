@@ -54,14 +54,19 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - O Perfil Flutter contém três indicadores circulares (vitórias, KD normal e KD de impacto), quatro métricas principais, três métricas complementares, painel de explicação dos indicadores e painel competitivo com meta, tendência, sequências e cinco resultados recentes.
 - O elenco oficial confirmado pelo usuário contém **nove avatares**, não dez: Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren.
 - O código atual em `lib/main.dart` contém os IDs 1–9 e carrega `assets/avatars/<id>.jpg`; os nove arquivos correspondentes foram conferidos no repositório.
-- O APK da execução #161 foi baixado e extraído para entrega; ainda não foi instalado nem aprovado visualmente no aparelho do usuário.
+- A comparação dos vídeos enviados em 2026-12-07 confirmou uma divergência no cartão de métricas principais: o Flutter mostrava quatro cartões em uma única linha, enquanto o HTML oficial, na largura de referência do aparelho, apresenta duas colunas por duas linhas.
+- Correção publicada na branch `flutter-migration`: `lib/main.dart` agora organiza vitórias/derrotas na primeira linha e baixas/mortes na segunda, com espaçamento, padding, raio e tipografia aproximados aos estilos oficiais do HTML.
+- Teste de widget atualizado em `test/widget_test.dart` para exigir as duas linhas e impedir regressão para quatro cartões em uma única linha.
+- Commits desta correção: `6c5b97bf8686ef8dd00f7deae96f21b6073d57a5` (código) e `f664dbac822e7058a3add8c4c6d94d3877fa68b1` (teste).
+- O workflow da nova revisão ainda precisa ser confirmado; não declarar APK novo até verificar execução e artefato.
+- A execução #221 (run ID `47899413194`) foi verificada como sucesso para o commit `5530e119`, mas antecede a correção visual mais recente. Seu artefato não deve ser confundido com o APK da revisão atual.
 
 ## 5. Próximas etapas — ordem de execução
-1. Instalar o APK #161 no aparelho Android e capturar a tela Perfil completa, incluindo painel competitivo.
-2. Comparar a captura com as referências visuais oficiais e registrar divergências objetivas (tamanho, espaçamento, tipografia, cores, ícones, animações e ordem dos componentes).
-3. Corrigir somente divergências confirmadas, sem redesenhar nem remover funcionalidades.
+1. Confirmar que o GitHub Actions executou para o commit `f664dbac822e7058a3add8c4c6d94d3877fa68b1` e que `flutter analyze`, `flutter test`, `flutter build apk --release` e upload terminaram com sucesso.
+2. Baixar e disponibilizar o APK dessa revisão (não reutilizar o APK #221 como se contivesse a correção).
+3. Instalar o APK no RedMagic 7 e comparar novamente o Perfil completo com o HTML oficial, incluindo painel competitivo.
 4. Confirmar em teste funcional os nove avatares, os três indicadores circulares e o painel competitivo.
-5. Executar novamente `flutter analyze`, `flutter test` e GitHub Actions após as correções.
+5. Corrigir somente novas divergências comprovadas, sem redesenhar nem remover funcionalidades.
 6. Só então marcar a reconstrução visual do Perfil como concluída.
 
 ## 7. Regras e decisões de produto a preservar
