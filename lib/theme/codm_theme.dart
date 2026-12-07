@@ -15,6 +15,10 @@ abstract final class CodmColors {
   static const bad = Color(0xFFFF294F);
   static const medium = Color(0xFFFFD52A);
   static const good = Color(0xFF00EF83);
+  // Cores literais usadas pelos três anéis de desempenho no HTML oficial.
+  static const indicatorBad = Color(0xFFC62828);
+  static const indicatorMedium = Color(0xFFFFD600);
+  static const indicatorGood = Color(0xFF00CB53);
   static const loss = Color(0xFFFF416C);
   static const noData = Color(0xFF64748B);
 }
