@@ -655,7 +655,7 @@ class _CompetitivePanel extends StatelessWidget {
               color: CodmColors.background, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1))),
       ]),
       const SizedBox(height: 13),
-      Row(key: const Key('competitive-top-row'), crossAxisAlignment: CrossAxisAlignment.stretch,
+      Row(key: const Key('competitive-top-row'),
         children: [
           Expanded(flex: 15, child: Container(key: const Key('competitive-last-five'),
             padding: const EdgeInsets.all(11),
