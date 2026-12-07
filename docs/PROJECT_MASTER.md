@@ -39,33 +39,31 @@ A migração deve preservar comportamento e identidade do HTML de referência, a
 - Workflow: `.github/workflows/android-ci.yml` — **CODM STATS - Flutter Android**.
 - Dispara em push para `flutter-migration` e por `workflow_dispatch`.
 - O workflow executa `flutter pub get`, `flutter analyze --no-fatal-infos`, `flutter test` e `flutter build apk --release`, e publica o APK como artefato.
-- Execução verificada: #160, run ID `47864264958`.
-- Commit associado à execução: `b5b8f7c16c7626b135b056cbb590c4c3569dc149`.
-- Resultado informado/verificado: compilação concluída com sucesso.
-- Artefato `codm-stats-android-release`: 45.950.163 bytes; expira em 2026-12-21.
-- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/47864264958
+- Execução mais recente verificada: #161, run ID `47869102401`.
+- Commit associado: `e649c496aa77d190fe1227a61e0e9f1319e804f4`.
+- Resultado: sucesso; `flutter analyze`, `flutter test`, `flutter build apk --release` e upload do artefato concluídos.
+- Artefato `codm-stats-android-release`: 45.950.163 bytes (ZIP), não expirado na verificação.
+- APK extraído e conferido: `app-release.apk`, 90.045.184 bytes.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/47869102401
 
 ### Análise
 - Alteração das miniaturas na área Análise foi publicada, conforme estado confirmado na execução #160.
 
 ### Perfil e avatares
-- A auditoria do Perfil foi concluída, mas a fidelidade visual no aparelho ainda está pendente.
-- O código atual em `lib/main.dart` contém uma lista de **nove** avatares: Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren.
-- O seletor procura arquivos `assets/avatars/1.jpg` até `assets/avatars/9.jpg`.
-- O décimo avatar Ghost (Stealth/Caveira) ainda não está implementado na lista atual.
-- Há imagens de nove avatares em arquivos de referência na biblioteca da conversa, mas não assumir que estão incorporadas ao repositório Flutter até verificar os arquivos binários no GitHub.
-- A substituição dos avatares foi bloqueada anteriormente pela transferência dos arquivos binários.
-- O usuário enviou imagens de referência nesta sequência de conversas; localizar/reutilizar a imagem original do Ghost, sem inventar substituto.
-- Depois de obter o arquivo original: preparar o asset, adicionar ao repositório, atualizar a lista e validar caminho, formato, dimensão e carregamento no app.
+- A auditoria estrutural do Perfil foi concluída; a validação visual no aparelho continua pendente.
+- O Perfil Flutter contém três indicadores circulares (vitórias, KD normal e KD de impacto), quatro métricas principais, três métricas complementares, painel de explicação dos indicadores e painel competitivo com meta, tendência, sequências e cinco resultados recentes.
+- O elenco oficial confirmado pelo usuário contém **nove avatares**, não dez: Urban Tracker, Artery, Manta Ray, Vivian Harris, Kestrel, Alias, Outrider, Scylla e Siren.
+- O usuário esclareceu em 2026-12-07: “Nem existe esse avatar do Ghost”. Não adicionar Ghost, não criar avatar 10 e não pedir imagem do Ghost.
+- O código atual em `lib/main.dart` contém os IDs 1–9 e carrega `assets/avatars/<id>.jpg`; os nove arquivos correspondentes foram conferidos no repositório.
+- O APK da execução #161 foi baixado e extraído para entrega; ainda não foi instalado nem aprovado visualmente no aparelho do usuário.
 
 ## 5. Próximas etapas — ordem de execução
-1. Auditar a tela Perfil Flutter contra o layout e os elementos do HTML oficial e as referências visuais já fornecidas.
-2. Corrigir apenas divergências comprovadas, preservando a identidade visual aprovada.
-3. Confirmar os nove avatares oficiais (IDs 1–9) e as 14 miniaturas de mapas; não adicionar Ghost.
-4. Rodar `flutter analyze` e `flutter test` pelo workflow na branch `flutter-migration` após alterações de código.
-5. Disponibilizar o APK gerado e o relatório da execução.
-6. Instalar/testar no aparelho do usuário e comparar visualmente o Perfil com as referências aprovadas.
-7. Só então marcar a reconstrução visual do Perfil como concluída.
+1. Instalar o APK #161 no aparelho Android e capturar a tela Perfil completa, incluindo painel competitivo.
+2. Comparar a captura com as referências visuais oficiais e registrar divergências objetivas (tamanho, espaçamento, tipografia, cores, ícones, animações e ordem dos componentes).
+3. Corrigir somente divergências confirmadas, sem redesenhar nem remover funcionalidades.
+4. Confirmar em teste funcional os nove avatares, os três indicadores circulares e o painel competitivo.
+5. Executar novamente `flutter analyze`, `flutter test` e GitHub Actions após as correções.
+6. Só então marcar a reconstrução visual do Perfil como concluída.
 
 ## 6. Regras e decisões de produto a preservar
 - KD normal: 0,00–1,49 vermelho; 1,50–1,69 amarelo; 1,70 ou mais verde.
