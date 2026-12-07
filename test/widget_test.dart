@@ -37,6 +37,14 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).width, closeTo(72, 1));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))).height, 72);
     expect(find.byKey(const Key('profile-main-metrics')), findsOneWidget);
+    final firstMetricsRow = find.byKey(const Key('profile-main-metrics-row-1'));
+    final secondMetricsRow = find.byKey(const Key('profile-main-metrics-row-2'));
+    expect(firstMetricsRow, findsOneWidget);
+    expect(secondMetricsRow, findsOneWidget);
+    expect(tester.getTopLeft(secondMetricsRow).dy,
+        greaterThan(tester.getTopLeft(firstMetricsRow).dy));
+    expect(tester.getSize(firstMetricsRow).width,
+        closeTo(tester.getSize(secondMetricsRow).width, 0.1));
     expect(find.byKey(const Key('profile-secondary-metrics')), findsOneWidget);
 
     // Exercise the profile's expandable indicator panel.
