@@ -53,6 +53,9 @@ void main() {
       widget is Image &&
       widget.image is AssetImage &&
       (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
+    final profileAvatarImage = tester.widget<Image>(profileAvatar);
+    expect(profileAvatarImage.alignment, Alignment.topCenter,
+      reason: 'O recorte circular do perfil deve excluir a faixa inferior com o nome do avatar.');
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('avatar-picker-title')), findsOneWidget);
