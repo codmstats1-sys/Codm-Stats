@@ -1259,16 +1259,31 @@ class _ProfileHero extends StatelessWidget {
     child: Row(children: [
       InkWell(onTap: () => _chooseAvatar(context), borderRadius: BorderRadius.circular(32),
         child: Stack(clipBehavior: Clip.none, children: [
-          Container(key: const Key('profile-avatar-image'), width: avatarSize, height: avatarSize,
-            decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.accent, width: 2)),
-            child: ClipOval(child: Transform.translate(
-              offset: const Offset(-3.5, -2.5),
-              child: Transform.scale(
-                scale: 1.35,
-                alignment: Alignment.topCenter,
-                child: Image.asset('assets/avatars/$avatarId.jpg',
-                  fit: BoxFit.cover, alignment: Alignment.topCenter,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.accent))))),
+          Container(
+            key: const Key('profile-avatar-image'),
+            width: avatarSize,
+            height: avatarSize,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: CodmColors.accent, width: 2),
+            ),
+            child: ClipOval(
+              child: Transform.translate(
+                offset: const Offset(-3.5, -2.5),
+                child: Transform.scale(
+                  scale: 1.35,
+                  alignment: Alignment.topCenter,
+                  child: Image.asset(
+                    'assets/avatars/$avatarId.jpg',
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                    errorBuilder: (_, __, ___) =>
+                        const Icon(Icons.person, color: CodmColors.accent),
+                  ),
+                ),
+              ),
+            ),
+          ),
           Positioned(right: -1, bottom: -1, child: Container(width: 15, height: 15,
             decoration: BoxDecoration(color: CodmColors.accent, shape: BoxShape.circle),
             child: const Icon(Icons.add, size: 10, color: CodmColors.background))),
