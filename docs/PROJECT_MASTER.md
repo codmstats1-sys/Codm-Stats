@@ -202,3 +202,12 @@ Começar com:
 - Preservados diâmetro de 44 px, borda ciano de 2 px, recorte circular, botão +, assets e seletor de avatares. Nenhum outro elemento do Perfil foi alterado.
 - test/widget_test.dart: removidas expectativas antigas que exigiam zoom/deslocamento; o teste agora exige BoxFit.cover, alinhamento central e ausência de Transform em torno da imagem.
 - Esta etapa corrige o método de enquadramento com base no CSS final do HTML; a confirmação visual definitiva depende de instalar o novo APK e comparar novamente no aparelho.
+
+
+## GO 275 — Ocultar nome incorporado na arte do avatar no Perfil (08/12/2026)
+- O usuário esclareceu que o único ajuste necessário é ocultar o nome impresso na faixa inferior das artes dos avatares no avatar circular do Perfil.
+- Inspeção do HTML oficial confirmou que o Perfil exibe o retrato sem a arte/cartela de identificação; no Flutter, os arquivos em assets/avatars são artes verticais com nome na parte inferior.
+- Ajuste mínimo: manter BoxFit.cover e o tamanho original, alterando somente o alinhamento do recorte do avatar do Perfil para Alignment.topCenter. Como a imagem vertical é recortada para o círculo quadrado, esse alinhamento preserva a parte superior e elimina a faixa inferior que contém o nome, sem zoom ou deslocamento artificial.
+- Não foram alterados os arquivos de avatar nem o seletor de avatares. O ajuste afeta apenas a apresentação do avatar no Perfil.
+- Teste atualizado para exigir BoxFit.cover, Alignment.topCenter e ausência de Transform.
+- Validar no APK compilado que o nome inferior não aparece e que o rosto mantém tamanho adequado.
