@@ -1206,25 +1206,10 @@ class _ProfileHero extends StatelessWidget {
                   child: InkWell(
                     onTap: () { onAvatarChanged(avatar.$1); Navigator.pop(dialogContext); },
                     child: Stack(fit: StackFit.expand, children: [
-                      Image.asset('assets/avatars/${avatar.$1}.jpg', fit: BoxFit.cover),
-                      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-                        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                        colors: [Color(0x18000000), Colors.transparent, Color(0x66000000)],
-                        stops: [0, .56, 1]))),
-                      Positioned(left: 7, top: 6, child: Text(
-                        avatar.$1.toString().padLeft(2, '0'),
-                        style: TextStyle(color: selected ? const Color(0xFF00F52B) : Colors.white,
-                          fontSize: 9, fontWeight: FontWeight.w900,
-                          shadows: const [Shadow(color: Colors.black, blurRadius: 4)]))),
-                      Positioned(left: 0, right: 0, bottom: 0, height: 22,
-                        child: Container(
-                          alignment: Alignment.centerLeft,
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                          decoration: const BoxDecoration(color: Color(0xF000060B)),
-                          child: Text(avatar.$2.toUpperCase(), maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: Colors.white, fontSize: 8,
-                              fontWeight: FontWeight.w900, letterSpacing: .15)))),
+                      // Os arquivos oficiais já incluem moldura, numeração e nome.
+                      // Não desenhar esses elementos novamente sobre a arte.
+                      Image.asset('assets/avatars/${avatar.$1}.jpg',
+                        fit: BoxFit.cover, alignment: Alignment.center),
                       if (selected) Positioned(right: 5, top: 5, child: Container(
                         width: 19, height: 19,
                         decoration: const BoxDecoration(color: Color(0xFF00F52B)),
@@ -1276,7 +1261,8 @@ class _ProfileHero extends StatelessWidget {
         child: Stack(clipBehavior: Clip.none, children: [
           Container(key: const Key('profile-avatar-image'), width: avatarSize, height: avatarSize,
             decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: CodmColors.accent, width: 2)),
-            child: ClipOval(child: Image.asset('assets/avatars/$avatarId.jpg', fit: BoxFit.cover,
+            child: ClipOval(child: Image.asset('assets/avatars/$avatarId.jpg',
+              fit: BoxFit.cover, alignment: Alignment.topCenter,
               errorBuilder: (_, __, ___) => const Icon(Icons.person, color: CodmColors.accent)))),
           Positioned(right: -1, bottom: -1, child: Container(width: 15, height: 15,
             decoration: BoxDecoration(color: CodmColors.accent, shape: BoxShape.circle),
