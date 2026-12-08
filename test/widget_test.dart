@@ -62,6 +62,14 @@ void main() {
     );
     expect(portraitZoom, findsOneWidget,
       reason: 'O retrato circular deve ser ampliado para ocultar a faixa inferior com o nome incorporado.');
+    final portraitTranslation = find.ancestor(
+      of: profileAvatar,
+      matching: find.byWidgetPredicate((widget) =>
+        widget is Transform && widget.transform.getTranslation().x < -3.0 &&
+        widget.transform.getTranslation().y < -2.0),
+    );
+    expect(portraitTranslation, findsOneWidget,
+      reason: 'O retrato deve ser recentralizado horizontal e verticalmente dentro do círculo.');
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('avatar-picker-title')), findsOneWidget);
