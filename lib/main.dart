@@ -1269,7 +1269,7 @@ class _ProfileHero extends StatelessWidget {
             ),
             child: ClipOval(
               child: Transform.translate(
-                offset: const Offset(-4, -3),
+                offset: const Offset(4, -3),
                 child: Transform.scale(
                   scale: 1.35,
                   alignment: Alignment.topCenter,
