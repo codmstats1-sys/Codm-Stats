@@ -68,7 +68,7 @@ void main() {
     final portraitTranslation = find.ancestor(
       of: profileAvatar,
       matching: find.byWidgetPredicate((widget) =>
-        widget is Transform && widget.transform.getTranslation().x < -3.0 &&
+        widget is Transform && widget.transform.getTranslation().x > 3.0 &&
         widget.transform.getTranslation().y < -2.0),
     );
     expect(portraitTranslation, findsOneWidget,
