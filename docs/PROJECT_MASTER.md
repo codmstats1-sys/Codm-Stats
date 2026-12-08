@@ -194,3 +194,11 @@ Começar com:
 - HEAD confirmado da branch: `ee7d83d00dd9abcdd64c5230f7cbef31435f5aa5`.
 - Workflow `.github/workflows/android-ci.yml` está ativo e configurado para executar em push na branch `flutter-migration`. A execução e o artefato APK deste ajuste ainda precisam ser confirmados.
 - Não considerar o avatar corrigido até o usuário instalar o APK gerado a partir destes commits e enviar nova captura para validação visual.
+
+
+## GO 274 — Enquadramento do avatar igual ao HTML oficial (08/12/2026)
+- Comparação direta das capturas do APK e do HTML com o mesmo avatar confirmou que o Flutter estava aplicando zoom 1.35 e deslocamento manual (+4 px, -3 px), enquanto o HTML oficial usa a imagem de perfil com object-fit: cover, sem transformações adicionais.
+- lib/main.dart: removidos Transform.scale e Transform.translate do avatar circular. A imagem passa a usar BoxFit.cover com Alignment.center, reproduzindo o comportamento nativo do HTML (object-fit:cover e posição central).
+- Preservados diâmetro de 44 px, borda ciano de 2 px, recorte circular, botão +, assets e seletor de avatares. Nenhum outro elemento do Perfil foi alterado.
+- test/widget_test.dart: removidas expectativas antigas que exigiam zoom/deslocamento; o teste agora exige BoxFit.cover, alinhamento central e ausência de Transform em torno da imagem.
+- Esta etapa corrige o método de enquadramento com base no CSS final do HTML; a confirmação visual definitiva depende de instalar o novo APK e comparar novamente no aparelho.
