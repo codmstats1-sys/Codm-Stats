@@ -58,7 +58,7 @@ void main() {
       (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
     final profileAvatarImage = tester.widget<Image>(profileAvatar);
     expect(profileAvatarImage.fit, BoxFit.cover);
-    expect(profileAvatarImage.alignment, Alignment.center);
+    expect(profileAvatarImage.alignment, Alignment.topCenter);
     expect(find.ancestor(
       of: profileAvatar,
       matching: find.byType(Transform),
