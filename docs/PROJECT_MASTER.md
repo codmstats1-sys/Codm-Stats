@@ -177,3 +177,10 @@ Começar com:
 - `test/widget_test.dart`: teste de widget agora abre o painel e valida as três legendas decimais exatas.
 - Commits: `a6ea62dd32d9bdeae078683a9a8e129a44167a3b` (correção) e `490425fba623b3f3a105e77928d01998afce35a5` (teste), branch `flutter-migration`.
 - Pendente: confirmar GitHub Actions (Analyze, testes, Release APK, Upload). Separadamente, aguarda-se a validação visual do avatar circular com o APK #280; não ajustar novamente o enquadramento sem nova captura do aparelho.
+
+## GO 271 — Ajuste fino do avatar no Perfil (08/12/2026)
+- Captura do APK recebida: avatar ainda apresentava leve deslocamento dentro da moldura circular.
+- Alteração em `lib/main.dart`: removido deslocamento manual `Offset(-3.5, -2.5)`; imagem agora usa alinhamento central tanto no recorte quanto na escala.
+- Mantidos: diâmetro do avatar, moldura ciano, botão de adicionar, escala de zoom (1.35), dimensões do cabeçalho e demais componentes do Perfil.
+- Commit: `a5c04a873878da6333af33405bf3fbac093211a3`.
+- Validação pendente: executar Analyze/testes/build Release e conferir o enquadramento no aparelho após instalar o novo APK. A captura atual não permite validar a correção antes da compilação.
