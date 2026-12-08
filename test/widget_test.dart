@@ -45,6 +45,9 @@ void main() {
     expect(find.text('ENTENDA CADA INDICADOR'), findsOneWidget);
     await tester.tap(find.text('ENTENDA CADA INDICADOR'));
     await tester.pumpAndSettle();
+    expect(find.text('Abaixo de 1,30'), findsOneWidget);
+    expect(find.text('1,30–1,59'), findsOneWidget);
+    expect(find.text('1,60 ou mais'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     // Guard the official avatar roster: exactly nine approved assets.
