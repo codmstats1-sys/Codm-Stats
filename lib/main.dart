@@ -1271,7 +1271,7 @@ class _ProfileHero extends StatelessWidget {
               child: Image.asset(
                 'assets/avatars/$avatarId.jpg',
                 fit: BoxFit.cover,
-                alignment: Alignment.center,
+                alignment: Alignment.topCenter,
                 errorBuilder: (_, __, ___) =>
                     const Icon(Icons.person, color: CodmColors.accent),
               ),
