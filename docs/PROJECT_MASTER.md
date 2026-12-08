@@ -165,3 +165,8 @@ Começar com:
 - `test/widget_test.dart`: valida zoom e deslocamento horizontal/vertical do retrato para evitar regressão.
 - Commits: `69f89c4995fb0962652e6c60e21276f992a025db` (código) e `66e86a5d925854cc8e642e3642c4336e1dd33b2a` (teste), branch `flutter-migration`.
 - Aguardando GitHub Actions e validação visual no aparelho. O enquadramento é um ajuste inicial; confirmar com o usuário se o rosto ficou centralizado sem reaparecer a faixa do nome.
+- Correção de sintaxe GO 267: a execução #278 (run ID `47967720610`) falhou no `Analyze` devido a parênteses incorretos no bloco `ClipOval`/`Transform` em `lib/main.dart`; nenhum APK foi gerado nessa execução.
+- Correção aplicada em `lib/main.dart` com estrutura explícita e balanceada para `Container`, `ClipOval`, `Transform.translate` e `Transform.scale`, mantendo escala 1.35 e deslocamento `Offset(-3.5, -2.5)`. Commit corretivo: `578386c67ab305f33521a36c830c6de942ad5070`.
+- Validação do commit corretivo: GitHub Actions #280, run ID `47968723093`, conclusão `success`. Analyze, Run tests, Build release APK e Upload APK aprovados.
+- Artefato #280: artifact ID `16126188613`, `codm-stats-android-release`; APK extraído e disponibilizado em `/mnt/data/ga280_extract/app-release.apk`. SHA-256 do APK: `d15b755a0fd536f7d4a94c97cde82a75bcdec0ceb7741e84ccdc0aed52884772`.
+- Próximo passo obrigatório: usuário instalar APK #280 e validar no RedMagic 7 se o retrato está centralizado e sem a faixa de nome, sem distorção ou corte excessivo. Não alterar escala/offset novamente sem evidência visual dessa versão.
