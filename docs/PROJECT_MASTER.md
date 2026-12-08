@@ -142,3 +142,13 @@ Começar com:
 - Validação final GO 264: GitHub Actions #269, run ID `47947079734`, commit `35722c469c9c664f2bec2436943a75d7b366aba1`, branch `flutter-migration`, conclusão `success`. Analyze, Run tests, Build release APK e Upload APK aprovados.
 - Artefato #269: artifact ID `16117106750`, `codm-stats-android-release`, ZIP `CODM_STATS_GA269.zip`; APK extraído em `app-release.apk`, 87 MB, SHA-256 `2ca995e65fa6ffa21ad65d6e3e45d1825e56f926977f817a4e9b91968bb96fa8`. APK disponibilizado ao usuário em `/mnt/data/ga269_extract/app-release.apk`.
 - O APK está compilado e os testes automatizados passaram; a validação visual no aparelho ainda está pendente. Não marcar seletor nem Perfil como visualmente aprovados antes de nova gravação comparativa.
+
+## 13. GO 265 — Remoção de textos duplicados nos avatares
+- Evidência visual: capturas do APK #269 enviadas em 07/12/2026 às 22:16. No seletor, o nome e o número apareciam duplicados; no avatar circular do Perfil, a faixa inferior da arte com o nome ficava visível.
+- Causa confirmada nos próprios arquivos assets/avatars/1.jpg a 9.jpg: cada arte já contém moldura, número e nome incorporados à imagem. O Flutter também desenhava número, faixa e nome sobre cada arte, causando a duplicação.
+- lib/main.dart: removidas as camadas duplicadas de gradiente, numeração e faixa textual do seletor. Mantida a arte original completa, que já inclui esses elementos, e preservado somente o marcador verde de seleção.
+- lib/main.dart: o avatar circular do Perfil agora usa Alignment.topCenter com BoxFit.cover, recortando a faixa inferior incorporada e mantendo o retrato do personagem sem texto sobreposto.
+- test/widget_test.dart: adicionada verificação automatizada para garantir que a imagem circular do Perfil use o alinhamento superior; teste existente continua verificando os nove assets do seletor.
+- Nenhum asset, nome, ID, avatar, funcionalidade de seleção, cor de raridade ou regra de cálculo foi alterado.
+- Commits desta correção: 457ef080d9a1165fd999a7d72004fe7b139a5685 (código) e 317e49f3df66822e61270a1edbc1deee3f06b769 (teste), branch flutter-migration.
+- Aguardando GitHub Actions para Analyze, testes, Build Release e Upload APK. Após gerar, instalar e conferir no RedMagic 7: o seletor deve mostrar cada nome/número apenas uma vez, e o avatar do Perfil deve exibir apenas o retrato.
