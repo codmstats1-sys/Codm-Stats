@@ -54,8 +54,14 @@ void main() {
       widget.image is AssetImage &&
       (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
     final profileAvatarImage = tester.widget<Image>(profileAvatar);
-    expect(profileAvatarImage.alignment, Alignment.topCenter,
-      reason: 'O recorte circular do perfil deve excluir a faixa inferior com o nome do avatar.');
+    expect(profileAvatarImage.alignment, Alignment.topCenter);
+    final portraitZoom = find.ancestor(
+      of: profileAvatar,
+      matching: find.byWidgetPredicate((widget) =>
+        widget is Transform && widget.transform.getMaxScaleOnAxis() > 1.2),
+    );
+    expect(portraitZoom, findsOneWidget,
+      reason: 'O retrato circular deve ser ampliado para ocultar a faixa inferior com o nome incorporado.');
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('avatar-picker-title')), findsOneWidget);
