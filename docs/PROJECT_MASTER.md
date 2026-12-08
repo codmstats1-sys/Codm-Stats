@@ -184,3 +184,13 @@ Começar com:
 - Mantidos: diâmetro do avatar, moldura ciano, botão de adicionar, escala de zoom (1.35), dimensões do cabeçalho e demais componentes do Perfil.
 - Commit: `a5c04a873878da6333af33405bf3fbac093211a3`.
 - Validação pendente: executar Analyze/testes/build Release e conferir o enquadramento no aparelho após instalar o novo APK. A captura atual não permite validar a correção antes da compilação.
+
+## GO 272 — Correção horizontal do avatar (08/12/2026)
+- O usuário conferiu a captura do APK e confirmou que o retrato ainda estava deslocado para a esquerda.
+- Ajuste aplicado em `lib/main.dart`: deslocamento horizontal alterado de `Offset(-4, -3)` para `Offset(4, -3)`, movendo a imagem 8 px para a direita em relação à tentativa anterior.
+- Mantidos o zoom 1.35, o alinhamento superior do recorte, o diâmetro do círculo, a moldura ciano, o botão de adicionar e todo o restante do Perfil.
+- Teste em `test/widget_test.dart` atualizado para exigir deslocamento X positivo (> 3 px), mantendo a verificação vertical.
+- Commits publicados na branch `flutter-migration`: código `695e012ee3cc7083804637885e3a7c7350b4a0cc`; teste `ee7d83d00dd9abcdd64c5230f7cbef31435f5aa5`.
+- HEAD confirmado da branch: `ee7d83d00dd9abcdd64c5230f7cbef31435f5aa5`.
+- Workflow `.github/workflows/android-ci.yml` está ativo e configurado para executar em push na branch `flutter-migration`. A execução e o artefato APK deste ajuste ainda precisam ser confirmados.
+- Não considerar o avatar corrigido até o usuário instalar o APK gerado a partir destes commits e enviar nova captura para validação visual.
