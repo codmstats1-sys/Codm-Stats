@@ -170,3 +170,10 @@ Começar com:
 - Validação do commit corretivo: GitHub Actions #280, run ID `47968723093`, conclusão `success`. Analyze, Run tests, Build release APK e Upload APK aprovados.
 - Artefato #280: artifact ID `16126188613`, `codm-stats-android-release`; APK extraído e disponibilizado em `/mnt/data/ga280_extract/app-release.apk`. SHA-256 do APK: `d15b755a0fd536f7d4a94c97cde82a75bcdec0ceb7741e84ccdc0aed52884772`.
 - Próximo passo obrigatório: usuário instalar APK #280 e validar no RedMagic 7 se o retrato está centralizado e sem a faixa de nome, sem distorção ou corte excessivo. Não alterar escala/offset novamente sem evidência visual dessa versão.
+## 16. GO 269 — Auditoria do painel de faixas do KD de Impacto
+- Referência HTML consultada: última versão oficial disponível na Library, enviada em 07/12/2026 às 23:04 (5.736.429 bytes). O painel `ENTENDA CADA INDICADOR` exibe KD de Impacto em escala decimal: vermelho abaixo de 1,30; amarelo de 1,30 a 1,59; verde a partir de 1,60.
+- Auditoria do Flutter: `CodmStatsCalculator.impactLevel` já classifica os valores brutos de Impacto em <130, 130–159 e >=160, e o perfil exibe a média dividida por 100. A lógica numérica já corresponde ao HTML; o defeito era somente a legenda do `_IndicatorHelp`, que exibia 0–129, 130–159 e 160+ em escala incompatível com o KD mostrado.
+- `lib/main.dart`: legenda corrigida para `Abaixo de 1,30`, `1,30–1,59` e `1,60 ou mais`. Nenhuma regra de cálculo, faixa interna, cor ou valor armazenado foi alterado.
+- `test/widget_test.dart`: teste de widget agora abre o painel e valida as três legendas decimais exatas.
+- Commits: `a6ea62dd32d9bdeae078683a9a8e129a44167a3b` (correção) e `490425fba623b3f3a105e77928d01998afce35a5` (teste), branch `flutter-migration`.
+- Pendente: confirmar GitHub Actions (Analyze, testes, Release APK, Upload). Separadamente, aguarda-se a validação visual do avatar circular com o APK #280; não ajustar novamente o enquadramento sem nova captura do aparelho.
