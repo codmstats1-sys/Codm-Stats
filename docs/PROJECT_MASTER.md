@@ -152,3 +152,10 @@ Começar com:
 - Nenhum asset, nome, ID, avatar, funcionalidade de seleção, cor de raridade ou regra de cálculo foi alterado.
 - Commits desta correção: 457ef080d9a1165fd999a7d72004fe7b139a5685 (código) e 317e49f3df66822e61270a1edbc1deee3f06b769 (teste), branch flutter-migration.
 - Aguardando GitHub Actions para Analyze, testes, Build Release e Upload APK. Após gerar, instalar e conferir no RedMagic 7: o seletor deve mostrar cada nome/número apenas uma vez, e o avatar do Perfil deve exibir apenas o retrato.
+## 14. GO 266 — Recorte ampliado do avatar circular no Perfil
+- Validação do APK #272: a seleção dos nove avatares está correta; o único defeito restante é que o nome incorporado na parte inferior da arte ainda aparece no avatar circular do Perfil.
+- Causa: `Alignment.topCenter` sozinho não remove a faixa inferior porque a imagem quadrada inteira continua cabendo no círculo. É necessário ampliar a imagem e recortar a parte inferior.
+- `lib/main.dart`: imagem do avatar do Perfil envolvida em `Transform.scale(scale: 1.28, alignment: Alignment.topCenter)` dentro de `ClipOval`. Isso amplia o retrato e mantém o topo ancorado, recortando a faixa com o nome. Seletor e nove cartões não foram alterados.
+- `test/widget_test.dart`: valida o alinhamento superior e a presença do zoom acima de 1.2 no retrato circular.
+- Commits: `7daa5fc56a47b5611dcc650743b63d49a58edbde` (código) e `1c6b830539ca73c218ef268cc064b39b664732ad` (teste), branch `flutter-migration`.
+- Aguardando GitHub Actions. Depois da compilação, conferir no RedMagic 7 se o nome não aparece no avatar circular e se o rosto permanece bem enquadrado. Se o zoom cortar excessivamente o personagem, ajustar escala após verificação no aparelho.
