@@ -57,22 +57,13 @@ void main() {
       widget.image is AssetImage &&
       (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
     final profileAvatarImage = tester.widget<Image>(profileAvatar);
-    expect(profileAvatarImage.alignment, Alignment.topCenter);
-    final portraitZoom = find.ancestor(
+    expect(profileAvatarImage.fit, BoxFit.cover);
+    expect(profileAvatarImage.alignment, Alignment.center);
+    expect(find.ancestor(
       of: profileAvatar,
-      matching: find.byWidgetPredicate((widget) =>
-        widget is Transform && widget.transform.getMaxScaleOnAxis() > 1.2),
-    );
-    expect(portraitZoom, findsOneWidget,
-      reason: 'O retrato circular deve ser ampliado para ocultar a faixa inferior com o nome incorporado.');
-    final portraitTranslation = find.ancestor(
-      of: profileAvatar,
-      matching: find.byWidgetPredicate((widget) =>
-        widget is Transform && widget.transform.getTranslation().x > 3.0 &&
-        widget.transform.getTranslation().y < -2.0),
-    );
-    expect(portraitTranslation, findsOneWidget,
-      reason: 'O retrato deve ser recentralizado horizontal e verticalmente dentro do círculo.');
+      matching: find.byType(Transform),
+    ), findsNothing,
+      reason: 'O HTML oficial usa object-fit: cover, sem zoom ou deslocamento adicional.');
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('avatar-picker-title')), findsOneWidget);
