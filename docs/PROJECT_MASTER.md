@@ -159,3 +159,9 @@ Começar com:
 - `test/widget_test.dart`: valida o alinhamento superior e a presença do zoom acima de 1.2 no retrato circular.
 - Commits: `7daa5fc56a47b5611dcc650743b63d49a58edbde` (código) e `1c6b830539ca73c218ef268cc064b39b664732ad` (teste), branch `flutter-migration`.
 - Aguardando GitHub Actions. Depois da compilação, conferir no RedMagic 7 se o nome não aparece no avatar circular e se o rosto permanece bem enquadrado. Se o zoom cortar excessivamente o personagem, ajustar escala após verificação no aparelho.
+## 15. GO 267 — Recentralização do retrato no Perfil
+- Validação do APK #275 pelo usuário: a faixa com o nome foi removida, porém o personagem ficou descentralizado dentro do círculo do Perfil.
+- `lib/main.dart`: recorte do avatar circular ajustado para escala 1.35, com deslocamento controlado de -3.5 px horizontal e -2.5 px vertical, mantendo o topo ancorado. A seleção de avatares e os assets originais permanecem intocados.
+- `test/widget_test.dart`: valida zoom e deslocamento horizontal/vertical do retrato para evitar regressão.
+- Commits: `69f89c4995fb0962652e6c60e21276f992a025db` (código) e `66e86a5d925854cc8e642e3642c4336e1dd33b2a` (teste), branch `flutter-migration`.
+- Aguardando GitHub Actions e validação visual no aparelho. O enquadramento é um ajuste inicial; confirmar com o usuário se o rosto ficou centralizado sem reaparecer a faixa do nome.
