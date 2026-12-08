@@ -1268,18 +1268,15 @@ class _ProfileHero extends StatelessWidget {
               border: Border.all(color: CodmColors.accent, width: 2),
             ),
             child: ClipOval(
-              child: Transform.translate(
-                offset: const Offset(-3.5, -2.5),
-                child: Transform.scale(
-                  scale: 1.35,
-                  alignment: Alignment.topCenter,
-                  child: Image.asset(
-                    'assets/avatars/$avatarId.jpg',
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                    errorBuilder: (_, __, ___) =>
-                        const Icon(Icons.person, color: CodmColors.accent),
-                  ),
+              child: Transform.scale(
+                scale: 1.35,
+                alignment: Alignment.center,
+                child: Image.asset(
+                  'assets/avatars/$avatarId.jpg',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.person, color: CodmColors.accent),
                 ),
               ),
             ),
