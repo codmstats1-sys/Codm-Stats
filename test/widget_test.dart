@@ -135,6 +135,42 @@ void main() {
     expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
   });
 
+
+  testWidgets('análise reproduz os grupos do HTML e apresenta estatísticas com histórico', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final records = List.generate(6, (index) => {
+      'id': 'analysis-' + index.toString(),
+      'dateISO': '2026-12-' + (9-index).toString().padLeft(2, '0'),
+      'mode': 'CONTROLE',
+      'map': index.isEven ? 'RAID' : 'STANDOFF',
+      'score': '3-1',
+      'k': 18 + index, 'd': 7 + (index % 2), 'a': 4,
+      'acc': 28.5 + index, 'impact': 165 + index,
+      'o': index.isEven ? 'VITÓRIA' : 'DERROTA',
+      'camposEmBranco': <String>[],
+    });
+    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ANÁLISE'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('analysis-overview')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-individual')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-maps')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-recent-matches')), findsOneWidget);
+    expect(find.text('ÍNDICE DE DESEMPENHO COMPETITIVO'), findsOneWidget);
+    expect(find.text('PARTICIPAÇÃO NO COMBATE'), findsOneWidget);
+    expect(find.text('PARTIDAS DE DESTAQUE E ALERTA'), findsOneWidget);
+    expect(find.byKey(const Key('analysis-highlights-grid')), findsOneWidget);
+    expect(find.text('RAID'), findsWidgets);
+    expect(find.text('STANDOFF'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('mantém as dimensões responsivas oficiais em celulares estreitos', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
