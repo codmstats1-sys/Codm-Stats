@@ -224,3 +224,9 @@ Começar com:
 - test/widget_test.dart: teste de widget incluído para os quatro grupos e os principais componentes da Análise.
 - Nenhum avatar nem código do Perfil foi alterado intencionalmente.
 - Pendente: executar Analyze, testes, Build Release e validar visualmente no aparelho antes de considerar a etapa aprovada.
+
+
+### Correção pós-CI — GO 266
+- A primeira execução GitHub Actions #315 falhou em Analyze antes dos testes por incompatibilidade de tipo numérico na métrica Mortes por ação ofensiva (linha da tela Análise).
+- Corrigida a inferência das variáveis percentuais e da taxa de mortes por ação para double explícito.
+- Nova execução automática será verificada pelo commit corretivo; a etapa continua não aprovada até Analyze, testes e Release concluírem com sucesso.
