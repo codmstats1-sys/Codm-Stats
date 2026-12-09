@@ -36,6 +36,18 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(72, 72));
+    final profileRingsRow = tester.widget<Row>(find.byKey(const Key('profile-rings-row')));
+    expect(profileRingsRow.children.whereType<SizedBox>().map((item) => item.width).toList(), [20, 20]);
+    for (final ringKey in ['profile-ring-wins', 'profile-ring-kd', 'profile-ring-impact']) {
+      final strokes = find.descendant(
+        of: find.byKey(Key(ringKey)),
+        matching: find.byType(CircularProgressIndicator),
+      );
+      expect(strokes, findsNWidgets(2));
+      for (var i = 0; i < 2; i++) {
+        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 3.5);
+      }
+    }
     final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
     expect(metricsRow, findsOneWidget);
     expect(tester.widget<Row>(metricsRow).children.whereType<Expanded>().length, 4);
@@ -111,6 +123,14 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
+    final goalStrokes = find.descendant(
+      of: find.byKey(const Key('competitive-goal-card')),
+      matching: find.byType(CircularProgressIndicator),
+    );
+    expect(goalStrokes, findsNWidgets(2));
+    for (var i = 0; i < 2; i++) {
+      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 3.0);
+    }
     // The PREMIUM badge opens the informational modal defined by the HTML source.
     final premiumBadge = find.text('PREMIUM');
     await tester.ensureVisible(premiumBadge);
