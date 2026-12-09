@@ -7,6 +7,7 @@ class AppStrings {
 
   static const _values = <String, Map<String, String>>{
     'pt': {
+      'chooseLanguage':'ESCOLHER IDIOMA',
       'recentMatches':'ÚLTIMAS PARTIDAS','noRecentMatches':'NENHUMA PARTIDA COMPLETA REGISTRADA','edit':'EDITAR','delete':'EXCLUIR','editMatch':'EDITAR PARTIDA','confirmDelete':'EXCLUIR ESTA PARTIDA?','deleteWarning':'Esta partida será removida dos seus registros e estatísticas. Esta ação não pode ser desfeita.','matchUpdated':'PARTIDA ATUALIZADA.','matchDeleted':'PARTIDA EXCLUÍDA.','editValidationError':'CONFIRA OS CAMPOS E O PLACAR ANTES DE SALVAR.',
       'showAll':'VER TODOS','showLess':'VER MENOS','noMapData':'Registre partidas completas para ver o desempenho por mapa.','lastMatchesKd':'KD DAS ÚLTIMAS PARTIDAS',
       'premiumInfoTitle':'CODM STATS — INFORMAÇÕES',
@@ -54,6 +55,7 @@ class AppStrings {
       'lastFive':'ÚLTIMAS 5 PARTIDAS',
     },
     'en': {
+      'chooseLanguage':'CHOOSE LANGUAGE',
       'recentMatches':'RECENT MATCHES','noRecentMatches':'NO COMPLETE MATCHES RECORDED','edit':'EDIT','delete':'DELETE','editMatch':'EDIT MATCH','confirmDelete':'DELETE THIS MATCH?','deleteWarning':'This match will be removed from your records and statistics. This action cannot be undone.','matchUpdated':'MATCH UPDATED.','matchDeleted':'MATCH DELETED.','editValidationError':'CHECK THE FIELDS AND SCORE BEFORE SAVING.',
       'showAll':'VIEW ALL','showLess':'SHOW LESS','noMapData':'Record complete matches to view map performance.','lastMatchesKd':'LAST MATCHES K/D',
       'premiumInfoTitle':'CODM STATS — INFORMATION',
@@ -101,6 +103,7 @@ class AppStrings {
       'lastFive':'LAST 5 MATCHES',
     },
     'es': {
+      'chooseLanguage':'ELEGIR IDIOMA',
       'recentMatches':'ÚLTIMAS PARTIDAS','noRecentMatches':'NO HAY PARTIDAS COMPLETAS REGISTRADAS','edit':'EDITAR','delete':'ELIMINAR','editMatch':'EDITAR PARTIDA','confirmDelete':'¿ELIMINAR ESTA PARTIDA?','deleteWarning':'Esta partida se eliminará de tus registros y estadísticas. Esta acción no se puede deshacer.','matchUpdated':'PARTIDA ACTUALIZADA.','matchDeleted':'PARTIDA ELIMINADA.','editValidationError':'REVISA LOS CAMPOS Y EL MARCADOR ANTES DE GUARDAR.',
       'showAll':'VER TODOS','showLess':'VER MENOS','noMapData':'Registra partidas completas para ver el rendimiento por mapa.','lastMatchesKd':'K/D DE LAS ÚLTIMAS PARTIDAS',
       'premiumInfoTitle':'CODM STATS — INFORMACIÓN',
