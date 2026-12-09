@@ -234,7 +234,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byKey(const Key('codm-header'))).height, 60);
+    expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
+      closeTo(360 * 445 / 1997, 1));
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(40, 40));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(68, 68));
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
