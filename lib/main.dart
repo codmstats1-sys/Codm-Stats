@@ -174,6 +174,50 @@ class _CodmHomePageState extends State<CodmHomePage> {
   }
 }
 
+class _TrophyPulse extends StatefulWidget {
+  const _TrophyPulse({this.size = 24});
+  final double size;
+  @override
+  State<_TrophyPulse> createState() => _TrophyPulseState();
+}
+
+class _TrophyPulseState extends State<_TrophyPulse>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2800),
+  )..repeat(reverse: true);
+  late final Animation<double> _scale = Tween<double>(begin: 1, end: 1.045)
+      .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (context, child) => Transform.scale(
+      scale: _scale.value,
+      child: DecoratedBox(
+        decoration: BoxDecoration(boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF00DCFF).withValues(
+              alpha: .32 * _controller.value,
+            ),
+            blurRadius: 5 * _controller.value,
+          ),
+        ]),
+        child: child,
+      ),
+    ),
+    child: Icon(Icons.emoji_events_outlined,
+      color: CodmColors.accent, size: widget.size),
+  );
+}
+
 class _HudIntro extends StatelessWidget {
   const _HudIntro({required this.child, this.duration = const Duration(milliseconds: 440)});
   final Widget child;
@@ -767,7 +811,7 @@ class _CompetitivePanel extends StatelessWidget {
           side: BorderSide(color: CodmColors.accent.withValues(alpha: .55)),
         ),
         title: Row(children: [
-          const Text('🏆', style: TextStyle(fontSize: 25)),
+          const _TrophyPulse(size: 25),
           const SizedBox(width: 10),
           Expanded(child: Text(strings('premiumInfoTitle'),
             style: const TextStyle(color: CodmColors.text, fontSize: 17,
@@ -890,7 +934,7 @@ class _CompetitivePanel extends StatelessWidget {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Icon(Icons.emoji_events_outlined, color: CodmColors.accent, size: compact ? 17 : 22),
+        _TrophyPulse(size: compact ? 17 : 22),
         SizedBox(width: compact ? 6 : 10),
         Expanded(child: Text(strings('premiumTitle'),
             style: TextStyle(fontSize: compact ? 13 : 15, fontWeight: FontWeight.w900,
