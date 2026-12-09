@@ -962,11 +962,11 @@ class ProfileScreen extends StatelessWidget {
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-wins'),
                   value: roundedRate / 100, label: strings('winRate'),
                   display: '$roundedRate%', color: winColor),
-              const SizedBox(width: 8),
+              const SizedBox(width: 14),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
                   display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
-              const SizedBox(width: 8),
+              const SizedBox(width: 14),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
@@ -995,9 +995,13 @@ class ProfileScreen extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
         iconColor: CodmColors.accent,
         collapsedIconColor: CodmColors.accent,
-        title: Center(child: Text(strings('understandIndicators'), textAlign: TextAlign.center,
+        title: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const _InfoOrbitPulse(size: 20),
+          const SizedBox(width: 7),
+          Flexible(child: Text(strings('understandIndicators'), textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900,
                 letterSpacing: .35, color: CodmColors.accent))),
+        ]),
         children: [
           _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
               ranges: const [('0,00–1,49', CodmColors.indicatorBad), ('1,50–1,69', CodmColors.indicatorMedium), ('1,70 ou mais', CodmColors.indicatorGood)]),
@@ -1350,12 +1354,12 @@ class _GoalProgressRing extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             SizedBox.expand(child: CircularProgressIndicator(
-              value: 1, strokeWidth: 7,
+              value: 1, strokeWidth: 4.5,
               backgroundColor: Colors.transparent,
               valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
             )),
             SizedBox.expand(child: CircularProgressIndicator(
-              value: value, strokeWidth: 7,
+              value: value, strokeWidth: 4.5,
               strokeCap: StrokeCap.round,
               backgroundColor: Colors.transparent,
               valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
@@ -1704,6 +1708,45 @@ class _ProfileHero extends StatelessWidget {
   }
 }
 
+class _InfoOrbitPulse extends StatefulWidget {
+  const _InfoOrbitPulse({this.size = 20});
+  final double size;
+  @override
+  State<_InfoOrbitPulse> createState() => _InfoOrbitPulseState();
+}
+
+class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 5500),
+  );
+  @override
+  void initState() {
+    super.initState();
+    if (!kDebugMode) _controller.repeat();
+  }
+  @override
+  void dispose() { _controller.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (context, child) => Transform.rotate(
+      angle: _controller.value * 6.283185307,
+      child: child,
+    ),
+    child: SizedBox(width: widget.size, height: widget.size,
+      child: Stack(alignment: Alignment.center, children: [
+        Container(width: widget.size - 4, height: widget.size - 4,
+          decoration: BoxDecoration(shape: BoxShape.circle,
+            border: Border.all(color: const Color(0xFF69F7FF), width: 1.6),
+          )),
+        const Text('i', style: TextStyle(fontFamily: 'Georgia', fontSize: 15,
+          height: 1, fontWeight: FontWeight.w700, color: Color(0xFF83FBFF),
+          shadows: [Shadow(color: Color(0xFF00DFFF), blurRadius: 7)])),
+      ])),
+  );
+}
+
 class _ProfileRing extends StatelessWidget {
   const _ProfileRing({this.circleKey, required this.animationVersion, required this.value, required this.label,
     required this.display, required this.color});
@@ -1722,9 +1765,9 @@ class _ProfileRing extends StatelessWidget {
       builder: (context, progress, _) => _RingGlow(
         duration: const Duration(milliseconds: 1250),
         child: Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 9,
+          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 5,
             backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
-          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
+          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 5,
             strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
             valueColor: AlwaysStoppedAnimation(color))),
           Padding(padding: const EdgeInsets.all(9), child: Column(
