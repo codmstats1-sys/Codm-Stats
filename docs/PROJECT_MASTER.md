@@ -333,3 +333,13 @@ Começar com:
 - A primeira execução GO 276 (#343) falhou no Analyze: `TweenAnimationBuilder` exige `Tween<double>`, não `TweenSequence<double>`.
 - Corrigido para `Tween<double>(begin: 0, end: 1)` e curva de brilho de subida/descida calculada por `4 * value * (1 - value)`, mantendo o pulso finito de entrada sem ticker contínuo.
 - Novo commit de código: `0503ead644a4f97a7f77343b3d29b3d4b4ce1c31`.
+
+
+## GO 277 — troféu WebP animado original
+
+- A referência HTML oficial contém o troféu real em `img.premium-trophy-animation`, embutido como `data:image/webp;base64`.
+- Extração validada: 684.600 bytes, WebP animado RIFF com 68 quadros `ANMF` (o WebP extraído anteriormente de 4 KB era outro recurso estático e não era o troféu).
+- Flutter agora localiza e decodifica a imagem original a partir do `index.html` já empacotado (`rootBundle`), com cache estático; renderiza via `Image.memory` mantendo a pulsação/escala e brilho ciano de 2,8 s.
+- Fallback para ícone anterior caso a imagem não seja encontrada; não altera dimensões do componente, conteúdo, cálculos, OCR, avatares ou navegação.
+- Commit: `1f34902402008d17ba74b7a32c6cade11bcf9641`.
+- Pendente: Analyze, testes, build Release, upload e confirmação visual em aparelho.
