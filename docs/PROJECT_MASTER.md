@@ -343,3 +343,13 @@ Começar com:
 - Fallback para ícone anterior caso a imagem não seja encontrada; não altera dimensões do componente, conteúdo, cálculos, OCR, avatares ou navegação.
 - Commit: `1f34902402008d17ba74b7a32c6cade11bcf9641`.
 - Pendente: Analyze, testes, build Release, upload e confirmação visual em aparelho.
+
+
+## GO 278 — correções visuais após vídeo do APK
+
+- Vídeo do usuário de 09/12/2026 (12:16) revisado. Foram apontados: animação do troféu ainda aquém do HTML, superfícies brancas/claras indevidas no Perfil e ausência de transição entre abas.
+- `lib/main.dart`: adicionada transição de entrada das telas com fade + deslocamento vertical sutil (320 ms, easeOutCubic), acionada ao trocar aba. Implementada sobre o `IndexedStack` existente para preservar estado das telas e manter os cinco ícones atuais sem redesenhá-los.
+- `lib/theme/codm_theme.dart`: padronizadas superfícies de Card, Dialog, PopupMenu, ExpansionTile e campos de formulário para os tokens escuros do CODM STATS; tintas de superfície transparentes para evitar o clareamento Material.
+- Troféu: WebP animado original já está integrado via `index.html` no GO 277 e mantém pulso 2.8 s; a validação visual do movimento e do brilho permanece pendente no aparelho. Esta etapa não altera avatar nem OCR.
+- Commits: `3746725` (transição) e `6dbcb10` (tema escuro).
+- Aguardar Analyze/testes/build/upload e validar o resultado no aparelho antes de declarar concluído.
