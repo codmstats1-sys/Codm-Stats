@@ -286,7 +286,7 @@ class _TrophyPulseState extends State<_TrophyPulse>
 }
 
 class _HudIntro extends StatelessWidget {
-  const _HudIntro({super.key, required this.child});
+  const _HudIntro({required this.child});
   final Widget child;
 
   @override
