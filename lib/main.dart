@@ -308,21 +308,7 @@ class _RingGlow extends StatelessWidget {
   final Duration duration;
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween<double>(begin: 0, end: 1),
-    duration: duration,
-    curve: Curves.easeOut,
-    builder: (context, value, child) => DecoratedBox(
-      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
-        BoxShadow(
-          color: const Color(0xFF00CFFF).withValues(alpha: .28 * value),
-          blurRadius: 7 * (4 * value * (1 - value)),
-        ),
-      ]),
-      child: child,
-    ),
-    child: child,
-  );
+  Widget build(BuildContext context) => child;
 }
 
 class _CodmHeader extends StatelessWidget {
