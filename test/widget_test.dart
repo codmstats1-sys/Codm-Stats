@@ -48,7 +48,7 @@ void main() {
       );
       expect(strokes, findsNWidgets(2));
       for (var i = 0; i < 2; i++) {
-        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 4.5);
+        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 5.5);
       }
     }
     final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
