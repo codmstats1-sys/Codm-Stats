@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kDebugMode;
 
@@ -588,6 +589,102 @@ class _CodmHeader extends StatelessWidget {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
+  Future<void> _showLanguagePicker(BuildContext context) async {
+    final selected = await showGeneralDialog<String>(
+      context: context,
+      barrierLabel: 'Escolher idioma',
+      barrierDismissible: true,
+      barrierColor: const Color(0x99020A12),
+      transitionDuration: const Duration(milliseconds: 180),
+      pageBuilder: (dialogContext, animation, secondaryAnimation) {
+        return Material(
+          type: MaterialType.transparency,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+                  child: const ColoredBox(color: Color(0x18020A12)),
+                ),
+              ),
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(16, 17, 16, 19),
+                      decoration: BoxDecoration(
+                        color: const Color(0xF014263D),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xAA39D9FF), width: 1),
+                        boxShadow: const [
+                          BoxShadow(color: Color(0x66000000), blurRadius: 28, offset: Offset(0, 12)),
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(bottom: 18),
+                            child: Text('ESCOLHER IDIOMA', textAlign: TextAlign.center,
+                              style: TextStyle(color: Color(0xFFA9C4D4), fontSize: 14,
+                                fontWeight: FontWeight.w900, letterSpacing: 2.0)),
+                          ),
+                          _languageOption(dialogContext, 'pt', '🇧🇷', 'PORTUGUÊS', language == 'pt'),
+                          const SizedBox(height: 9),
+                          _languageOption(dialogContext, 'es', '🇪🇸', 'ESPAÑOL', language == 'es'),
+                          const SizedBox(height: 9),
+                          _languageOption(dialogContext, 'en', '🇺🇸', 'ENGLISH', language == 'en'),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      transitionBuilder: (context, animation, secondaryAnimation, child) =>
+        FadeTransition(opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut), child: child),
+    );
+    if (selected != null) onLanguageChanged(selected);
+  }
+
+  Widget _languageOption(BuildContext context, String value, String flag, String label, bool selected) {
+    return SizedBox(
+      width: double.infinity,
+      height: 50,
+      child: Material(
+        color: selected ? const Color(0xFF19384A) : const Color(0xFF0A1824),
+        borderRadius: BorderRadius.circular(9),
+        child: InkWell(
+          key: Key('language-option-$value'),
+          borderRadius: BorderRadius.circular(9),
+          onTap: () => Navigator.of(context).pop(value),
+          child: Container(
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(9),
+              border: Border.all(
+                color: selected ? const Color(0xFF24D7F5) : const Color(0xFF1B3A49),
+                width: selected ? 1.5 : 1,
+              ),
+            ),
+            child: Row(children: [
+              Text(flag, style: const TextStyle(fontSize: 18)),
+              const SizedBox(width: 9),
+              Text(label, style: const TextStyle(color: Color(0xFFE8F5FA),
+                fontSize: 16, fontWeight: FontWeight.w800)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
@@ -648,29 +745,26 @@ class _CodmHeader extends StatelessWidget {
             const SizedBox(width: 7),
             _HeaderControlPulse(
               color: CodmColors.accent,
-              child: PopupMenuButton<String>(
-                key: const Key('codm-header-language'),
-                tooltip: 'IDIOMA',
-                initialValue: language,
-                onSelected: onLanguageChanged,
-                color: CodmColors.panel2,
-                itemBuilder: (context) => const [
-                  PopupMenuItem(value: 'pt', child: Text('🇧🇷 Português')),
-                  PopupMenuItem(value: 'es', child: Text('🇪🇸 Español')),
-                  PopupMenuItem(value: 'en', child: Text('🇺🇸 English')),
-                ],
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xDD071522),
-                    borderRadius: BorderRadius.circular(9),
-                    border: Border.all(color: CodmColors.line),
+              child: Material(
+                color: const Color(0xDD071522),
+                borderRadius: BorderRadius.circular(9),
+                child: InkWell(
+                  key: const Key('codm-header-language'),
+                  tooltip: 'IDIOMA',
+                  borderRadius: BorderRadius.circular(9),
+                  onTap: () => _showLanguagePicker(context),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border.all(color: CodmColors.line),
+                    ),
+                    child: Text(language.toUpperCase(), style: const TextStyle(
+                      color: CodmColors.text,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                    )),
                   ),
-                  child: Text(language.toUpperCase(), style: const TextStyle(
-                    color: CodmColors.text,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w900,
-                  )),
                 ),
               ),
             ),
