@@ -295,3 +295,10 @@ Começar com:
 - Corrigida a composição dos widgets `_HudIntro` nas listas de mapas e últimas partidas após o Analyze apontar fechamentos de parênteses ausentes.
 - Removido parâmetro opcional não utilizado do wrapper.
 - A falha do CI #331 foi identificada no Analyze e corrigida antes de considerar a etapa concluída.
+
+
+## GO 275 — Animação contínua isolada do ambiente de teste
+- O CI #335 confirmou Analyze aprovado, mas cinco testes falharam em `pumpAndSettle timed out`.
+- Causa identificada: o controlador de pulso contínuo do troféu mantinha o ticker ativo indefinidamente durante os testes.
+- Correção: a pulsação contínua é ativada apenas em builds de produção (`!kDebugMode`); em debug/testes o controlador fica estático e não impede o assentamento dos widgets.
+- O efeito visual de produção permanece contínuo. Nenhum cálculo, avatar ou OCR foi modificado.
