@@ -243,6 +243,32 @@ class _HudIntro extends StatelessWidget {
   );
 }
 
+class _RingGlow extends StatelessWidget {
+  const _RingGlow({required this.child, required this.duration});
+  final Widget child;
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: TweenSequence<double>([
+      TweenSequenceItem(tween: Tween(begin: 0, end: 1), weight: 50),
+      TweenSequenceItem(tween: Tween(begin: 1, end: 0), weight: 50),
+    ]),
+    duration: duration,
+    curve: Curves.easeOut,
+    builder: (context, value, child) => DecoratedBox(
+      decoration: BoxDecoration(boxShadow: [
+        BoxShadow(
+          color: const Color(0xFF00CFFF).withValues(alpha: .28 * value),
+          blurRadius: 7 * value,
+        ),
+      ]),
+      child: child,
+    ),
+    child: child,
+  );
+}
+
 class _CodmHeader extends StatelessWidget {
   const _CodmHeader({required this.language, required this.onLanguageChanged});
   final String language;
@@ -1015,25 +1041,28 @@ class _GoalProgressRing extends StatelessWidget {
       tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0).toDouble()),
       duration: const Duration(milliseconds: 900),
       curve: Curves.easeOutCubic,
-      builder: (context, value, child) => Stack(
-        alignment: Alignment.center,
-        children: [
-          SizedBox.expand(child: CircularProgressIndicator(
-            value: 1, strokeWidth: 7,
-            backgroundColor: Colors.transparent,
-            valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
-          )),
-          SizedBox.expand(child: CircularProgressIndicator(
-            value: value, strokeWidth: 7,
-            strokeCap: StrokeCap.round,
-            backgroundColor: Colors.transparent,
-            valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
-          )),
-          Text(label, style: TextStyle(
-            color: complete ? CodmColors.good : CodmColors.text,
-            fontSize: diameter <= 50 ? 12 : 13, fontWeight: FontWeight.w900,
-          )),
-        ],
+      builder: (context, value, child) => _RingGlow(
+        duration: const Duration(milliseconds: 1400),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox.expand(child: CircularProgressIndicator(
+              value: 1, strokeWidth: 7,
+              backgroundColor: Colors.transparent,
+              valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
+            )),
+            SizedBox.expand(child: CircularProgressIndicator(
+              value: value, strokeWidth: 7,
+              strokeCap: StrokeCap.round,
+              backgroundColor: Colors.transparent,
+              valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
+            )),
+            Text(label, style: TextStyle(
+              color: complete ? CodmColors.good : CodmColors.text,
+              fontSize: diameter <= 50 ? 12 : 13, fontWeight: FontWeight.w900,
+            )),
+          ],
+        ),
       ),
     ),
   );
@@ -1385,26 +1414,29 @@ class _ProfileRing extends StatelessWidget {
     child: TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
       duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
-      builder: (context, progress, _) => Stack(alignment: Alignment.center, children: [
-        SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 9,
-          backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
-        SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
-          strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
-          valueColor: AlwaysStoppedAnimation(color))),
-        Padding(padding: const EdgeInsets.all(9), child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            FittedBox(fit: BoxFit.scaleDown, child: Text(display,
-              style: const TextStyle(color: CodmColors.text, fontSize: 16, height: 1,
-                fontWeight: FontWeight.w900))),
-            const SizedBox(height: 2),
-            Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: CodmColors.muted, fontSize: 8, height: 1.05,
-                fontWeight: FontWeight.w800)),
-          ],
-        )),
-      ]),
+      builder: (context, progress, _) => _RingGlow(
+        duration: const Duration(milliseconds: 1250),
+        child: Stack(alignment: Alignment.center, children: [
+          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 9,
+            backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
+          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 9,
+            strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
+            valueColor: AlwaysStoppedAnimation(color))),
+          Padding(padding: const EdgeInsets.all(9), child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FittedBox(fit: BoxFit.scaleDown, child: Text(display,
+                style: const TextStyle(color: CodmColors.text, fontSize: 16, height: 1,
+                  fontWeight: FontWeight.w900))),
+              const SizedBox(height: 2),
+              Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: CodmColors.muted, fontSize: 8, height: 1.05,
+                  fontWeight: FontWeight.w800)),
+            ],
+          )),
+        ]),
+      ),
     ),
   );
   }
