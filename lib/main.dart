@@ -1093,7 +1093,7 @@ class ProfileScreen extends StatelessWidget {
           Row(key: const Key('profile-secondary-metrics'), children: [
             Expanded(child: _ProfileMini(value: valid.length.toString(), label: strings('matches'))),
             const SizedBox(width: 6),
-            Expanded(child: _ProfileMini(value: assists.toString(), label: strings('totalAssists'))),
+            Expanded(child: _ProfileMini(value: assists.toString(), label: 'ASSISTS')),
             const SizedBox(width: 6),
             Expanded(child: _ProfileMini(value: '$accuracy%', label: strings('accuracy'))),
           ]),
