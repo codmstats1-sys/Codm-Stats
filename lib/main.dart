@@ -1081,9 +1081,9 @@ class ProfileScreen extends StatelessWidget {
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
-            Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.accent)),
+            Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.good, led: true)),
             const SizedBox(width: 5),
-            Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.loss)),
+            Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.loss, led: true)),
             const SizedBox(width: 5),
             Expanded(child: _ProfileNumber(value: kills.toString(), label: strings('totalKills'))),
             const SizedBox(width: 5),
@@ -1995,8 +1995,8 @@ class _ProfileRing extends StatelessWidget {
   }
 }
 class _ProfileNumber extends StatelessWidget {
-  const _ProfileNumber({required this.value, required this.label, this.color});
-  final String value; final String label; final Color? color;
+  const _ProfileNumber({required this.value, required this.label, this.color, this.led = false});
+  final String value; final String label; final Color? color; final bool led;
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 3),
@@ -2014,7 +2014,11 @@ class _ProfileNumber extends StatelessWidget {
         child: Text(value, key: ValueKey(value), maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 14, height: 1.05, fontWeight: FontWeight.w900,
-            color: color ?? CodmColors.text)),
+            color: color ?? CodmColors.text,
+            shadows: led && color != null ? [
+              Shadow(color: color!.withValues(alpha: .75), blurRadius: 7),
+              Shadow(color: color!.withValues(alpha: .38), blurRadius: 13),
+            ] : null)),
       ),
       const SizedBox(height: 3),
       Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
