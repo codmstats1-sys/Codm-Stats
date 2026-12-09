@@ -211,3 +211,16 @@ Começar com:
 - Não foram alterados os arquivos de avatar nem o seletor de avatares. O ajuste afeta apenas a apresentação do avatar no Perfil.
 - Teste atualizado para exigir BoxFit.cover, Alignment.topCenter e ausência de Transform.
 - Validar no APK compilado que o nome inferior não aparece e que o rosto mantém tamanho adequado.
+
+
+## 14. GO 266 — Reconstrução da aba Análise em Flutter
+- Fonte: estrutura e funções da aba Análise do HTML oficial, incluindo o índice competitivo, participação no combate e destaques/alertas.
+- lib/main.dart: a tela resumida foi substituída pelos grupos expansíveis da referência: Visão geral/Índice competitivo; Desempenho individual/Participação no combate e Partidas de destaque e alerta; Desempenho por mapas; Últimas partidas.
+- O índice experimental calcula a média simples dos componentes disponíveis (KD normal, Impacto médio, Precisão média, taxa de vitórias e consistência), sem alterar o KD normal. Consistência exige ao menos três KDs válidos e segue a fórmula do HTML.
+- Participação no combate exibe totais, médias, KD de participação, composição percentual de baixas/assistências, mortes por ação ofensiva e interpretação.
+- Destaques separam maior/menor KD e maior/menor Impacto, mantendo mapa, data e resultado.
+- Desempenho por mapas permanece consolidado por mapa, com miniaturas e sem limite de seis mapas; últimas partidas mostra até cinco registros completos recentes.
+- Novos textos da Análise possuem versões em português, inglês e espanhol, sem alterar os dicionários já aprovados.
+- test/widget_test.dart: teste de widget incluído para os quatro grupos e os principais componentes da Análise.
+- Nenhum avatar nem código do Perfil foi alterado intencionalmente.
+- Pendente: executar Analyze, testes, Build Release e validar visualmente no aparelho antes de considerar a etapa aprovada.
