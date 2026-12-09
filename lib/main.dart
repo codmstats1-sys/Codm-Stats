@@ -1279,9 +1279,9 @@ class ProfileScreen extends StatelessWidget {
         children: [
           _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
               ranges: [
-                (_t('Abaixo de 1,30', 'Below 1.30', 'Por debajo de 1,30'), CodmColors.indicatorBad),
-                (_t('1,30–1,49', '1.30–1.49', '1,30–1,49'), CodmColors.indicatorMedium),
-                (_t('1,50 ou mais', '1.50 or higher', '1,50 o más'), CodmColors.indicatorGood),
+                (strings.language == 'en' ? 'Below 1.30' : strings.language == 'es' ? 'Por debajo de 1,30' : 'Abaixo de 1,30', CodmColors.indicatorBad),
+                (strings.language == 'en' ? '1.30–1.49' : '1,30–1,49', CodmColors.indicatorMedium),
+                (strings.language == 'en' ? '1.50 or higher' : strings.language == 'es' ? '1,50 o más' : '1,50 ou mais', CodmColors.indicatorGood),
               ]),
           _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
               ranges: const [('Abaixo de 1,30', CodmColors.indicatorBad), ('1,30–1,59', CodmColors.indicatorMedium), ('1,60 ou mais', CodmColors.indicatorGood)]),
