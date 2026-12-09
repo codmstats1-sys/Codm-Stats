@@ -76,6 +76,10 @@ void main() {
     final firstAvatarCard = find.byKey(const Key('avatar-option-1'));
     final firstCardSize = tester.getSize(firstAvatarCard);
     expect(firstCardSize.width / firstCardSize.height, closeTo(.92, .03));
+    final urbanTrackerCard = tester.widget<Material>(firstAvatarCard);
+    final urbanTrackerShape = urbanTrackerCard.shape as BeveledRectangleBorder;
+    expect(urbanTrackerShape.side.color, const Color(0xFF00DFFF),
+      reason: 'Urban Tracker nunca pode ter borda verde, mesmo quando selecionada.');
 
     // Inspect all nine assets while the picker remains open.
     for (var id = 1; id <= 9; id++) {
