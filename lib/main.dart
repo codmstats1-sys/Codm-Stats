@@ -1471,7 +1471,7 @@ class _GoalProgressRing extends StatelessWidget {
               SizedBox.expand(child: CircularProgressIndicator(
                 key: const Key('goal-ring-track'),
                 value: 1,
-                strokeWidth: 6.8,
+                strokeWidth: 5.6,
                 backgroundColor: Colors.transparent,
                 valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
               )),
