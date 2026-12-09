@@ -1285,7 +1285,7 @@ class _CompetitivePanel extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
           child: Container(padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 10, vertical: compact ? 5 : 7),
             decoration: BoxDecoration(color: CodmColors.accent, borderRadius: BorderRadius.circular(999)),
-            child: Text(strings('premiumBadge'), style: TextStyle(
+            child: const Text('INFO', style: TextStyle(
                 color: CodmColors.background, fontSize: compact ? 8 : 9, fontWeight: FontWeight.w900, letterSpacing: 1)))),
       ]),
       SizedBox(height: compact ? 6 : 13),
@@ -2563,9 +2563,9 @@ class AnalysisScreen extends StatelessWidget {
         else ...[
           Wrap(spacing:18,runSpacing:12,children:[
             _stat(_t('Partidas válidas','Valid matches','Partidas válidas'),byKd.length.toString()),
-            _stat(_t('Baixas totais','Total kills','Bajas totales'),'$totalK',_t('Média ${_f(totalK/byKd.length)}/jogo','Avg. ${_f(totalK/byKd.length)}/match','Prom. ${_f(totalK/byKd.length)}/partida')),
-            _stat(_t('Assistências totais','Total assists','Asistencias totales'),'$totalA',_t('Média ${_f(totalA/byKd.length)}/jogo','Avg. ${_f(totalA/byKd.length)}/match','Prom. ${_f(totalA/byKd.length)}/partida')),
-            _stat(_t('Mortes totais','Total deaths','Muertes totales'),'$totalD',_t('Média ${_f(totalD/byKd.length)}/jogo','Avg. ${_f(totalD/byKd.length)}/match','Prom. ${_f(totalD/byKd.length)}/partida')),
+            _stat(_t('BAIXAS','KILLS','BAJAS'),'$totalK',_t('Média ${_f(totalK/byKd.length)}/jogo','Avg. ${_f(totalK/byKd.length)}/match','Prom. ${_f(totalK/byKd.length)}/partida')),
+            _stat(_t('ASSISTÊNCIAS','ASSISTS','ASISTENCIAS'),'$totalA',_t('Média ${_f(totalA/byKd.length)}/jogo','Avg. ${_f(totalA/byKd.length)}/match','Prom. ${_f(totalA/byKd.length)}/partida')),
+            _stat(_t('MORTES','DEATHS','MUERTES'),'$totalD',_t('Média ${_f(totalD/byKd.length)}/jogo','Avg. ${_f(totalD/byKd.length)}/match','Prom. ${_f(totalD/byKd.length)}/partida')),
             _stat(_t('KD de participação','Contribution K/D','K/D de participación'),_f(contributionKd)),
           ]),
           const SizedBox(height:12),
