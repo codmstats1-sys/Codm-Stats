@@ -607,7 +607,7 @@ class _CodmHeader extends StatelessWidget {
         ))),
         Positioned(
           key: const Key('codm-header-controls'),
-          top: 16,
+          top: 28,
           right: 8,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             _HeaderControlPulse(
@@ -1482,7 +1482,7 @@ class _GoalProgressRing extends StatelessWidget {
               valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
             )),
             Text(label, style: TextStyle(
-              color: const Color(0xFF000000),
+              color: const Color(0xFFFFFFFF),
               fontSize: diameter <= 50 ? 12 : 13, fontWeight: FontWeight.w900,
             )),
           ],
