@@ -137,11 +137,11 @@ void main() {
     for (var i = 0; i < 2; i++) {
       expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 5.0);
     }
-    // The PREMIUM badge opens the informational modal defined by the HTML source.
-    final premiumBadge = find.text('PREMIUM');
-    await tester.ensureVisible(premiumBadge);
+    // The INFO badge opens the informational modal defined by the HTML source.
+    final infoBadge = find.text('INFO');
+    await tester.ensureVisible(infoBadge);
     await tester.pumpAndSettle();
-    await tester.tap(premiumBadge);
+    await tester.tap(infoBadge);
     await tester.pumpAndSettle();
     expect(find.text('CODM STATS — INFORMAÇÕES'), findsOneWidget);
     expect(find.text('Conheça os recursos disponíveis no CODM STATS.'), findsOneWidget);
