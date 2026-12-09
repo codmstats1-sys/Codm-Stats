@@ -33,7 +33,7 @@ jobs:
             flutter create --platforms=android .
           fi
 
-      - name: Align Android 12+ native splash with Flutter startup screen
+      - name: Align Android 12+ native splash background
         shell: bash
         run: |
           set -euo pipefail
@@ -41,16 +41,13 @@ jobs:
           cat > android/app/src/main/res/values-v31/styles.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <style name="LaunchTheme" parent="@android:style/Theme.SplashScreen">
-                  <item name="android:windowSplashScreenBackground">#03101D</item>
-                  <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
-                  <item name="android:windowSplashScreenIconBackgroundColor">#03101D</item>
-                  <item name="android:windowSplashScreenAnimationDuration">0</item>
-                  <item name="android:postSplashScreenTheme">@style/NormalTheme</item>
+              <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+                  <item name="android:windowBackground">#03101D</item>
+                  <item name="android:windowNoTitle">true</item>
               </style>
           </resources>
           EOF
-          echo "Android 12+ native splash background aligned to CODM STATS Flutter startup screen."
+          echo "Android 12+ launch theme uses the CODM STATS navy background without unsupported splash resources."
 
       - name: Set exact Android app display name
         run: |
