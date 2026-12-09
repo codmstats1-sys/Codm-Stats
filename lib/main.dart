@@ -435,21 +435,26 @@ class _CodmHomePageState extends State<CodmHomePage>
       AboutScreen(strings: s),
     ];
 
+    final headerHeight = MediaQuery.sizeOf(context).width <= 600 ? 64.0 : 100.0;
     return Scaffold(
+      // Use Scaffold.appBar so the banner is pinned by the Scaffold layout,
+      // independently of every page's scrollable content.
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(headerHeight),
+        child: SafeArea(
+          bottom: false,
+          child: _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
+        ),
+      ),
       body: SafeArea(
+        top: false,
         bottom: false,
-        child: Column(
-          children: [
-            // Header/banner is a fixed sibling of the scrollable page area; never place it inside a page ListView.
-            _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
-            Expanded(child: FadeTransition(
-              opacity: _tabFade,
-              child: SlideTransition(
-                position: _tabSlide,
-                child: IndexedStack(index: _selectedIndex, children: pages),
-              ),
-            )),
-          ],
+        child: FadeTransition(
+          opacity: _tabFade,
+          child: SlideTransition(
+            position: _tabSlide,
+            child: IndexedStack(index: _selectedIndex, children: pages),
+          ),
         ),
       ),
       bottomNavigationBar: _CodmBottomNavigation(
