@@ -254,3 +254,14 @@ Começar com:
 - Atualizados os testes para rolar até cada grupo antes de validar suas chaves e conteúdos. Nenhum componente visual ou funcional do aplicativo foi alterado nesta correção.
 - Commit dos testes: `893a26c58780e9dede6fd19e3d925a15125d69e0`.
 - Pendente: nova execução CI; exigir Analyze, testes, Build Release e Upload aprovados.
+
+
+## GO 270 — estado inicial dos grupos da Análise
+
+- Comparação direta com o HTML oficial: os grupos `1. Visão geral` e `2. Desempenho individual` usam elementos `<details>` sem atributo `open`, portanto iniciam recolhidos.
+- O Flutter agora reproduz esse estado inicial somente nesses dois grupos.
+- `Desempenho por mapas` e `Últimas partidas` mantêm seu estado inicial expandido, conforme a estrutura HTML e as regras CSS `.recolher-corpo` / `.recolher-fechado`.
+- Teste de widget atualizado para confirmar que os dois grupos começam recolhidos e abrem ao toque.
+- Escopo restrito à aba Análise. Nenhuma alteração intencional em Perfil, avatares ou OCR.
+- Commit da implementação: `a5d2175f8e80cce0e31b7d8e9e2a212d9b37fdc0`.
+- Commit dos testes: `118eeea94fb811edefd44dfa6e5aba7484eb0e38`.
