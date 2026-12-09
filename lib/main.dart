@@ -585,12 +585,9 @@ class _CodmHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    // O banner original mede 1997×445. A altura acompanha a proporção para
-    // exibir a arte inteira, sem recorte, e o cabeçalho permanece fixo
-    // porque está fora da área rolável das abas no Scaffold.
-    final height = width <= 600
-        ? (width * 445 / 1997).clamp(68.0, 100.0).toDouble()
-        : 100.0;
+    // Paridade com a última regra do HTML oficial: 64 px em mobile e
+    // 100 px em desktop. A arte usa o mesmo enquadramento do HTML.
+    final height = width <= 600 ? 64.0 : 100.0;
 
     return SizedBox(
       key: const Key('codm-header'),
@@ -600,7 +597,7 @@ class _CodmHeader extends StatelessWidget {
         const ColoredBox(color: Color(0xFF030A11)),
         Image.asset(
           'assets/header-banner.webp',
-          fit: BoxFit.contain,
+          fit: BoxFit.fill,
           alignment: Alignment.center,
         ),
         const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
@@ -1454,16 +1451,29 @@ class _GoalProgressRing extends StatelessWidget {
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => _RingGlow(
         duration: const Duration(milliseconds: 1400),
-        child: Stack(
+        child: DecoratedBox(
+          key: const Key('goal-ring-completion-led'),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: complete
+                ? [
+                    BoxShadow(
+                      color: const Color(0xFF00E5FF).withValues(alpha: .58),
+                      blurRadius: 9,
+                    ),
+                  ]
+                : const [],
+          ),
+          child: Stack(
           alignment: Alignment.center,
           children: [
             SizedBox.expand(child: CircularProgressIndicator(
-              value: 1, strokeWidth: 3.0,
+              value: 1, strokeWidth: 4.0,
               backgroundColor: Colors.transparent,
               valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
             )),
             SizedBox.expand(child: CircularProgressIndicator(
-              value: value, strokeWidth: 3.0,
+              value: value, strokeWidth: 4.0,
               strokeCap: StrokeCap.round,
               backgroundColor: Colors.transparent,
               valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
@@ -1473,6 +1483,7 @@ class _GoalProgressRing extends StatelessWidget {
               fontSize: diameter <= 50 ? 12 : 13, fontWeight: FontWeight.w900,
             )),
           ],
+          ),
         ),
       ),
     ),
@@ -1927,9 +1938,9 @@ class _ProfileRing extends StatelessWidget {
       builder: (context, progress, _) => _RingGlow(
         duration: const Duration(milliseconds: 1250),
         child: Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 3.5,
+          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 4.5,
             backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
-          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 3.5,
+          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 4.5,
             strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
             valueColor: AlwaysStoppedAnimation(color))),
           Padding(padding: const EdgeInsets.all(9), child: Column(
