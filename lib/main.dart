@@ -230,7 +230,7 @@ class _TrophyPulseState extends State<_TrophyPulse>
 
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 2800),
+    duration: const Duration(milliseconds: 1400),
   );
 
   @override
@@ -257,9 +257,9 @@ class _TrophyPulseState extends State<_TrophyPulse>
         decoration: BoxDecoration(boxShadow: [
           BoxShadow(
             color: const Color(0xFF00DCFF).withValues(
-              alpha: .32 * _controller.value,
+              alpha: .32 * (4 * _controller.value * (1 - _controller.value)),
             ),
-            blurRadius: 5 * _controller.value,
+            blurRadius: 5 * (4 * _controller.value * (1 - _controller.value)),
           ),
         ]),
         child: child,
