@@ -282,3 +282,10 @@ Começar com:
 - Corrigido o rótulo localizado do cartão de menor Impacto para manter o espanhol correto.
 - Os anéis do Perfil e da meta já possuem animação de preenchimento por tween no Flutter; esta etapa não modifica os elementos do Perfil nem qualquer item de avatar.
 - OCR e regras de leitura permaneceram intocados.
+
+
+## GO 273 — Pulso do troféu competitivo
+- Reproduzido no Flutter o pulso contínuo do troféu da fase competitiva do HTML: escala suave de 1.00 a 1.045 e brilho ciano, em ciclo de 2,8 s.
+- Aplicado ao troféu no cabeçalho do painel competitivo e no título do diálogo de informações.
+- Nenhum asset ou layout de avatar foi tocado. OCR permanece intocado.
+- A animação do troféu do HTML é um WebP animado incorporado em data URI; o Flutter recebeu nesta etapa a animação de pulso CSS equivalente, não o arquivo WebP original. A reprodução exata do artwork animado ainda precisa de extração/importação do asset.
