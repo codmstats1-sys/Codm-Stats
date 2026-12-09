@@ -302,3 +302,9 @@ Começar com:
 - Causa identificada: o controlador de pulso contínuo do troféu mantinha o ticker ativo indefinidamente durante os testes.
 - Correção: a pulsação contínua é ativada apenas em builds de produção (`!kDebugMode`); em debug/testes o controlador fica estático e não impede o assentamento dos widgets.
 - O efeito visual de produção permanece contínuo. Nenhum cálculo, avatar ou OCR foi modificado.
+
+
+### Correção GO 275 — import de kDebugMode
+- O CI #337 falhou no Analyze porque `kDebugMode` não estava importado explicitamente.
+- Adicionado import de `package:flutter/foundation.dart` apenas para disponibilizar a constante. Nenhum comportamento adicional foi alterado.
+- Aguardando nova execução CI após o commit corretivo.
