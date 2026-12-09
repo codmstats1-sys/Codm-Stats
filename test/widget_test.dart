@@ -132,7 +132,7 @@ void main() {
 
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
-    expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
+    expect(find.byKey(const Key('analysis-maps')), findsOneWidget);
   });
 
 
