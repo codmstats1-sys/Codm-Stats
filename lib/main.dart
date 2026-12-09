@@ -1010,29 +1010,7 @@ class ProfileScreen extends StatelessWidget {
       const SizedBox(height: 10),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           animationVersion: animationVersion, onGoalChanged: onKdGoalChanged),
-      const SizedBox(height: 10),
-      ProfileMapSection(strings: strings, records: records),
-      const SizedBox(height: 10),
-      ProfileRecentMatches(strings: strings, records: records,
-        onEdit: onEditMatch, onDelete: onDeleteMatch),
-      const SizedBox(height: 10),
-      _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        TextFormField(initialValue: name,
-            decoration: InputDecoration(labelText: strings('editName')),
-            onFieldSubmitted: onNameChanged),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<String>(
-          isExpanded: true,
-          value: language, dropdownColor: CodmColors.panel2,
-          decoration: InputDecoration(labelText: strings('language')),
-          items: const [
-            DropdownMenuItem(value: 'pt', child: Text('PORTUGUÊS')),
-            DropdownMenuItem(value: 'en', child: Text('ENGLISH')),
-            DropdownMenuItem(value: 'es', child: Text('ESPAÑOL')),
-          ],
-          onChanged: (v) { if (v != null) onLanguageChanged(v); },
-        ),
-      ])),
+      const SizedBox(height: 8),
     ]);
   }
 }
