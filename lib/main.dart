@@ -750,7 +750,6 @@ class _CodmHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(9),
                 child: InkWell(
                   key: const Key('codm-header-language'),
-                  tooltip: 'IDIOMA',
                   borderRadius: BorderRadius.circular(9),
                   onTap: () => _showLanguagePicker(context),
                   child: Container(
