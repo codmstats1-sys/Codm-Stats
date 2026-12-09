@@ -135,7 +135,7 @@ void main() {
     expect(goalStrokes, findsNWidgets(2));
     expect(find.byKey(const Key('goal-ring-completion-led')), findsOneWidget);
     for (var i = 0; i < 2; i++) {
-      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 4.0);
+      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 5.0);
     }
     // The PREMIUM badge opens the informational modal defined by the HTML source.
     final premiumBadge = find.text('PREMIUM');
@@ -326,10 +326,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final completion = tester.widget<Text>(find.text('100%'));
+    final goalRing = find.byKey(const Key('goal-ring-completion-led'));
+    final completionFinder = find.descendant(of: goalRing, matching: find.text('100%'));
+    expect(completionFinder, findsOneWidget);
+    final completion = tester.widget<Text>(completionFinder);
     expect(completion.style?.color, const Color(0xFF000000));
     expect(completion.style?.fontWeight, FontWeight.w900);
-    final goalRing = find.byKey(const Key('goal-ring-completion-led'));
     final strokes = find.descendant(
       of: goalRing,
       matching: find.byType(CircularProgressIndicator),
