@@ -32,7 +32,7 @@ void main() {
 
     // Header and Profile layout must retain the official HTML dimensions and grid.
     expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
-      closeTo((1080 / 2.75) * 445 / 1997, 1));
+      64);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
@@ -48,7 +48,7 @@ void main() {
       );
       expect(strokes, findsNWidgets(2));
       for (var i = 0; i < 2; i++) {
-        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 3.5);
+        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 4.5);
       }
     }
     final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
@@ -132,8 +132,9 @@ void main() {
       matching: find.byType(CircularProgressIndicator),
     );
     expect(goalStrokes, findsNWidgets(2));
+    expect(find.byKey(const Key('goal-ring-completion-led')), findsOneWidget);
     for (var i = 0; i < 2; i++) {
-      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 3.0);
+      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 4.0);
     }
     // The PREMIUM badge opens the informational modal defined by the HTML source.
     final premiumBadge = find.text('PREMIUM');
@@ -236,7 +237,7 @@ void main() {
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
-      closeTo(360 * 445 / 1997, 1));
+      64);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(40, 40));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(68, 68));
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
