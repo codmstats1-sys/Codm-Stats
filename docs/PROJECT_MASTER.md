@@ -437,3 +437,10 @@ Começar com:
 - Testes ajustados para exigir top 28 px e texto branco/negrito.
 - Commits: código `617b731db358e73b5a70e39fe61e69db6fe96fe7`; testes `7ffa24af212ec141bc81f7f0bd688ecd5a392a16`.
 - Próximo passo: validar Analyze, testes, Build Release e Upload APK numa única execução. Não mexer em banner, avatares, OCR ou regras/cálculos.
+
+
+## GO 397 — Banner fixo e rótulos de informação (09/12/2026)
+- Confirmada a arquitetura do cabeçalho: `_CodmHeader` permanece como filho direto da `Column` principal, fora dos `ListView` das páginas, para não rolar junto com o conteúdo. Incluído teste de regressão que arrasta a lista do Perfil e confirma a posição do banner.
+- Selo clicável do painel competitivo agora exibe `INFO` e continua abrindo o mesmo diálogo informativo.
+- Em Análise > Participação no Combate, os rótulos dos indicadores agora são `BAIXAS`, `MORTES` e `ASSISTÊNCIAS`; equivalentes em inglês e espanhol também foram simplificados. Valores, médias e fórmulas não mudaram.
+- Nenhuma alteração em avatares, OCR, regras de KD/Impacto, dados ou navegação.
