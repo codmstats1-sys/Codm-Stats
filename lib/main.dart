@@ -1243,18 +1243,18 @@ class ProfileScreen extends StatelessWidget {
         collapsedIconColor: CodmColors.accent,
         trailing: Container(
           key: const Key('profile-indicator-chevron'),
-          width: 30,
-          height: 30,
+          width: 20,
+          height: 20,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: const Color(0xFF071A28),
-            border: Border.all(color: const Color(0xFF22D8FF), width: 2),
+            border: Border.all(color: const Color(0xFF22D8FF), width: 1.2),
             boxShadow: const [
-              BoxShadow(color: Color(0x5539D9FF), blurRadius: 6, spreadRadius: .5),
+              BoxShadow(color: Color(0x4439D9FF), blurRadius: 4, spreadRadius: .2),
             ],
           ),
           child: const Icon(Icons.keyboard_arrow_down_rounded,
-            color: Color(0xFF39D9FF), size: 30),
+            color: Color(0xFF39D9FF), size: 14),
         ),
         title: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           const _InfoOrbitPulse(key: Key('profile-indicator-info-animation'), size: 20),
