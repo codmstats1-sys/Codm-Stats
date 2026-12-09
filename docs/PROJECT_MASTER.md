@@ -289,3 +289,9 @@ Começar com:
 - Aplicado ao troféu no cabeçalho do painel competitivo e no título do diálogo de informações.
 - Nenhum asset ou layout de avatar foi tocado. OCR permanece intocado.
 - A animação do troféu do HTML é um WebP animado incorporado em data URI; o Flutter recebeu nesta etapa a animação de pulso CSS equivalente, não o arquivo WebP original. A reprodução exata do artwork animado ainda precisa de extração/importação do asset.
+
+
+## GO 274 — Ajuste de composição e validação HUD
+- Corrigida a composição dos widgets `_HudIntro` nas listas de mapas e últimas partidas após o Analyze apontar fechamentos de parênteses ausentes.
+- Removido parâmetro opcional não utilizado do wrapper.
+- A falha do CI #331 foi identificada no Analyze e corrigida antes de considerar a etapa concluída.
