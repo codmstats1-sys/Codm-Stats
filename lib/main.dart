@@ -1199,8 +1199,8 @@ class ProfileScreen extends StatelessWidget {
         collapsedIconColor: CodmColors.accent,
         trailing: Container(
           key: const Key('profile-indicator-chevron'),
-          width: 50,
-          height: 50,
+          width: 42,
+          height: 42,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: const Color(0xFF071A28),
@@ -1489,8 +1489,8 @@ class _CompetitivePanel extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
             child: Container(
               padding: EdgeInsets.symmetric(
-                horizontal: compact ? 13 : 17,
-                vertical: compact ? 7 : 9,
+                horizontal: compact ? 11 : 14,
+                vertical: compact ? 6 : 7,
               ),
               decoration: BoxDecoration(
                 color: const Color(0xFF071A28),
@@ -1499,7 +1499,7 @@ class _CompetitivePanel extends StatelessWidget {
               ),
               child: Text('INFO', style: TextStyle(
                 color: const Color(0xFFE6F5FC),
-                fontSize: compact ? 10 : 12,
+                fontSize: compact ? 9 : 11,
                 fontWeight: FontWeight.w900,
                 letterSpacing: .8,
               )),
