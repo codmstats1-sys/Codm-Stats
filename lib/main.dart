@@ -1870,30 +1870,23 @@ class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
     duration: const Duration(milliseconds: 1150),
   );
 
-  late final AnimationController _orbit = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2400),
-  );
-
   @override
   void initState() {
     super.initState();
     if (!kDebugMode) {
       _pulse.repeat(reverse: true);
-      _orbit.repeat();
     }
   }
 
   @override
   void dispose() {
     _pulse.dispose();
-    _orbit.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: Listenable.merge([_pulse, _orbit]),
+    animation: _pulse,
     builder: (context, _) {
       final pulse = Curves.easeInOut.transform(_pulse.value);
       return SizedBox(
@@ -1919,21 +1912,6 @@ class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
                       blurRadius: 3 + pulse * 5,
                     ),
                   ],
-                ),
-              ),
-            ),
-          ),
-          Transform.rotate(
-            angle: _orbit.value * 6.283185307,
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Container(
-                width: 4,
-                height: 4,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFB8FFFF),
-                  shape: BoxShape.circle,
-                  boxShadow: [BoxShadow(color: Color(0xFF00DFFF), blurRadius: 5)],
                 ),
               ),
             ),
