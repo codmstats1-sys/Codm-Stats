@@ -1834,53 +1834,154 @@ Future<MatchRecord?> _showProfileMatchEditor(
   return result;
 }
 
+
 class AnalysisScreen extends StatelessWidget {
   const AnalysisScreen({super.key, required this.strings, required this.records});
   final AppStrings strings;
   final List<MatchRecord> records;
 
+  String _t(String pt,String en,String es) => strings.language=='en'?en:strings.language=='es'?es:pt;
+  String _f(double v,[int d=2])=>v.toStringAsFixed(d).replaceAll('.',',');
+  bool _pos(num? v)=>v!=null&&v.isFinite&&v>0;
+  bool _known(String v)=>RegExp(r'^(VIT[ÓO]RIA|VICTORIA|VICTORY|DERROTA|DEFEAT|DEFEATED|LOSS)$',caseSensitive:false).hasMatch(v.trim());
+  bool _win(String v)=>RegExp(r'^(VIT[ÓO]RIA|VICTORIA|VICTORY)$',caseSensitive:false).hasMatch(v.trim());
+
   @override
   Widget build(BuildContext context) {
-    final complete = records.where((r) => r.isComplete).toList();
-    final maps = CodmStatsCalculator.byMap(complete);
-    return ListView(padding: const EdgeInsets.all(14), children: [
-      _SectionTitle(strings('analysis')),
-      _Panel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _MetricLine(strings('totalKills'), complete.fold<int>(0,(v,r)=>v+r.kills).toString()),
-        _MetricLine(strings('totalDeaths'), complete.fold<int>(0,(v,r)=>v+r.deaths).toString()),
-        _MetricLine(strings('totalAssists'), complete.fold<int>(0,(v,r)=>v+r.assists).toString()),
-      ])),
-      const SizedBox(height: 14),
-      _SectionTitle(strings('maps')),
-      ...maps.map((m) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: _Panel(child: Row(children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: FutureBuilder<Uint8List?>(
-              future: _MapArtwork.imageFor(m.map),
-              builder: (context, snapshot) => SizedBox(
-                width: 76,
-                height: 58,
-                child: snapshot.data == null
-                    ? const ColoredBox(color: CodmColors.panel2,
-                        child: Icon(Icons.map_outlined, color: CodmColors.muted))
-                    : Image.memory(snapshot.data!, fit: BoxFit.cover),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
-            Text('${m.matches} partidas · ${m.kills} K · ${m.deaths} D · ${m.assists} A',
-              style: const TextStyle(color: CodmColors.muted, fontSize: 11)),
+    final all=records.where((r)=>r.isComplete).toList();
+    final byKd=all.where((r)=>_pos(r.kills)&&_pos(r.deaths)&&_pos(r.assists)).toList();
+    final impacts=all.map((r)=>r.impact).where(_pos).map((v)=>v!.toDouble()).toList();
+    final accuracies=all.map((r)=>r.accuracy).where((v)=>v!=null&&v.isFinite&&v>0).map((v)=>v!).toList();
+    final results=all.where((r)=>_known(r.outcome)).toList();
+    final wins=results.where((r)=>_win(r.outcome)).length;
+    final kd=byKd.isEmpty?null:(byKd.fold<int>(0,(s,r)=>s+r.kills+r.assists)/(byKd.fold<int>(0,(s,r)=>s+r.deaths).clamp(1,1<<30)));
+    final impact=impacts.isEmpty?null:impacts.reduce((a,b)=>a+b)/impacts.length;
+    final accuracy=accuracies.isEmpty?null:accuracies.reduce((a,b)=>a+b)/accuracies.length;
+    final winRate=results.isEmpty?null:wins/results.length*100;
+    final perMatch=byKd.map((r)=>(r.kills+r.assists)/(r.deaths>0?r.deaths:1)).toList();
+    double? consistency;
+    if(perMatch.length>=3){
+      final mean=perMatch.reduce((a,b)=>a+b)/perMatch.length;
+      final variance=perMatch.map((v)=>(v-mean)*(v-mean)).reduce((a,b)=>a+b)/perMatch.length;
+      final cv=mean>0?(variance<=0?0:_sqrt(variance)/mean*100):100;
+      consistency=(100-cv*1.25).clamp(0,100).toDouble();
+    }
+    final components=<MapEntry<String,double>>[];
+    if(kd!=null)components.add(MapEntry(_t('KD normal','Normal K/D','K/D normal'),(kd/2*100).clamp(0,100)));
+    if(impact!=null)components.add(MapEntry(_t('Impacto médio','Average impact','Impacto medio'),(impact/200*100).clamp(0,100)));
+    if(accuracy!=null)components.add(MapEntry(_t('Precisão média','Average accuracy','Precisión media'),accuracy.clamp(0,100)));
+    if(winRate!=null)components.add(MapEntry(_t('Taxa de vitórias','Win rate','Tasa de victorias'),winRate.clamp(0,100)));
+    if(consistency!=null)components.add(MapEntry(_t('Consistência','Consistency','Consistencia'),consistency));
+    final index=components.isEmpty?null:components.map((e)=>e.value).reduce((a,b)=>a+b)/components.length;
+    final kdRows=all.map((r)=>(r:r,v:(r.kills+r.assists)/(r.deaths>0?r.deaths:1))).toList()..sort((a,b)=>b.v.compareTo(a.v));
+    final impactRows=all.where((r)=>_pos(r.impact)).toList()..sort((a,b)=>b.impact!.compareTo(a.impact!));
+    final maps=CodmStatsCalculator.byMap(all);
+    final recent=[...all]..sort((a,b)=>b.date.compareTo(a.date));
+    final totalK=byKd.fold<int>(0,(s,r)=>s+r.kills), totalA=byKd.fold<int>(0,(s,r)=>s+r.assists), totalD=byKd.fold<int>(0,(s,r)=>s+r.deaths);
+    final actions=totalK+totalA, killPct=actions==0?0:totalK/actions*100, assistPct=100-killPct;
+    final contributionKd=actions/(totalD>0?totalD:1);
+    final deathsPerAction=actions==0?0:totalD/actions;
+    final interpretation=assistPct>=40
+      ?_t('As assistências representam uma parcela alta das suas ações ofensivas. Observe se isso acompanha boas oportunidades de troca e apoio à equipe.','Assists make up a large share of your offensive actions. Consider whether this comes with good trade opportunities and team support.','Las asistencias representan una parte alta de tus acciones ofensivas. Observa si esto acompaña buenas oportunidades de intercambio y apoyo al equipo.')
+      :assistPct>=25
+        ?_t('Sua participação combina baixas diretas e assistências de forma relativamente equilibrada.','Your contribution combines direct kills and assists in a relatively balanced way.','Tu participación combina bajas directas y asistencias de forma relativamente equilibrada.')
+        :_t('A maior parte das suas ações ofensivas vem de baixas diretas. Compare esse dado com o KD e o resultado das partidas para avaliar o impacto real.','Most offensive actions come from direct kills. Compare this with K/D and match results to assess the real impact.','La mayoría de tus acciones ofensivas proviene de bajas directas. Compara este dato con el K/D y los resultados para evaluar el impacto real.');
+
+    return ListView(padding:const EdgeInsets.all(14),children:[
+      _SectionTitle(strings('analysis')),const SizedBox(height:12),
+      _group(const Key('analysis-overview'),_t('1. VISÃO GERAL','1. OVERVIEW','1. VISIÓN GENERAL'),_t('Resumo do desempenho e índice competitivo.','Performance summary and competitive index.','Resumen del rendimiento e índice competitivo.'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text(_t('ÍNDICE DE DESEMPENHO COMPETITIVO','COMPETITIVE PERFORMANCE INDEX','ÍNDICE DE RENDIMIENTO COMPETITIVO'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
+        const SizedBox(height:5),
+        Text(_t('Indicador experimental de 0 a 100, calculado somente com métricas disponíveis no histórico.','Experimental 0–100 indicator, calculated only from metrics available in your history.','Indicador experimental de 0 a 100, calculado solo con métricas disponibles en el historial.'),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+        const SizedBox(height:10),
+        _Panel(child:index==null
+          ?Text(_t('Registre partidas com dados válidos para calcular o índice.','Record matches with valid data to calculate the index.','Registra partidas con datos válidos para calcular el índice.'),key:const Key('analysis-index-empty'),style:const TextStyle(color:CodmColors.muted))
+          :Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            Row(children:[
+              Column(children:[
+                Text(_t('ÍNDICE EXPERIMENTAL','EXPERIMENTAL INDEX','ÍNDICE EXPERIMENTAL'),style:const TextStyle(color:CodmColors.muted,fontSize:9)),
+                Text(_f(index,1),style:const TextStyle(color:CodmColors.accent,fontSize:34,fontWeight:FontWeight.w900)),
+                Text(_t('DE 100','OUT OF 100','DE 100'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+              ]),
+              const SizedBox(width:18),
+              Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                Text(index>=75?_t('Desempenho forte','Strong performance','Rendimiento alto'):index>=55?_t('Desempenho intermediário','Intermediate performance','Rendimiento intermedio'):_t('Desempenho em desenvolvimento','Developing performance','Rendimiento en desarrollo'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
+                Text(_t('Calculado com ${components.length} de 5 componentes possíveis.','Calculated from ${components.length} of 5 possible components.','Calculado con ${components.length} de 5 componentes posibles.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+                Text(_t('Amostra: ${all.length} partida(s) no histórico.','Sample: ${all.length} match(es) in history.','Muestra: ${all.length} partida(s) en el historial.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+              ])),
+            ]),
+            const SizedBox(height:10),
+            ...components.map((c)=>_MetricLine(c.key,'${_f(c.value,1)} ${_t('pontos','points','puntos')}')),
+            const SizedBox(height:8),
+            Text(_t('Metodologia: média simples dos componentes disponíveis, com pesos iguais. KD é normalizado por referência de 2,00; Impacto por referência de 200; Precisão e taxa de vitórias usam escala de 0 a 100. Consistência exige pelo menos 3 KDs válidos: 100 − (coeficiente de variação × 1,25), limitada entre 0 e 100.','Method: simple average of available equally weighted components. K/D is normalized against 2.00; Impact against 200; Accuracy and win rate use a 0–100 scale. Consistency requires at least 3 valid K/D values: 100 − (coefficient of variation × 1.25), bounded from 0 to 100.','Método: promedio simple de componentes disponibles con el mismo peso. K/D se normaliza con referencia 2,00; Impacto con 200; Precisión y victorias usan escala de 0 a 100. La consistencia requiere al menos 3 K/D válidos: 100 − (coeficiente de variación × 1,25), limitada entre 0 y 100.'),style:const TextStyle(color:CodmColors.muted,fontSize:10,height:1.4)),
+            Text(_t('Este índice é experimental, não é uma classificação oficial do CODM e não altera o KD normal. Componentes indisponíveis são excluídos.','This index is experimental, not an official CODM rating, and does not change normal K/D. Unavailable components are excluded.','Este índice es experimental, no es una clasificación oficial de CODM y no modifica el K/D normal. Se excluyen componentes no disponibles.'),style:const TextStyle(color:CodmColors.muted,fontSize:10,height:1.4)),
           ])),
-          Text(m.mapKd.toStringAsFixed(2),
-            style: const TextStyle(color: CodmColors.accent, fontWeight: FontWeight.w900)),
-        ])),
-      )),
+      ])),
+      const SizedBox(height:10),
+      _group(const Key('analysis-individual'),_t('2. DESEMPENHO INDIVIDUAL','2. INDIVIDUAL PERFORMANCE','2. RENDIMIENTO INDIVIDUAL'),_t('Participação no combate e partidas que merecem atenção.','Combat contribution and matches worth reviewing.','Participación en combate y partidas que merecen atención.'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text(_t('PARTICIPAÇÃO NO COMBATE','COMBAT CONTRIBUTION','PARTICIPACIÓN EN COMBATE'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
+        const SizedBox(height:5),
+        Text(_t('Mostra como baixas e assistências compõem sua participação ofensiva e como as mortes se relacionam com essas ações.','Shows how kills and assists make up your offensive contribution and how deaths relate to those actions.','Muestra cómo bajas y asistencias componen tu participación ofensiva y cómo las muertes se relacionan con esas acciones.'),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+        const SizedBox(height:10),
+        if(byKd.isEmpty)Text(_t('Não há partidas com baixas, mortes e assistências válidas.','No matches have valid kills, deaths and assists.','No hay partidas con bajas, muertes y asistencias válidas.'),style:const TextStyle(color:CodmColors.muted))
+        else ...[
+          Wrap(spacing:18,runSpacing:12,children:[
+            _stat(_t('Partidas válidas','Valid matches','Partidas válidas'),byKd.length.toString()),
+            _stat(_t('Baixas totais','Total kills','Bajas totales'),'$totalK',_t('Média ${_f(totalK/byKd.length)}/jogo','Avg. ${_f(totalK/byKd.length)}/match','Prom. ${_f(totalK/byKd.length)}/partida')),
+            _stat(_t('Assistências totais','Total assists','Asistencias totales'),'$totalA',_t('Média ${_f(totalA/byKd.length)}/jogo','Avg. ${_f(totalA/byKd.length)}/match','Prom. ${_f(totalA/byKd.length)}/partida')),
+            _stat(_t('Mortes totais','Total deaths','Muertes totales'),'$totalD',_t('Média ${_f(totalD/byKd.length)}/jogo','Avg. ${_f(totalD/byKd.length)}/match','Prom. ${_f(totalD/byKd.length)}/partida')),
+            _stat(_t('KD de participação','Contribution K/D','K/D de participación'),_f(contributionKd)),
+          ]),
+          const SizedBox(height:12),
+          Text(_t('COMPOSIÇÃO DAS AÇÕES OFENSIVAS','OFFENSIVE ACTIONS BREAKDOWN','COMPOSICIÓN DE ACCIONES OFENSIVAS'),style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),
+          const SizedBox(height:6),
+          Row(children:[Expanded(flex:killPct.round().clamp(1,100),child:Container(height:11,color:CodmColors.accent)),Expanded(flex:assistPct.round().clamp(1,100),child:Container(height:11,color:const Color(0xFF4B9BD8)))]),
+          Text('${killPct.round()}% ${_t('baixas','kills','bajas')} / ${assistPct.round()}% ${_t('assistências','assists','asistencias')}',style:const TextStyle(color:CodmColors.text,fontSize:11,fontWeight:FontWeight.w700)),
+          const SizedBox(height:8),
+          _stat(_t('Mortes por ação ofensiva','Deaths per offensive action','Muertes por acción ofensiva'),_f(deathsPerAction)),
+          const SizedBox(height:8),
+          Text(interpretation,style:const TextStyle(color:CodmColors.muted,fontSize:11,height:1.4)),
+          Text(_t('KD de participação = (baixas + assistências) ÷ mortes. Métrica descritiva, não oficial do CODM. Usa os registros válidos disponíveis no histórico local.','Contribution K/D = (kills + assists) ÷ deaths. Descriptive, not an official CODM metric. Uses valid records in local history.','K/D de participación = (bajas + asistencias) ÷ muertes. Métrica descriptiva, no oficial de CODM. Usa registros válidos del historial local.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+        ],
+        const SizedBox(height:16),
+        Text(_t('PARTIDAS DE DESTAQUE E ALERTA','HIGHLIGHT AND ALERT MATCHES','PARTIDAS DESTACADAS Y DE ALERTA'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
+        const SizedBox(height:5),
+        Text(_t('Encontra suas melhores e piores partidas registradas, separando KD e Impacto para não misturar indicadores diferentes.','Finds your best and worst recorded matches, keeping K/D and Impact separate.','Encuentra tus mejores y peores partidas registradas, separando K/D e Impacto.'),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+        const SizedBox(height:10),
+        if(kdRows.isEmpty&&impactRows.isEmpty)Text(_t('Não há partidas com KD ou Impacto numérico suficiente para esta análise.','There are no matches with enough numeric K/D or Impact data.','No hay partidas con datos numéricos suficientes de K/D o Impacto.'),style:const TextStyle(color:CodmColors.muted))
+        else GridView.count(key:const Key('analysis-highlights-grid'),crossAxisCount:2,shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisSpacing:8,mainAxisSpacing:8,childAspectRatio:1.55,children:[
+          _highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:_f(kdRows.first.v)),
+          _highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:_f(kdRows.last.v)),
+          _highlight(_t('Maior Impacto','Highest Impact','Impacto más alto'),impactRows.isEmpty?null:impactRows.first,impactRows.isEmpty?null:impactRows.first.impact.toString()),
+          _highlight(_t('Menor Impacto','Lowest Impact','Impacto más bajo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString()),
+        ]),
+        const SizedBox(height:8),
+        Text(_t('Partidas válidas: ${all.length} registros lidos · KD calculável: ${byKd.length} · Impacto preenchido: ${impacts.length}. KD = (baixas + assistências) ÷ mortes.','Valid matches: ${all.length} records · Calculable K/D: ${byKd.length} · Impact entered: ${impacts.length}. K/D = (kills + assists) ÷ deaths.','Partidas válidas: ${all.length} registros · K/D calculable: ${byKd.length} · Impacto registrado: ${impacts.length}. K/D = (bajas + asistencias) ÷ muertes.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+        Text(_t('Empates podem resultar em mais de uma partida com o mesmo valor; a tela destaca uma delas. Menor KD ou Impacto não significa necessariamente pior atuação: considere mapa, modo, função e contexto.','Ties may produce multiple matches with the same value; one is highlighted. Lower K/D or Impact does not necessarily mean worse performance: consider map, mode, role and context.','Los empates pueden producir varias partidas con el mismo valor; se destaca una. Un K/D o Impacto menor no significa necesariamente peor rendimiento: considera mapa, modo, función y contexto.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+      ])),
+      const SizedBox(height:10),
+      _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:maps.map((m)=>Padding(padding:const EdgeInsets.only(bottom:8),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
+        ClipRRect(borderRadius:BorderRadius.circular(8),child:FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(m.map),builder:(context,s)=>SizedBox(width:76,height:58,child:s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted)):Image.memory(s.data!,fit:BoxFit.cover)))),
+        const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(m.map,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),Text('${m.matches} ${_t('partidas','matches','partidas')} · ${m.kills} K · ${m.deaths} D · ${m.assists} A',style:const TextStyle(color:CodmColors.muted,fontSize:10))])),Text(m.mapKd.toStringAsFixed(2),style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900))
+      ])))).toList())),
+      const SizedBox(height:10),
+      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>Padding(padding:const EdgeInsets.only(bottom:7),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
+        Container(width:30,height:30,alignment:Alignment.center,decoration:BoxDecoration(color:_win(r.outcome)?const Color(0x2225D366):const Color(0x22E53935),borderRadius:BorderRadius.circular(7)),child:Text(_win(r.outcome)?'V':'D',style:TextStyle(color:_win(r.outcome)?const Color(0xFF25D366):const Color(0xFFE53935),fontWeight:FontWeight.w900))),
+        const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(r.map,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w800)),Text('${r.score} · ${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year}',style:const TextStyle(color:CodmColors.muted,fontSize:10))])),Text('KD ${_f((r.kills+r.assists)/(r.deaths>0?r.deaths:1))}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w800,fontSize:11))
+      ])))).toList())),
     ]);
   }
+
+  Widget _group(Key key,String title,String desc,Widget child)=>_Panel(padding:EdgeInsets.zero,child:ExpansionTile(key:key,initiallyExpanded:true,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:CodmColors.muted,iconColor:CodmColors.accent,title:Text(title,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:CodmColors.muted,fontSize:10)),children:[child]));
+  Widget _stat(String label,String value,[String? sub])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
+  Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${r.outcome}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
+}
+
+double _sqrt(double value) {
+  if(value<=0)return 0;
+  var x=value, next=(x+1)/2;
+  while((next-x).abs()>0.0000001){x=next;next=(x+value/x)/2;}
+  return next;
 }
 
 class BackupScreen extends StatefulWidget {
