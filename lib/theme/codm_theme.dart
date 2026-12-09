@@ -60,6 +60,47 @@ abstract final class CodmTheme {
         titleMedium: TextStyle(color: CodmColors.text, fontWeight: FontWeight.w700),
       ),
       iconTheme: const IconThemeData(color: CodmColors.muted),
+      cardTheme: const CardTheme(
+        color: CodmColors.panel,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+      ),
+      dialogTheme: const DialogTheme(
+        backgroundColor: CodmColors.panel,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+      ),
+      popupMenuTheme: const PopupMenuThemeData(
+        color: CodmColors.panel2,
+        surfaceTintColor: Colors.transparent,
+      ),
+      expansionTileTheme: const ExpansionTileThemeData(
+        backgroundColor: Colors.transparent,
+        collapsedBackgroundColor: Colors.transparent,
+        iconColor: CodmColors.accent,
+        collapsedIconColor: CodmColors.muted,
+        textColor: CodmColors.text,
+        collapsedTextColor: CodmColors.text,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: CodmColors.panel2,
+        labelStyle: const TextStyle(color: CodmColors.muted),
+        hintStyle: const TextStyle(color: CodmColors.muted),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(color: CodmColors.line),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(color: CodmColors.accent, width: 1.2),
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(10)),
+          borderSide: BorderSide(color: CodmColors.line),
+        ),
+      ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: CodmColors.background,
         selectedItemColor: CodmColors.accent,
