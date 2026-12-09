@@ -152,7 +152,7 @@ void main() {
     await tester.tap(infoBadge);
     await tester.pumpAndSettle();
     expect(find.text('CODM STATS — INFORMAÇÕES'), findsOneWidget);
-    expect(find.text('Conheça os recursos disponíveis no CODM STATS.'), findsOneWidget);
+    expect(find.text('CONHEÇA OS RECURSOS DISPONÍVEIS NO CODM STATS.'), findsOneWidget);
     await tester.tap(find.text('FECHAR'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
