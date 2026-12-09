@@ -43,3 +43,14 @@ Nunca depender apenas do histórico da conversa.
 - Escopo: gap dos anéis 20 px; anéis do Perfil 3,5 px; anel da meta 3,0 px; preservar ícone orbital/pulsante ao lado de “ENTENDA CADA INDICADOR”.
 - Avatares e OCR permanecem protegidos e não devem ser modificados.
 - Exigir Analyze, testes, Build Release e Upload APK com sucesso na mesma execução; registrar validação visual separadamente.
+
+
+## GO 382 — Ajustes finais do cabeçalho e indicadores de KD
+- Solicitação visual aprovada pelo usuário: manter o banner exatamente como estava; descer o Instagram e o seletor de idioma dentro do banner; quando a meta atingir 100%, o texto deve ser preto em negrito; engrossar os anéis de KD normal, KD de Impacto e o anel da meta.
+- `lib/main.dart`: controles do cabeçalho reposicionados de top 6 px para top 16 px, sem alterar altura/arte do banner (64 px mobile / 100 px desktop).
+- `lib/main.dart`: anéis de Perfil (incluindo KD normal e KD de Impacto) aumentados de 4,5 px para 5,5 px; anel de meta aumentado de 4,0 px para 5,0 px.
+- `lib/main.dart`: texto percentual da meta usa preto #000000 e peso w900 inclusive quando chega a 100%; LED ciano de conclusão e demais cores/efeitos permanecem.
+- `test/widget_test.dart`: atualizado teste dos anéis de Perfil; adicionado teste para posição dos controles, 100% preto/negrito e espessura de 5 px do anel de meta.
+- Commits sequenciais: `ea87b7e441946098030e0cd9af742a386ea97bd4` (código), `667f321483a74948d374019ec5c630c15aba8ecf` e `d463c854dbef6935f39d936e7386d6230b4d09b0` (testes). A validação CI desta revisão ainda precisa ser confirmada.
+- Banner, avatares, OCR, cálculos, navegação, traduções e demais componentes fora do escopo foram preservados.
+- Validação visual no aparelho permanece pendente até o usuário instalar e conferir o novo APK.
