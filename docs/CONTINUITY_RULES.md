@@ -69,3 +69,6 @@ Nunca depender apenas do histórico da conversa.
 - Testes ajustados para exigir top 28 px e texto branco/negrito.
 - Commits: código `617b731db358e73b5a70e39fe61e69db6fe96fe7`; testes `7ffa24af212ec141bc81f7f0bd688ecd5a392a16`.
 - Próximo passo: validar Analyze, testes, Build Release e Upload APK numa única execução. Não mexer em banner, avatares, OCR ou regras/cálculos.
+
+
+- GO 397 (correções solicitadas após GO 396): manter o banner/cabeçalho fixo fora da área rolável; selo do painel competitivo passa a exibir `INFO`; na seção Participação no Combate, rótulos passam a `BAIXAS`, `MORTES` e `ASSISTÊNCIAS` (com traduções equivalentes em inglês/espanhol), sem a palavra “totais”. Avatares, OCR e cálculos permanecem intocados.
