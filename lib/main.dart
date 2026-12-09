@@ -1456,54 +1456,72 @@ class _GoalProgressRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final diameter = MediaQuery.sizeOf(context).width <= 380 ? 50.0 : 56.0;
     return SizedBox(
-    width: diameter, height: diameter,
-    child: TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0).toDouble()),
-      duration: const Duration(milliseconds: 900),
-      curve: Curves.easeOutCubic,
-      builder: (context, value, child) => _RingGlow(
-        duration: const Duration(milliseconds: 1400),
-        child: DecoratedBox(
+      width: diameter,
+      height: diameter,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0).toDouble()),
+        duration: const Duration(milliseconds: 900),
+        curve: Curves.easeOutCubic,
+        builder: (context, value, child) => CustomPaint(
           key: const Key('goal-ring-completion-led'),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: complete
-                ? [
-                    BoxShadow(
-                      color: const Color(0xFF00E5FF).withValues(alpha: .58),
-                      blurRadius: 9,
-                    ),
-                  ]
-                : const [],
-          ),
+          foregroundPainter: complete ? const _GoalRingLedPainter() : null,
           child: Stack(
-          alignment: Alignment.center,
-          children: [
-            SizedBox.expand(child: CircularProgressIndicator(
-              key: const Key('goal-ring-track'),
-              value: 1, strokeWidth: 5.0,
-              backgroundColor: Colors.transparent,
-              valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
-            )),
-            SizedBox.expand(child: CircularProgressIndicator(
-              key: const Key('goal-ring-progress'),
-              value: value, strokeWidth: 5.0,
-              strokeCap: StrokeCap.round,
-              backgroundColor: Colors.transparent,
-              valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
-            )),
-            Text(label, style: TextStyle(
-              color: const Color(0xFFFFFFFF),
-              fontSize: diameter <= 50 ? 12 : 13, fontWeight: FontWeight.w900,
-            )),
-          ],
+            alignment: Alignment.center,
+            children: [
+              SizedBox.expand(child: CircularProgressIndicator(
+                key: const Key('goal-ring-track'),
+                value: 1,
+                strokeWidth: 5.0,
+                backgroundColor: Colors.transparent,
+                valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
+              )),
+              SizedBox.expand(child: CircularProgressIndicator(
+                key: const Key('goal-ring-progress'),
+                value: value,
+                strokeWidth: 5.0,
+                strokeCap: StrokeCap.round,
+                backgroundColor: Colors.transparent,
+                valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
+              )),
+              Text(label, style: TextStyle(
+                color: const Color(0xFFFFFFFF),
+                fontSize: diameter <= 50 ? 12 : 13,
+                fontWeight: FontWeight.w900,
+              )),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
   }
 }
+
+class _GoalRingLedPainter extends CustomPainter {
+  const _GoalRingLedPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    // O LED acompanha somente a circunferência externa; o centro permanece limpo.
+    final radius = size.shortestSide / 2 - 1.5;
+    final glow = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0
+      ..color = const Color(0xFF00E5FF).withValues(alpha: .9)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.outer, 4.5);
+    canvas.drawCircle(center, radius, glow);
+
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1
+      ..color = const Color(0xFF7AF3FF).withValues(alpha: .95);
+    canvas.drawCircle(center, radius, edge);
+  }
+
+  @override
+  bool shouldRepaint(covariant _GoalRingLedPainter oldDelegate) => false;
+}
+
 class _PremiumMetric extends StatelessWidget {
   const _PremiumMetric(this.label, this.value, this.detail, {this.valueColor, this.compact = false});
   final String label, value, detail; final Color? valueColor; final bool compact;
