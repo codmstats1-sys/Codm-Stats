@@ -186,7 +186,14 @@ class _TrophyPulseState extends State<_TrophyPulse>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2800),
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // A pulsação contínua é um efeito de produção; testes/debug permanecem estáveis.
+    if (!kDebugMode) _controller.repeat(reverse: true);
+  }
   late final Animation<double> _scale = Tween<double>(begin: 1, end: 1.045)
       .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
