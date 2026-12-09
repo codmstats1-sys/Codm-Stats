@@ -1878,9 +1878,9 @@ class AnalysisScreen extends StatelessWidget {
     final maps=CodmStatsCalculator.byMap(all);
     final recent=[...all]..sort((a,b)=>b.date.compareTo(a.date));
     final totalK=byKd.fold<int>(0,(s,r)=>s+r.kills), totalA=byKd.fold<int>(0,(s,r)=>s+r.assists), totalD=byKd.fold<int>(0,(s,r)=>s+r.deaths);
-    final actions=totalK+totalA, killPct=actions==0?0:totalK/actions*100, assistPct=100-killPct;
+    final actions=totalK+totalA, killPct=actions==0?0.0:totalK/actions*100, assistPct=100.0-killPct;
     final contributionKd=actions/(totalD>0?totalD:1);
-    final deathsPerAction=actions==0?0:totalD/actions;
+    final deathsPerAction=actions==0?0.0:totalD/actions;
     final interpretation=assistPct>=40
       ?_t('As assistências representam uma parcela alta das suas ações ofensivas. Observe se isso acompanha boas oportunidades de troca e apoio à equipe.','Assists make up a large share of your offensive actions. Consider whether this comes with good trade opportunities and team support.','Las asistencias representan una parte alta de tus acciones ofensivas. Observa si esto acompaña buenas oportunidades de intercambio y apoyo al equipo.')
       :assistPct>=25
