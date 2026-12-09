@@ -33,6 +33,7 @@ void main() {
     // Header and Profile layout must retain the official HTML dimensions and grid.
     expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
       64);
+    expect(find.byType(PreferredSize), findsWidgets);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 28);
