@@ -1248,7 +1248,7 @@ class ProfileScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(11),
         ),
         collapsedShape: RoundedRectangleBorder(
-          side: const BorderSide(color: Color(0xFF294536), width: 1),
+          side: const BorderSide(color: Color(0xFF1B5269), width: 1),
           borderRadius: BorderRadius.circular(11),
         ),
         trailing: Container(
