@@ -265,3 +265,11 @@ Começar com:
 - Escopo restrito à aba Análise. Nenhuma alteração intencional em Perfil, avatares ou OCR.
 - Commit da implementação: `a5d2175f8e80cce0e31b7d8e9e2a212d9b37fdc0`.
 - Commit dos testes: `118eeea94fb811edefd44dfa6e5aba7484eb0e38`.
+
+
+## GO 271 — Primeira reprodução de ícones e movimento HUD do HTML
+- Auditoria da barra inferior do HTML oficial identificou cinco SVGs próprios: Partidas (barras), Perfil (casa), Análise (gráfico), Backups (caixa) e Sobre (círculo/interrogação). Os desenhos foram reproduzidos em Flutter com `CustomPainter`, mantendo traço, dimensões aproximadas e ordem da navegação.
+- A aba selecionada recebe a animação de entrada curta equivalente ao `codmNavPulse` do HTML (escala, pequeno deslocamento vertical e brilho ciano). A transição usa 420 ms e curva ease-out-back.
+- Alteração restrita à barra inferior e aos novos widgets/painter de ícones em `lib/main.dart`. Nenhum conteúdo de Perfil, assets/avatares, OCR, cálculos, dados ou navegação foi alterado.
+- Esta é a primeira parte da paridade visual de ícones/animações; não declarar todas as animações concluídas ainda. Próxima auditoria deve cobrir anéis e objetivo do Perfil, entrada de painéis/cartões, gráficos por mapa, scanner/feedback de salvamento, troféu GIF e ícone informativo orbital, além de todos os demais ícones SVG usados no HTML.
+- Validar Analyze, testes, Build Release e Upload APK na branch `flutter-migration`; depois conferir a barra inferior no aparelho.
