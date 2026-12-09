@@ -317,3 +317,12 @@ Começar com:
 - Mantidos os cinco destinos, rótulos, seleção, cores, dimensões da barra e indicador inferior do baseline GO 270.
 - Nenhuma alteração em OCR, avatares, cálculos ou conteúdo das telas.
 - Esta correção restaura somente a navegação; os efeitos visuais restantes continuam sujeitos à auditoria contra o HTML oficial e validação no aparelho.
+
+
+## GO 276 — brilho de entrada dos anéis
+
+- Implementado `_RingGlow` com animação finita de 1.25 s nos anéis do Perfil e 1.4 s no anel da meta, reproduzindo o `codmRingGlow` do HTML (drop-shadow ciano com pico de 7 px e opacidade equivalente a 0.28).
+- Efeito de entrada de uma execução, sem animação infinita, para preservar `pumpAndSettle` nos testes.
+- Mantido o preenchimento progressivo já existente e inalterados valores, cálculos, dimensões e cores dos indicadores.
+- Nenhuma alteração em avatares, OCR ou barra de navegação.
+- A integração do troféu ainda requer localizar o asset correto: o WebP extraído anteriormente tem 985×148 px e um único frame, portanto não é o troféu animado; não será incorporado como se fosse.
