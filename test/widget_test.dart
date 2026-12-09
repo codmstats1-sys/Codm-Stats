@@ -255,13 +255,6 @@ void main() {
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('competitive-goal-card')),
-      240,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
-
     expect(find.byKey(const Key('competitive-goal-card')), findsOneWidget);
     expect(find.byType(ProfileMapSection), findsNothing);
     expect(find.byType(ProfileRecentMatches), findsNothing);
