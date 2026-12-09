@@ -353,3 +353,6 @@ Começar com:
 - Troféu: WebP animado original já está integrado via `index.html` no GO 277 e mantém pulso 2.8 s; a validação visual do movimento e do brilho permanece pendente no aparelho. Esta etapa não altera avatar nem OCR.
 - Commits: `3746725` (transição) e `6dbcb10` (tema escuro).
 - Aguardar Analyze/testes/build/upload e validar o resultado no aparelho antes de declarar concluído.
+
+- Ajuste adicional GO 278: o ciclo do troféu agora completa em 2,8 s (1,4 s de ida + 1,4 s de retorno), conforme o `codmTrophyPulse` do HTML; brilho ciano usa curva simétrica com pico no meio do ciclo (blur máximo de 5 px e opacidade 0,32), mantendo a escala de 1,00 a 1,045.
+- Commit do ajuste do troféu: `c40374b2070c950e9d61f47fa19a7e229636270f`.
