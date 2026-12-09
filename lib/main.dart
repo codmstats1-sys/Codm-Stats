@@ -1192,7 +1192,9 @@ class _ProfileHero extends StatelessWidget {
               itemBuilder: (context, index) {
                 final avatar = _codmAvatars[index];
                 final selected = avatarId == avatar.$1;
-                final color = selected ? const Color(0xFF00F52B) : rarityColors[index];
+                final color = avatar.$1 == 1
+                    ? rarityColors[index] // Urban Tracker nunca recebe borda verde, nem selecionada.
+                    : selected ? const Color(0xFF00F52B) : rarityColors[index];
                 final shape = BeveledRectangleBorder(
                   borderRadius: BorderRadius.circular(9),
                   side: BorderSide(color: color, width: selected ? 2.2 : 1.25));
