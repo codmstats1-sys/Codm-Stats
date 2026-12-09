@@ -389,3 +389,14 @@ Começar com:
 - Arquivos alterados: `lib/main.dart`, `test/widget_test.dart`, `pubspec.yaml` e este documento.
 - Avatares, OCR, fórmulas, classificações, dados e backups não foram alterados.
 - Status desta revisão: implementação preparada; Analyze, testes, Build Release e Upload APK dependem da execução GitHub Actions após o commit. Validação visual no aparelho continua pendente.
+
+
+## GO 381 — Ajuste fino dos indicadores do Perfil (09/12/2026)
+
+- Em `lib/main.dart`, espaçamento horizontal dos três anéis do Perfil ajustado de 22 px para 20 px.
+- Espessura dos anéis de Vitórias, KD e KD de Impacto ajustada de 4,0 px para 3,5 px, incluindo trilha e progresso.
+- Espessura do anel da meta competitiva de KD ajustada de 3,5 px para 3,0 px, incluindo trilha e progresso.
+- Ícone animado ao lado de “ENTENDA CADA INDICADOR” preservado; adicionada chave estável para teste de presença.
+- Testes de widget atualizados para exigir os novos espaçamentos/espessuras e confirmar o ícone animado.
+- Avatares, OCR, cálculos, dados, traduções, banner e navegação não foram alterados nesta etapa.
+- CI e APK: pendentes da execução GitHub Actions. Validação visual no aparelho: pendente.

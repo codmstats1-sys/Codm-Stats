@@ -37,3 +37,9 @@ Ao notar que a conversa está próxima do limite, atualizar o Documento Mestre c
 - tarefas concluídas e pendentes;
 - próximo passo exato.
 Nunca depender apenas do histórico da conversa.
+
+
+## GO 381 — Ajuste fino dos indicadores do Perfil
+- Escopo: gap dos anéis 20 px; anéis do Perfil 3,5 px; anel da meta 3,0 px; preservar ícone orbital/pulsante ao lado de “ENTENDA CADA INDICADOR”.
+- Avatares e OCR permanecem protegidos e não devem ser modificados.
+- Exigir Analyze, testes, Build Release e Upload APK com sucesso na mesma execução; registrar validação visual separadamente.
