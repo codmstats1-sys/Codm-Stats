@@ -1131,7 +1131,7 @@ class _ProfileHero extends StatelessWidget {
   }
   Future<void> _chooseAvatar(BuildContext context) async {
     const rarityColors = <Color>[
-      Color(0xFF00E94F), Color(0xFFFF315B), Color(0xFF00DFFF),
+      Color(0xFF00DFFF), Color(0xFFFF315B), Color(0xFF00DFFF),
       Color(0xFFFFC928), Color(0xFF48CFFF), Color(0xFFFF4A91),
       Color(0xFF348CFF), Color(0xFFB66BFF), Color(0xFF00DFFF),
     ];
