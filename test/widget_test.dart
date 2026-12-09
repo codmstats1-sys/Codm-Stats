@@ -57,7 +57,7 @@ void main() {
       );
       expect(strokes, findsNWidgets(2));
       for (var i = 0; i < 2; i++) {
-        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 5.5);
+        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 6.2);
       }
     }
     final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
@@ -143,7 +143,7 @@ void main() {
     expect(goalStrokes, findsNWidgets(2));
     expect(find.byKey(const Key('goal-ring-completion-led')), findsOneWidget);
     for (var i = 0; i < 2; i++) {
-      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 5.0);
+      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 5.6);
     }
     // The INFO badge opens the informational modal defined by the HTML source.
     final infoBadge = find.text('INFO');
