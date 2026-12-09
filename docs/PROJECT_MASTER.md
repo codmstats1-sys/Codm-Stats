@@ -365,3 +365,14 @@ Começar com:
 - Nenhuma alteração em avatares, OCR, cálculos, navegação ou conteúdo das telas.
 - Commit corretivo: `2d54b54db4d24399e683f53b4b5f7042087b4226`.
 - Aguardar Analyze, testes, build Release e upload do APK antes de considerar esta correção validada.
+
+
+## GO 279 — correção dos anéis de KD e animação ao reabrir Perfil
+
+- Evidência visual: gravação do APK GO 278 enviada em 09/12/2026. Os três indicadores circulares do Perfil e o anel de progresso da meta exibiam um retângulo azul/ciano atrás do círculo.
+- Causa: o brilho do helper `_RingGlow` era desenhado como `BoxShadow` de uma decoração retangular. Corrigido para `BoxShape.circle`, preservando o brilho ciano e os diâmetros dos indicadores.
+- A animação dos anéis era disparada apenas quando o IndexedStack criava os widgets pela primeira vez. Como o IndexedStack preserva o estado, ela não reiniciava ao voltar para o Perfil.
+- Adicionado contador de entrada do Perfil; as chaves dos três `_ProfileRing` e do `_GoalProgressRing` são renovadas ao selecionar a aba Perfil. Isso reinicia o preenchimento progressivo de 1,1 s e o brilho de 1,25 s/1,4 s, conforme os tempos definidos no HTML.
+- Mantidos os cinco ícones e destinos de navegação, o IndexedStack e os estados internos fora dos indicadores. Nenhuma alteração em avatares, OCR, cálculos ou assets.
+- Commits de implementação: `ecf2ba3`, `25b4936`, `9424e14`.
+- Aguardar Analyze, testes, build Release e upload antes de entregar novo APK.
