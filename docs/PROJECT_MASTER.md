@@ -273,3 +273,12 @@ Começar com:
 - Alteração restrita à barra inferior e aos novos widgets/painter de ícones em `lib/main.dart`. Nenhum conteúdo de Perfil, assets/avatares, OCR, cálculos, dados ou navegação foi alterado.
 - Esta é a primeira parte da paridade visual de ícones/animações; não declarar todas as animações concluídas ainda. Próxima auditoria deve cobrir anéis e objetivo do Perfil, entrada de painéis/cartões, gráficos por mapa, scanner/feedback de salvamento, troféu GIF e ícone informativo orbital, além de todos os demais ícones SVG usados no HTML.
 - Validar Analyze, testes, Build Release e Upload APK na branch `flutter-migration`; depois conferir a barra inferior no aparelho.
+
+
+## GO 272 — Entradas HUD em listas e cartões da Análise
+- Criado o wrapper Flutter `_HudIntro`, reproduzindo a entrada HUD do HTML com opacidade e deslocamento vertical de 8 px em 440 ms, curva ease-out.
+- Aplicado aos quatro cartões de destaque/alerta, aos cartões de desempenho por mapa (todos os mapas continuam listados) e às últimas cinco partidas.
+- A implementação é apenas visual e não modifica dados, cálculos, ordem, limites ou conteúdo da Análise.
+- Corrigido o rótulo localizado do cartão de menor Impacto para manter o espanhol correto.
+- Os anéis do Perfil e da meta já possuem animação de preenchimento por tween no Flutter; esta etapa não modifica os elementos do Perfil nem qualquer item de avatar.
+- OCR e regras de leitura permaneceram intocados.
