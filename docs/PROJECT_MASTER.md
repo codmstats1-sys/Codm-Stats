@@ -246,3 +246,11 @@ Começar com:
 - A linha de métricas `_MetricLine` apresentava overflow horizontal em telas estreitas. O rótulo agora ocupa espaço flexível e o valor pode ajustar a largura/alinhamento, preservando tipografia e cores.
 - Commits: `c44828d3c3efaaa44dd01e2592f970a978a475d7` (layout responsivo da métrica) e `00c1bde7d84fd5e47db4225948268ae865e2e4ea` (expectativa de teste).
 - Pendente: validar a nova execução CI completa; não gerar nem declarar APK aprovado até Analyze, testes, Build Release e Upload passarem.
+
+
+### Correção pós-CI — execução #321
+- Analyze aprovado e ajuste responsivo não gerou mais falhas de layout reportadas na execução #321.
+- Os dois testes restantes falharam porque `AnalysisScreen` usa `ListView` com construção preguiçosa: os grupos fora da área visível ainda não estão montados quando o teste tenta localizá-los.
+- Atualizados os testes para rolar até cada grupo antes de validar suas chaves e conteúdos. Nenhum componente visual ou funcional do aplicativo foi alterado nesta correção.
+- Commit dos testes: `893a26c58780e9dede6fd19e3d925a15125d69e0`.
+- Pendente: nova execução CI; exigir Analyze, testes, Build Release e Upload aprovados.
