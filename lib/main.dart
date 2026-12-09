@@ -627,7 +627,7 @@ class _CodmHeader extends StatelessWidget {
                         children: [
                           const Padding(
                             padding: EdgeInsets.only(bottom: 18),
-                            child: Text('ESCOLHER IDIOMA', textAlign: TextAlign.center,
+                            child: Text(AppStrings(language).call('chooseLanguage').toUpperCase(), textAlign: TextAlign.center,
                               style: TextStyle(color: Color(0xFFA9C4D4), fontSize: 14,
                                 fontWeight: FontWeight.w900, letterSpacing: 2.0)),
                           ),
