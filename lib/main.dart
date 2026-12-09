@@ -50,10 +50,9 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   }
 
   Future<void> _initialize() async {
-    final started = DateTime.now();
     final preferencesFuture = SharedPreferences.getInstance();
     await Future.wait<void>([
-      preferencesFuture.then((value) => _preferences = value),
+      preferencesFuture.then<void>((value) { _preferences = value; }),
       Future<void>.delayed(const Duration(milliseconds: 3600)),
     ]);
     if (!mounted) return;
