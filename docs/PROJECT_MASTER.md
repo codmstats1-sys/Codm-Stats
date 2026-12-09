@@ -422,3 +422,10 @@ Começar com:
 - Testes atualizados para validar a posição dos controles, espessura dos anéis e estilo do 100%.
 - Commits: código `ea87b7e441946098030e0cd9af742a386ea97bd4`; testes `667f321483a74948d374019ec5c630c15aba8ecf`, `d463c854dbef6935f39d936e7386d6230b4d09b0`. CI pendente de confirmação.
 - Próximo passo: confirmar as quatro etapas da GitHub Actions e entregar APK; aprovação visual depende da conferência do usuário no aparelho.
+
+- Validação final da GO 382: GitHub Actions #392, run ID `48383326409`, commit de código/testes `ca5493b41b121acda9798f28d406dee53164390d`, conclusão `success`. Analyze, Run tests, Build release APK e Upload APK: SUCCESS na mesma execução.
+- A execução anterior #389 (run ID `48382971701`) falhou apenas em expectativas de teste desatualizadas/ambíguas; os testes foram corrigidos e a execução #392 passou integralmente.
+- Artefato: `codm-stats-android-release`, artifact ID `16325102405`, ZIP `CODM_STATS_GO392.zip`, não expirado até 23/12/2026. SHA-256 ZIP: `18f2b2494fa5732206d3be70bc2e874d81776e052f14c6a95bb5dec59219d848`.
+- APK extraído e confirmado em `/mnt/data/codm-stats-go392/app-release.apk`; SHA-256 APK: `bbb304e1227e0afe51563bbe5bd24f56aa870c2430ee4274695bc811273392b0`.
+- Link Actions: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48383326409
+- Validação visual no aparelho: pendente; não presumir aprovação até o usuário conferir o APK.
