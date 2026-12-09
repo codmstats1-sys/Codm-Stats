@@ -246,5 +246,30 @@ void main() {
     expect(find.byKey(const Key('profile-edit-recent-0')), findsNothing);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('indicadores do perfil mostram as três explicações completas', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('ENTENDA CADA INDICADOR'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('K/D NORMAL'), findsOneWidget);
+    expect(find.text('KD DE IMPACTO'), findsOneWidget);
+    expect(find.textContaining('(baixas + assistências) ÷ mortes'), findsOneWidget);
+    expect(find.textContaining('média dos valores de Impacto preenchidos ÷ 100'), findsOneWidget);
+    expect(find.textContaining('vitórias ÷ partidas × 100'), findsOneWidget);
+    expect(find.text('0,00–1,49'), findsOneWidget);
+    expect(find.text('1,50–1,69'), findsOneWidget);
+    expect(find.text('1,70 ou mais'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
 }
