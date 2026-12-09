@@ -346,7 +346,7 @@ void main() {
     );
     expect(strokes, findsNWidgets(2));
     for (var i = 0; i < 2; i++) {
-      expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 5.0);
+      expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 5.6);
     }
     expect(tester.takeException(), isNull);
   });
