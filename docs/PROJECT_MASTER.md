@@ -230,3 +230,11 @@ Começar com:
 - A primeira execução GitHub Actions #315 falhou em Analyze antes dos testes por incompatibilidade de tipo numérico na métrica Mortes por ação ofensiva (linha da tela Análise).
 - Corrigida a inferência das variáveis percentuais e da taxa de mortes por ação para double explícito.
 - Nova execução automática será verificada pelo commit corretivo; a etapa continua não aprovada até Analyze, testes e Release concluírem com sucesso.
+
+
+### Correção pós-CI — execução #316
+- Analyze foi aprovado na execução #316, mas os testes de widget falharam devido à asserção do Flutter: `ListTile background color or ink splashes may be invisible`.
+- Causa: os `ExpansionTile` da nova Análise estavam dentro do painel decorado sem um ancestral `Material` próprio. Como a tela de Análise é construída no `IndexedStack`, a asserção também aparecia em testes que navegavam para outras abas.
+- Correção mínima em `lib/main.dart`: envolvido somente o `ExpansionTile` do helper `AnalysisScreen._group` por `Material(color: Colors.transparent)`. O painel, cores, bordas, espaçamentos, conteúdo e Perfil permanecem inalterados.
+- Commit corretivo: `980a8d568e64c5ae671ea158ae06ffd3f589b143`, branch `flutter-migration`.
+- Pendente: nova execução CI; só considerar concluído após Analyze, testes, Build Release e Upload APK aprovados.
