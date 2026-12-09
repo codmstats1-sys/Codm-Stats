@@ -1867,10 +1867,10 @@ class AnalysisScreen extends StatelessWidget {
       consistency=(100-cv*1.25).clamp(0,100).toDouble();
     }
     final components=<MapEntry<String,double>>[];
-    if(kd!=null)components.add(MapEntry(_t('KD normal','Normal K/D','K/D normal'),(kd/2*100).clamp(0,100)));
-    if(impact!=null)components.add(MapEntry(_t('Impacto médio','Average impact','Impacto medio'),(impact/200*100).clamp(0,100)));
-    if(accuracy!=null)components.add(MapEntry(_t('Precisão média','Average accuracy','Precisión media'),accuracy.clamp(0,100)));
-    if(winRate!=null)components.add(MapEntry(_t('Taxa de vitórias','Win rate','Tasa de victorias'),winRate.clamp(0,100)));
+    if(kd!=null)components.add(MapEntry(_t('KD normal','Normal K/D','K/D normal'),(kd/2*100).clamp(0,100).toDouble()));
+    if(impact!=null)components.add(MapEntry(_t('Impacto médio','Average impact','Impacto medio'),(impact/200*100).clamp(0,100).toDouble()));
+    if(accuracy!=null)components.add(MapEntry(_t('Precisão média','Average accuracy','Precisión media'),accuracy.clamp(0,100).toDouble()));
+    if(winRate!=null)components.add(MapEntry(_t('Taxa de vitórias','Win rate','Tasa de victorias'),winRate.clamp(0,100).toDouble()));
     if(consistency!=null)components.add(MapEntry(_t('Consistência','Consistency','Consistencia'),consistency));
     final index=components.isEmpty?null:components.map((e)=>e.value).reduce((a,b)=>a+b)/components.length;
     final kdRows=all.map((r)=>(r:r,v:(r.kills+r.assists)/(r.deaths>0?r.deaths:1))).toList()..sort((a,b)=>b.v.compareTo(a.v));
@@ -1935,7 +1935,7 @@ class AnalysisScreen extends StatelessWidget {
           const SizedBox(height:12),
           Text(_t('COMPOSIÇÃO DAS AÇÕES OFENSIVAS','OFFENSIVE ACTIONS BREAKDOWN','COMPOSICIÓN DE ACCIONES OFENSIVAS'),style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),
           const SizedBox(height:6),
-          Row(children:[Expanded(flex:killPct.round().clamp(1,100),child:Container(height:11,color:CodmColors.accent)),Expanded(flex:assistPct.round().clamp(1,100),child:Container(height:11,color:const Color(0xFF4B9BD8)))]),
+          Row(children:[Expanded(flex:killPct.round().clamp(1,100).toInt(),child:Container(height:11,color:CodmColors.accent)),Expanded(flex:assistPct.round().clamp(1,100).toInt(),child:Container(height:11,color:const Color(0xFF4B9BD8)))]),
           Text('${killPct.round()}% ${_t('baixas','kills','bajas')} / ${assistPct.round()}% ${_t('assistências','assists','asistencias')}',style:const TextStyle(color:CodmColors.text,fontSize:11,fontWeight:FontWeight.w700)),
           const SizedBox(height:8),
           _stat(_t('Mortes por ação ofensiva','Deaths per offensive action','Muertes por acción ofensiva'),_f(deathsPerAction)),
