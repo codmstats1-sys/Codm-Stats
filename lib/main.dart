@@ -1198,6 +1198,21 @@ class ProfileScreen extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
         iconColor: CodmColors.accent,
         collapsedIconColor: CodmColors.accent,
+        trailing: Container(
+          key: const Key('profile-indicator-chevron'),
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: const Color(0xFF071A28),
+            border: Border.all(color: const Color(0xFF22D8FF), width: 2),
+            boxShadow: const [
+              BoxShadow(color: Color(0x6639D9FF), blurRadius: 9, spreadRadius: 1),
+            ],
+          ),
+          child: const Icon(Icons.keyboard_arrow_down_rounded,
+            color: Color(0xFF39D9FF), size: 30),
+        ),
         title: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           const _InfoOrbitPulse(key: Key('profile-indicator-info-animation'), size: 20),
           const SizedBox(width: 7),
