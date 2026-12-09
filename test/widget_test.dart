@@ -78,7 +78,7 @@ void main() {
     expect(firstCardSize.width / firstCardSize.height, closeTo(.92, .03));
     final urbanTrackerCard = tester.widget<Material>(firstAvatarCard);
     final urbanTrackerShape = urbanTrackerCard.shape as BeveledRectangleBorder;
-    expect(urbanTrackerShape.side.color, const Color(0xFF00DFFF),
+    expect(urbanTrackerShape.side.color, const Color(0xFFC58A4A),
       reason: 'Urban Tracker nunca pode ter borda verde, mesmo quando selecionada.');
 
     // Inspect all nine assets while the picker remains open.
