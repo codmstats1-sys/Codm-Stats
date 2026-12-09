@@ -1191,8 +1191,11 @@ class ProfileScreen extends StatelessWidget {
     final impactKd = impactAvg / 100;
     // O HTML inclui toda Precisão finita não negativa, sem teto adicional de 100.
     final accuracy = CodmStatsCalculator.averageAccuracy(valid.map((r) => r.accuracy));
-    final winColor = roundedRate > 50
-        ? CodmColors.indicatorGood : CodmColors.indicatorMedium;
+    final winColor = roundedRate < 50
+        ? CodmColors.indicatorBad
+        : roundedRate < 60
+            ? CodmColors.indicatorMedium
+            : CodmColors.indicatorGood;
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
@@ -2363,8 +2366,8 @@ class _ProfileMapCard extends StatelessWidget {
     final wins = records.where(_won).length;
     final losses = records.length - wins;
     final rate = records.isEmpty ? 0 : (wins / records.length * 100).round();
-    final color = rate < 40 ? CodmColors.loss :
-      rate < 60 ? CodmColors.medium : CodmColors.good;
+    final color = rate < 50 ? CodmColors.indicatorBad :
+      rate < 60 ? CodmColors.indicatorMedium : CodmColors.indicatorGood;
     final kd = performance.mapKd;
     final kdColor = kd < 1.30 ? CodmColors.indicatorBad :
       kd < 1.60 ? CodmColors.indicatorMedium : CodmColors.indicatorGood;
