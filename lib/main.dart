@@ -625,8 +625,8 @@ class _CodmHeader extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Padding(
-                            padding: EdgeInsets.only(bottom: 18),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 18),
                             child: Text(AppStrings(language).call('chooseLanguage').toUpperCase(), textAlign: TextAlign.center,
                               style: TextStyle(color: Color(0xFFA9C4D4), fontSize: 14,
                                 fontWeight: FontWeight.w900, letterSpacing: 2.0)),
