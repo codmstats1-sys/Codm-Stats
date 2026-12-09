@@ -184,6 +184,24 @@ class _TrophyPulse extends StatefulWidget {
 
 class _TrophyPulseState extends State<_TrophyPulse>
     with SingleTickerProviderStateMixin {
+  static Future<Uint8List?>? _originalTrophyBytes;
+
+  static Future<Uint8List?> _loadOriginalTrophy() =>
+      _originalTrophyBytes ??= () async {
+        try {
+          final html = await rootBundle.loadString('index.html');
+          final match = RegExp(
+            r'class="premium-trophy-animation"[^>]*src="data:image/webp;base64,([^"]+)"',
+          ).firstMatch(html);
+          if (match == null) return null;
+          return base64Decode(match.group(1)!);
+        } catch (_) {
+          return null;
+        }
+      }();
+
+  late final Future<Uint8List?> _trophy = _loadOriginalTrophy();
+
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2800),
@@ -221,8 +239,18 @@ class _TrophyPulseState extends State<_TrophyPulse>
         child: child,
       ),
     ),
-    child: Icon(Icons.emoji_events_outlined,
-      color: CodmColors.accent, size: widget.size),
+    child: FutureBuilder<Uint8List?>(
+      future: _trophy,
+      builder: (context, snapshot) {
+        final bytes = snapshot.data;
+        if (bytes == null) {
+          return Icon(Icons.emoji_events_outlined,
+            color: CodmColors.accent, size: widget.size);
+        }
+        return Image.memory(bytes, width: widget.size, height: widget.size,
+          fit: BoxFit.contain, gaplessPlayback: true);
+      },
+    ),
   );
 }
 
