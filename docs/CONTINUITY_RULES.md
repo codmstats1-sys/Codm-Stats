@@ -61,3 +61,11 @@ Nunca depender apenas do histórico da conversa.
 - APK extraído e confirmado em `/mnt/data/codm-stats-go392/app-release.apk`; SHA-256 APK: `bbb304e1227e0afe51563bbe5bd24f56aa870c2430ee4274695bc811273392b0`.
 - Link Actions: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48383326409
 - Validação visual no aparelho: pendente; não presumir aprovação até o usuário conferir o APK.
+
+
+## GO 383 — Refinamento visual solicitado após GO 392
+- Usuário pediu que Instagram e seletor de idioma desçam bem mais; controles do cabeçalho reposicionados de top 16 px para top 28 px, mantendo banner e altura originais.
+- Usuário alterou preferência do indicador da meta de KD: percentual de conclusão (inclusive 100%) agora branco destacado (#FFFFFF), peso w900. Substitui a decisão anterior de preto.
+- Testes ajustados para exigir top 28 px e texto branco/negrito.
+- Commits: código `617b731db358e73b5a70e39fe61e69db6fe96fe7`; testes `7ffa24af212ec141bc81f7f0bd688ecd5a392a16`.
+- Próximo passo: validar Analyze, testes, Build Release e Upload APK numa única execução. Não mexer em banner, avatares, OCR ou regras/cálculos.
