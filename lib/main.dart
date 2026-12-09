@@ -579,6 +579,50 @@ class _RingGlow extends StatelessWidget {
   Widget build(BuildContext context) => child;
 }
 
+class _InstagramGlyph extends StatelessWidget {
+  const _InstagramGlyph({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _InstagramGlyphPainter(color),
+  );
+}
+
+class _InstagramGlyphPainter extends CustomPainter {
+  const _InstagramGlyphPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * .105
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    final outer = RRect.fromRectAndRadius(
+      Rect.fromLTWH(size.width * .09, size.height * .09, size.width * .82, size.height * .82),
+      Radius.circular(size.width * .23),
+    );
+    canvas.drawRRect(outer, stroke);
+    canvas.drawCircle(Offset(size.width * .5, size.height * .5), size.width * .205, stroke);
+    final dot = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(Offset(size.width * .735, size.height * .265), size.width * .065, dot);
+  }
+
+  @override
+  bool shouldRepaint(covariant _InstagramGlyphPainter oldDelegate) =>
+      oldDelegate.color != color;
+}
+
 class _CodmHeader extends StatelessWidget {
   const _CodmHeader({required this.language, required this.onLanguageChanged});
   final String language;
@@ -729,7 +773,7 @@ class _CodmHeader extends StatelessWidget {
                       borderRadius: BorderRadius.circular(9),
                     ),
                     child: const Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.camera_alt_outlined, size: 15, color: Color(0xFF39D9FF)),
+                      const _InstagramGlyph(size: 16, color: Color(0xFF39D9FF)),
                       SizedBox(width: 5),
                       Text('@revenfpss', style: TextStyle(
                         color: Color(0xFFE7FAFF),
