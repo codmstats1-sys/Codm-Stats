@@ -440,6 +440,7 @@ class _CodmHomePageState extends State<CodmHomePage>
         bottom: false,
         child: Column(
           children: [
+            // Header/banner is a fixed sibling of the scrollable page area; never place it inside a page ListView.
             _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
             Expanded(child: FadeTransition(
               opacity: _tabFade,
