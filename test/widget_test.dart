@@ -35,7 +35,7 @@ void main() {
       64);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
-    expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 16);
+    expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 28);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
@@ -330,7 +330,7 @@ void main() {
     final completionFinder = find.descendant(of: goalRing, matching: find.text('100%'));
     expect(completionFinder, findsOneWidget);
     final completion = tester.widget<Text>(completionFinder);
-    expect(completion.style?.color, const Color(0xFF000000));
+    expect(completion.style?.color, const Color(0xFFFFFFFF));
     expect(completion.style?.fontWeight, FontWeight.w900);
     final strokes = find.descendant(
       of: goalRing,
