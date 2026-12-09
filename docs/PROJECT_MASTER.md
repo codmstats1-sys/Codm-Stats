@@ -238,3 +238,11 @@ Começar com:
 - Correção mínima em `lib/main.dart`: envolvido somente o `ExpansionTile` do helper `AnalysisScreen._group` por `Material(color: Colors.transparent)`. O painel, cores, bordas, espaçamentos, conteúdo e Perfil permanecem inalterados.
 - Commit corretivo: `980a8d568e64c5ae671ea158ae06ffd3f589b143`, branch `flutter-migration`.
 - Pendente: nova execução CI; só considerar concluído após Analyze, testes, Build Release e Upload APK aprovados.
+
+
+### Correção pós-CI — execução #318
+- Analyze aprovado; testes falharam em dois pontos identificados nos logs.
+- O teste de navegação ainda procurava o texto antigo `DESEMPENHO POR MAPAS`; a tela Análise identifica o grupo por chave estável `analysis-maps`. A expectativa foi atualizada para validar essa chave, sem alterar a interface.
+- A linha de métricas `_MetricLine` apresentava overflow horizontal em telas estreitas. O rótulo agora ocupa espaço flexível e o valor pode ajustar a largura/alinhamento, preservando tipografia e cores.
+- Commits: `c44828d3c3efaaa44dd01e2592f970a978a475d7` (layout responsivo da métrica) e `00c1bde7d84fd5e47db4225948268ae865e2e4ea` (expectativa de teste).
+- Pendente: validar a nova execução CI completa; não gerar nem declarar APK aprovado até Analyze, testes, Build Release e Upload passarem.
