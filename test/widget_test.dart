@@ -104,6 +104,13 @@ void main() {
     expect(tester.takeException(), isNull);
 
 
+    // Bring the final competitive card into the tree before testing its badge.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('competitive-goal-card')),
+      260,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     // The PREMIUM badge opens the informational modal defined by the HTML source.
     final premiumBadge = find.text('PREMIUM');
     await tester.ensureVisible(premiumBadge);
@@ -212,111 +219,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('perfil mostra tres partidas recentes e permite editar e excluir', (tester) async {
+  testWidgets('perfil termina no cartão da fase competitiva e não mostra seções abaixo', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final records = List.generate(3, (index) => {
-      'id': 'recent-' + index.toString(),
-      'dateISO': '2026-12-' + (7-index).toString().padLeft(2, '0'),
-      'mode': 'CONTROLE',
-      'map': 'RAID',
-      'score': '3-1',
-      'k': 10 + index,
-      'd': 5,
-      'a': 2,
-      'acc': 30.0,
-      'impact': 170,
-      'o': 'VITÓRIA',
-      'camposEmBranco': <String>[],
-    });
-    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
-    final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('PERFIL'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('ÚLTIMAS PARTIDAS'), 260,
-      scrollable: find.byType(Scrollable).first);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('profile-edit-recent-0')), findsOneWidget);
-
-    await tester.ensureVisible(find.byKey(const Key('profile-edit-recent-0')));
-    await tester.tap(find.byKey(const Key('profile-edit-recent-0')));
-    await tester.pumpAndSettle();
-    expect(find.text('EDITAR PARTIDA'), findsOneWidget);
-    await tester.tap(find.text('SALVAR PARTIDA'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('profile-edit-recent-0')), findsOneWidget);
-
-    await tester.ensureVisible(find.byKey(const Key('profile-delete-recent-0')));
-    await tester.tap(find.byKey(const Key('profile-delete-recent-0')));
-    await tester.pumpAndSettle();
-    expect(find.text('EXCLUIR ESTA PARTIDA?'), findsOneWidget);
-    await tester.tap(find.text('EXCLUIR').last);
-    await tester.pumpAndSettle();
-    final saved = jsonDecode(preferences.getString('matches')!) as List;
-    expect(saved.length, 2);
-    expect(saved.any((item) => item['id'] == 'recent-0'), isFalse);
-    expect(tester.takeException(), isNull);
-  });
-
-
-  testWidgets('partidas completas aparecem no mapa e nas recentes; incompletas ficam fora', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 2.75;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    final records = [
-      {
-        'id': 'complete-raid',
-        'dateISO': '2026-12-07',
-        'mode': 'CONTROLE',
-        'map': 'RAID',
-        'score': '3-1',
-        'k': 18,
-        'd': 7,
-        'a': 4,
-        'acc': 28.5,
-        'impact': 175,
-        'o': 'VITÓRIA',
-        'camposEmBranco': <String>[],
-      },
-      {
-        'id': 'incomplete-standoff',
-        'dateISO': '2026-12-06',
-        'mode': 'CONTROLE',
-        'map': 'STANDOFF',
-        'score': '3-2',
-        'k': 12,
-        'd': 9,
-        'a': 3,
-        'acc': 24.0,
-        'impact': null,
-        'o': 'DERROTA',
-        'camposEmBranco': <String>['impact'],
-      },
-    ];
-    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
+    SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.text('DESEMPENHO POR MAPAS'), 220,
-      scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('competitive-goal-card')),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
-    expect(find.text('RAID'), findsWidgets);
-    expect(find.text('STANDOFF'), findsNothing);
 
-    await tester.scrollUntilVisible(find.text('ÚLTIMAS PARTIDAS'), 220,
-      scrollable: find.byType(Scrollable).first);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('profile-edit-complete-raid')), findsOneWidget);
-    expect(find.byKey(const Key('profile-edit-incomplete-standoff')), findsNothing);
+    expect(find.byKey(const Key('competitive-goal-card')), findsOneWidget);
+    expect(find.byType(ProfileMapSection), findsNothing);
+    expect(find.byType(ProfileRecentMatches), findsNothing);
+    expect(find.text('DESEMPENHO POR MAPAS'), findsNothing);
+    expect(find.text('ÚLTIMAS PARTIDAS'), findsNothing);
+    expect(find.byKey(const Key('profile-edit-recent-0')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
