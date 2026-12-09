@@ -308,3 +308,12 @@ Começar com:
 - O CI #337 falhou no Analyze porque `kDebugMode` não estava importado explicitamente.
 - Adicionado import de `package:flutter/foundation.dart` apenas para disponibilizar a constante. Nenhum comportamento adicional foi alterado.
 - Aguardando nova execução CI após o commit corretivo.
+
+
+## Correção de fidelidade — restauração dos ícones de navegação
+
+- Restaurados os cinco ícones da barra inferior exatamente para os `Icon(CodmSection.values[i].icon)` do APK base GO 270.
+- Removidos os desenhos customizados via `CustomPainter` e o efeito de escala/elevação introduzido na navegação.
+- Mantidos os cinco destinos, rótulos, seleção, cores, dimensões da barra e indicador inferior do baseline GO 270.
+- Nenhuma alteração em OCR, avatares, cálculos ou conteúdo das telas.
+- Esta correção restaura somente a navegação; os efeitos visuais restantes continuam sujeitos à auditoria contra o HTML oficial e validação no aparelho.
