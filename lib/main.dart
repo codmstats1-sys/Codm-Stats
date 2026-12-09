@@ -694,9 +694,8 @@ class ProfileScreen extends StatelessWidget {
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
 
     return ListView(padding: const EdgeInsets.fromLTRB(7, 7, 7, 8), children: [
-      _HudIntro(key: ValueKey('profile-hero-$animationVersion'),
-        child: _ProfileHero(name: name, avatarId: avatarId, strings: strings,
-          onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged)),
+      _ProfileHero(name: name, avatarId: avatarId, strings: strings,
+        onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged),
       const SizedBox(height: 6),
       _Panel(padding: const EdgeInsets.all(8), radius: 16, child: Column(children: [
           Row(key: const Key('profile-rings-row'), mainAxisAlignment: MainAxisAlignment.center,
