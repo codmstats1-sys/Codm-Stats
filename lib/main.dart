@@ -774,9 +774,10 @@ class ProfileScreen extends StatelessWidget {
 
 class _CompetitivePanel extends StatelessWidget {
   const _CompetitivePanel({required this.strings, required this.records,
-    required this.kdGoal, required this.onGoalChanged});
+    required this.kdGoal, required this.animationVersion, required this.onGoalChanged});
   final AppStrings strings;
   final List<MatchRecord> records;
+  final int animationVersion;
   final double kdGoal;
   final ValueChanged<double> onGoalChanged;
 
@@ -1033,7 +1034,7 @@ class _CompetitivePanel extends StatelessWidget {
               Expanded(child: _GoalValue(strings('target'), kdGoal.toStringAsFixed(2), showDivider: false, compact: compact)),
             ])),
             SizedBox(width: compact ? 6 : 12),
-            _GoalProgressRing(progress: progress / 100, label: '$progress%', complete: goalComplete),
+            _GoalProgressRing(key: ValueKey('goal-ring-$animationVersion'), progress: progress / 100, label: '$progress%', complete: goalComplete),
           ]),
           SizedBox(height: compact ? 5 : 12),
           ClipRRect(borderRadius: BorderRadius.circular(20),
