@@ -2223,8 +2223,11 @@ class _MetricLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 5),
-    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Text(label, style: const TextStyle(color: CodmColors.muted, fontSize: 11)),
-      Text(value, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+    child: Row(children: [
+      Expanded(child: Text(label, style: const TextStyle(color: CodmColors.muted, fontSize: 11),
+        softWrap: true)),
+      const SizedBox(width: 8),
+      Flexible(child: Text(value, textAlign: TextAlign.end,
+        style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800))),
     ]));
 }
