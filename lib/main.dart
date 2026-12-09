@@ -1095,7 +1095,8 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(width: 6),
             Expanded(child: _ProfileMini(value: assists.toString(), label: 'ASSISTS')),
             const SizedBox(width: 6),
-            Expanded(child: _ProfileMini(value: '$accuracy%', label: 'PRECISÃO')),
+            Expanded(child: // O símbolo % pertence somente ao valor; o rótulo permanece PRECISÃO.
+            _ProfileMini(value: '$accuracy%', label: 'PRECISÃO')),
           ]),
           const SizedBox(height: 7),
           Material(color: Colors.transparent, child: ExpansionTile(
