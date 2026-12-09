@@ -60,13 +60,13 @@ abstract final class CodmTheme {
         titleMedium: TextStyle(color: CodmColors.text, fontWeight: FontWeight.w700),
       ),
       iconTheme: const IconThemeData(color: CodmColors.muted),
-      cardTheme: const CardTheme(
+      cardTheme: const CardThemeData(
         color: CodmColors.panel,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
       ),
-      dialogTheme: const DialogTheme(
+      dialogTheme: const DialogThemeData(
         backgroundColor: CodmColors.panel,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
