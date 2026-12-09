@@ -31,13 +31,16 @@ void main() {
     await tester.pumpAndSettle();
 
     // Header and Profile layout must retain the official HTML dimensions and grid.
-    expect(tester.getSize(find.byKey(const Key('codm-header'))).height, 60);
+    expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
+      closeTo((1080 / 2.75) * 445 / 1997, 1));
+    expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
+    expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(72, 72));
     final profileRingsRow = tester.widget<Row>(find.byKey(const Key('profile-rings-row')));
-    expect(profileRingsRow.children.whereType<SizedBox>().map((item) => item.width).toList(), [20, 20]);
+    expect(profileRingsRow.children.whereType<SizedBox>().map((item) => item.width).toList(), [22, 22]);
     for (final ringKey in ['profile-ring-wins', 'profile-ring-kd', 'profile-ring-impact']) {
       final strokes = find.descendant(
         of: find.byKey(Key(ringKey)),
@@ -45,7 +48,7 @@ void main() {
       );
       expect(strokes, findsNWidgets(2));
       for (var i = 0; i < 2; i++) {
-        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 3.5);
+        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 4.0);
       }
     }
     final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
@@ -129,7 +132,7 @@ void main() {
     );
     expect(goalStrokes, findsNWidgets(2));
     for (var i = 0; i < 2; i++) {
-      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 3.0);
+      expect(tester.widget<CircularProgressIndicator>(goalStrokes.at(i)).strokeWidth, 3.5);
     }
     // The PREMIUM badge opens the informational modal defined by the HTML source.
     final premiumBadge = find.text('PREMIUM');

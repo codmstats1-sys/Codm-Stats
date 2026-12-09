@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
@@ -575,52 +575,148 @@ class _CodmHeader extends StatelessWidget {
   final String language;
   final ValueChanged<String> onLanguageChanged;
 
+  Future<void> _openInstagram() async {
+    final uri = Uri.parse('https://www.instagram.com/revenfpss/');
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
   @override
-  Widget build(BuildContext context) => SizedBox(
-    key: const Key('codm-header'),
-    height: MediaQuery.sizeOf(context).width <= 600 ? 60 : 100,
-    width: double.infinity,
-    child: Stack(fit: StackFit.expand, children: [
-      Image.asset('assets/header-banner.webp', fit: BoxFit.cover,
-        alignment: const Alignment(0, .02)),
-      const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [Color(0x33000000), Color(0x11000000), Color(0x99000000)],
-      ))),
-      Positioned(top: 7, right: 12, child: PopupMenuButton<String>(
-        tooltip: 'IDIOMA',
-        initialValue: language,
-        onSelected: onLanguageChanged,
-        color: CodmColors.panel2,
-        itemBuilder: (context) => const [
-          PopupMenuItem(value: 'pt', child: Text('🇧🇷 Português')),
-          PopupMenuItem(value: 'es', child: Text('🇪🇸 Español')),
-          PopupMenuItem(value: 'en', child: Text('🇺🇸 English')),
-        ],
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-          decoration: BoxDecoration(
-            color: const Color(0xCC071522),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: CodmColors.line),
-          ),
-          child: Text(language.toUpperCase(), style: const TextStyle(
-            color: CodmColors.text, fontSize: 10, fontWeight: FontWeight.w800,
-          )),
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    // O banner original mede 1997×445. A altura acompanha a proporção para
+    // exibir a arte inteira, sem recorte, e o cabeçalho permanece fixo
+    // porque está fora da área rolável das abas no Scaffold.
+    final height = width <= 600
+        ? (width * 445 / 1997).clamp(68.0, 100.0)
+        : 100.0;
+
+    return SizedBox(
+      key: const Key('codm-header'),
+      height: height,
+      width: double.infinity,
+      child: Stack(fit: StackFit.expand, children: [
+        const ColoredBox(color: Color(0xFF030A11)),
+        Image.asset(
+          'assets/header-banner.webp',
+          fit: BoxFit.contain,
+          alignment: Alignment.center,
         ),
-      )),
-      Positioned(left: 13, bottom: 8, child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-        decoration: BoxDecoration(
-          color: const Color(0xCC071522),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: const Color(0x99E1306C)),
+        const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x22000000), Color(0x00000000), Color(0x44000000)],
+        ))),
+        Positioned(
+          top: 6,
+          right: 8,
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            _HeaderControlPulse(
+              color: const Color(0xFF39D9FF),
+              child: Material(
+                color: const Color(0xDD071522),
+                borderRadius: BorderRadius.circular(9),
+                child: InkWell(
+                  key: const Key('codm-header-instagram'),
+                  onTap: _openInstagram,
+                  borderRadius: BorderRadius.circular(9),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: const Color(0xB339D9FF)),
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.camera_alt_outlined, size: 15, color: Color(0xFF39D9FF)),
+                      SizedBox(width: 5),
+                      Text('@revenfpss', style: TextStyle(
+                        color: Color(0xFFE7FAFF),
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: .15,
+                      )),
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 7),
+            _HeaderControlPulse(
+              color: CodmColors.accent,
+              child: PopupMenuButton<String>(
+                key: const Key('codm-header-language'),
+                tooltip: 'IDIOMA',
+                initialValue: language,
+                onSelected: onLanguageChanged,
+                color: CodmColors.panel2,
+                itemBuilder: (context) => const [
+                  PopupMenuItem(value: 'pt', child: Text('🇧🇷 Português')),
+                  PopupMenuItem(value: 'es', child: Text('🇪🇸 Español')),
+                  PopupMenuItem(value: 'en', child: Text('🇺🇸 English')),
+                ],
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xDD071522),
+                    borderRadius: BorderRadius.circular(9),
+                    border: Border.all(color: CodmColors.line),
+                  ),
+                  child: Text(language.toUpperCase(), style: const TextStyle(
+                    color: CodmColors.text,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                  )),
+                ),
+              ),
+            ),
+          ]),
         ),
-        child: const Text('@revenfpss', style: TextStyle(
-          color: Color(0xFFF0A0C0), fontSize: 10, fontWeight: FontWeight.w700,
-        )),
-      )),
-    ]),
+      ]),
+    );
+  }
+}
+
+class _HeaderControlPulse extends StatefulWidget {
+  const _HeaderControlPulse({required this.color, required this.child});
+  final Color color;
+  final Widget child;
+
+  @override
+  State<_HeaderControlPulse> createState() => _HeaderControlPulseState();
+}
+
+class _HeaderControlPulseState extends State<_HeaderControlPulse>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _pulse,
+    child: widget.child,
+    builder: (context, child) {
+      final value = Curves.easeInOut.transform(_pulse.value);
+      return Transform.scale(
+        scale: 1 + value * .025,
+        child: DecoratedBox(
+          decoration: BoxDecoration(boxShadow: [
+            BoxShadow(
+              color: widget.color.withValues(alpha: .08 + value * .12),
+              blurRadius: 4 + value * 5,
+              spreadRadius: value * .4,
+            ),
+          ]),
+          child: child,
+        ),
+      );
+    },
   );
 }
 
@@ -962,11 +1058,11 @@ class ProfileScreen extends StatelessWidget {
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-wins'),
                   value: roundedRate / 100, label: strings('winRate'),
                   display: '$roundedRate%', color: winColor),
-              const SizedBox(width: 20),
+              const SizedBox(width: 22),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
                   display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
-              const SizedBox(width: 20),
+              const SizedBox(width: 22),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
@@ -1354,12 +1450,12 @@ class _GoalProgressRing extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             SizedBox.expand(child: CircularProgressIndicator(
-              value: 1, strokeWidth: 3.0,
+              value: 1, strokeWidth: 3.5,
               backgroundColor: Colors.transparent,
               valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
             )),
             SizedBox.expand(child: CircularProgressIndicator(
-              value: value, strokeWidth: 3.0,
+              value: value, strokeWidth: 3.5,
               strokeCap: StrokeCap.round,
               backgroundColor: Colors.transparent,
               valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
@@ -1711,39 +1807,88 @@ class _ProfileHero extends StatelessWidget {
 class _InfoOrbitPulse extends StatefulWidget {
   const _InfoOrbitPulse({this.size = 20});
   final double size;
+
   @override
   State<_InfoOrbitPulse> createState() => _InfoOrbitPulseState();
 }
 
 class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this, duration: const Duration(milliseconds: 5500),
-  );
+    with TickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1150),
+  )..repeat(reverse: true);
+
+  late final AnimationController _orbit = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2400),
+  )..repeat();
+
   @override
-  void initState() {
-    super.initState();
-    if (!kDebugMode) _controller.repeat();
+  void dispose() {
+    _pulse.dispose();
+    _orbit.dispose();
+    super.dispose();
   }
-  @override
-  void dispose() { _controller.dispose(); super.dispose(); }
+
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _controller,
-    builder: (context, child) => Transform.rotate(
-      angle: _controller.value * 6.283185307,
-      child: child,
-    ),
-    child: SizedBox(width: widget.size, height: widget.size,
-      child: Stack(alignment: Alignment.center, children: [
-        Container(width: widget.size - 4, height: widget.size - 4,
-          decoration: BoxDecoration(shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFF69F7FF), width: 1.6),
+    animation: Listenable.merge([_pulse, _orbit]),
+    builder: (context, _) {
+      final pulse = Curves.easeInOut.transform(_pulse.value);
+      return SizedBox(
+        width: widget.size,
+        height: widget.size,
+        child: Stack(alignment: Alignment.center, children: [
+          Transform.scale(
+            scale: .86 + pulse * .14,
+            child: Opacity(
+              opacity: .55 + pulse * .45,
+              child: Container(
+                width: widget.size - 3,
+                height: widget.size - 3,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: const Color(0xFF69F7FF),
+                    width: 1.5,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF00DFFF).withValues(alpha: .12 + pulse * .32),
+                      blurRadius: 3 + pulse * 5,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Transform.rotate(
+            angle: _orbit.value * 6.283185307,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                width: 4,
+                height: 4,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFB8FFFF),
+                  shape: BoxShape.circle,
+                  boxShadow: [BoxShadow(color: Color(0xFF00DFFF), blurRadius: 5)],
+                ),
+              ),
+            ),
+          ),
+          const Text('i', style: TextStyle(
+            fontFamily: 'Georgia',
+            fontSize: 15,
+            height: 1,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF83FBFF),
+            shadows: [Shadow(color: Color(0xFF00DFFF), blurRadius: 7)],
           )),
-        const Text('i', style: TextStyle(fontFamily: 'Georgia', fontSize: 15,
-          height: 1, fontWeight: FontWeight.w700, color: Color(0xFF83FBFF),
-          shadows: [Shadow(color: Color(0xFF00DFFF), blurRadius: 7)])),
-      ])),
+        ]),
+      );
+    },
   );
 }
 
@@ -1765,9 +1910,9 @@ class _ProfileRing extends StatelessWidget {
       builder: (context, progress, _) => _RingGlow(
         duration: const Duration(milliseconds: 1250),
         child: Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 3.5,
+          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 4.0,
             backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
-          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 3.5,
+          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 4.0,
             strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
             valueColor: AlwaysStoppedAnimation(color))),
           Padding(padding: const EdgeInsets.all(9), child: Column(

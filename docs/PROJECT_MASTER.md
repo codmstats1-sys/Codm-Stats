@@ -376,3 +376,16 @@ Começar com:
 - Mantidos os cinco ícones e destinos de navegação, o IndexedStack e os estados internos fora dos indicadores. Nenhuma alteração em avatares, OCR, cálculos ou assets.
 - Commits de implementação: `ecf2ba3`, `25b4936`, `9424e14`.
 - Aguardar Analyze, testes, build Release e upload antes de entregar novo APK.
+
+
+## 12. GO 365 — Ajustes do Perfil e cabeçalho Flutter (09/12/2026)
+- Base consultada antes da edição: branch `flutter-migration`, commit `1bbba044bd3bd355142fcc6b7bbeadd8cf74f95d`.
+- Referência de implementação: vídeo do APK Flutter enviado em 09/12/2026; HTML oficial permanece somente como referência de aparência.
+- Em `lib/main.dart`: cabeçalho permanece fixo fora da área rolável; altura mobile passa a respeitar a proporção da arte original 1997×445; imagem usa `BoxFit.contain` para evitar cortes.
+- Instagram e seletor de idioma passam para o lado direito do banner, com controles de animação pulsante; Instagram abre `@revenfpss` no aplicativo externo.
+- Ícone de “ENTENDA CADA INDICADOR” recebe animação dedicada: anel pulsante e ponto orbital, mantendo o “i” central estável.
+- Anéis de vitórias/KD/Impacto: espessura 4,0 px; espaçamento entre círculos 22 px. Anel da meta de KD: espessura 3,5 px.
+- Atualizados testes de widget para verificar dimensões do cabeçalho, presença dos dois controles, espaçamento e espessuras.
+- Arquivos alterados: `lib/main.dart`, `test/widget_test.dart`, `pubspec.yaml` e este documento.
+- Avatares, OCR, fórmulas, classificações, dados e backups não foram alterados.
+- Status desta revisão: implementação preparada; Analyze, testes, Build Release e Upload APK dependem da execução GitHub Actions após o commit. Validação visual no aparelho continua pendente.
