@@ -17,7 +17,267 @@ import 'theme/codm_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(CodmStatsApp(preferences: await SharedPreferences.getInstance()));
+  runApp(const CodmStartupGate());
+}
+
+class CodmStartupGate extends StatefulWidget {
+  const CodmStartupGate({super.key});
+
+  @override
+  State<CodmStartupGate> createState() => _CodmStartupGateState();
+}
+
+class _CodmStartupGateState extends State<CodmStartupGate>
+    with TickerProviderStateMixin {
+  late final AnimationController _progress = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3600),
+  );
+  late final AnimationController _rings = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2600),
+  )..repeat();
+  SharedPreferences? _preferences;
+  bool _ready = false;
+  String _status = 'INICIALIZANDO SISTEMA';
+
+  @override
+  void initState() {
+    super.initState();
+    _progress.forward();
+    _updateStatus();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    final started = DateTime.now();
+    final preferencesFuture = SharedPreferences.getInstance();
+    await Future.wait<void>([
+      preferencesFuture.then((value) => _preferences = value),
+      Future<void>.delayed(const Duration(milliseconds: 3600)),
+    ]);
+    if (!mounted) return;
+    if (_progress.value < 1) await _progress.animateTo(1,
+      duration: const Duration(milliseconds: 180));
+    if (!mounted) return;
+    setState(() {
+      _status = 'SISTEMA PRONTO';
+      _ready = true;
+    });
+  }
+
+  void _updateStatus() {
+    Future<void>.delayed(const Duration(milliseconds: 1050), () {
+      if (!mounted || _ready) return;
+      setState(() => _status = 'CARREGANDO RECURSOS');
+    });
+    Future<void>.delayed(const Duration(milliseconds: 2350), () {
+      if (!mounted || _ready) return;
+      setState(() => _status = 'PREPARANDO AMBIENTE');
+    });
+  }
+
+  @override
+  void dispose() {
+    _progress.dispose();
+    _rings.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final preferences = _preferences;
+    if (_ready && preferences != null) {
+      return CodmStatsApp(preferences: preferences);
+    }
+    return MaterialApp(
+      title: 'CODM STATS',
+      debugShowCheckedModeBanner: false,
+      theme: CodmTheme.dark,
+      home: CodmStartupScreen(
+        progress: _progress,
+        rings: _rings,
+        status: _status,
+      ),
+    );
+  }
+}
+
+class CodmStartupScreen extends StatelessWidget {
+  const CodmStartupScreen({
+    super.key,
+    required this.progress,
+    required this.rings,
+    required this.status,
+  });
+
+  final Animation<double> progress;
+  final Animation<double> rings;
+  final String status;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFF03101D),
+    body: AnimatedBuilder(
+      animation: Listenable.merge([progress, rings]),
+      builder: (context, _) {
+        final value = progress.value;
+        final percent = (value * 100).clamp(0, 100).round();
+        return LayoutBuilder(builder: (context, constraints) {
+          final compact = constraints.maxHeight < 650;
+          return Stack(children: [
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0, -.08),
+                    radius: 1.05,
+                    colors: [
+                      const Color(0xFF0A2940).withValues(alpha: .82),
+                      const Color(0xFF041525),
+                      const Color(0xFF020A13),
+                    ],
+                    stops: const [0, .58, 1],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 18, top: 0, bottom: 0,
+              child: Center(
+                child: Container(width: 1, height: constraints.maxHeight * .62,
+                  color: const Color(0xFF1B526B).withValues(alpha: .22)),
+              ),
+            ),
+            SafeArea(
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('CODM STATS',
+                      style: TextStyle(
+                        color: Color(0xFFE5F8FF),
+                        fontSize: 23,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.2,
+                        height: 1,
+                      )),
+                    const SizedBox(height: 13),
+                    const Text('COMPETITIVE PERFORMANCE TRACKER',
+                      style: TextStyle(
+                        color: Color(0xFF7895A8),
+                        fontSize: 9,
+                        letterSpacing: 1.5,
+                        fontWeight: FontWeight.w500,
+                      )),
+                    SizedBox(height: compact ? 34 : 48),
+                    SizedBox(
+                      width: compact ? 208 : 244,
+                      height: compact ? 208 : 244,
+                      child: Stack(alignment: Alignment.center, children: [
+                        for (int i = 0; i < 4; i++)
+                          Transform.scale(
+                            scale: 1 + (i * .17) + (rings.value * .025),
+                            child: Container(
+                              width: 94, height: 94,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: const Color(0xFF00CFFF).withValues(
+                                    alpha: i == 0 ? .48 : .12 + (.04 * (1 - rings.value)),
+                                  ),
+                                  width: i == 0 ? 1.2 : .8,
+                                ),
+                              ),
+                            ),
+                          ),
+                        Transform.rotate(
+                          angle: rings.value * 6.28318,
+                          child: SizedBox(width: 144, height: 144,
+                            child: CircularProgressIndicator(
+                              value: .72,
+                              strokeWidth: 1.4,
+                              strokeCap: StrokeCap.round,
+                              color: const Color(0xFF00CFFF).withValues(alpha: .62),
+                              backgroundColor: Colors.transparent,
+                            )),
+                        ),
+                        Container(
+                          width: 102, height: 102,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: const Color(0xFF00CFFF).withValues(alpha: .68),
+                              width: 1.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF00BFFF).withValues(alpha: .12),
+                                blurRadius: 24,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
+                        ),
+                        ShaderMask(
+                          shaderCallback: (bounds) => const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0xFFB8F5FF), Color(0xFF00A9E8)],
+                          ).createShader(bounds),
+                          child: const Text('M', style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 74,
+                            fontWeight: FontWeight.w900,
+                            height: 1,
+                            fontStyle: FontStyle.italic,
+                          )),
+                        ),
+                      ]),
+                    ),
+                    const SizedBox(height: 15),
+                    Text('$percent%',
+                      style: const TextStyle(
+                        color: Color(0xFFD9F7FF),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: .7,
+                      )),
+                    const SizedBox(height: 14),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 240),
+                      child: Text(status, key: ValueKey(status),
+                        style: const TextStyle(
+                          color: Color(0xFF7895A8),
+                          fontSize: 9,
+                          letterSpacing: 1.3,
+                          fontWeight: FontWeight.w600,
+                        )),
+                    ),
+                    const SizedBox(height: 27),
+                    SizedBox(
+                      width: compact ? 220 : 260,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: SizedBox(height: 5,
+                          child: LinearProgressIndicator(
+                            value: value,
+                            backgroundColor: const Color(0xFF17364B),
+                            valueColor: const AlwaysStoppedAnimation<Color>(
+                              Color(0xFF00CFFF),
+                            ),
+                          )),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ]);
+        });
+      },
+    ),
+  );
 }
 
 class CodmStatsApp extends StatelessWidget {
