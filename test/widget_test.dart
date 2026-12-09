@@ -132,6 +132,11 @@ void main() {
 
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('analysis-maps')), 220,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-maps')), findsOneWidget);
   });
 
@@ -158,16 +163,27 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('analysis-overview')), 220,
+      scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('analysis-overview')), findsOneWidget);
-    expect(find.byKey(const Key('analysis-individual')), findsOneWidget);
-    expect(find.byKey(const Key('analysis-maps')), findsOneWidget);
-    expect(find.byKey(const Key('analysis-recent-matches')), findsOneWidget);
     expect(find.text('ÍNDICE DE DESEMPENHO COMPETITIVO'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.byKey(const Key('analysis-individual')), 220,
+      scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('analysis-individual')), findsOneWidget);
     expect(find.text('PARTICIPAÇÃO NO COMBATE'), findsOneWidget);
     expect(find.text('PARTIDAS DE DESTAQUE E ALERTA'), findsOneWidget);
     expect(find.byKey(const Key('analysis-highlights-grid')), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.byKey(const Key('analysis-maps')), 220,
+      scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('analysis-maps')), findsOneWidget);
     expect(find.text('RAID'), findsWidgets);
     expect(find.text('STANDOFF'), findsWidgets);
+
+    await tester.scrollUntilVisible(find.byKey(const Key('analysis-recent-matches')), 220,
+      scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('analysis-recent-matches')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
