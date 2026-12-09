@@ -402,3 +402,14 @@ Começar com:
 - CI e APK: pendentes da execução GitHub Actions. Validação visual no aparelho: pendente.
 
 - Disparo da execução GO 381: commit documental após a consolidação das correções para iniciar o workflow oficial; aguardar os quatro checks e o APK.
+
+## GO 382 — Paridade do banner e indicadores de KD (09/12/2026)
+
+- Referência conferida diretamente no index.html da branch flutter-migration: regra final do cabeçalho mobile fixa em 64 px, imagem com object-fit: fill; desktop permanece em 100 px.
+- lib/main.dart: banner Flutter passa a usar 64 px em telas até 600 px e 100 px em telas maiores, com BoxFit.fill, reproduzindo a regra final do HTML em vez da altura proporcional anterior.
+- Anéis superiores do Perfil (Vitórias, KD e KD de Impacto): espessura aumentada de 3,5 para 4,5 px nas trilhas e nos progressos.
+- Anel da meta competitiva de KD: espessura aumentada de 3,0 para 4,0 px.
+- LED ciano do anel da meta: brilho ciano (#00E5FF, blur 9 px, opacidade 0,58) ativado somente quando a meta é atingida, seguindo o estado codm-goal-complete da referência HTML. O estado pendente permanece sem brilho.
+- test/widget_test.dart: expectativas de altura do banner e espessuras atualizadas; presença do componente LED verificada.
+- Avatares, OCR, cálculos, dados, traduções, navegação e demais áreas do aplicativo não foram alterados.
+- Status: implementação e testes preparados; Analyze, testes, Build Release e Upload APK serão confirmados pelo workflow. Validação visual no aparelho continua separada.
