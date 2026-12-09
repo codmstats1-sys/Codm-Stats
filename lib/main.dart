@@ -250,17 +250,14 @@ class _RingGlow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: TweenSequence<double>([
-      TweenSequenceItem(tween: Tween(begin: 0, end: 1), weight: 50),
-      TweenSequenceItem(tween: Tween(begin: 1, end: 0), weight: 50),
-    ]),
+    tween: Tween<double>(begin: 0, end: 1),
     duration: duration,
     curve: Curves.easeOut,
     builder: (context, value, child) => DecoratedBox(
       decoration: BoxDecoration(boxShadow: [
         BoxShadow(
           color: const Color(0xFF00CFFF).withValues(alpha: .28 * value),
-          blurRadius: 7 * value,
+          blurRadius: 7 * (4 * value * (1 - value)),
         ),
       ]),
       child: child,
