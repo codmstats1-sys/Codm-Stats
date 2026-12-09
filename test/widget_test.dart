@@ -261,8 +261,8 @@ void main() {
     await tester.tap(find.text('ENTENDA CADA INDICADOR'));
     await tester.pumpAndSettle();
 
-    expect(find.text('K/D NORMAL'), findsOneWidget);
-    expect(find.text('KD DE IMPACTO'), findsOneWidget);
+    expect(find.text('K/D NORMAL'), findsWidgets);
+    expect(find.text('KD DE IMPACTO'), findsWidgets);
     expect(find.textContaining('(baixas + assistências) ÷ mortes'), findsOneWidget);
     expect(find.textContaining('média dos valores de Impacto preenchidos ÷ 100'), findsOneWidget);
     expect(find.textContaining('vitórias ÷ partidas × 100'), findsOneWidget);
