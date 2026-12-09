@@ -1131,9 +1131,9 @@ class _ProfileHero extends StatelessWidget {
   }
   Future<void> _chooseAvatar(BuildContext context) async {
     // Molduras por identidade visual de cada arte, na ordem de _codmAvatars.
-    // Urban Tracker usa ciano inclusive quando selecionada; nunca verde.
+    // Urban Tracker usa bronze metálico inclusive quando selecionada; nunca verde.
     const rarityColors = <Color>[
-      Color(0xFF00DFFF), Color(0xFFFF315B), Color(0xFF00DFFF),
+      Color(0xFFC58A4A), Color(0xFFFF315B), Color(0xFF00DFFF),
       Color(0xFFFFC928), Color(0xFF48CFFF), Color(0xFFFF4A91),
       Color(0xFF348CFF), Color(0xFFB66BFF), Color(0xFF00DFFF),
     ];
