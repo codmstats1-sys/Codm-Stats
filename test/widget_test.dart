@@ -291,6 +291,9 @@ void main() {
     expect(find.text('K/D NORMAL'), findsWidgets);
     expect(find.text('KD DE IMPACTO'), findsWidgets);
     expect(find.textContaining('(baixas + assistências) ÷ mortes'), findsOneWidget);
+    expect(find.text('BAIXAS'), findsOneWidget);
+    expect(find.text('MORTES'), findsOneWidget);
+    expect(find.text('ASSISTÊNCIAS'), findsOneWidget);
     expect(find.textContaining('média dos valores de Impacto preenchidos ÷ 100'), findsOneWidget);
     expect(find.textContaining('vitórias ÷ partidas × 100'), findsOneWidget);
     expect(find.text('0,00–1,49'), findsOneWidget);
