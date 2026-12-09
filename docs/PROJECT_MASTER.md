@@ -356,3 +356,12 @@ Começar com:
 
 - Ajuste adicional GO 278: o ciclo do troféu agora completa em 2,8 s (1,4 s de ida + 1,4 s de retorno), conforme o `codmTrophyPulse` do HTML; brilho ciano usa curva simétrica com pico no meio do ciclo (blur máximo de 5 px e opacidade 0,32), mantendo a escala de 1,00 a 1,045.
 - Commit do ajuste do troféu: `c40374b2070c950e9d61f47fa19a7e229636270f`.
+
+
+### Correção GO 278 — compatibilidade do tema com Flutter 3.50
+
+- O Analyze dos runs #350 e #352 apontou dois erros de tipo em `lib/theme/codm_theme.dart`: `CardTheme` e `DialogTheme` não são aceitos pelos campos atuais do `ThemeData`.
+- Corrigidos somente os tipos para `CardThemeData` e `DialogThemeData`, preservando todas as cores, dimensões, margens, elevação e demais propriedades escuras já definidas.
+- Nenhuma alteração em avatares, OCR, cálculos, navegação ou conteúdo das telas.
+- Commit corretivo: `2d54b54db4d24399e683f53b4b5f7042087b4226`.
+- Aguardar Analyze, testes, build Release e upload do APK antes de considerar esta correção validada.
