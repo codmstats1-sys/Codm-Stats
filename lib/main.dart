@@ -1237,31 +1237,29 @@ class ProfileScreen extends StatelessWidget {
           ]),
           const SizedBox(height: 7),
           Material(color: Colors.transparent, child: ExpansionTile(
-        tilePadding: const EdgeInsets.symmetric(horizontal: 4),
-        childrenPadding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 12),
+        childrenPadding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
         iconColor: CodmColors.accent,
         collapsedIconColor: CodmColors.accent,
-        trailing: Container(
-          key: const Key('profile-indicator-chevron'),
-          width: 20,
-          height: 20,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: const Color(0xFF071A28),
-            border: Border.all(color: const Color(0xFF22D8FF), width: 1.2),
-            boxShadow: const [
-              BoxShadow(color: Color(0x4439D9FF), blurRadius: 4, spreadRadius: .2),
-            ],
-          ),
-          child: const Icon(Icons.keyboard_arrow_down_rounded,
-            color: Color(0xFF39D9FF), size: 14),
+        backgroundColor: const Color(0x1200CB53),
+        collapsedBackgroundColor: const Color(0x1200CB53),
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: Color(0xFF294536), width: 1),
+          borderRadius: BorderRadius.circular(11),
         ),
+        collapsedShape: RoundedRectangleBorder(
+          side: const BorderSide(color: Color(0xFF294536), width: 1),
+          borderRadius: BorderRadius.circular(11),
+        ),
+        trailing: const Icon(Icons.keyboard_arrow_down_rounded,
+          key: Key('profile-indicator-chevron'),
+          color: Color(0xFF39D9FF), size: 20),
         title: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           const _InfoOrbitPulse(key: Key('profile-indicator-info-animation'), size: 20),
           const SizedBox(width: 7),
           Flexible(child: Text(strings('understandIndicators'), textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900,
-                letterSpacing: .35, color: CodmColors.accent))),
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800,
+                letterSpacing: .35, color: Color(0xFF9CEBB8)))),
         ]),
         children: [
           _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
