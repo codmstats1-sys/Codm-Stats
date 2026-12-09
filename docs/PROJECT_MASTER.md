@@ -400,3 +400,5 @@ Começar com:
 - Testes de widget atualizados para exigir os novos espaçamentos/espessuras e confirmar o ícone animado.
 - Avatares, OCR, cálculos, dados, traduções, banner e navegação não foram alterados nesta etapa.
 - CI e APK: pendentes da execução GitHub Actions. Validação visual no aparelho: pendente.
+
+- Disparo da execução GO 381: commit documental após a consolidação das correções para iniciar o workflow oficial; aguardar os quatro checks e o APK.
