@@ -326,3 +326,10 @@ Começar com:
 - Mantido o preenchimento progressivo já existente e inalterados valores, cálculos, dimensões e cores dos indicadores.
 - Nenhuma alteração em avatares, OCR ou barra de navegação.
 - A integração do troféu ainda requer localizar o asset correto: o WebP extraído anteriormente tem 985×148 px e um único frame, portanto não é o troféu animado; não será incorporado como se fosse.
+
+
+### Correção GO 276 — compatibilidade do Tween
+
+- A primeira execução GO 276 (#343) falhou no Analyze: `TweenAnimationBuilder` exige `Tween<double>`, não `TweenSequence<double>`.
+- Corrigido para `Tween<double>(begin: 0, end: 1)` e curva de brilho de subida/descida calculada por `4 * value * (1 - value)`, mantendo o pulso finito de entrada sem ticker contínuo.
+- Novo commit de código: `0503ead644a4f97a7f77343b3d29b3d4b4ce1c31`.
