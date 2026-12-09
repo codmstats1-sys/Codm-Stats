@@ -1269,9 +1269,9 @@ class _ProfileHero extends StatelessWidget {
             ),
             child: ClipOval(
               child: Image.asset(
-                'assets/avatars/$avatarId.jpg',
+                'assets/profile_avatars/$avatarId.webp',
                 fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
+                alignment: Alignment.center,
                 errorBuilder: (_, __, ___) =>
                     const Icon(Icons.person, color: CodmColors.accent),
               ),

@@ -55,15 +55,15 @@ void main() {
     final profileAvatar = find.byWidgetPredicate((widget) =>
       widget is Image &&
       widget.image is AssetImage &&
-      (widget.image as AssetImage).assetName == 'assets/avatars/1.jpg');
+      (widget.image as AssetImage).assetName == 'assets/profile_avatars/1.webp');
     final profileAvatarImage = tester.widget<Image>(profileAvatar);
     expect(profileAvatarImage.fit, BoxFit.cover);
-    expect(profileAvatarImage.alignment, Alignment.topCenter);
+    expect(profileAvatarImage.alignment, Alignment.center);
     expect(find.ancestor(
       of: profileAvatar,
       matching: find.byType(Transform),
     ), findsNothing,
-      reason: 'O HTML oficial usa object-fit: cover, sem zoom ou deslocamento adicional.');
+      reason: 'O avatar limpo do Perfil usa object-fit: cover, centralizado e sem zoom adicional.');
     await tester.tap(profileAvatar);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('avatar-picker-title')), findsOneWidget);

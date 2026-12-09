@@ -24,6 +24,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/avatars/
+    - assets/profile_avatars/
     - assets/header-banner.webp
     - index.html
 
