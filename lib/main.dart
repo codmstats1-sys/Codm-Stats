@@ -962,11 +962,11 @@ class ProfileScreen extends StatelessWidget {
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-wins'),
                   value: roundedRate / 100, label: strings('winRate'),
                   display: '$roundedRate%', color: winColor),
-              const SizedBox(width: 14),
+              const SizedBox(width: 20),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
                   display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
-              const SizedBox(width: 14),
+              const SizedBox(width: 20),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
@@ -1354,12 +1354,12 @@ class _GoalProgressRing extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             SizedBox.expand(child: CircularProgressIndicator(
-              value: 1, strokeWidth: 4.5,
+              value: 1, strokeWidth: 3.0,
               backgroundColor: Colors.transparent,
               valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
             )),
             SizedBox.expand(child: CircularProgressIndicator(
-              value: value, strokeWidth: 4.5,
+              value: value, strokeWidth: 3.0,
               strokeCap: StrokeCap.round,
               backgroundColor: Colors.transparent,
               valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
@@ -1765,9 +1765,9 @@ class _ProfileRing extends StatelessWidget {
       builder: (context, progress, _) => _RingGlow(
         duration: const Duration(milliseconds: 1250),
         child: Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 5,
+          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 3.5,
             backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
-          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 5,
+          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 3.5,
             strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
             valueColor: AlwaysStoppedAnimation(color))),
           Padding(padding: const EdgeInsets.all(9), child: Column(
