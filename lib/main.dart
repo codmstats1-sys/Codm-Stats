@@ -56,6 +56,7 @@ class CodmHomePage extends StatefulWidget {
 class _CodmHomePageState extends State<CodmHomePage>
     with SingleTickerProviderStateMixin {
   int _selectedIndex = 0;
+  int _profileIntroVersion = 0;
   late final AnimationController _tabTransition = AnimationController(
     vsync: this, duration: const Duration(milliseconds: 320),
   );
@@ -163,6 +164,7 @@ class _CodmHomePageState extends State<CodmHomePage>
     final pages = <Widget>[
       MatchEntryScreen(strings: s, records: _records, onSave: _saveMatch),
       ProfileScreen(strings: s, name: _playerName, records: _records,
+          animationVersion: _profileIntroVersion,
           onNameChanged: _setName, avatarId: _avatarId, onAvatarChanged: _setAvatar,
           language: _language, onLanguageChanged: _setLanguage,
           kdGoal: _kdGoal, onKdGoalChanged: _setKdGoal,
@@ -193,7 +195,10 @@ class _CodmHomePageState extends State<CodmHomePage>
         labels: labels,
         onSelected: (index) {
           if (index == _selectedIndex) return;
-          setState(() => _selectedIndex = index);
+          setState(() {
+            _selectedIndex = index;
+            if (index == 1) _profileIntroVersion++;
+          });
           _tabTransition.forward(from: 0);
         },
       ),
@@ -308,7 +313,7 @@ class _RingGlow extends StatelessWidget {
     duration: duration,
     curve: Curves.easeOut,
     builder: (context, value, child) => DecoratedBox(
-      decoration: BoxDecoration(boxShadow: [
+      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
         BoxShadow(
           color: const Color(0xFF00CFFF).withValues(alpha: .28 * value),
           blurRadius: 7 * (4 * value * (1 - value)),
@@ -647,8 +652,9 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 }
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.onNameChanged, required this.avatarId, required this.onAvatarChanged, required this.language, required this.onLanguageChanged, required this.kdGoal, required this.onKdGoalChanged, required this.onEditMatch, required this.onDeleteMatch});
+  const ProfileScreen({super.key, required this.strings, required this.name, required this.records, required this.animationVersion, required this.onNameChanged, required this.avatarId, required this.onAvatarChanged, required this.language, required this.onLanguageChanged, required this.kdGoal, required this.onKdGoalChanged, required this.onEditMatch, required this.onDeleteMatch});
   final AppStrings strings; final String name; final List<MatchRecord> records;
+  final int animationVersion;
   final ValueChanged<String> onNameChanged; final int avatarId; final ValueChanged<int> onAvatarChanged;
   final String language; final ValueChanged<String> onLanguageChanged;
   final double kdGoal; final ValueChanged<double> onKdGoalChanged;
@@ -686,15 +692,15 @@ class ProfileScreen extends StatelessWidget {
       _Panel(padding: const EdgeInsets.all(8), radius: 16, child: Column(children: [
           Row(key: const Key('profile-rings-row'), mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _ProfileRing(circleKey: const Key('profile-ring-wins'),
+              _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-wins'),
                   value: roundedRate / 100, label: strings('winRate'),
                   display: '$roundedRate%', color: winColor),
               const SizedBox(width: 8),
-              _ProfileRing(circleKey: const Key('profile-ring-kd'),
+              _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
                   display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
               const SizedBox(width: 8),
-              _ProfileRing(circleKey: const Key('profile-ring-impact'),
+              _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
             ]),
@@ -736,7 +742,7 @@ class ProfileScreen extends StatelessWidget {
       ])),
       const SizedBox(height: 10),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
-          onGoalChanged: onKdGoalChanged),
+          animationVersion: animationVersion, onGoalChanged: onKdGoalChanged),
       const SizedBox(height: 10),
       ProfileMapSection(strings: strings, records: records),
       const SizedBox(height: 10),
@@ -1453,9 +1459,10 @@ class _ProfileHero extends StatelessWidget {
 }
 
 class _ProfileRing extends StatelessWidget {
-  const _ProfileRing({this.circleKey, required this.value, required this.label,
+  const _ProfileRing({this.circleKey, required this.animationVersion, required this.value, required this.label,
     required this.display, required this.color});
   final Key? circleKey;
+  final int animationVersion;
   final double value; final String label; final String display; final Color color;
   @override
   Widget build(BuildContext context) {
@@ -1463,6 +1470,7 @@ class _ProfileRing extends StatelessWidget {
     return SizedBox(
     key: circleKey, width: diameter, height: diameter,
     child: TweenAnimationBuilder<double>(
+      key: ValueKey('profile-ring-$animationVersion-${circleKey ?? label}'),
       tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
       duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
       builder: (context, progress, _) => _RingGlow(
