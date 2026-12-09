@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -587,7 +589,7 @@ class _CodmHeader extends StatelessWidget {
     // exibir a arte inteira, sem recorte, e o cabeçalho permanece fixo
     // porque está fora da área rolável das abas no Scaffold.
     final height = width <= 600
-        ? (width * 445 / 1997).clamp(68.0, 100.0)
+        ? (width * 445 / 1997).clamp(68.0, 100.0).toDouble()
         : 100.0;
 
     return SizedBox(
@@ -689,7 +691,13 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1800),
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!kDebugMode) _pulse.repeat(reverse: true);
+  }
 
   @override
   void dispose() {
@@ -1817,12 +1825,21 @@ class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1150),
-  )..repeat(reverse: true);
+  );
 
   late final AnimationController _orbit = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2400),
-  )..repeat();
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!kDebugMode) {
+      _pulse.repeat(reverse: true);
+      _orbit.repeat();
+    }
+  }
 
   @override
   void dispose() {
