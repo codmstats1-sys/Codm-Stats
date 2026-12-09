@@ -53,8 +53,18 @@ class CodmHomePage extends StatefulWidget {
   State<CodmHomePage> createState() => _CodmHomePageState();
 }
 
-class _CodmHomePageState extends State<CodmHomePage> {
+class _CodmHomePageState extends State<CodmHomePage>
+    with SingleTickerProviderStateMixin {
   int _selectedIndex = 0;
+  late final AnimationController _tabTransition = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 320),
+  );
+  late final Animation<double> _tabFade = CurvedAnimation(
+    parent: _tabTransition, curve: Curves.easeOutCubic,
+  );
+  late final Animation<Offset> _tabSlide = Tween<Offset>(
+    begin: const Offset(0, .018), end: Offset.zero,
+  ).animate(CurvedAnimation(parent: _tabTransition, curve: Curves.easeOutCubic));
   late String _language;
   late String _playerName;
   late List<MatchRecord> _records;
@@ -73,6 +83,12 @@ class _CodmHomePageState extends State<CodmHomePage> {
   }
 
   AppStrings get s => AppStrings(_language);
+
+  @override
+  void dispose() {
+    _tabTransition.dispose();
+    super.dispose();
+  }
 
   Future<void> _refresh() async {
     setState(() => _records = widget.repository.getAll());
@@ -162,14 +178,24 @@ class _CodmHomePageState extends State<CodmHomePage> {
         child: Column(
           children: [
             _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
-            Expanded(child: IndexedStack(index: _selectedIndex, children: pages)),
+            Expanded(child: FadeTransition(
+              opacity: _tabFade,
+              child: SlideTransition(
+                position: _tabSlide,
+                child: IndexedStack(index: _selectedIndex, children: pages),
+              ),
+            )),
           ],
         ),
       ),
       bottomNavigationBar: _CodmBottomNavigation(
         selectedIndex: _selectedIndex,
         labels: labels,
-        onSelected: (index) => setState(() => _selectedIndex = index),
+        onSelected: (index) {
+          if (index == _selectedIndex) return;
+          setState(() => _selectedIndex = index);
+          _tabTransition.forward(from: 0);
+        },
       ),
     );
   }
