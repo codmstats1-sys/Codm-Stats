@@ -219,14 +219,13 @@ class _TrophyPulseState extends State<_TrophyPulse>
 }
 
 class _HudIntro extends StatelessWidget {
-  const _HudIntro({required this.child, this.duration = const Duration(milliseconds: 440)});
+  const _HudIntro({required this.child});
   final Widget child;
-  final Duration duration;
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
     tween: Tween<double>(begin: 0, end: 1),
-    duration: duration,
+    duration: const Duration(milliseconds: 440),
     curve: Curves.easeOutCubic,
     builder: (context, value, child) => Opacity(
       opacity: value,
@@ -2115,7 +2114,7 @@ class AnalysisScreen extends StatelessWidget {
           _HudIntro(child:_highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:_f(kdRows.first.v))),
           _HudIntro(child:_highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:_f(kdRows.last.v))),
           _HudIntro(child:_highlight(_t('Maior Impacto','Highest Impact','Impacto más alto'),impactRows.isEmpty?null:impactRows.first,impactRows.isEmpty?null:impactRows.first.impact.toString())),
-          _HudIntro(child:_highlight(_t('Menor Impacto','Lowest Impact','Impacto más baixo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString())),
+          _HudIntro(child:_highlight(_t('Menor Impacto','Lowest Impact','Impacto más bajo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString())),
         ]),
         const SizedBox(height:8),
         Text(_t('Partidas válidas: ${all.length} registros lidos · KD calculável: ${byKd.length} · Impacto preenchido: ${impacts.length}. KD = (baixas + assistências) ÷ mortes.','Valid matches: ${all.length} records · Calculable K/D: ${byKd.length} · Impact entered: ${impacts.length}. K/D = (kills + assists) ÷ deaths.','Partidas válidas: ${all.length} registros · K/D calculable: ${byKd.length} · Impacto registrado: ${impacts.length}. K/D = (bajas + asistencias) ÷ muertes.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
@@ -2125,12 +2124,12 @@ class AnalysisScreen extends StatelessWidget {
       _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:maps.map((m)=>_HudIntro(child:Padding(padding:const EdgeInsets.only(bottom:8),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
         ClipRRect(borderRadius:BorderRadius.circular(8),child:FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(m.map),builder:(context,s)=>SizedBox(width:76,height:58,child:s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted)):Image.memory(s.data!,fit:BoxFit.cover)))),
         const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(m.map,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),Text('${m.matches} ${_t('partidas','matches','partidas')} · ${m.kills} K · ${m.deaths} D · ${m.assists} A',style:const TextStyle(color:CodmColors.muted,fontSize:10))])),Text(m.mapKd.toStringAsFixed(2),style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900))
-      ])))).toList())),
+      ]))))).toList())),
       const SizedBox(height:10),
       _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_HudIntro(child:Padding(padding:const EdgeInsets.only(bottom:7),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
         Container(width:30,height:30,alignment:Alignment.center,decoration:BoxDecoration(color:_win(r.outcome)?const Color(0x2225D366):const Color(0x22E53935),borderRadius:BorderRadius.circular(7)),child:Text(_win(r.outcome)?'V':'D',style:TextStyle(color:_win(r.outcome)?const Color(0xFF25D366):const Color(0xFFE53935),fontWeight:FontWeight.w900))),
         const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(r.map,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w800)),Text('${r.score} · ${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year}',style:const TextStyle(color:CodmColors.muted,fontSize:10))])),Text('KD ${_f((r.kills+r.assists)/(r.deaths>0?r.deaths:1))}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w800,fontSize:11))
-      ])))).toList())),
+      ]))))).toList())),
     ]);
   }
 
