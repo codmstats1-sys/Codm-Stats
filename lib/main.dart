@@ -174,6 +174,85 @@ class _CodmHomePageState extends State<CodmHomePage> {
   }
 }
 
+class _CodmNavGlyph extends StatelessWidget {
+  const _CodmNavGlyph({required this.index, required this.color, required this.active});
+  final int index;
+  final Color color;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 24,
+    height: 25,
+    decoration: BoxDecoration(boxShadow: active ? [
+      BoxShadow(color: color.withValues(alpha: .38), blurRadius: 7),
+    ] : const []),
+    child: CustomPaint(painter: _CodmNavGlyphPainter(index, color)),
+  );
+}
+
+class _CodmNavGlyphPainter extends CustomPainter {
+  const _CodmNavGlyphPainter(this.index, this.color);
+  final int index;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.width / 24;
+    canvas.save();
+    canvas.scale(scale);
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.75
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final path = Path();
+    switch (index) {
+      case 0: // Partidas — gráfico de barras
+        path.moveTo(4, 20); path.lineTo(4, 11); path.lineTo(8, 11);
+        path.lineTo(8, 20); path.moveTo(10, 20); path.lineTo(10, 4);
+        path.lineTo(14, 4); path.lineTo(14, 20);
+        path.moveTo(16, 20); path.lineTo(16, 14); path.lineTo(20, 14);
+        path.lineTo(20, 20); path.moveTo(2, 21); path.lineTo(22, 21);
+        break;
+      case 1: // Perfil — casa
+        path.moveTo(3, 10.5); path.lineTo(12, 3); path.lineTo(21, 10.5);
+        path.lineTo(21, 21); path.lineTo(15, 21); path.lineTo(15, 15);
+        path.lineTo(9, 15); path.lineTo(9, 21); path.lineTo(3, 21);
+        path.close();
+        break;
+      case 2: // Análise — gráfico crescente
+        path.moveTo(3, 3); path.lineTo(3, 21); path.lineTo(21, 21);
+        path.moveTo(6, 16); path.lineTo(11, 11); path.lineTo(14, 13);
+        path.lineTo(19, 6);
+        break;
+      case 3: // Backups — caixa/arquivo
+        path.moveTo(4, 7); path.lineTo(20, 7); path.lineTo(20, 20);
+        path.lineTo(4, 20); path.close();
+        path.moveTo(3, 4); path.lineTo(21, 4); path.lineTo(21, 7);
+        path.lineTo(3, 7); path.close();
+        path.moveTo(9, 12); path.lineTo(15, 12);
+        path.moveTo(9, 15); path.lineTo(15, 15);
+        break;
+      default: // Sobre — círculo e interrogação
+        path.addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 9));
+        path.moveTo(9.5, 9);
+        path.cubicTo(9.5, 6.8, 13, 6.2, 14.4, 8.2);
+        path.cubicTo(15.6, 10, 14.4, 11, 13, 12);
+        path.cubicTo(12.2, 12.6, 12, 13, 12, 14);
+        path.moveTo(12, 17.5); path.lineTo(12, 17.7);
+        break;
+    }
+    canvas.drawPath(path, paint);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _CodmNavGlyphPainter oldDelegate) =>
+      oldDelegate.index != index || oldDelegate.color != color;
+}
+
 class _CodmHeader extends StatelessWidget {
   const _CodmHeader({required this.language, required this.onLanguageChanged});
   final String language;
@@ -248,8 +327,29 @@ class _CodmBottomNavigation extends StatelessWidget {
             Expanded(child: InkWell(
               onTap: () => onSelected(i),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Icon(CodmSection.values[i].icon, size: 22,
-                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text),
+                TweenAnimationBuilder<double>(
+                  key: ValueKey('codm-nav-icon-$i-$selectedIndex'),
+                  tween: Tween<double>(
+                    begin: selectedIndex == i ? .92 : 1.0,
+                    end: selectedIndex == i ? 1.0 : 1.0,
+                  ),
+                  duration: const Duration(milliseconds: 420),
+                  curve: Curves.easeOutBack,
+                  builder: (context, scale, child) => Transform.translate(
+                    offset: Offset(0, selectedIndex == i ? -1 : 0),
+                    child: Transform.scale(
+                      scale: selectedIndex == i ? scale * 1.09 : scale,
+                      child: child,
+                    ),
+                  ),
+                  child: _CodmNavGlyph(
+                    index: i,
+                    color: selectedIndex == i
+                        ? const Color(0xFF38DCF5)
+                        : const Color(0xFFE8F0EB),
+                    active: selectedIndex == i,
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Text(labels[i], maxLines: 1, overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700,
