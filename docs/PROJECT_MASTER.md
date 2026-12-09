@@ -413,3 +413,12 @@ Começar com:
 - test/widget_test.dart: expectativas de altura do banner e espessuras atualizadas; presença do componente LED verificada.
 - Avatares, OCR, cálculos, dados, traduções, navegação e demais áreas do aplicativo não foram alterados.
 - Status: implementação e testes preparados; Analyze, testes, Build Release e Upload APK serão confirmados pelo workflow. Validação visual no aparelho continua separada.
+
+
+## GO 382 — Ajustes visuais do Perfil (09/12/2026)
+- Mantida a arte e altura do banner aprovadas. Instagram e seletor de idioma deslocados para baixo (top 16 px).
+- Anéis do Perfil aumentados para 5,5 px; anel da meta de KD aumentado para 5,0 px.
+- Percentual da meta, inclusive 100%, definido em preto (#000000) e negrito (w900). LED ciano de conclusão preservado.
+- Testes atualizados para validar a posição dos controles, espessura dos anéis e estilo do 100%.
+- Commits: código `ea87b7e441946098030e0cd9af742a386ea97bd4`; testes `667f321483a74948d374019ec5c630c15aba8ecf`, `d463c854dbef6935f39d936e7386d6230b4d09b0`. CI pendente de confirmação.
+- Próximo passo: confirmar as quatro etapas da GitHub Actions e entregar APK; aprovação visual depende da conferência do usuário no aparelho.
