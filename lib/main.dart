@@ -385,15 +385,37 @@ class _CodmBottomNavigation extends StatelessWidget {
             Expanded(child: InkWell(
               onTap: () => onSelected(i),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Icon(CodmSection.values[i].icon, size: 22,
+                TweenAnimationBuilder<double>(
+                  key: ValueKey('nav-icon-$i-$selectedIndex'),
+                  tween: Tween<double>(begin: .72, end: selectedIndex == i ? 1.12 : 1.0),
+                  duration: const Duration(milliseconds: 360),
+                  curve: Curves.easeOutBack,
+                  builder: (context, scale, child) => Transform.scale(
+                    scale: scale,
+                    child: child,
+                  ),
+                  child: Icon(CodmSection.values[i].icon, size: 22,
                     color: selectedIndex == i ? CodmColors.accent : CodmColors.text),
+                ),
                 const SizedBox(height: 4),
-                Text(labels[i], maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700,
-                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text)),
+                AnimatedDefaultTextStyle(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOut,
+                  style: TextStyle(fontSize: selectedIndex == i ? 9.5 : 9,
+                    fontWeight: FontWeight.w700,
+                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text),
+                  child: Text(labels[i], maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
                 const SizedBox(height: 3),
-                Container(width: selectedIndex == i ? 18 : 0, height: 2,
-                    color: CodmColors.accent),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 260),
+                  curve: Curves.easeOutCubic,
+                  width: selectedIndex == i ? 18 : 0, height: 2,
+                  decoration: BoxDecoration(
+                    color: CodmColors.accent,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
               ]),
             )),
         ]),
@@ -672,8 +694,9 @@ class ProfileScreen extends StatelessWidget {
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
 
     return ListView(padding: const EdgeInsets.fromLTRB(7, 7, 7, 8), children: [
-      _ProfileHero(name: name, avatarId: avatarId, strings: strings,
-          onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged),
+      _HudIntro(key: ValueKey('profile-hero-$animationVersion'),
+        child: _ProfileHero(name: name, avatarId: avatarId, strings: strings,
+          onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged)),
       const SizedBox(height: 6),
       _Panel(padding: const EdgeInsets.all(8), radius: 16, child: Column(children: [
           Row(key: const Key('profile-rings-row'), mainAxisAlignment: MainAxisAlignment.center,
@@ -1496,8 +1519,19 @@ class _ProfileNumber extends StatelessWidget {
     decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(10),
       border: Border.all(color: CodmColors.line)),
     child: Column(children: [
-      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 14, height: 1.05, fontWeight: FontWeight.w900, color: color ?? CodmColors.text)),
+      AnimatedSwitcher(
+        duration: const Duration(milliseconds: 320),
+        switchInCurve: Curves.easeOutBack,
+        switchOutCurve: Curves.easeIn,
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(scale: Tween<double>(begin: .82, end: 1).animate(animation), child: child),
+        ),
+        child: Text(value, key: ValueKey(value), maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 14, height: 1.05, fontWeight: FontWeight.w900,
+            color: color ?? CodmColors.text)),
+      ),
       const SizedBox(height: 3),
       Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 8, height: 1.1, color: CodmColors.muted)),
