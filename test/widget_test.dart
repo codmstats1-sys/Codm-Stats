@@ -35,6 +35,7 @@ void main() {
       64);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
+    expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 16);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
     expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
@@ -295,6 +296,48 @@ void main() {
     expect(find.text('0,00–1,49'), findsOneWidget);
     expect(find.text('1,50–1,69'), findsOneWidget);
     expect(find.text('1,70 ou mais'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('meta de KD concluída mantém 100% preto em negrito e anel mais espesso', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final records = [{
+      'id': 'goal-complete',
+      'dateISO': '2026-12-09',
+      'mode': 'CONTROLE',
+      'map': 'RAID',
+      'score': '3-1',
+      'k': 30, 'd': 10, 'a': 0,
+      'acc': 30, 'impact': 180, 'o': 'VITÓRIA',
+      'camposEmBranco': <String>[],
+    }];
+    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('competitive-goal-card')), 220,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    final completion = tester.widget<Text>(find.text('100%'));
+    expect(completion.style?.color, const Color(0xFF000000));
+    expect(completion.style?.fontWeight, FontWeight.w900);
+    final goalRing = find.byKey(const Key('goal-ring-completion-led'));
+    final strokes = find.descendant(
+      of: goalRing,
+      matching: find.byType(CircularProgressIndicator),
+    );
+    expect(strokes, findsNWidgets(2));
+    for (var i = 0; i < 2; i++) {
+      expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 5.0);
+    }
     expect(tester.takeException(), isNull);
   });
 
