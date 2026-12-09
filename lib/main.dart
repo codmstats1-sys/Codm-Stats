@@ -1482,12 +1482,31 @@ class _CompetitivePanel extends StatelessWidget {
         Expanded(child: Text(strings('premiumTitle'),
             style: TextStyle(fontSize: compact ? 13 : 15, fontWeight: FontWeight.w900,
                 letterSpacing: .55, color: CodmColors.text))),
-        InkWell(onTap: () => _showPremiumInfo(context),
-          borderRadius: BorderRadius.circular(999),
-          child: Container(padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 10, vertical: compact ? 5 : 7),
-            decoration: BoxDecoration(color: CodmColors.accent, borderRadius: BorderRadius.circular(999)),
-            child: Text('INFO', style: TextStyle(
-                color: CodmColors.background, fontSize: compact ? 8 : 9, fontWeight: FontWeight.w900, letterSpacing: 1)))),
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            key: const Key('competitive-info-button'),
+            onTap: () => _showPremiumInfo(context),
+            borderRadius: BorderRadius.circular(10),
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: compact ? 13 : 17,
+                vertical: compact ? 7 : 9,
+              ),
+              decoration: BoxDecoration(
+                color: const Color(0xFF071A28),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFF28758B), width: 1.5),
+              ),
+              child: Text('INFO', style: TextStyle(
+                color: const Color(0xFFE6F5FC),
+                fontSize: compact ? 10 : 12,
+                fontWeight: FontWeight.w900,
+                letterSpacing: .8,
+              )),
+            ),
+          ),
+        ),
       ]),
       SizedBox(height: compact ? 6 : 13),
       Row(key: const Key('competitive-top-row'),
