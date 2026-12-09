@@ -174,6 +174,24 @@ class _CodmHomePageState extends State<CodmHomePage> {
   }
 }
 
+class _HudIntro extends StatelessWidget {
+  const _HudIntro({required this.child, this.duration = const Duration(milliseconds: 440)});
+  final Widget child;
+  final Duration duration;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween<double>(begin: 0, end: 1),
+    duration: duration,
+    curve: Curves.easeOutCubic,
+    builder: (context, value, child) => Opacity(
+      opacity: value,
+      child: Transform.translate(offset: Offset(0, 8 * (1 - value)), child: child),
+    ),
+    child: child,
+  );
+}
+
 class _CodmNavGlyph extends StatelessWidget {
   const _CodmNavGlyph({required this.index, required this.color, required this.active});
   final int index;
@@ -2050,22 +2068,22 @@ class AnalysisScreen extends StatelessWidget {
         const SizedBox(height:10),
         if(kdRows.isEmpty&&impactRows.isEmpty)Text(_t('Não há partidas com KD ou Impacto numérico suficiente para esta análise.','There are no matches with enough numeric K/D or Impact data.','No hay partidas con datos numéricos suficientes de K/D o Impacto.'),style:const TextStyle(color:CodmColors.muted))
         else GridView.count(key:const Key('analysis-highlights-grid'),crossAxisCount:2,shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisSpacing:8,mainAxisSpacing:8,childAspectRatio:1.55,children:[
-          _highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:_f(kdRows.first.v)),
-          _highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:_f(kdRows.last.v)),
-          _highlight(_t('Maior Impacto','Highest Impact','Impacto más alto'),impactRows.isEmpty?null:impactRows.first,impactRows.isEmpty?null:impactRows.first.impact.toString()),
-          _highlight(_t('Menor Impacto','Lowest Impact','Impacto más bajo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString()),
+          _HudIntro(child:_highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:_f(kdRows.first.v))),
+          _HudIntro(child:_highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:_f(kdRows.last.v))),
+          _HudIntro(child:_highlight(_t('Maior Impacto','Highest Impact','Impacto más alto'),impactRows.isEmpty?null:impactRows.first,impactRows.isEmpty?null:impactRows.first.impact.toString())),
+          _HudIntro(child:_highlight(_t('Menor Impacto','Lowest Impact','Impacto más baixo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString())),
         ]),
         const SizedBox(height:8),
         Text(_t('Partidas válidas: ${all.length} registros lidos · KD calculável: ${byKd.length} · Impacto preenchido: ${impacts.length}. KD = (baixas + assistências) ÷ mortes.','Valid matches: ${all.length} records · Calculable K/D: ${byKd.length} · Impact entered: ${impacts.length}. K/D = (kills + assists) ÷ deaths.','Partidas válidas: ${all.length} registros · K/D calculable: ${byKd.length} · Impacto registrado: ${impacts.length}. K/D = (bajas + asistencias) ÷ muertes.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
         Text(_t('Empates podem resultar em mais de uma partida com o mesmo valor; a tela destaca uma delas. Menor KD ou Impacto não significa necessariamente pior atuação: considere mapa, modo, função e contexto.','Ties may produce multiple matches with the same value; one is highlighted. Lower K/D or Impact does not necessarily mean worse performance: consider map, mode, role and context.','Los empates pueden producir varias partidas con el mismo valor; se destaca una. Un K/D o Impacto menor no significa necesariamente peor rendimiento: considera mapa, modo, función y contexto.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
       ]),initiallyExpanded:false),
       const SizedBox(height:10),
-      _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:maps.map((m)=>Padding(padding:const EdgeInsets.only(bottom:8),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
+      _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:maps.map((m)=>_HudIntro(child:Padding(padding:const EdgeInsets.only(bottom:8),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
         ClipRRect(borderRadius:BorderRadius.circular(8),child:FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(m.map),builder:(context,s)=>SizedBox(width:76,height:58,child:s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted)):Image.memory(s.data!,fit:BoxFit.cover)))),
         const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(m.map,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),Text('${m.matches} ${_t('partidas','matches','partidas')} · ${m.kills} K · ${m.deaths} D · ${m.assists} A',style:const TextStyle(color:CodmColors.muted,fontSize:10))])),Text(m.mapKd.toStringAsFixed(2),style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900))
       ])))).toList())),
       const SizedBox(height:10),
-      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>Padding(padding:const EdgeInsets.only(bottom:7),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
+      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_HudIntro(child:Padding(padding:const EdgeInsets.only(bottom:7),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
         Container(width:30,height:30,alignment:Alignment.center,decoration:BoxDecoration(color:_win(r.outcome)?const Color(0x2225D366):const Color(0x22E53935),borderRadius:BorderRadius.circular(7)),child:Text(_win(r.outcome)?'V':'D',style:TextStyle(color:_win(r.outcome)?const Color(0xFF25D366):const Color(0xFFE53935),fontWeight:FontWeight.w900))),
         const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(r.map,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w800)),Text('${r.score} · ${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year}',style:const TextStyle(color:CodmColors.muted,fontSize:10))])),Text('KD ${_f((r.kills+r.assists)/(r.deaths>0?r.deaths:1))}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w800,fontSize:11))
       ])))).toList())),
