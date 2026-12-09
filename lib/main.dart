@@ -1085,7 +1085,7 @@ class _GoalValue extends StatelessWidget {
 
 
 class _GoalProgressRing extends StatelessWidget {
-  const _GoalProgressRing({required this.progress, required this.label, required this.complete});
+  const _GoalProgressRing({super.key, required this.progress, required this.label, required this.complete});
   final double progress;
   final String label;
   final bool complete;
