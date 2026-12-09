@@ -131,13 +131,6 @@ void main() {
     expect(tester.takeException(), isNull);
 
 
-    // Bring the final competitive card into the tree before testing its badge.
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('competitive-goal-card')),
-      260,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
     final goalStrokes = find.descendant(
       of: find.byKey(const Key('competitive-goal-card')),
       matching: find.byType(CircularProgressIndicator),
@@ -161,12 +154,6 @@ void main() {
 
     // The competitive panel follows the HTML order: last five + recent K/D,
     // a three-card trend row, and the goal card.
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('competitive-goal-card')),
-      260,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
     expect(find.byKey(const Key('competitive-top-row')), findsOneWidget);
     expect(find.byKey(const Key('competitive-last-five')), findsOneWidget);
     expect(find.byKey(const Key('competitive-recent-kd')), findsOneWidget);
@@ -331,11 +318,6 @@ void main() {
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('competitive-goal-card')), 220,
-      scrollable: find.byType(Scrollable).first,
-    );
     await tester.pumpAndSettle();
 
     final goalRing = find.byKey(const Key('goal-ring-completion-led'));
