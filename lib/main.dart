@@ -1471,7 +1471,7 @@ class _GoalProgressRing extends StatelessWidget {
               SizedBox.expand(child: CircularProgressIndicator(
                 key: const Key('goal-ring-track'),
                 value: 1,
-                strokeWidth: 5.6,
+                strokeWidth: 6.8,
                 backgroundColor: Colors.transparent,
                 valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
               )),
@@ -1506,15 +1506,15 @@ class _GoalRingLedPainter extends CustomPainter {
     final radius = size.shortestSide / 2 - 1.5;
     final glow = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.6
+      ..strokeWidth = 3.2
       ..color = const Color(0xFF00E5FF).withValues(alpha: 1.0)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.outer, 6.0);
+      ..maskFilter = const MaskFilter.blur(BlurStyle.outer, 7.0);
     canvas.drawCircle(center, radius, glow);
 
     final edge = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4
-      ..color = const Color(0xFF9AFAFF).withValues(alpha: 1.0);
+      ..strokeWidth = 1.7
+      ..color = const Color(0xFFD6FCFF).withValues(alpha: 1.0);
     canvas.drawCircle(center, radius, edge);
   }
 
