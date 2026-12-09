@@ -1200,7 +1200,19 @@ class ProfileScreen extends StatelessWidget {
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
 
-    return ListView(padding: const EdgeInsets.fromLTRB(7, 7, 7, 8), children: [
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Keep the complete profile visible in the available viewport.
+        // Scale the composed profile down only when the device height requires it.
+        return SizedBox.expand(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: constraints.maxWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
       _ProfileHero(name: name, avatarId: avatarId, strings: strings,
         onNameChanged: onNameChanged, onAvatarChanged: onAvatarChanged),
       const SizedBox(height: 6),
@@ -1296,12 +1308,15 @@ class ProfileScreen extends StatelessWidget {
       const SizedBox(height: 10),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           animationVersion: animationVersion, onGoalChanged: onKdGoalChanged),
-      const SizedBox(height: 8),
-    ]);
+      const SizedBox(height: 8),],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }
-
-
 
 class _CompetitivePanel extends StatelessWidget {
   const _CompetitivePanel({required this.strings, required this.records,
