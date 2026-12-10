@@ -75,6 +75,10 @@ class CodmStatsCalculator {
     return ((wins / total) * 100).round();
   }
 
+  /// KD de impacto exibido no Perfil: média do Impacto dividida por 100.
+  /// Ex.: média 180 => 1.80.
+  static double impactKd(num averageImpact) => averageImpact / 100;
+
   static IndicatorLevel impactLevel(num? impact) {
     if (impact == null || !impact.isFinite || impact <= 0) {
       return IndicatorLevel.noData;
