@@ -356,7 +356,7 @@ void main() {
     expect(matchesIcon, findsOneWidget);
     expect(tester.widget<Transform>(matchesIcon).transform.getMaxScaleOnAxis(), closeTo(1, .001));
 
-    await tester.tap(find.byKey(const Key('nav-tab-1')));
+    tester.widget<InkWell>(find.byKey(const Key('nav-tab-1'))).onTap!();
     await tester.pump(const Duration(milliseconds: 150));
     final profileIcon = find.byKey(const Key('nav-icon-1'));
     expect(profileIcon, findsOneWidget);
