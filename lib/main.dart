@@ -871,6 +871,7 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
 
 class _CodmNavIcon extends StatefulWidget {
   const _CodmNavIcon({
+    super.key,
     required this.index,
     required this.selected,
     required this.icon,
@@ -992,6 +993,7 @@ class _CodmBottomNavigation extends StatelessWidget {
               onTap: () => onSelected(i),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 _CodmNavIcon(
+                  key: ValueKey('nav-icon-$i-$selectedIndex'),
                   index: i,
                   selected: selectedIndex == i,
                   icon: CodmSection.values[i].icon,
