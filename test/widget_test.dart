@@ -45,19 +45,19 @@ void main() {
     await tester.dragFrom(const Offset(190, 350), const Offset(0, 280));
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(72, 72));
+    expect(find.byKey(const Key('profile-win-rate-summary')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(72, 72));
     final profileRingsRow = tester.widget<Row>(find.byKey(const Key('profile-rings-row')));
-    expect(profileRingsRow.children.whereType<SizedBox>().map((item) => item.width).toList(), [20, 20]);
-    for (final ringKey in ['profile-ring-wins', 'profile-ring-kd', 'profile-ring-impact']) {
+    expect(profileRingsRow.children.whereType<SizedBox>().map((item) => item.width).toList(), [18, 18]);
+    for (final ringKey in ['profile-ring-kd', 'profile-ring-impact']) {
       final strokes = find.descendant(
         of: find.byKey(Key(ringKey)),
         matching: find.byType(CircularProgressIndicator),
       );
       expect(strokes, findsNWidgets(2));
       for (var i = 0; i < 2; i++) {
-        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 6.2);
+        expect(tester.widget<CircularProgressIndicator>(strokes.at(i)).strokeWidth, 5.0);
       }
     }
     final metricsRow = find.byKey(const Key('profile-main-metrics-row'));
@@ -237,7 +237,7 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
       64);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(40, 40));
-    expect(tester.getSize(find.byKey(const Key('profile-ring-wins'))), const Size(68, 68));
+    expect(find.byKey(const Key('profile-win-rate-summary')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(68, 68));
     expect(tester.takeException(), isNull);
