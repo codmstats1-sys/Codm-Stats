@@ -474,3 +474,12 @@ Começar com:
 - APK extraído e confirmado em `/mnt/data/codm-stats-go514/app-release.apk`, 91.104.217 bytes; SHA-256 `90e0bf8fcc521271e99e33f3f4af4d2c2472c91ebd0a9d451d6ccfccfdae093e`.
 - Link Actions: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48628747384
 - Validação visual no aparelho: pendente; não marcar como aprovado até o usuário conferir o APK.
+
+
+## GO 514 — Gráficos neon animados por mapa na Análise (10/12/2026)
+- Autorização expressa do usuário para adicionar ao cartão de cada mapa na aba Análise o gráfico de barras ausente nessa tela, baseado no HTML oficial.
+- Cada cartão de mapa agora mostra até cinco barras, uma por partida recente daquele mapa, com altura proporcional ao KD da partida; os dados são obtidos do histórico completo filtrado por mapa e ordenado cronologicamente pela lista recente já calculada.
+- As barras crescem a partir da base com animação de 650 ms e curva elástica, gradiente ciano/azul e brilho neon, alinhadas ao gráfico de detalhes e à animação de brilho do HTML.
+- Não foram alterados Perfil, avatares, OCR, cálculos agregados, paginação/pesquisa/ordenação de mapas ou demais abas.
+- Teste de widget ampliado para confirmar os gráficos em RAID e STANDOFF e a presença das animações Tween.
+- Resultado de compilação e APK: aguardando GitHub Actions.
