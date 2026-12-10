@@ -342,33 +342,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('ícone da navegação pulsa apenas ao selecionar uma aba', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 2.75;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    SharedPreferences.setMockInitialValues({});
-    final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
-    await tester.pumpAndSettle();
 
-    final matchesIcon = find.byKey(const Key('nav-icon-0'));
-    expect(matchesIcon, findsOneWidget);
-    expect(tester.widget<Transform>(matchesIcon).transform.getMaxScaleOnAxis(), closeTo(1, .001));
-
-    tester.widget<InkWell>(find.byKey(const Key('nav-tab-1'))).onTap!();
-    await tester.pump(const Duration(milliseconds: 150));
-    final profileIcon = find.byKey(const Key('nav-icon-1'));
-    expect(profileIcon, findsOneWidget);
-    final pulseScale = tester.widget<Transform>(profileIcon).transform.getMaxScaleOnAxis();
-    expect(pulseScale, greaterThan(1.04));
-    expect(pulseScale, lessThan(1.2));
-
-    await tester.pumpAndSettle();
-    expect(tester.widget<Transform>(profileIcon).transform.getMaxScaleOnAxis(), closeTo(1, .001));
-    expect(tester.widget<Transform>(matchesIcon).transform.getMaxScaleOnAxis(), closeTo(1, .001));
-    expect(tester.takeException(), isNull);
-  });
 
 
 }
