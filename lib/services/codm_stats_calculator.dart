@@ -83,9 +83,10 @@ class CodmStatsCalculator {
     if (impact == null || !impact.isFinite || impact <= 0) {
       return IndicatorLevel.noData;
     }
-    // Faixas aprovadas para o indicador de impacto.
-    if (impact < 160) return IndicatorLevel.bad;
-    if (impact < 180) return IndicatorLevel.medium;
+    // KD de Impacto = média do Impacto / 100:
+    // 0,00–1,39 vermelho; 1,40–1,59 amarelo; 1,60+ verde.
+    if (impact < 140) return IndicatorLevel.bad;
+    if (impact < 160) return IndicatorLevel.medium;
     return IndicatorLevel.good;
   }
 
