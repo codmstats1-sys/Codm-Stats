@@ -1222,17 +1222,17 @@ class ProfileScreen extends StatelessWidget {
             children: [
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
-                  display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
+                  display: (kd ?? 0).toStringAsFixed(2), color: kdColor),
               const SizedBox(width: 18),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
-                  display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
+                  display: impactKd.toStringAsFixed(2), color: impactColor),
               const SizedBox(width: 12),
               _ProfileRing(animationVersion: animationVersion,
                   circleKey: const Key('profile-ring-win-rate'),
                   value: (roundedRate / 100).clamp(0.0, 1.0),
                   label: strings('winRate'),
-                  display: '$roundedRate%', color: winColor),
+                  display: '$roundedRate%', color: CodmColors.indicatorGood, winLoss: true),
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
@@ -2363,45 +2363,76 @@ class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
 }
 
 class _ProfileRing extends StatelessWidget {
-  const _ProfileRing({this.circleKey, required this.animationVersion, required this.value, required this.label,
-    required this.display, required this.color});
+  const _ProfileRing({this.circleKey, required this.animationVersion, required this.value,
+    required this.label, required this.display, required this.color, this.winLoss = false});
   final Key? circleKey;
   final int animationVersion;
-  final double value; final String label; final String display; final Color color;
+  final double value;
+  final String label;
+  final String display;
+  final Color color;
+  final bool winLoss;
+
   @override
   Widget build(BuildContext context) {
     final diameter = MediaQuery.sizeOf(context).width <= 380 ? 68.0 : 72.0;
+    final icon = label.toLowerCase().contains('impact')
+        ? Icons.bar_chart_rounded
+        : label.toLowerCase().contains('win') || label.toLowerCase().contains('vit') ||
+          label.toLowerCase().contains('vict')
+            ? Icons.emoji_events_rounded
+            : Icons.keyboard_double_arrow_down_rounded;
     return SizedBox(
-    key: circleKey, width: diameter, height: diameter,
-    child: TweenAnimationBuilder<double>(
-      key: ValueKey('profile-ring-$animationVersion-${circleKey ?? label}'),
-      tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
-      duration: const Duration(milliseconds: 1100), curve: Curves.easeOutCubic,
-      builder: (context, progress, _) => _RingGlow(
-        duration: const Duration(milliseconds: 1250),
-        child: Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 5.0,
-            backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
-          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 5.0,
-            strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
-            valueColor: AlwaysStoppedAnimation(color))),
-          Padding(padding: const EdgeInsets.all(9), child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              FittedBox(fit: BoxFit.scaleDown, child: Text(display,
-                style: const TextStyle(color: CodmColors.text, fontSize: 16, height: 1,
-                  fontWeight: FontWeight.w900))),
-              const SizedBox(height: 2),
-              Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: CodmColors.muted, fontSize: 8, height: 1.05,
-                  fontWeight: FontWeight.w800)),
-            ],
-          )),
-        ]),
-      ),
-    ),
-  );
+      key: circleKey,
+      width: diameter + 8,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        SizedBox(
+          height: 19,
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(label.toUpperCase(),
+            maxLines: 1, style: const TextStyle(color: CodmColors.text, fontSize: 9,
+              fontWeight: FontWeight.w900, letterSpacing: .15))),
+        ),
+        const SizedBox(height: 3),
+        SizedBox(
+          width: diameter,
+          height: diameter,
+          child: TweenAnimationBuilder<double>(
+            key: ValueKey('profile-ring-$animationVersion-${circleKey ?? label}'),
+            tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
+            duration: const Duration(milliseconds: 1100),
+            curve: Curves.easeOutCubic,
+            builder: (context, progress, _) => _RingGlow(
+              duration: const Duration(milliseconds: 1250),
+              child: Stack(alignment: Alignment.center, children: [
+                SizedBox.expand(child: CircularProgressIndicator(
+                  value: 1, strokeWidth: 5,
+                  backgroundColor: Colors.transparent,
+                  valueColor: AlwaysStoppedAnimation(
+                    winLoss ? CodmColors.indicatorBad : CodmColors.ringTrack))),
+                SizedBox.expand(child: CircularProgressIndicator(
+                  value: progress, strokeWidth: 5, strokeCap: StrokeCap.round,
+                  backgroundColor: Colors.transparent,
+                  valueColor: AlwaysStoppedAnimation(color))),
+                Padding(padding: const EdgeInsets.all(7), child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FittedBox(fit: BoxFit.scaleDown, child: Text(display,
+                      style: const TextStyle(color: CodmColors.text, fontSize: 15,
+                        height: 1, fontWeight: FontWeight.w900))),
+                    Container(height: 2, width: 34, margin: const EdgeInsets.symmetric(vertical: 4),
+                      decoration: BoxDecoration(color: CodmColors.accent,
+                        borderRadius: BorderRadius.circular(4),
+                        boxShadow: [BoxShadow(color: CodmColors.accent.withValues(alpha: .55),
+                          blurRadius: 5)])),
+                    Icon(icon, size: 13, color: CodmColors.text),
+                  ],
+                )),
+              ]),
+            ),
+          ),
+        ),
+      ]),
+    );
   }
 }
 class _ProfileNumber extends StatelessWidget {
