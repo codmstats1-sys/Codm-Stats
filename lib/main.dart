@@ -3305,6 +3305,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             runSpacing:gap,
             children:List.generate(mapCards.length,(index){
               final m=mapCards[index];
+              final mapRecent=recent.where((r)=>r.map==m.map).take(5).toList().reversed.toList();
               final fullWidth=mapCards.length.isOdd&&index==mapCards.length-1;
               return SizedBox(
                 width:fullWidth?constraints.maxWidth:cardWidth,
@@ -3320,8 +3321,40 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                     ),
                     const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x18020A12),Color(0xF5020A12)],stops:[.12,1]))),
                     Positioned(left:10,right:10,top:9,child:Text(m.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12,letterSpacing:.5))),
-                    Positioned(left:10,right:10,bottom:9,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
-                      Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
+                    Positioned(left:10,right:10,bottom:8,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+                      Row(crossAxisAlignment:CrossAxisAlignment.end,children:[
+                        Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
+                        const Spacer(),
+                        Text(_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','PARTIDAS RECIENTES'),style:const TextStyle(color:Color(0xFF91ADBA),fontSize:7,fontWeight:FontWeight.w800,letterSpacing:.35)),
+                      ]),
+                      const SizedBox(height:3),
+                      SizedBox(
+                        key:Key('analysis-map-bars-${m.map}'),
+                        height:27,
+                        child:Row(
+                          crossAxisAlignment:CrossAxisAlignment.end,
+                          mainAxisAlignment:MainAxisAlignment.end,
+                          children:mapRecent.map((record)=>Expanded(child:Padding(
+                            padding:const EdgeInsets.symmetric(horizontal:2),
+                            child:TweenAnimationBuilder<double>(
+                              tween:Tween<double>(begin:0,end:((record.kills+record.assists)/(record.deaths>0?record.deaths:1)/3).clamp(.08,1).toDouble()),
+                              duration:const Duration(milliseconds:650),
+                              curve:Curves.elasticOut,
+                              builder:(context,value,child)=>Align(
+                                alignment:Alignment.bottomCenter,
+                                child:Container(
+                                  height:4+value*23,
+                                  decoration:BoxDecoration(
+                                    gradient:const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF65F5FF),Color(0xFF008FCB)]),
+                                    borderRadius:const BorderRadius.vertical(top:Radius.circular(4)),
+                                    boxShadow:[BoxShadow(color:const Color(0xFF00CDFF).withValues(alpha:.62),blurRadius:5)],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ))).toList(),
+                        ),
+                      ),
                       const SizedBox(height:3),
                       Text('${m.matches} ${_t('PARTIDAS','MATCHES','PARTIDAS')}  ·  ${m.kills} K  ·  ${m.deaths} D  ·  ${m.assists} A',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9,fontWeight:FontWeight.w700)),
                     ])),
