@@ -36,8 +36,8 @@ class CodmStatsCalculator {
 
   static IndicatorLevel kdLevel(double? kd) {
     if (kd == null) return IndicatorLevel.noData;
-    if (kd < 1.50) return IndicatorLevel.bad;
-    if (kd < 1.70) return IndicatorLevel.medium;
+    if (kd < 1.40) return IndicatorLevel.bad;
+    if (kd < 1.60) return IndicatorLevel.medium;
     return IndicatorLevel.good;
   }
 
