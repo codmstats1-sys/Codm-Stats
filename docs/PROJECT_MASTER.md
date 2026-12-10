@@ -483,3 +483,6 @@ Começar com:
 - Não foram alterados Perfil, avatares, OCR, cálculos agregados, paginação/pesquisa/ordenação de mapas ou demais abas.
 - Teste de widget ampliado para confirmar os gráficos em RAID e STANDOFF e a presença das animações Tween.
 - Resultado de compilação e APK: aguardando GitHub Actions.
+
+- Primeira CI do GO 514 (#516–#518) encontrou falha no teste de layout da Análise: o rótulo `RECENT MATCHES` excedia a largura do cartão em grade estreita, gerando `RenderFlex overflowed by 93 pixels`; Analyze passou, mas os testes interromperam o build.
+- Correção pontual em `lib/main.dart`, commit `1c374f05721d917821feaa59a4d7ce467a5dfd00`: o rótulo do gráfico agora usa `Expanded`, uma linha e ellipsis, preservando o KD e o gráfico sem alterar a dimensão do cartão. Nova CI necessária; APK ainda não validado.
