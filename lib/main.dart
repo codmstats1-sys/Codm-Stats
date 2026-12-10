@@ -1252,8 +1252,10 @@ class ProfileScreen extends StatelessWidget {
           ]),
           const SizedBox(height: 7),
           Material(color: Colors.transparent, child: ExpansionTile(
-        tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-        childrenPadding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+        dense: true,
+        visualDensity: const VisualDensity(horizontal: 0, vertical: -2),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 9),
+        childrenPadding: const EdgeInsets.fromLTRB(9, 2, 9, 8),
         iconColor: CodmColors.accent,
         collapsedIconColor: CodmColors.accent,
         backgroundColor: const Color(0xFF081A28),
@@ -1282,10 +1284,10 @@ class ProfileScreen extends StatelessWidget {
             color: Color(0xFF39D9FF), size: 14),
         ),
         title: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const _InfoOrbitPulse(key: Key('profile-indicator-info-animation'), size: 20),
-          const SizedBox(width: 7),
+          const _InfoOrbitPulse(key: Key('profile-indicator-info-animation'), size: 18),
+          const SizedBox(width: 6),
           Flexible(child: Text(strings('understandIndicators'), textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900,
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900,
                 letterSpacing: .35, color: Colors.white))),
         ]),
         children: [
@@ -2312,10 +2314,10 @@ class _ProfileMini extends StatelessWidget {
 
 class _IndicatorHelp extends StatelessWidget {
   const _IndicatorHelp({required this.title,required this.description,required this.ranges}); final String title; final String description; final List<(String,Color)> ranges;
-  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Text(title.toUpperCase(),style:const TextStyle(color:CodmColors.text,fontSize:11,fontWeight:FontWeight.w900)),const SizedBox(height:4),
-    Text(description,style:const TextStyle(color:CodmColors.muted,fontSize:10,height:1.45)),
-    if(ranges.isNotEmpty)...[const SizedBox(height:6),Wrap(spacing:6,runSpacing:5,children:[for(final range in ranges)Container(padding:const EdgeInsets.symmetric(horizontal:7,vertical:4),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(7)),child:Row(mainAxisSize:MainAxisSize.min,children:[Container(width:7,height:7,decoration:BoxDecoration(color:range.$2,shape:BoxShape.circle)),const SizedBox(width:5),Text(range.$1,style:const TextStyle(color:CodmColors.text,fontSize:9))]))])],
+    Text(description,style:const TextStyle(color:CodmColors.muted,fontSize:9.5,height:1.35)),
+    if(ranges.isNotEmpty)...[const SizedBox(height:5),Wrap(spacing:5,runSpacing:4,children:[for(final range in ranges)Container(padding:const EdgeInsets.symmetric(horizontal:6,vertical:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(7)),child:Row(mainAxisSize:MainAxisSize.min,children:[Container(width:7,height:7,decoration:BoxDecoration(color:range.$2,shape:BoxShape.circle)),const SizedBox(width:5),Text(range.$1,style:const TextStyle(color:CodmColors.text,fontSize:9))]))])],
   ]));
 }
 class ProfileMapSection extends StatefulWidget {
