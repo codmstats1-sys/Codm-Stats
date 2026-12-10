@@ -1330,14 +1330,10 @@ class ProfileScreen extends StatelessWidget {
       )),
       ])),
       const SizedBox(height: 8),
+      // A Fase Competitiva é o último elemento do Perfil.
+      // Mapas e últimas partidas permanecem nas respectivas áreas da Análise. 
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           animationVersion: animationVersion, onGoalChanged: onKdGoalChanged),
-      const SizedBox(height: 8),
-      ProfileMapSection(strings: strings, records: valid),
-      const SizedBox(height: 8),
-      ProfileRecentMatches(strings: strings, records: valid,
-          onEdit: onEditMatch, onDelete: onDeleteMatch),
-      const SizedBox(height: 8),
                 ],
               ),
             ),
