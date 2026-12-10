@@ -1202,14 +1202,15 @@ class ProfileScreen extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Keep the complete profile visible in the available viewport.
-        // Scale the composed profile down only when the device height requires it.
-        return SizedBox.expand(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.topCenter,
-            child: SizedBox(
-              width: constraints.maxWidth,
+        // Nunca reduzir a escala do Perfil para fazê-lo caber.
+        // O conteúdo mantém dimensões nativas e rola naturalmente quando necessário.
+        return SingleChildScrollView(
+          key: const Key('profile-scroll'),
+          physics: const ClampingScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 6, 8, 10),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -1331,7 +1332,13 @@ class ProfileScreen extends StatelessWidget {
       const SizedBox(height: 8),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           animationVersion: animationVersion, onGoalChanged: onKdGoalChanged),
-      const SizedBox(height: 8),],
+      const SizedBox(height: 8),
+      ProfileMapSection(strings: strings, records: valid),
+      const SizedBox(height: 8),
+      ProfileRecentMatches(strings: strings, records: valid,
+          onEdit: onEditMatch, onDelete: onDeleteMatch),
+      const SizedBox(height: 8),
+                ],
               ),
             ),
           ),
@@ -2580,7 +2587,9 @@ class ProfileRecentMatches extends StatelessWidget {
   }
   @override
   Widget build(BuildContext context) {
-    final latest = records.where((r) => r.isComplete).take(3).toList();
+    final latest = records.where((r) => r.isComplete).toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+    final visibleLatest = latest.take(5).toList();
     return _Panel(padding: const EdgeInsets.all(9), child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
@@ -2594,7 +2603,7 @@ class ProfileRecentMatches extends StatelessWidget {
           Padding(padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(strings('noRecentMatches'), textAlign: TextAlign.center,
               style: const TextStyle(color: CodmColors.muted, fontSize: 11))),
-        for (final record in latest)
+        for (final record in visibleLatest)
           Padding(padding: const EdgeInsets.only(top: 8),
             child: Container(decoration: BoxDecoration(
               color: CodmColors.panel2,
