@@ -2073,17 +2073,25 @@ class _RecentResult extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = record == null ? CodmColors.muted
         : won ? CodmColors.good : lost ? CodmColors.loss : CodmColors.muted;
-    final height = compact ? 78.0 : 116.0;
+    final height = compact ? 64.0 : 96.0;
     final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
     return Container(
       height: height,
       decoration: BoxDecoration(
-        color: CodmColors.panel2,
-        borderRadius: BorderRadius.circular(compact ? 7 : 11),
-        border: Border.all(color: color.withValues(alpha: .9), width: 1),
+        color: const Color(0xFF07121D),
+        borderRadius: BorderRadius.circular(compact ? 8 : 12),
+        border: Border.all(color: color.withValues(alpha: .62), width: .8),
+        boxShadow: [
+          BoxShadow(
+            color: color.withValues(alpha: record == null ? .03 : .12),
+            blurRadius: compact ? 7 : 12,
+            spreadRadius: .2,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(compact ? 6 : 10),
+        borderRadius: BorderRadius.circular(compact ? 7 : 11),
         child: Stack(fit: StackFit.expand, children: [
           if (record != null)
             FutureBuilder<Uint8List?>(
@@ -2091,50 +2099,88 @@ class _RecentResult extends StatelessWidget {
               builder: (context, snapshot) => snapshot.data == null
                 ? const ColoredBox(color: CodmColors.panel2)
                 : Image.memory(snapshot.data!, fit: BoxFit.cover),
-            ),
+            )
+          else
+            const ColoredBox(color: Color(0xFF0A1926)),
           const DecoratedBox(decoration: BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [Color(0x22020C16), Color(0xC9020C16)],
-              stops: [0, 1],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0x18020A12),
+                Color(0x58020A12),
+                Color(0xF0020A12),
+              ],
+              stops: [0, .42, 1],
             ),
           )),
+          if (record != null)
+            Positioned(
+              left: 0, right: 0, top: 0,
+              child: Container(
+                height: 2,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [
+                    color.withValues(alpha: .05),
+                    color.withValues(alpha: .95),
+                    color.withValues(alpha: .05),
+                  ]),
+                ),
+              ),
+            ),
           Positioned(
-            top: 0, right: 0,
+            top: compact ? 3 : 5,
+            right: compact ? 3 : 5,
             child: Container(
-              width: compact ? 20 : 30, height: compact ? 22 : 30,
+              width: compact ? 17 : 25,
+              height: compact ? 18 : 25,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: color.withValues(alpha: .94),
-                borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(7)),
-                border: Border.all(color: color, width: .8),
+                color: const Color(0xE607111B),
+                borderRadius: BorderRadius.circular(compact ? 5 : 7),
+                border: Border.all(color: color.withValues(alpha: .9), width: .9),
+                boxShadow: [
+                  BoxShadow(color: color.withValues(alpha: .22), blurRadius: 6),
+                ],
               ),
               child: Text(result, style: TextStyle(
-                color: const Color(0xFF03111D),
-                fontSize: compact ? 13 : 19, height: 1,
+                color: color,
+                fontSize: compact ? 10 : 15,
+                height: 1,
                 fontWeight: FontWeight.w900,
               )),
             ),
           ),
           Positioned(
-            left: 2, right: 2, bottom: compact ? 5 : 8,
+            left: compact ? 2 : 5,
+            right: compact ? 2 : 5,
+            bottom: compact ? 4 : 7,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Text(record?.map.toUpperCase() ?? '—',
-                maxLines: 2, textAlign: TextAlign.center,
+                maxLines: 1,
+                textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.white,
-                  fontSize: compact ? 7 : 11, height: 1.05,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: compact ? 6.8 : 9.5,
+                  height: 1.05,
+                  letterSpacing: compact ? 0 : .35,
                   fontWeight: FontWeight.w900,
-                  shadows: const [Shadow(color: Colors.black, blurRadius: 4)])),
-              SizedBox(height: compact ? 3 : 5),
+                  shadows: const [Shadow(color: Colors.black, blurRadius: 5)],
+                )),
+              SizedBox(height: compact ? 2 : 4),
               Text(record?.score ?? '—',
-                maxLines: 1, textAlign: TextAlign.center,
+                maxLines: 1,
+                textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.white,
-                  fontSize: compact ? 8 : 13, height: 1,
-                  fontWeight: FontWeight.w900,
-                  shadows: const [Shadow(color: Colors.black, blurRadius: 4)])),
+                style: TextStyle(
+                  color: const Color(0xFFEAF5FA),
+                  fontSize: compact ? 7.5 : 11,
+                  height: 1,
+                  letterSpacing: .15,
+                  fontWeight: FontWeight.w800,
+                  shadows: const [Shadow(color: Colors.black, blurRadius: 5)],
+                )),
             ]),
           ),
         ]),
