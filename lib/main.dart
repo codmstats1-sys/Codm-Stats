@@ -1219,17 +1219,38 @@ class ProfileScreen extends StatelessWidget {
       _Panel(padding: const EdgeInsets.all(8), radius: 16, child: Column(children: [
           Row(key: const Key('profile-rings-row'), mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-wins'),
-                  value: roundedRate / 100, label: strings('winRate'),
-                  display: '$roundedRate%', color: winColor),
-              const SizedBox(width: 20),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
                   display: (kd ?? 0).toStringAsFixed(2).replaceAll('.', ','), color: kdColor),
-              const SizedBox(width: 20),
+              const SizedBox(width: 18),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
+              const SizedBox(width: 18),
+              Expanded(child: Container(
+                key: const Key('profile-win-rate-summary'),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                decoration: BoxDecoration(
+                  color: CodmColors.panel2,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: CodmColors.line),
+                ),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(strings('winRate').toUpperCase(), textAlign: TextAlign.center,
+                    style: const TextStyle(color: CodmColors.muted, fontSize: 8,
+                      fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 7),
+                  Text('$roundedRate%', style: TextStyle(color: winColor,
+                    fontSize: 21, height: 1, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 5),
+                  Container(height: 4, decoration: BoxDecoration(
+                    color: CodmColors.ringTrack, borderRadius: BorderRadius.circular(8)),
+                    child: Align(alignment: Alignment.centerLeft,
+                      child: FractionallySizedBox(widthFactor: (roundedRate / 100).clamp(0.0, 1.0),
+                        child: DecoratedBox(decoration: BoxDecoration(
+                          color: winColor, borderRadius: BorderRadius.circular(8)))))),
+                ]),
+              )),
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
@@ -1307,7 +1328,7 @@ class ProfileScreen extends StatelessWidget {
         ],
       )),
       ])),
-      const SizedBox(height: 10),
+      const SizedBox(height: 8),
       _CompetitivePanel(strings: strings, records: valid, kdGoal: kdGoal,
           animationVersion: animationVersion, onGoalChanged: onKdGoalChanged),
       const SizedBox(height: 8),],
@@ -2238,7 +2259,7 @@ class _ProfileRing extends StatelessWidget {
       builder: (context, progress, _) => _RingGlow(
         duration: const Duration(milliseconds: 1250),
         child: Stack(alignment: Alignment.center, children: [
-          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 6.2,
+          SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 5.0,
             backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
           SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 6.2,
             strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
