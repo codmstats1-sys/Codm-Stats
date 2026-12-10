@@ -1365,6 +1365,150 @@ class _CompetitivePanel extends StatelessWidget {
       caseSensitive: false).hasMatch(r.outcome);
 
 
+  Future<void> _showPremiumInfo(BuildContext context) async {
+    await showGeneralDialog<void>(
+      context: context,
+      barrierLabel: strings('premiumInfoTitle'),
+      barrierDismissible: true,
+      barrierColor: const Color(0xD9000710),
+      transitionDuration: const Duration(milliseconds: 190),
+      pageBuilder: (dialogContext, animation, secondaryAnimation) {
+        final screen = MediaQuery.sizeOf(dialogContext);
+        return Material(
+          type: MaterialType.transparency,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: 520,
+                  maxHeight: screen.height - MediaQuery.paddingOf(dialogContext).vertical - 40,
+                ),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(28),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF38DFFF), Color(0xFF174B72), Color(0xFF7652A8)],
+                    ),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x5539D9FF), blurRadius: 22, spreadRadius: 1),
+                    ],
+                  ),
+                  padding: const EdgeInsets.all(2),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xF9061422),
+                      borderRadius: BorderRadius.circular(26),
+                    ),
+                    padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                                  const Text('🏆', style: TextStyle(fontSize: 35)),
+                                  const SizedBox(width: 16),
+                                  Expanded(child: Text(strings('premiumInfoTitle'),
+                                    style: const TextStyle(color: Color(0xFFEAF8FF),
+                                      fontSize: 20, fontWeight: FontWeight.w900, height: 1.3))),
+                                ]),
+                                const SizedBox(height: 22),
+                                Text(strings('premiumInfoDescription').toUpperCase(),
+                                  style: const TextStyle(color: Color(0xFFB7C9D8),
+                                    fontSize: 15, height: 1.55, letterSpacing: .25)),
+                                const SizedBox(height: 18),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(color: const Color(0xFF36D8F8), width: 1.2),
+                                    color: const Color(0xFF0D2638),
+                                  ),
+                                  child: Text(strings('premiumInfoStatus').toUpperCase(),
+                                    style: const TextStyle(color: Color(0xFF72E7FF),
+                                      fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: .25)),
+                                ),
+                                const SizedBox(height: 20),
+                                for (final key in const ['premiumInfoFeature1','premiumInfoFeature2','premiumInfoFeature3'])
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 12),
+                                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                      const Padding(
+                                        padding: EdgeInsets.only(top: 1),
+                                        child: Text('•', style: TextStyle(color: Color(0xFF39D9FF),
+                                          fontSize: 20, fontWeight: FontWeight.w900)),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(child: Text(strings(key).toUpperCase(),
+                                        style: const TextStyle(color: Color(0xFFE6F1F8),
+                                          fontSize: 14, height: 1.55))),
+                                    ]),
+                                  ),
+                                const SizedBox(height: 6),
+                                Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(14),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF101A31),
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: const Color(0xFF65569C), width: 1.2),
+                                  ),
+                                  child: Text(strings('premiumInfoNote').toUpperCase(),
+                                    style: const TextStyle(color: Color(0xFFD2E1F5),
+                                      fontSize: 14, height: 1.55)),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 58,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFF08B8E8), Color(0xFF168CFF)],
+                              ),
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: const [
+                                BoxShadow(color: Color(0x8839D9FF), blurRadius: 16, spreadRadius: 1),
+                              ],
+                            ),
+                            child: FilledButton(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: Colors.transparent,
+                                foregroundColor: const Color(0xFF03111D),
+                                shadowColor: Colors.transparent,
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                              ),
+                              onPressed: () => Navigator.pop(dialogContext),
+                              child: Text(strings('premiumInfoClose').toUpperCase(),
+                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (context, animation, secondaryAnimation, child) =>
+        FadeTransition(opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut), child: child),
+    );
+  }
+
   Future<void> _editGoal(BuildContext context) async {
     final controller = TextEditingController(text: kdGoal.toStringAsFixed(2));
     final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
