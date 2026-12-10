@@ -1225,54 +1225,55 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(width: 18),
               Expanded(child: Container(
                 key: const Key('profile-win-rate-summary'),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft, end: Alignment.bottomRight,
                     colors: [CodmColors.panel2, CodmColors.panel]),
                   borderRadius: BorderRadius.circular(13),
-                  border: Border.all(color: CodmColors.accent.withValues(alpha: .72), width: 1.15),
+                  border: Border.all(color: CodmColors.accent.withValues(alpha: .78), width: 1.15),
                   boxShadow: [BoxShadow(
                     color: CodmColors.accent.withValues(alpha: .10),
                     blurRadius: 10, spreadRadius: .2)],
                 ),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(Icons.emoji_events_rounded,
-                      color: CodmColors.accent, size: 12),
-                    const SizedBox(width: 4),
-                    Flexible(child: Text(strings('winRate').toUpperCase(),
-                      maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: CodmColors.muted,
-                        fontSize: 8, letterSpacing: .45,
-                        fontWeight: FontWeight.w900))),
-                  ]),
-                  const SizedBox(height: 5),
-                  Text('$roundedRate%',
-                    style: const TextStyle(color: CodmColors.accent,
-                      fontSize: 17, height: 1, letterSpacing: -.2,
-                      fontWeight: FontWeight.w900)),
-                  const SizedBox(height: 7),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: SizedBox(height: 5, child: Row(children: [
-                      Expanded(flex: wins == 0 ? 1 : wins,
-                        child: Container(color: const Color(0xFF00D084))),
-                      Expanded(flex: losses == 0 ? 1 : losses,
-                        child: Container(color: CodmColors.loss.withValues(alpha: .85))),
-                    ])),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(children: [
-                    Expanded(child: Align(alignment: Alignment.centerLeft,
-                      child: Text('$wins', style: const TextStyle(
-                        color: Color(0xFF00D084), fontSize: 8,
-                        fontWeight: FontWeight.w900)))),
-                    Expanded(child: Align(alignment: Alignment.centerRight,
-                      child: Text('$losses', style: const TextStyle(
-                        color: CodmColors.loss, fontSize: 8,
-                        fontWeight: FontWeight.w900)))),
-                  ]),
+                child: Row(children: [
+                  Expanded(flex: 3, child: Center(
+                    child: Icon(Icons.emoji_events_rounded,
+                      color: CodmColors.accent, size: 30))),
+                  Container(width: 1, height: 64,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [CodmColors.accent.withValues(alpha: .08),
+                          CodmColors.accent, CodmColors.accent.withValues(alpha: .08)]))),
+                  const SizedBox(width: 8),
+                  Expanded(flex: 7, child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(strings('winRate').toUpperCase(),
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: CodmColors.muted,
+                          fontSize: 8, letterSpacing: .35,
+                          fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 5),
+                      FittedBox(fit: BoxFit.scaleDown,
+                        child: Text('$roundedRate%',
+                          style: const TextStyle(color: Colors.white,
+                            fontSize: 17, height: 1, letterSpacing: -.2,
+                            fontWeight: FontWeight.w900))),
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: SizedBox(height: 5, child: Row(children: [
+                          Expanded(flex: wins == 0 ? 1 : wins,
+                            child: Container(color: const Color(0xFF00D084))),
+                          Expanded(flex: losses == 0 ? 1 : losses,
+                            child: Container(color: CodmColors.loss.withValues(alpha: .9))),
+                        ])),
+                      ),
+                    ],
+                  )),
                 ]),
               )),
             ]),
