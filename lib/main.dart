@@ -1230,26 +1230,52 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(width: 18),
               Expanded(child: Container(
                 key: const Key('profile-win-rate-summary'),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
                 decoration: BoxDecoration(
-                  color: CodmColors.panel2,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: CodmColors.line),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft, end: Alignment.bottomRight,
+                    colors: [CodmColors.panel2, CodmColors.panel]),
+                  borderRadius: BorderRadius.circular(13),
+                  border: Border.all(color: CodmColors.accent.withValues(alpha: .72), width: 1.15),
+                  boxShadow: [BoxShadow(
+                    color: CodmColors.accent.withValues(alpha: .10),
+                    blurRadius: 10, spreadRadius: .2)],
                 ),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Text(strings('winRate').toUpperCase(), textAlign: TextAlign.center,
-                    style: const TextStyle(color: CodmColors.muted, fontSize: 8,
-                      fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 7),
-                  Text('$roundedRate%', style: TextStyle(color: winColor,
-                    fontSize: 21, height: 1, fontWeight: FontWeight.w900)),
+                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Icon(Icons.emoji_events_rounded,
+                      color: CodmColors.accent, size: 12),
+                    const SizedBox(width: 4),
+                    Flexible(child: Text(strings('winRate').toUpperCase(),
+                      maxLines: 1, overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: CodmColors.muted,
+                        fontSize: 8, letterSpacing: .45,
+                        fontWeight: FontWeight.w900))),
+                  ]),
                   const SizedBox(height: 5),
-                  Container(height: 4, decoration: BoxDecoration(
-                    color: CodmColors.ringTrack, borderRadius: BorderRadius.circular(8)),
-                    child: Align(alignment: Alignment.centerLeft,
-                      child: FractionallySizedBox(widthFactor: (roundedRate / 100).clamp(0.0, 1.0),
-                        child: DecoratedBox(decoration: BoxDecoration(
-                          color: winColor, borderRadius: BorderRadius.circular(8)))))),
+                  Text('$roundedRate%',
+                    style: const TextStyle(color: CodmColors.accent,
+                      fontSize: 27, height: 1, letterSpacing: -.7,
+                      fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 7),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: SizedBox(height: 5, child: Row(children: [
+                      Expanded(flex: wins == 0 ? 1 : wins,
+                        child: Container(color: CodmColors.accent)),
+                      Expanded(flex: losses == 0 ? 1 : losses,
+                        child: Container(color: CodmColors.loss.withValues(alpha: .85))),
+                    ])),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('V $wins', style: const TextStyle(
+                      color: CodmColors.accent, fontSize: 8,
+                      fontWeight: FontWeight.w900)),
+                    Text('D $losses', style: const TextStyle(
+                      color: CodmColors.loss, fontSize: 8,
+                      fontWeight: FontWeight.w900)),
+                  ]),
                 ]),
               )),
             ]),
