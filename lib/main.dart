@@ -2946,10 +2946,20 @@ Future<MatchRecord?> _showProfileMatchEditor(
 }
 
 
-class AnalysisScreen extends StatelessWidget {
+class AnalysisScreen extends StatefulWidget {
   const AnalysisScreen({super.key, required this.strings, required this.records});
   final AppStrings strings;
   final List<MatchRecord> records;
+
+  @override
+  State<AnalysisScreen> createState() => _AnalysisScreenState();
+}
+
+class _AnalysisScreenState extends State<AnalysisScreen> {
+  bool _showAllMaps = false;
+
+  AppStrings get strings => widget.strings;
+  List<MatchRecord> get records => widget.records;
 
   String _t(String pt,String en,String es) => strings.language=='en'?en:strings.language=='es'?es:pt;
   String _f(double v,[int d=2])=>v.toStringAsFixed(d).replaceAll('.',',');
@@ -3071,42 +3081,50 @@ class AnalysisScreen extends StatelessWidget {
         Text(_t('Empates podem resultar em mais de uma partida com o mesmo valor; a tela destaca uma delas. Menor KD ou Impacto não significa necessariamente pior atuação: considere mapa, modo, função e contexto.','Ties may produce multiple matches with the same value; one is highlighted. Lower K/D or Impact does not necessarily mean worse performance: consider map, mode, role and context.','Los empates pueden producir varias partidas con el mismo valor; se destaca una. Un K/D o Impacto menor no significa necesariamente peor rendimiento: considera mapa, modo, función y contexto.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
       ]),initiallyExpanded:false),
       const SizedBox(height:10),
-      _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):LayoutBuilder(builder:(context,constraints){
-        const gap=9.0;
-        final cardWidth=(constraints.maxWidth-gap)/2;
-        return Wrap(
-          key:const Key('analysis-maps-grid'),
-          spacing:gap,
-          runSpacing:gap,
-          children:List.generate(maps.length,(index){
-            final m=maps[index];
-            final fullWidth=maps.length.isOdd&&index==maps.length-1;
-            return SizedBox(
-              width:fullWidth?constraints.maxWidth:cardWidth,
-              height:142,
-              child:_HudIntro(child:ClipRRect(
-                borderRadius:BorderRadius.circular(11),
-                child:Stack(fit:StackFit.expand,children:[
-                  FutureBuilder<Uint8List?>(
-                    future:_MapArtwork.imageFor(m.map),
-                    builder:(context,snapshot)=>snapshot.data==null
-                      ?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30))
-                      :Image.memory(snapshot.data!,fit:BoxFit.cover),
-                  ),
-                  const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x18020A12),Color(0xF5020A12)],stops:[.12,1]))),
-                  Positioned(left:10,right:10,top:9,child:Text(m.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12,letterSpacing:.5))),
-                  Positioned(left:10,right:10,bottom:9,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
-                    Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
-                    const SizedBox(height:3),
-                    Text('${m.matches} ${_t('PARTIDAS','MATCHES','PARTIDAS')}  ·  ${m.kills} K  ·  ${m.deaths} D  ·  ${m.assists} A',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9,fontWeight:FontWeight.w700)),
-                  ])),
-                ]),
-              )),
-            );
-          }),
-        );
-      })),
-      const SizedBox(height:10),
+      _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:[
+        if(maps.length>3)Align(alignment:Alignment.centerRight,child:TextButton(
+          key:const Key('analysis-maps-toggle'),
+          onPressed:()=>setState(()=>_showAllMaps=!_showAllMaps),
+          child:Text(_showAllMaps?_t('VER MENOS','SHOW LESS','VER MENOS'):_t('VER TODOS','VIEW ALL','VER TODOS'),
+            style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:11,letterSpacing:.6)),
+        )),
+        LayoutBuilder(builder:(context,constraints){
+          const gap=9.0;
+          final cardWidth=(constraints.maxWidth-gap)/2;
+          final mapCards=_showAllMaps?maps:maps.take(3).toList();
+          return Wrap(
+            key:const Key('analysis-maps-grid'),
+            spacing:gap,
+            runSpacing:gap,
+            children:List.generate(mapCards.length,(index){
+              final m=mapCards[index];
+              final fullWidth=mapCards.length.isOdd&&index==mapCards.length-1;
+              return SizedBox(
+                width:fullWidth?constraints.maxWidth:cardWidth,
+                height:142,
+                child:_HudIntro(child:ClipRRect(
+                  borderRadius:BorderRadius.circular(11),
+                  child:Stack(fit:StackFit.expand,children:[
+                    FutureBuilder<Uint8List?>(
+                      future:_MapArtwork.imageFor(m.map),
+                      builder:(context,snapshot)=>snapshot.data==null
+                        ?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30))
+                        :Image.memory(snapshot.data!,fit:BoxFit.cover),
+                    ),
+                    const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x18020A12),Color(0xF5020A12)],stops:[.12,1]))),
+                    Positioned(left:10,right:10,top:9,child:Text(m.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12,letterSpacing:.5))),
+                    Positioned(left:10,right:10,bottom:9,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+                      Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
+                      const SizedBox(height:3),
+                      Text('${m.matches} ${_t('PARTIDAS','MATCHES','PARTIDAS')}  ·  ${m.kills} K  ·  ${m.deaths} D  ·  ${m.assists} A',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9,fontWeight:FontWeight.w700)),
+                    ])),
+                  ]),
+                )),
+              );
+            }),
+          );
+        }),
+      ]))      const SizedBox(height:10),
       _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_HudIntro(child:Padding(padding:const EdgeInsets.only(bottom:7),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
         ClipRRect(borderRadius:BorderRadius.circular(9),child:FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(r.map),builder:(context,s)=>SizedBox(width:72,height:66,child:s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted)):Image.memory(s.data!,fit:BoxFit.cover)))),
         const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
