@@ -1726,15 +1726,14 @@ class _CompetitivePanel extends StatelessWidget {
           Container(key: const Key('competitive-last-five'),
             padding: EdgeInsets.all(compact ? 8 : 14),
             decoration: BoxDecoration(
-              color: const Color(0xFF030A0A),
               gradient: const LinearGradient(
                 begin: Alignment.topLeft, end: Alignment.bottomRight,
-                colors: [Color(0xFF07130F), Color(0xFF020809), Color(0xFF06110D)]),
+                colors: [CodmColors.panel2, CodmColors.panel, CodmColors.panel2]),
               borderRadius: BorderRadius.circular(compact ? 13 : 20),
-              border: Border.all(color: const Color(0xFF00D94A), width: compact ? 1.15 : 1.6),
+              border: Border.all(color: CodmColors.accent, width: compact ? 1.15 : 1.6),
               boxShadow: [
-                BoxShadow(color: const Color(0xFF00E84A).withValues(alpha: .13),
-                  blurRadius: compact ? 12 : 20, spreadRadius: .5),
+                BoxShadow(color: CodmColors.accent.withValues(alpha: .12),
+                  blurRadius: compact ? 12 : 20, spreadRadius: .35),
                 const BoxShadow(color: Color(0xAA000000), blurRadius: 12,
                   offset: Offset(0, 5)),
               ]),
@@ -1742,31 +1741,31 @@ class _CompetitivePanel extends StatelessWidget {
               Positioned(left: compact ? 34 : 46, right: compact ? 34 : 46, top: 0,
                 child: Container(height: 1.4,
                   decoration: const BoxDecoration(gradient: LinearGradient(colors: [
-                    Color(0x0000FF55), Color(0xFF00FF55), Color(0x0000FF55)])))),
+                    Color(0x0000DFFF), CodmColors.accent, Color(0x0000DFFF)])))),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Container(width: compact ? 28 : 38, height: compact ? 28 : 38,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF06200F),
+                      color: CodmColors.panel,
                       borderRadius: BorderRadius.circular(compact ? 7 : 10),
-                      border: Border.all(color: const Color(0xFF00E84A).withValues(alpha: .75)),
-                      boxShadow: [BoxShadow(color: const Color(0xFF00E84A).withValues(alpha: .2),
+                      border: Border.all(color: CodmColors.accent.withValues(alpha: .82)),
+                      boxShadow: [BoxShadow(color: CodmColors.accent.withValues(alpha: .2),
                         blurRadius: 9)]),
                     child: Icon(Icons.bar_chart_rounded,
-                      color: const Color(0xFF00F04F), size: compact ? 20 : 27)),
+                      color: CodmColors.accent, size: compact ? 20 : 27)),
                   SizedBox(width: compact ? 8 : 12),
                   Expanded(child: Text(strings('lastFive').toUpperCase(),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: const Color(0xFFF2F7F4),
-                      fontSize: compact ? 11 : 17, letterSpacing: compact ? .35 : .8,
-                      fontWeight: FontWeight.w900))),
+                    style: const TextStyle(color: CodmColors.text,
+                      fontSize: 17, letterSpacing: .8, fontWeight: FontWeight.w900).copyWith(
+                        fontSize: compact ? 11 : 17, letterSpacing: compact ? .35 : .8))),
                   OutlinedButton(
                     key: const Key('competitive-view-all'),
                     onPressed: () => _showAllMatches(context),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF00F05A),
-                      side: const BorderSide(color: Color(0xFF00E84A), width: 1.2),
-                      backgroundColor: const Color(0xFF06130B),
+                      foregroundColor: CodmColors.accent,
+                      side: const BorderSide(color: CodmColors.accent, width: 1.2),
+                      backgroundColor: CodmColors.panel,
                       minimumSize: Size.zero,
                       padding: EdgeInsets.symmetric(
                         horizontal: compact ? 7 : 13, vertical: compact ? 5 : 9),
@@ -1780,7 +1779,7 @@ class _CompetitivePanel extends StatelessWidget {
                           letterSpacing: .25, fontWeight: FontWeight.w900)),
                       SizedBox(width: compact ? 2 : 5),
                       Icon(Icons.keyboard_double_arrow_right_rounded,
-                        size: compact ? 14 : 19, color: const Color(0xFF00F05A)),
+                        size: compact ? 14 : 19, color: CodmColors.accent),
                     ]),
                   ),
                 ]),
@@ -2104,7 +2103,7 @@ class _RecentResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = record == null ? const Color(0xFF315044)
-        : won ? const Color(0xFF00F05A)
+        : won ? CodmColors.accent
         : lost ? const Color(0xFFFF3158) : const Color(0xFF9AA7A0);
     final height = compact ? 58.0 : 104.0;
     final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
