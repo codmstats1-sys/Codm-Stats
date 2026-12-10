@@ -49,7 +49,7 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(72, 72));
     final profileRingsRow = tester.widget<Row>(find.byKey(const Key('profile-rings-row')));
-    expect(profileRingsRow.children.whereType<SizedBox>().map((item) => item.width).toList(), [18, 18]);
+    expect(profileRingsRow.children.whereType<SizedBox>().map((item) => item.width).toList(), [18, 12]);
     for (final ringKey in ['profile-ring-kd', 'profile-ring-impact']) {
       final strokes = find.descendant(
         of: find.byKey(Key(ringKey)),
