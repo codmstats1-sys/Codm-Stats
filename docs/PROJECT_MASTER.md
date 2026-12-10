@@ -486,3 +486,8 @@ Começar com:
 
 - Primeira CI do GO 514 (#516–#518) encontrou falha no teste de layout da Análise: o rótulo `RECENT MATCHES` excedia a largura do cartão em grade estreita, gerando `RenderFlex overflowed by 93 pixels`; Analyze passou, mas os testes interromperam o build.
 - Correção pontual em `lib/main.dart`, commit `1c374f05721d917821feaa59a4d7ce467a5dfd00`: o rótulo do gráfico agora usa `Expanded`, uma linha e ellipsis, preservando o KD e o gráfico sem alterar a dimensão do cartão. Nova CI necessária; APK ainda não validado.
+- Validação da correção: GitHub Actions #519, run ID `48640760220`, commit de código `1c374f05721d917821feaa59a4d7ce467a5dfd00`: SUCCESS; Analyze, Run tests, Build release APK e Upload APK concluídos. A execução #520, run ID `48640796870`, validou também o commit de documentação `3e983458e13cb2b9a10a4247411187309dfcf523`: SUCCESS.
+- Artefato final da execução #520: `codm-stats-android-release`, artifact ID `16452673800`, ZIP SHA-256 `fb08852f56d524bbee070bea83d9f1d6f6decceb6d760d76dc3d652ca253e3f4`.
+- APK extraído em `/mnt/data/codm-stats-go514-final-latest/app-release.apk`, 91.169.753 bytes; SHA-256 `366daeb7ffd63c7f6c002b4e9de4b1410111016282dd167155bda1a5f64906c7`.
+- Link Actions da validação final: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48640796870
+- A validação visual no aparelho continua pendente; o GO 514 está tecnicamente compilado e aprovado pela CI, mas aguarda conferência visual do usuário.
