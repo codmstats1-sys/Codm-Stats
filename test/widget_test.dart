@@ -20,6 +20,10 @@ void main() {
     expect(find.byWidgetPredicate((widget) =>
       widget is MaterialApp && widget.title == 'CODM STATS'), findsOneWidget);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
+    expect(find.byKey(const Key('matches-holo-scan-button')), findsOneWidget);
+    expect(find.byKey(const Key('matches-holo-scan-action')), findsOneWidget);
+    expect(find.byKey(const Key('matches-holo-camera')), findsOneWidget);
+
     expect(find.text('PERFIL'), findsOneWidget);
 
     expect(find.text('ANÁLISE'), findsOneWidget);
