@@ -19,10 +19,10 @@ void main() {
     });
 
     test('applies the approved profile ranges', () {
-      expect(CodmStatsCalculator.kdLevel(1.49), IndicatorLevel.bad);
-      expect(CodmStatsCalculator.kdLevel(1.50), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.kdLevel(1.69), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.kdLevel(1.70), IndicatorLevel.good);
+      expect(CodmStatsCalculator.kdLevel(1.39), IndicatorLevel.bad);
+      expect(CodmStatsCalculator.kdLevel(1.40), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.kdLevel(1.59), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.kdLevel(1.60), IndicatorLevel.good);
       expect(CodmStatsCalculator.kdLevel(null), IndicatorLevel.noData);
     });
   });
