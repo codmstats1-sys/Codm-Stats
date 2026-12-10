@@ -2957,6 +2957,9 @@ class AnalysisScreen extends StatefulWidget {
 
 class _AnalysisScreenState extends State<AnalysisScreen> {
   bool _showAllMaps = false;
+  int _mapPage = 0;
+  String _mapQuery = '';
+  String _mapSort = 'recent';
 
   AppStrings get strings => widget.strings;
   List<MatchRecord> get records => widget.records;
@@ -2998,6 +3001,21 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     final impactRows=all.where((r)=>_pos(r.impact)).toList()..sort((a,b)=>b.impact!.compareTo(a.impact!));
     final maps=CodmStatsCalculator.byMap(all);
     final recent=[...all]..sort((a,b)=>b.date.compareTo(a.date));
+    final recentMapOrder=<String>[];
+    for(final record in recent){
+      if(!recentMapOrder.contains(record.map))recentMapOrder.add(record.map);
+    }
+    maps.sort((a,b){
+      final ai=recentMapOrder.indexOf(a.map),bi=recentMapOrder.indexOf(b.map);
+      return ai.compareTo(bi);
+    });
+    final searchedMaps=maps.where((m)=>m.map.toLowerCase().contains(_mapQuery.trim().toLowerCase())).toList();
+    if(_mapSort=='kdHigh')searchedMaps.sort((a,b)=>b.mapKd.compareTo(a.mapKd));
+    if(_mapSort=='kdLow')searchedMaps.sort((a,b)=>a.mapKd.compareTo(b.mapKd));
+    if(_mapSort=='matches')searchedMaps.sort((a,b)=>b.matches.compareTo(a.matches));
+    final mapPageCount=(searchedMaps.length/12).ceil();
+    if(mapPageCount>0&&_mapPage>=mapPageCount)_mapPage=mapPageCount-1;
+    final pagedMaps=_showAllMaps?searchedMaps.skip(_mapPage*12).take(12).toList():maps.take(3).toList();
     final totalK=byKd.fold<int>(0,(s,r)=>s+r.kills), totalA=byKd.fold<int>(0,(s,r)=>s+r.assists), totalD=byKd.fold<int>(0,(s,r)=>s+r.deaths);
     final actions=totalK+totalA, killPct=actions==0?0.0:totalK/actions*100, assistPct=100.0-killPct;
     final contributionKd=actions/(totalD>0?totalD:1);
@@ -3084,14 +3102,53 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
       _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:[
         if(maps.length>3)Align(alignment:Alignment.centerRight,child:TextButton(
           key:const Key('analysis-maps-toggle'),
-          onPressed:()=>setState(()=>_showAllMaps=!_showAllMaps),
+          onPressed:()=>setState(()=>{_showAllMaps=!_showAllMaps;_mapPage=0;_mapQuery='';_mapSort='recent';}),
           child:Text(_showAllMaps?_t('VER MENOS','SHOW LESS','VER MENOS'):_t('VER TODOS','VIEW ALL','VER TODOS'),
             style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:11,letterSpacing:.6)),
         )),
+        if(_showAllMaps)Padding(
+          padding:const EdgeInsets.only(bottom:10),
+          child:Column(children:[
+            TextField(
+              key:const Key('analysis-map-search'),
+              onChanged:(value)=>setState(()=>{_mapQuery=value;_mapPage=0;}),
+              style:const TextStyle(color:CodmColors.text,fontSize:12),
+              decoration:InputDecoration(
+                hintText:_t('PESQUISAR MAPA','SEARCH MAP','BUSCAR MAPA'),
+                prefixIcon:const Icon(Icons.search,color:CodmColors.muted,size:18),
+                isDense:true,filled:true,fillColor:CodmColors.panel2,
+                border:OutlineInputBorder(borderRadius:BorderRadius.circular(10),borderSide:BorderSide(color:CodmColors.line)),
+                enabledBorder:OutlineInputBorder(borderRadius:BorderRadius.circular(10),borderSide:BorderSide(color:CodmColors.line)),
+              ),
+            ),
+            const SizedBox(height:8),
+            DropdownButtonFormField<String>(
+              key:const Key('analysis-map-sort'),
+              initialValue:_mapSort,
+              dropdownColor:CodmColors.panel2,
+              decoration:InputDecoration(
+                labelText:_t('ORDENAR MAPAS','SORT MAPS','ORDENAR MAPAS'),
+                isDense:true,filled:true,fillColor:CodmColors.panel2,
+                border:OutlineInputBorder(borderRadius:BorderRadius.circular(10)),
+              ),
+              items:[
+                DropdownMenuItem(value:'recent',child:Text(_t('MAIS RECENTES','MOST RECENT','MÁS RECIENTES'))),
+                DropdownMenuItem(value:'kdHigh',child:Text(_t('MAIOR KD','HIGHEST K/D','MAYOR K/D'))),
+                DropdownMenuItem(value:'kdLow',child:Text(_t('MENOR KD','LOWEST K/D','MENOR K/D'))),
+                DropdownMenuItem(value:'matches',child:Text(_t('MAIS PARTIDAS','MOST MATCHES','MÁS PARTIDAS'))),
+              ],
+              onChanged:(value)=>setState(()=>{_mapSort=value??'recent';_mapPage=0;}),
+            ),
+            const SizedBox(height:7),
+            Align(alignment:Alignment.centerLeft,child:Text(
+              _t('${searchedMaps.length} mapas encontrados','${searchedMaps.length} maps found','${searchedMaps.length} mapas encontrados'),
+              style:const TextStyle(color:CodmColors.muted,fontSize:10))),
+          ]),
+        ),
         LayoutBuilder(builder:(context,constraints){
           const gap=9.0;
           final cardWidth=(constraints.maxWidth-gap)/2;
-          final mapCards=_showAllMaps?maps:maps.take(3).toList();
+          final mapCards=pagedMaps;
           return Wrap(
             key:const Key('analysis-maps-grid'),
             spacing:gap,
@@ -3124,7 +3181,30 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             }),
           );
         }),
-      ]))      const SizedBox(height:10),
+        if(_showAllMaps&&searchedMaps.isNotEmpty)Padding(
+          padding:const EdgeInsets.only(top:12),
+          child:Row(children:[
+            TextButton(
+              key:const Key('analysis-maps-previous'),
+              onPressed:_mapPage>0?()=>setState(()=>_mapPage--):null,
+              child:Text(_t('ANTERIOR','PREVIOUS','ANTERIOR')),
+            ),
+            Expanded(child:Text(
+              '${_mapPage*12+1}–${(_mapPage*12+pagedMaps.length)} ${_t('de','of','de')} ${searchedMaps.length}',
+              textAlign:TextAlign.center,
+              style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800))),
+            TextButton(
+              key:const Key('analysis-maps-next'),
+              onPressed:(_mapPage+1)<mapPageCount?()=>setState(()=>_mapPage++):null,
+              child:Text(_t('PRÓXIMA','NEXT','SIGUIENTE')),
+            ),
+          ]),
+        ),
+        if(_showAllMaps&&searchedMaps.isEmpty)Padding(
+          padding:const EdgeInsets.all(12),
+          child:Text(_t('Nenhum mapa encontrado.','No maps found.','No se encontraron mapas.'),style:const TextStyle(color:CodmColors.muted))),
+      ])), 
+      const SizedBox(height:10),
       _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_HudIntro(child:Padding(padding:const EdgeInsets.only(bottom:7),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
         ClipRRect(borderRadius:BorderRadius.circular(9),child:FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(r.map),builder:(context,s)=>SizedBox(width:72,height:66,child:s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted)):Image.memory(s.data!,fit:BoxFit.cover)))),
         const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
