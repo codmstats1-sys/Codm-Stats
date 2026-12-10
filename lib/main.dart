@@ -1250,7 +1250,7 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 5),
                   Text('$roundedRate%',
                     style: const TextStyle(color: CodmColors.accent,
-                      fontSize: 27, height: 1, letterSpacing: -.7,
+                      fontSize: 21, height: 1, letterSpacing: -.35,
                       fontWeight: FontWeight.w900)),
                   const SizedBox(height: 7),
                   ClipRRect(
@@ -1264,11 +1264,11 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text('V $wins', style: const TextStyle(
-                      color: CodmColors.accent, fontSize: 8,
+                    Text('${strings('wins')} $wins', style: const TextStyle(
+                      color: CodmColors.accent, fontSize: 7.5,
                       fontWeight: FontWeight.w900)),
-                    Text('D $losses', style: const TextStyle(
-                      color: CodmColors.loss, fontSize: 8,
+                    Text('${strings('losses')} $losses', style: const TextStyle(
+                      color: CodmColors.loss, fontSize: 7.5,
                       fontWeight: FontWeight.w900)),
                   ]),
                 ]),
@@ -1693,6 +1693,7 @@ class _CompetitivePanel extends StatelessWidget {
                         record: i < recent.length ? recent[i] : null,
                         won: i < recent.length && _won(recent[i]),
                         lost: i < recent.length && _lost(recent[i]),
+                        strings: strings,
                         compact: compact,
                       ),
                     )),
@@ -1994,9 +1995,10 @@ class _MapArtwork {
 
 class _RecentResult extends StatelessWidget {
   const _RecentResult({super.key, required this.record, required this.won,
-    required this.lost, this.compact = false});
+    required this.lost, required this.strings, this.compact = false});
   final MatchRecord? record;
   final bool won, lost;
+  final AppStrings strings;
   final bool compact;
 
   @override
@@ -2006,7 +2008,7 @@ class _RecentResult extends StatelessWidget {
         : won ? CodmColors.accent
         : lost ? const Color(0xFFFF3158) : const Color(0xFF9AA7A0);
     final height = compact ? 58.0 : 104.0;
-    final result = empty ? '—' : won ? 'V' : lost ? 'D' : '•';
+    final result = empty ? '—' : won ? strings('winShort') : lost ? strings('lossShort') : '•';
     return Container(
       height: height,
       decoration: BoxDecoration(
