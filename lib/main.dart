@@ -1183,6 +1183,11 @@ class ProfileScreen extends StatelessWidget {
         .contains(r.outcome.trim().toUpperCase())).length;
     final losses = valid.length - wins;
     final roundedRate = CodmStatsCalculator.roundedWinRate(wins: wins, total: valid.length);
+    final winColor = roundedRate < 50
+        ? CodmColors.indicatorBad
+        : roundedRate < 60
+            ? CodmColors.indicatorMedium
+            : CodmColors.indicatorGood;
     final kd = CodmStatsCalculator.normalKd(kills: kills, assists: assists, deaths: deaths);
     // O HTML inclui todo Impacto finito positivo, sem teto artificial de 200.
     final impacts = valid.where((r) => r.impact != null && r.impact!.isFinite && r.impact! > 0)
@@ -1227,7 +1232,7 @@ class ProfileScreen extends StatelessWidget {
                   circleKey: const Key('profile-ring-win-rate'),
                   value: (roundedRate / 100).clamp(0.0, 1.0),
                   label: strings('winRate'),
-                  display: '$roundedRate%', color: winColor),,
+                  display: '$roundedRate%', color: winColor),
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
