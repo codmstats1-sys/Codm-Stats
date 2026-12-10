@@ -1836,19 +1836,26 @@ class _RecentResult extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = record == null ? const Color(0xFF315044)
+    final empty = record == null;
+    final color = empty ? CodmColors.accent
         : won ? CodmColors.accent
         : lost ? const Color(0xFFFF3158) : const Color(0xFF9AA7A0);
     final height = compact ? 58.0 : 104.0;
-    final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
+    final result = empty ? '—' : won ? 'V' : lost ? 'D' : '•';
     return Container(
       height: height,
       decoration: BoxDecoration(
-        color: const Color(0xFF050C0B),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter, end: Alignment.bottomCenter,
+          colors: empty
+            ? const [CodmColors.panel2, CodmColors.panel]
+            : const [Color(0xFF071522), Color(0xFF030A11)],
+        ),
         borderRadius: BorderRadius.circular(compact ? 9 : 15),
-        border: Border.all(color: color.withValues(alpha: .92), width: compact ? 1.05 : 1.45),
+        border: Border.all(color: color.withValues(alpha: empty ? .55 : .92),
+          width: compact ? 1.05 : 1.45),
         boxShadow: [
-          BoxShadow(color: color.withValues(alpha: record == null ? .03 : .2),
+          BoxShadow(color: color.withValues(alpha: empty ? .025 : .2),
             blurRadius: compact ? 7 : 14, spreadRadius: .25,
             offset: const Offset(0, 2)),
         ],
@@ -1856,24 +1863,25 @@ class _RecentResult extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(compact ? 8 : 14),
         child: Stack(fit: StackFit.expand, children: [
-          if (record != null)
+          if (!empty)
             FutureBuilder<Uint8List?>(
               future: _MapArtwork.imageFor(record!.map),
               builder: (context, snapshot) => snapshot.data == null
-                ? const ColoredBox(color: Color(0xFF0A1710))
+                ? const ColoredBox(color: CodmColors.panel)
                 : Image.memory(snapshot.data!, fit: BoxFit.cover),
             )
           else
-            const ColoredBox(color: Color(0xFF0A1710)),
-          const DecoratedBox(decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [Color(0x10000000), Color(0x30000000),
-                Color(0xC9000000), Color(0xF5000000)],
-              stops: [0, .38, .72, 1],
-            ),
-          )),
-          if (record != null)
+            const ColoredBox(color: CodmColors.panel),
+          if (!empty)
+            const DecoratedBox(decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                colors: [Color(0x10000000), Color(0x30000000),
+                  Color(0xC9000000), Color(0xF5000000)],
+                stops: [0, .38, .72, 1],
+              ),
+            )),
+          if (!empty)
             Positioned(left: 0, right: 0, top: 0,
               child: Container(height: compact ? 1.5 : 2.2,
                 color: color.withValues(alpha: .95))),
@@ -1883,14 +1891,17 @@ class _RecentResult extends StatelessWidget {
               width: compact ? 18 : 34, height: compact ? 19 : 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xE908100B),
+                color: empty ? CodmColors.panel2 : const Color(0xE908100B),
                 borderRadius: BorderRadius.circular(compact ? 5 : 8),
-                border: Border.all(color: color, width: compact ? 1 : 1.35),
-                boxShadow: [BoxShadow(color: color.withValues(alpha: .32),
-                  blurRadius: compact ? 5 : 10)],
+                border: Border.all(color: color.withValues(alpha: empty ? .55 : 1),
+                  width: compact ? 1 : 1.35),
+                boxShadow: empty ? const [] : [
+                  BoxShadow(color: color.withValues(alpha: .32),
+                    blurRadius: compact ? 5 : 10)],
               ),
               child: Text(result, style: TextStyle(
-                color: color, fontSize: compact ? 11 : 21,
+                color: empty ? CodmColors.muted : color,
+                fontSize: compact ? 11 : 21,
                 height: 1, fontWeight: FontWeight.w900,
               )),
             ),
@@ -1902,19 +1913,22 @@ class _RecentResult extends StatelessWidget {
               Text(record?.map.toUpperCase() ?? '—',
                 maxLines: 1, textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.white,
+                style: TextStyle(color: CodmColors.text,
                   fontSize: compact ? 7.2 : 13, height: 1.05,
                   letterSpacing: compact ? 0 : .45,
                   fontWeight: FontWeight.w900,
-                  shadows: const [Shadow(color: Colors.black, blurRadius: 6)])),
+                  shadows: empty ? const [] : const [
+                    Shadow(color: Colors.black, blurRadius: 6)])),
               SizedBox(height: compact ? 2 : 5),
               Text(record?.score ?? '—',
                 maxLines: 1, textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: const Color(0xFFF4FFF7),
-                  fontSize: compact ? 8.2 : 15, height: 1,
-                  letterSpacing: .2, fontWeight: FontWeight.w900,
-                  shadows: const [Shadow(color: Colors.black, blurRadius: 6)])),
+                style: const TextStyle(color: CodmColors.text,
+                  fontSize: 15, height: 1, letterSpacing: .2,
+                  fontWeight: FontWeight.w900).copyWith(
+                    fontSize: compact ? 8.2 : 15,
+                    shadows: empty ? const [] : const [
+                      Shadow(color: Colors.black, blurRadius: 6)])),
             ]),
           ),
         ]),
