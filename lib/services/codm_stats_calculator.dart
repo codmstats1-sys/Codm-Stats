@@ -36,8 +36,8 @@ class CodmStatsCalculator {
 
   static IndicatorLevel kdLevel(double? kd) {
     if (kd == null) return IndicatorLevel.noData;
-    if (kd < 1.30) return IndicatorLevel.bad;
-    if (kd < 1.50) return IndicatorLevel.medium;
+    if (kd < 1.50) return IndicatorLevel.bad;
+    if (kd < 1.70) return IndicatorLevel.medium;
     return IndicatorLevel.good;
   }
 
@@ -79,9 +79,9 @@ class CodmStatsCalculator {
     if (impact == null || !impact.isFinite || impact <= 0) {
       return IndicatorLevel.noData;
     }
-    // O HTML classifica todo valor >=160 como verde, sem teto de 200.
-    if (impact < 130) return IndicatorLevel.bad;
-    if (impact < 160) return IndicatorLevel.medium;
+    // Faixas aprovadas para o indicador de impacto.
+    if (impact < 160) return IndicatorLevel.bad;
+    if (impact < 180) return IndicatorLevel.medium;
     return IndicatorLevel.good;
   }
 
