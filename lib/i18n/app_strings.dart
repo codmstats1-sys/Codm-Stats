@@ -52,7 +52,7 @@ class AppStrings {
       'goalAchieved':'META ATINGIDA!',
       'goalGap':'FALTAM',
       'goalReachedSuffix':'DE KD PARA ATINGIR A META.',
-      'lastFive':'ÚLTIMAS 5 PARTIDAS',
+      'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS','viewAllMatches':'VER TODAS',
     },
     'en': {
       'chooseLanguage':'CHOOSE LANGUAGE',
@@ -100,7 +100,7 @@ class AppStrings {
       'goalAchieved':'GOAL REACHED!',
       'goalGap':'YOU NEED',
       'goalReachedSuffix':'MORE K/D TO REACH YOUR GOAL.',
-      'lastFive':'LAST 5 MATCHES',
+      'lastFive':'LAST 5 MATCHES','viewAllMatches':'VIEW ALL',
     },
     'es': {
       'chooseLanguage':'ELEGIR IDIOMA',
