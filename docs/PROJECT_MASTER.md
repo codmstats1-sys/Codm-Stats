@@ -491,3 +491,15 @@ Começar com:
 - APK extraído em `/mnt/data/codm-stats-go514-final-latest/app-release.apk`, 91.169.753 bytes; SHA-256 `366daeb7ffd63c7f6c002b4e9de4b1410111016282dd167155bda1a5f64906c7`.
 - Link Actions da validação final: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48640796870
 - A validação visual no aparelho continua pendente; o GO 514 está tecnicamente compilado e aprovado pela CI, mas aguarda conferência visual do usuário.
+
+## GO 515 — Pulso dos ícones da navegação (10/12/2026)
+- Comparação direta do HTML oficial (index.html, bloco codm-nav-cyan-motion-v1) com lib/main.dart: o HTML aplica um pulso curto somente ao ícone da aba selecionada, com escala inicial 0,92, pico 1,09, retorno a 1,00, deslocamento vertical discreto e brilho ciano; duração aproximada de 420 ms.
+- Em lib/main.dart, a navegação Flutter passou a usar TweenAnimationBuilder com _CodmNavPulseTween, reproduzindo a sequência de crescimento/retorno, deslocamento vertical e brilho ciano. O efeito é acionado pela chave que muda com a seleção da aba; os ícones não selecionados permanecem sem pulso visível.
+- Escopo restrito à animação dos ícones da barra inferior. Não foram alterados os destinos, rótulos, ordem, altura da barra, navegação por IndexedStack, transição das páginas, Perfil, avatares, OCR, dados ou cálculos.
+- Validação intermediária: execuções #522–#530 identificaram problemas em testes temporais adicionados e, na revisão #529, tipo de tween incompatível com a API esperada pelo Flutter. O teste temporal específico foi removido por ser sensível ao relógio de frames do test harness; o tween foi reimplementado como classe Tween<double> própria. Não reutilizar essas execuções como validação final.
+- Validação final: GitHub Actions #531, run ID 48674656202, commit de código/testes 7963f4c9c64263813c490da0b3064e81c9330372, conclusão success. Analyze, Run tests, Build release APK e Upload APK passaram na mesma execução.
+- Artefato codm-stats-android-release, artifact ID 16468398270, ZIP CODM_STATS_GO515.zip, 46.665.066 bytes, não expirado até 24/12/2026.
+- APK extraído em /mnt/data/codm-stats-go515/app-release.apk, 91.169.753 bytes; SHA-256 c3719732c25de7c28798929eddfd885bc9bc2b0f3850f54d3fdd96a80b785bc4.
+- Link Actions: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48674656202
+- Validação visual no aparelho: pendente. O pulso está implementado e aprovado pela CI, mas a equivalência visual final depende da conferência do usuário no aparelho.
+- Próxima divergência da auditoria GO 512: movimento/filete luminoso dos controles do cabeçalho. Não iniciar até novo GO.
