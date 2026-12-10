@@ -1250,31 +1250,28 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 5),
                   Text('$roundedRate%',
                     style: const TextStyle(color: CodmColors.accent,
-                      fontSize: 21, height: 1, letterSpacing: -.35,
+                      fontSize: 17, height: 1, letterSpacing: -.2,
                       fontWeight: FontWeight.w900)),
                   const SizedBox(height: 7),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: SizedBox(height: 5, child: Row(children: [
                       Expanded(flex: wins == 0 ? 1 : wins,
-                        child: Container(color: CodmColors.accent)),
+                        child: Container(color: const Color(0xFF00D084))),
                       Expanded(flex: losses == 0 ? 1 : losses,
                         child: Container(color: CodmColors.loss.withValues(alpha: .85))),
                     ])),
                   ),
                   const SizedBox(height: 6),
                   Row(children: [
-                    Expanded(child: FittedBox(
-                      fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
-                      child: Text('${strings('wins')} $wins',
-                        style: const TextStyle(color: CodmColors.accent,
-                          fontSize: 7.5, fontWeight: FontWeight.w900)))),
-                    const SizedBox(width: 4),
-                    Expanded(child: FittedBox(
-                      fit: BoxFit.scaleDown, alignment: Alignment.centerRight,
-                      child: Text('${strings('losses')} $losses',
-                        style: const TextStyle(color: CodmColors.loss,
-                          fontSize: 7.5, fontWeight: FontWeight.w900)))),
+                    Expanded(child: Align(alignment: Alignment.centerLeft,
+                      child: Text('$wins', style: const TextStyle(
+                        color: Color(0xFF00D084), fontSize: 8,
+                        fontWeight: FontWeight.w900)))),
+                    Expanded(child: Align(alignment: Alignment.centerRight,
+                      child: Text('$losses', style: const TextStyle(
+                        color: CodmColors.loss, fontSize: 8,
+                        fontWeight: FontWeight.w900)))),
                   ]),
                 ]),
               )),
