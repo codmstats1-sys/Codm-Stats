@@ -156,6 +156,8 @@ void main() {
     // a three-card trend row, and the goal card.
     expect(find.byKey(const Key('competitive-top-row')), findsOneWidget);
     expect(find.byKey(const Key('competitive-last-five')), findsOneWidget);
+    expect(find.byKey(const Key('competitive-view-all')), findsOneWidget);
+    expect(find.text('VER TODAS'), findsOneWidget);
     expect(find.byKey(const Key('competitive-recent-kd')), findsOneWidget);
     expect(find.byKey(const Key('competitive-stats-grid')), findsOneWidget);
     expect(find.byKey(const Key('competitive-goal-card')), findsOneWidget);
