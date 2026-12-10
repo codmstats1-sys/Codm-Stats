@@ -469,4 +469,8 @@ Começar com:
 - `test/widget_test.dart` verifica a presença do controle holográfico e do ícone de câmera.
 - Animação contínua habilitada no APK Release e desativada em modo debug para preservar a estabilidade de `pumpAndSettle`.
 - Avatares, OCR, cálculos, navegação, Perfil e conteúdo abaixo do cartão da Fase Competitiva não foram alterados.
-- CI e APK desta etapa: aguardando execução oficial; aprovação visual no aparelho ainda pendente.
+- GitHub Actions #514, run ID `48628747384`, commit `6d7d8cde3b05e9e7e0058cdad751c5a1240322ab`: SUCCESS. Analyze, Run tests, Build release APK e Upload APK passaram na mesma execução.
+- Artefato `codm-stats-android-release`, artifact ID `16445829813`, ZIP SHA-256 `2017bf62b4c0b418e1cb839e08ab02ad7e8999db31b904a8e7e2a91072a7c340`.
+- APK extraído e confirmado em `/mnt/data/codm-stats-go514/app-release.apk`, 91.104.217 bytes; SHA-256 `90e0bf8fcc521271e99e33f3f4af4d2c2472c91ebd0a9d451d6ccfccfdae093e`.
+- Link Actions: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48628747384
+- Validação visual no aparelho: pendente; não marcar como aprovado até o usuário conferir o APK.
