@@ -1267,7 +1267,7 @@ class ProfileScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                         child: SizedBox(height: 5, child: Row(children: [
                           Expanded(flex: wins == 0 ? 1 : wins,
-                            child: Container(color: const Color(0xFF00D084))),
+                            child: Container(color: const Color(0xFF00D84A))),
                           Expanded(flex: losses == 0 ? 1 : losses,
                             child: Container(color: CodmColors.loss.withValues(alpha: .9))),
                         ])),
