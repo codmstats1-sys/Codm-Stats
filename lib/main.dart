@@ -2364,14 +2364,13 @@ class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
 
 class _ProfileRing extends StatelessWidget {
   const _ProfileRing({this.circleKey, required this.animationVersion, required this.value,
-    required this.label, required this.display, required this.color, this.winLoss = false});
+    required this.label, required this.display, required this.color});
   final Key? circleKey;
   final int animationVersion;
   final double value;
   final String label;
   final String display;
   final Color color;
-  final bool winLoss;
 
   @override
   Widget build(BuildContext context) {
@@ -2408,7 +2407,7 @@ class _ProfileRing extends StatelessWidget {
                   value: 1, strokeWidth: 5,
                   backgroundColor: Colors.transparent,
                   valueColor: AlwaysStoppedAnimation(
-                    winLoss ? CodmColors.indicatorBad : CodmColors.ringTrack))),
+                    CodmColors.ringTrack))),
                 SizedBox.expand(child: CircularProgressIndicator(
                   value: progress, strokeWidth: 5, strokeCap: StrokeCap.round,
                   backgroundColor: Colors.transparent,
