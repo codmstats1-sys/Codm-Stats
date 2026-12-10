@@ -869,108 +869,6 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
   );
 }
 
-class _CodmNavIcon extends StatefulWidget {
-  const _CodmNavIcon({
-    super.key,
-    required this.index,
-    required this.selected,
-    required this.icon,
-  });
-
-  final int index;
-  final bool selected;
-  final IconData icon;
-
-  @override
-  State<_CodmNavIcon> createState() => _CodmNavIconState();
-}
-
-class _CodmNavIconState extends State<_CodmNavIcon>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 420),
-  );
-
-  late final Animation<double> _scale = TweenSequence<double>([
-    TweenSequenceItem(
-      tween: Tween(begin: .92, end: 1.09)
-          .chain(CurveTween(curve: Curves.easeOutBack)),
-      weight: 65,
-    ),
-    TweenSequenceItem(
-      tween: Tween(begin: 1.09, end: 1.0)
-          .chain(CurveTween(curve: Curves.easeOut)),
-      weight: 35,
-    ),
-  ]).animate(_controller);
-
-  late final Animation<double> _verticalOffset = TweenSequence<double>([
-    TweenSequenceItem(
-      tween: Tween(begin: 2.0, end: -1.0)
-          .chain(CurveTween(curve: Curves.easeOutCubic)),
-      weight: 65,
-    ),
-    TweenSequenceItem(
-      tween: Tween(begin: -1.0, end: 0.0)
-          .chain(CurveTween(curve: Curves.easeOut)),
-      weight: 35,
-    ),
-  ]).animate(_controller);
-
-  late final Animation<double> _glow = TweenSequence<double>([
-    TweenSequenceItem(tween: Tween(begin: 0.0, end: .55), weight: 65),
-    TweenSequenceItem(tween: Tween(begin: .55, end: .25), weight: 35),
-  ]).animate(_controller);
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.selected) _controller.forward();
-  }
-
-  @override
-  void didUpdateWidget(covariant _CodmNavIcon oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.selected && !oldWidget.selected) {
-      _controller.forward(from: 0);
-    } else if (!widget.selected && oldWidget.selected) {
-      _controller.reset();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _controller,
-    builder: (context, _) => Transform.translate(
-      offset: Offset(0, _verticalOffset.value),
-      child: Transform.scale(
-        key: Key('nav-icon-${widget.index}'),
-        scale: _scale.value,
-        child: DecoratedBox(
-          decoration: BoxDecoration(boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF00CFFF).withValues(alpha: _glow.value),
-              blurRadius: 8 * _glow.value,
-            ),
-          ]),
-          child: Icon(
-            widget.icon,
-            size: 22,
-            color: widget.selected ? CodmColors.accent : CodmColors.text,
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
 class _CodmBottomNavigation extends StatelessWidget {
   const _CodmBottomNavigation({
     required this.selectedIndex, required this.labels, required this.onSelected,
@@ -989,14 +887,52 @@ class _CodmBottomNavigation extends StatelessWidget {
         child: Row(children: [
           for (var i = 0; i < CodmSection.values.length; i++)
             Expanded(child: InkWell(
-              key: Key('nav-tab-$i'),
               onTap: () => onSelected(i),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                _CodmNavIcon(
+                TweenAnimationBuilder<double>(
                   key: ValueKey('nav-icon-$i-$selectedIndex'),
-                  index: i,
-                  selected: selectedIndex == i,
-                  icon: CodmSection.values[i].icon,
+                  tween: selectedIndex == i
+                      ? TweenSequence<double>([
+                          TweenSequenceItem(
+                            tween: Tween(begin: .92, end: 1.09)
+                                .chain(CurveTween(curve: Curves.easeOutBack)),
+                            weight: 65,
+                          ),
+                          TweenSequenceItem(
+                            tween: Tween(begin: 1.09, end: 1.0)
+                                .chain(CurveTween(curve: Curves.easeOut)),
+                            weight: 35,
+                          ),
+                        ])
+                      : Tween<double>(begin: 1, end: 1),
+                  duration: const Duration(milliseconds: 420),
+                  builder: (context, scale, child) {
+                    final rise = ((scale - .92) / .17).clamp(0.0, 1.0);
+                    final settle = ((1.09 - scale) / .09).clamp(0.0, 1.0);
+                    final isRising = scale <= 1.09;
+                    final offsetY = isRising ? 2 - 3 * rise : -1 + settle;
+                    final glow = isRising ? .55 * rise : .55 - .30 * settle;
+                    return Transform.translate(
+                      offset: Offset(0, offsetY),
+                      child: Transform.scale(
+                        scale: scale,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFF00CFFF).withValues(alpha: glow),
+                              blurRadius: 8 * glow,
+                            ),
+                          ]),
+                          child: child,
+                        ),
+                      ),
+                    );
+                  },
+                  child: Icon(
+                    CodmSection.values[i].icon,
+                    size: 22,
+                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 AnimatedDefaultTextStyle(
