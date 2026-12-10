@@ -869,6 +869,20 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
   );
 }
 
+class _CodmNavPulseTween extends Tween<double> {
+  _CodmNavPulseTween() : super(begin: .92, end: 1.0);
+
+  @override
+  double lerp(double t) {
+    if (t <= .65) {
+      final phase = Curves.easeOutCubic.transform(t / .65);
+      return .92 + .17 * phase;
+    }
+    final phase = Curves.easeOut.transform((t - .65) / .35);
+    return 1.09 - .09 * phase;
+  }
+}
+
 class _CodmBottomNavigation extends StatelessWidget {
   const _CodmBottomNavigation({
     required this.selectedIndex, required this.labels, required this.onSelected,
@@ -892,18 +906,7 @@ class _CodmBottomNavigation extends StatelessWidget {
                 TweenAnimationBuilder<double>(
                   key: ValueKey('nav-icon-$i-$selectedIndex'),
                   tween: selectedIndex == i
-                      ? TweenSequence<double>([
-                          TweenSequenceItem(
-                            tween: Tween(begin: .92, end: 1.09)
-                                .chain(CurveTween(curve: Curves.easeOutBack)),
-                            weight: 65,
-                          ),
-                          TweenSequenceItem(
-                            tween: Tween(begin: 1.09, end: 1.0)
-                                .chain(CurveTween(curve: Curves.easeOut)),
-                            weight: 35,
-                          ),
-                        ])
+                      ? _CodmNavPulseTween()
                       : Tween<double>(begin: 1, end: 1),
                   duration: const Duration(milliseconds: 420),
                   builder: (context, scale, child) {
