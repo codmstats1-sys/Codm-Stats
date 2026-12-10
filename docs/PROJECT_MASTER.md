@@ -454,3 +454,19 @@ Começar com:
 - Commit de implementação: `d22557cdabd56ab427b0d67eea5a4a76e6c9fd80`.
 - GitHub Actions disparada automaticamente; Analyze, testes, Build Release e Upload APK ainda precisam ser confirmados na mesma execução. Validação visual em aparelho pendente.
 - Próximo passo: verificar GO 506, corrigir somente eventual falha real, entregar APK confirmado e continuar a auditoria de mapas/estatísticas da Análise.
+
+
+## GO 512 — Auditoria inicial das animações (10/12/2026)
+- Comparação inicial entre o HTML oficial mais recente enviado pelo usuário e o APK Flutter de referência.
+- Diferenças a fechar por componente: (1) Partidas — tratamento holográfico do seletor de print e scanner durante a leitura; (2) Análise — animação de entrada/crescimento das barras dos gráficos por mapa; (3) Navegação — equivalência do pulso/entrada dos ícones; (4) Cabeçalho — movimento e filete luminoso dos controles.
+- A auditoria inicial não alterou código. O escopo exclui avatares, OCR e qualquer conteúdo do Perfil abaixo do cartão da Fase Competitiva.
+- A ordem de correção é incremental: uma divergência por GO, comparada com o HTML, com testes e APK próprios.
+
+## GO 513 — Animação holográfica do seletor de print (10/12/2026)
+- Em `lib/main.dart`, o botão de leitura de print da aba Partidas recebeu superfície holográfica escura com linhas de varredura, filete ciano em movimento e ícone de câmera com movimento sutil, seguindo o tratamento `upload-single` do HTML oficial.
+- O estado ocupado mantém o indicador de leitura; o botão continua desabilitado durante a operação.
+- A alteração é exclusivamente visual. Não foram modificados `CodmOcrService`, captura, reconhecimento, parsing, preenchimento de campos ou contrato de dados.
+- `test/widget_test.dart` verifica a presença do controle holográfico e do ícone de câmera.
+- Animação contínua habilitada no APK Release e desativada em modo debug para preservar a estabilidade de `pumpAndSettle`.
+- Avatares, OCR, cálculos, navegação, Perfil e conteúdo abaixo do cartão da Fase Competitiva não foram alterados.
+- CI e APK desta etapa: aguardando execução oficial; aprovação visual no aparelho ainda pendente.
