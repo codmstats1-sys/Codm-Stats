@@ -1183,11 +1183,6 @@ class ProfileScreen extends StatelessWidget {
         .contains(r.outcome.trim().toUpperCase())).length;
     final losses = valid.length - wins;
     final roundedRate = CodmStatsCalculator.roundedWinRate(wins: wins, total: valid.length);
-    final winColor = roundedRate < 50
-        ? CodmColors.indicatorBad
-        : roundedRate < 60
-            ? CodmColors.indicatorMedium
-            : CodmColors.indicatorGood;
     final kd = CodmStatsCalculator.normalKd(kills: kills, assists: assists, deaths: deaths);
     // O HTML inclui todo Impacto finito positivo, sem teto artificial de 200.
     final impacts = valid.where((r) => r.impact != null && r.impact!.isFinite && r.impact! > 0)
