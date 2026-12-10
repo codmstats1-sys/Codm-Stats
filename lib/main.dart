@@ -2383,7 +2383,6 @@ class _ProfileRing extends StatelessWidget {
             ? Icons.emoji_events_rounded
             : Icons.keyboard_double_arrow_down_rounded;
     return SizedBox(
-      key: circleKey,
       width: diameter + 8,
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         SizedBox(
@@ -2394,6 +2393,7 @@ class _ProfileRing extends StatelessWidget {
         ),
         const SizedBox(height: 3),
         SizedBox(
+          key: circleKey,
           width: diameter,
           height: diameter,
           child: TweenAnimationBuilder<double>(
