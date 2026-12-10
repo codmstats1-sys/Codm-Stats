@@ -1302,9 +1302,9 @@ class ProfileScreen extends StatelessWidget {
               ]),
           _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
               ranges: [
-                (strings.language == 'en' ? '1–159' : '1–159', CodmColors.indicatorBad),
-                (strings.language == 'en' ? '160–179' : '160–179', CodmColors.indicatorMedium),
-                (strings.language == 'en' ? '180–200' : '180–200', CodmColors.indicatorGood),
+                ('0.00–1.39', CodmColors.indicatorBad),
+                ('1.40–1.59', CodmColors.indicatorMedium),
+                (strings.language == 'en' ? '1.60 or higher' : strings.language == 'es' ? '1,60 o más' : '1,60 ou mais', CodmColors.indicatorGood),
               ]),
           _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
         ],
