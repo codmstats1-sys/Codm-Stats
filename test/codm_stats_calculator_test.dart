@@ -34,11 +34,13 @@ void main() {
 
   group('Impact', () {
     test('applies the approved ranges', () {
-      // Faixas aprovadas: 1–159 vermelho, 160–179 amarelo, 180+ verde.
-      expect(CodmStatsCalculator.impactLevel(159.99), IndicatorLevel.bad);
-      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(179.99), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(180), IndicatorLevel.good);
+      // KD de Impacto exibido: 0,00–1,39 vermelho; 1,40–1,59 amarelo; 1,60+ verde.
+      // A função recebe o Impacto bruto antes da divisão por 100.
+      expect(CodmStatsCalculator.impactLevel(0), IndicatorLevel.noData);
+      expect(CodmStatsCalculator.impactLevel(139.99), IndicatorLevel.bad);
+      expect(CodmStatsCalculator.impactLevel(140), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(159.99), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(200), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(201), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(250), IndicatorLevel.good);
