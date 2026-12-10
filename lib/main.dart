@@ -926,6 +926,157 @@ class _CodmBottomNavigation extends StatelessWidget {
       );
 }
 
+class _HolographicScanButton extends StatefulWidget {
+  const _HolographicScanButton({
+    super.key,
+    required this.busy,
+    required this.onPressed,
+    required this.label,
+  });
+
+  final bool busy;
+  final VoidCallback? onPressed;
+  final String label;
+
+  @override
+  State<_HolographicScanButton> createState() => _HolographicScanButtonState();
+}
+
+class _HolographicScanButtonState extends State<_HolographicScanButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _motion = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3800),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // Mantém o widget estável nos testes; a animação contínua é ativada no APK Release.
+    if (!kDebugMode) _motion.repeat();
+  }
+
+  @override
+  void dispose() {
+    _motion.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _motion,
+    builder: (context, _) => LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth.isFinite ? constraints.maxWidth : 320.0;
+        final beamWidth = width * .19;
+        final beamLeft = -beamWidth + (width + beamWidth) * _motion.value;
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFF20CDFF).withValues(alpha: .62)),
+            gradient: const LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [Color(0xFF031E30), Color(0xFF051323), Color(0xFF032337)],
+            ),
+            boxShadow: const [
+              BoxShadow(color: Color(0x1900BEFF), blurRadius: 13),
+              BoxShadow(color: Color(0x1900BEFF), blurRadius: 22, spreadRadius: -8),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(11),
+            child: Stack(
+              children: [
+                const Positioned.fill(child: CustomPaint(painter: _HolographicScanlines())),
+                Positioned(
+                  left: beamLeft,
+                  top: -8,
+                  bottom: -8,
+                  width: beamWidth,
+                  child: IgnorePointer(
+                    child: Transform(
+                      alignment: Alignment.center,
+                      transform: Matrix4.skewX(-.32),
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Color(0x0000CFFF),
+                              Color(0x1453E7FF),
+                              Color(0xB85EEeff),
+                              Color(0x1453E7FF),
+                              Color(0x0000CFFF),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    key: const Key('matches-holo-scan-action'),
+                    onPressed: widget.onPressed,
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: const Color(0xFFB8F6FF),
+                      disabledForegroundColor: const Color(0xFFB8F6FF),
+                      side: BorderSide.none,
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                    ),
+                    icon: widget.busy
+                      ? const SizedBox(
+                          key: Key('matches-holo-camera'),
+                          width: 19,
+                          height: 19,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Color(0xFF12DFFF),
+                          ),
+                        )
+                      : Transform.translate(
+                          offset: Offset(0, -2 * _motion.value),
+                          child: const Icon(
+                            Icons.photo_camera_outlined,
+                            key: Key('matches-holo-camera'),
+                            size: 22,
+                            color: Color(0xFF12DFFF),
+                          ),
+                        ),
+                    label: Text(
+                      widget.label,
+                      style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: .25),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _HolographicScanlines extends CustomPainter {
+  const _HolographicScanlines();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0x0D3FD7FF)
+      ..strokeWidth = 1;
+    for (double y = 11; y < size.height; y += 12) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _HolographicScanlines oldDelegate) => false;
+}
+
 class MatchEntryScreen extends StatefulWidget {
   const MatchEntryScreen({super.key, required this.strings, required this.records, required this.onSave});
   final AppStrings strings;
@@ -1076,12 +1227,11 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     return ListView(padding: const EdgeInsets.all(14), children: [
       _SectionTitle(s('matches')),
       const SizedBox(height: 10),
-      OutlinedButton.icon(
+      _HolographicScanButton(
+        key: const Key('matches-holo-scan-button'),
+        busy: _readingScreenshot,
         onPressed: _readingScreenshot ? null : _readScreenshot,
-        icon: _readingScreenshot
-          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-          : const Icon(Icons.document_scanner_outlined),
-        label: Text(_readingScreenshot ? 'LENDO PRINT...' : 'LER PRINT AUTOMATICAMENTE'),
+        label: _readingScreenshot ? 'LENDO PRINT...' : 'LER PRINT AUTOMATICAMENTE',
       ),
       const SizedBox(height: 12),
       _Panel(child: Form(key: _formKey, child: Column(
