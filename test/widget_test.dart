@@ -258,7 +258,7 @@ void main() {
     expect(find.byKey(const Key('competitive-goal-card')), findsOneWidget);
     expect(find.byType(ProfileMapSection), findsOneWidget);
     expect(find.byType(ProfileRecentMatches), findsOneWidget);
-    expect(find.text('MAPAS'), findsOneWidget);
+    expect(find.text('DESEMPENHO POR MAPAS'), findsOneWidget);
     expect(find.text('ÚLTIMAS PARTIDAS'), findsOneWidget);
     expect(find.byKey(const Key('profile-scroll')), findsOneWidget);
     expect(find.byKey(const Key('profile-edit-recent-0')), findsNothing);
