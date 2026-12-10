@@ -1191,11 +1191,6 @@ class ProfileScreen extends StatelessWidget {
     final impactKd = impactAvg / 100;
     // O HTML inclui toda Precisão finita não negativa, sem teto adicional de 100.
     final accuracy = CodmStatsCalculator.averageAccuracy(valid.map((r) => r.accuracy));
-    final winColor = roundedRate < 50
-        ? CodmColors.indicatorBad
-        : roundedRate < 60
-            ? CodmColors.indicatorMedium
-            : CodmColors.indicatorGood;
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
