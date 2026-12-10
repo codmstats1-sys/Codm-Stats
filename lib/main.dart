@@ -3102,7 +3102,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
       _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),maps.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:[
         if(maps.length>3)Align(alignment:Alignment.centerRight,child:TextButton(
           key:const Key('analysis-maps-toggle'),
-          onPressed:()=>setState(()=>{_showAllMaps=!_showAllMaps;_mapPage=0;_mapQuery='';_mapSort='recent';}),
+          onPressed:()=>setState(() {_showAllMaps=!_showAllMaps;_mapPage=0;_mapQuery='';_mapSort='recent';}),
           child:Text(_showAllMaps?_t('VER MENOS','SHOW LESS','VER MENOS'):_t('VER TODOS','VIEW ALL','VER TODOS'),
             style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:11,letterSpacing:.6)),
         )),
@@ -3111,7 +3111,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           child:Column(children:[
             TextField(
               key:const Key('analysis-map-search'),
-              onChanged:(value)=>setState(()=>{_mapQuery=value;_mapPage=0;}),
+              onChanged:(value)=>setState(() {_mapQuery=value;_mapPage=0;}),
               style:const TextStyle(color:CodmColors.text,fontSize:12),
               decoration:InputDecoration(
                 hintText:_t('PESQUISAR MAPA','SEARCH MAP','BUSCAR MAPA'),
@@ -3137,7 +3137,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                 DropdownMenuItem(value:'kdLow',child:Text(_t('MENOR KD','LOWEST K/D','MENOR K/D'))),
                 DropdownMenuItem(value:'matches',child:Text(_t('MAIS PARTIDAS','MOST MATCHES','MÁS PARTIDAS'))),
               ],
-              onChanged:(value)=>setState(()=>{_mapSort=value??'recent';_mapPage=0;}),
+              onChanged:(value)=>setState(() {_mapSort=value??'recent';_mapPage=0;}),
             ),
             const SizedBox(height:7),
             Align(alignment:Alignment.centerLeft,child:Text(
