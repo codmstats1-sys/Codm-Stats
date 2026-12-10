@@ -1635,16 +1635,21 @@ class _CompetitivePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.sizeOf(context).width <= 600;
-    final recent = records.take(5).toList();
-    final previous = records.skip(5).take(5).toList();
+    // O resumo competitivo sempre usa as cinco partidas mais recentes pela data,
+    // sem depender da ordem em que vieram do armazenamento ou do backup.
+    final orderedRecords = records.toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+    final recent = orderedRecords.take(5).toList(growable: false);
+    final previous = orderedRecords.skip(5).take(5).toList(growable: false);
     final recentKd = _kd(recent);
     final previousKd = _kd(previous);
     final delta = recentKd - previousKd;
-    final currentType = records.isEmpty ? '' :
-        _won(records.first) ? 'win' : _lost(records.first) ? 'loss' : '';
+    final currentType = orderedRecords.isEmpty ? '' :
+        _won(orderedRecords.first) ? 'win' :
+        _lost(orderedRecords.first) ? 'loss' : '';
     var currentStreak = 0;
     if (currentType.isNotEmpty) {
-      for (final record in records) {
+      for (final record in orderedRecords) {
         final result = _won(record) ? 'win' : _lost(record) ? 'loss' : '';
         if (result != currentType) break;
         currentStreak++;
@@ -1652,7 +1657,7 @@ class _CompetitivePanel extends StatelessWidget {
     }
     var bestWin = 0;
     var runWin = 0;
-    for (final record in records.reversed) {
+    for (final record in orderedRecords.reversed) {
       if (_won(record)) {
         runWin++;
         if (runWin > bestWin) bestWin = runWin;
@@ -1791,9 +1796,9 @@ class _CompetitivePanel extends StatelessWidget {
                         right: i == 4 ? 0 : (compact ? 4 : 8)),
                       child: _RecentResult(
                         key: ValueKey('competitive-result-$i'),
-                        record: i < recent.length ? recent[recent.length - 1 - i] : null,
-                        won: i < recent.length && _won(recent[recent.length - 1 - i]),
-                        lost: i < recent.length && _lost(recent[recent.length - 1 - i]),
+                        record: i < recent.length ? recent[i] : null,
+                        won: i < recent.length && _won(recent[i]),
+                        lost: i < recent.length && _lost(recent[i]),
                         compact: compact,
                       ),
                     )),
