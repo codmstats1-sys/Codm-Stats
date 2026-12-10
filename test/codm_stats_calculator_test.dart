@@ -27,6 +27,11 @@ void main() {
     });
   });
 
+  test('formats impact KD with the decimal after the first digit', () {
+    expect(CodmStatsCalculator.impactKd(180).toStringAsFixed(2), '1.80');
+    expect(CodmStatsCalculator.impactKd(183).toStringAsFixed(2), '1.83');
+  });
+
   group('Impact', () {
     test('applies the approved ranges', () {
       // Faixas aprovadas: 1–159 vermelho, 160–179 amarelo, 180+ verde.
