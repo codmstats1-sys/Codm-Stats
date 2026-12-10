@@ -1263,13 +1263,18 @@ class ProfileScreen extends StatelessWidget {
                     ])),
                   ),
                   const SizedBox(height: 6),
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text('${strings('wins')} $wins', style: const TextStyle(
-                      color: CodmColors.accent, fontSize: 7.5,
-                      fontWeight: FontWeight.w900)),
-                    Text('${strings('losses')} $losses', style: const TextStyle(
-                      color: CodmColors.loss, fontSize: 7.5,
-                      fontWeight: FontWeight.w900)),
+                  Row(children: [
+                    Expanded(child: FittedBox(
+                      fit: BoxFit.scaleDown, alignment: Alignment.centerLeft,
+                      child: Text('${strings('wins')} $wins',
+                        style: const TextStyle(color: CodmColors.accent,
+                          fontSize: 7.5, fontWeight: FontWeight.w900)))),
+                    const SizedBox(width: 4),
+                    Expanded(child: FittedBox(
+                      fit: BoxFit.scaleDown, alignment: Alignment.centerRight,
+                      child: Text('${strings('losses')} $losses',
+                        style: const TextStyle(color: CodmColors.loss,
+                          fontSize: 7.5, fontWeight: FontWeight.w900)))),
                   ]),
                 ]),
               )),
