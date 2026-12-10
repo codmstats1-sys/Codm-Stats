@@ -19,21 +19,21 @@ void main() {
     });
 
     test('applies the approved profile ranges', () {
-      expect(CodmStatsCalculator.kdLevel(1.29), IndicatorLevel.bad);
-      expect(CodmStatsCalculator.kdLevel(1.30), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.kdLevel(1.49), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.kdLevel(1.50), IndicatorLevel.good);
+      expect(CodmStatsCalculator.kdLevel(1.49), IndicatorLevel.bad);
+      expect(CodmStatsCalculator.kdLevel(1.50), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.kdLevel(1.69), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.kdLevel(1.70), IndicatorLevel.good);
       expect(CodmStatsCalculator.kdLevel(null), IndicatorLevel.noData);
     });
   });
 
   group('Impact', () {
     test('applies the approved ranges', () {
-      // Faixas do HTML final: abaixo de 130 vermelho, 130–159 amarelo, 160+ verde.
-      expect(CodmStatsCalculator.impactLevel(129.99), IndicatorLevel.bad);
-      expect(CodmStatsCalculator.impactLevel(130), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(159.99), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.good);
+      // Faixas aprovadas: 1–159 vermelho, 160–179 amarelo, 180+ verde.
+      expect(CodmStatsCalculator.impactLevel(159.99), IndicatorLevel.bad);
+      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(179.99), IndicatorLevel.medium);
+      expect(CodmStatsCalculator.impactLevel(180), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(200), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(201), IndicatorLevel.good);
       expect(CodmStatsCalculator.impactLevel(250), IndicatorLevel.good);
