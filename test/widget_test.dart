@@ -287,11 +287,12 @@ void main() {
     expect(find.textContaining('(baixas + assistências) ÷ mortes'), findsOneWidget);
     expect(find.textContaining('média dos valores de Impacto preenchidos ÷ 100'), findsOneWidget);
     expect(find.textContaining('vitórias ÷ partidas × 100'), findsOneWidget);
-    expect(find.text('Abaixo de 1,30'), findsWidgets);
-    expect(find.text('1,30–1,49'), findsOneWidget);
-    expect(find.text('1,50 ou mais'), findsOneWidget);
-    expect(find.text('1,30–1,59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsOneWidget);
+    expect(find.text('0,00–1,49'), findsOneWidget);
+    expect(find.text('1,50–1,69'), findsOneWidget);
+    expect(find.text('1,70 ou mais'), findsOneWidget);
+    expect(find.text('1–159'), findsOneWidget);
+    expect(find.text('160–179'), findsOneWidget);
+    expect(find.text('180–200'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
