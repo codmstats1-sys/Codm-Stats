@@ -1222,60 +1222,12 @@ class ProfileScreen extends StatelessWidget {
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: impactKd.toStringAsFixed(2).replaceAll('.', ','), color: impactColor),
-              const SizedBox(width: 18),
-              Expanded(child: Container(
-                key: const Key('profile-win-rate-summary'),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft, end: Alignment.bottomRight,
-                    colors: [CodmColors.panel2, CodmColors.panel]),
-                  borderRadius: BorderRadius.circular(13),
-                  border: Border.all(color: CodmColors.accent.withValues(alpha: .78), width: 1.15),
-                  boxShadow: [BoxShadow(
-                    color: CodmColors.accent.withValues(alpha: .10),
-                    blurRadius: 10, spreadRadius: .2)],
-                ),
-                child: Row(children: [
-                  Expanded(flex: 3, child: Center(
-                    child: Icon(Icons.emoji_events_rounded,
-                      color: CodmColors.accent, size: 30))),
-                  Container(width: 1, height: 64,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [CodmColors.accent.withValues(alpha: .08),
-                          CodmColors.accent, CodmColors.accent.withValues(alpha: .08)]))),
-                  const SizedBox(width: 8),
-                  Expanded(flex: 7, child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(strings('winRate').toUpperCase(),
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: CodmColors.muted,
-                          fontSize: 8, letterSpacing: .35,
-                          fontWeight: FontWeight.w900)),
-                      const SizedBox(height: 5),
-                      FittedBox(fit: BoxFit.scaleDown,
-                        child: Text('$roundedRate%',
-                          style: const TextStyle(color: Colors.white,
-                            fontSize: 17, height: 1, letterSpacing: -.2,
-                            fontWeight: FontWeight.w900))),
-                      const SizedBox(height: 8),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: SizedBox(height: 5, child: Row(children: [
-                          Expanded(flex: wins == 0 ? 1 : wins,
-                            child: Container(color: const Color(0xFF00D84A))),
-                          Expanded(flex: losses == 0 ? 1 : losses,
-                            child: Container(color: CodmColors.loss.withValues(alpha: .9))),
-                        ])),
-                      ),
-                    ],
-                  )),
-                ]),
-              )),
+              const SizedBox(width: 12),
+              _ProfileRing(animationVersion: animationVersion,
+                  circleKey: const Key('profile-ring-win-rate'),
+                  value: (roundedRate / 100).clamp(0.0, 1.0),
+                  label: strings('winRate'),
+                  display: '$roundedRate%', color: winColor),,
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
