@@ -2261,7 +2261,7 @@ class _ProfileRing extends StatelessWidget {
         child: Stack(alignment: Alignment.center, children: [
           SizedBox.expand(child: CircularProgressIndicator(value: 1, strokeWidth: 5.0,
             backgroundColor: Colors.transparent, valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
-          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 6.2,
+          SizedBox.expand(child: CircularProgressIndicator(value: progress, strokeWidth: 5.0,
             strokeCap: StrokeCap.round, backgroundColor: Colors.transparent,
             valueColor: AlwaysStoppedAnimation(color))),
           Padding(padding: const EdgeInsets.all(9), child: Column(
