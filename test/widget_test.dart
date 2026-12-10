@@ -45,7 +45,7 @@ void main() {
     await tester.dragFrom(const Offset(190, 350), const Offset(0, 280));
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
-    expect(find.byKey(const Key('profile-win-rate-summary')), findsOneWidget);
+    expect(find.byKey(const Key('profile-ring-win-rate')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(72, 72));
     final profileRingsRow = tester.widget<Row>(find.byKey(const Key('profile-rings-row')));
@@ -239,7 +239,7 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
       64);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(40, 40));
-    expect(find.byKey(const Key('profile-win-rate-summary')), findsOneWidget);
+    expect(find.byKey(const Key('profile-ring-win-rate')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(68, 68));
     expect(tester.takeException(), isNull);
