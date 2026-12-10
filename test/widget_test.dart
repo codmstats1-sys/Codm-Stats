@@ -357,7 +357,7 @@ void main() {
     expect(tester.widget<Transform>(matchesIcon).transform.getMaxScaleOnAxis(), closeTo(1, .001));
 
     await tester.tap(find.byKey(const Key('nav-tab-1')));
-    await tester.pump(const Duration(milliseconds: 270));
+    await tester.pump(const Duration(milliseconds: 150));
     final profileIcon = find.byKey(const Key('nav-icon-1'));
     expect(profileIcon, findsOneWidget);
     final pulseScale = tester.widget<Transform>(profileIcon).transform.getMaxScaleOnAxis();
