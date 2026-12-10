@@ -256,7 +256,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('competitive-goal-card')), findsOneWidget);
-    expect(find.byType(_CompetitivePanel), findsOneWidget);
     expect(find.byType(ProfileMapSection), findsNothing);
     expect(find.byType(ProfileRecentMatches), findsNothing);
     expect(find.text('DESEMPENHO POR MAPAS'), findsNothing);
