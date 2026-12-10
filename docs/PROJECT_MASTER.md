@@ -444,3 +444,13 @@ Começar com:
 - Selo clicável do painel competitivo agora exibe `INFO` e continua abrindo o mesmo diálogo informativo.
 - Em Análise > Participação no Combate, os rótulos dos indicadores agora são `BAIXAS`, `MORTES` e `ASSISTÊNCIAS`; equivalentes em inglês e espanhol também foram simplificados. Valores, médias e fórmulas não mudaram.
 - Nenhuma alteração em avatares, OCR, regras de KD/Impacto, dados ou navegação.
+
+
+## GO 506 — Fidelidade dos cartões recentes da Análise (10/12/2026)
+- Auditoria comparou a tela Análise Flutter com o HTML oficial anexado em 10/12/2026.
+- Diferença confirmada: os cartões de Últimas Partidas na Análise Flutter exibiam apenas um marcador V/D quadrado; o HTML usa miniatura real do mapa, nome do mapa e resultado com cor correspondente.
+- Em `lib/main.dart`, os cartões recentes passaram a carregar a miniatura do mapa via `_MapArtwork.imageFor`, com fallback visual quando a arte não estiver disponível. O cartão mantém resultado traduzido, mapa, placar/data e KD.
+- Nenhuma alteração em OCR, avatares, fórmulas, dados persistidos, navegação ou outras telas.
+- Commit de implementação: `d22557cdabd56ab427b0d67eea5a4a76e6c9fd80`.
+- GitHub Actions disparada automaticamente; Analyze, testes, Build Release e Upload APK ainda precisam ser confirmados na mesma execução. Validação visual em aparelho pendente.
+- Próximo passo: verificar GO 506, corrigir somente eventual falha real, entregar APK confirmado e continuar a auditoria de mapas/estatísticas da Análise.
