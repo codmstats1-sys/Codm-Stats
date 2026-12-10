@@ -988,6 +988,7 @@ class _CodmBottomNavigation extends StatelessWidget {
         child: Row(children: [
           for (var i = 0; i < CodmSection.values.length; i++)
             Expanded(child: InkWell(
+              key: Key('nav-tab-$i'),
               onTap: () => onSelected(i),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 _CodmNavIcon(
