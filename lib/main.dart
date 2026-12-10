@@ -1364,6 +1364,112 @@ class _CompetitivePanel extends StatelessWidget {
   bool _lost(MatchRecord r) => RegExp(r'DERROTA|DEFEAT|\bLOSS\b',
       caseSensitive: false).hasMatch(r.outcome);
 
+  Future<void> _showAllMatches(BuildContext context) async {
+    final all = records.toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: const Color(0xFF071522),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: Color(0xFF15506A)),
+        ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: 520,
+            maxHeight: MediaQuery.sizeOf(dialogContext).height * .78,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Row(children: [
+                Expanded(child: Text(strings('recentMatches'),
+                  style: const TextStyle(color: CodmColors.text,
+                    fontSize: 15, fontWeight: FontWeight.w900))),
+                IconButton(
+                  tooltip: strings('closeAvatar'),
+                  onPressed: () => Navigator.pop(dialogContext),
+                  icon: const Icon(Icons.close, color: CodmColors.muted),
+                ),
+              ]),
+              const SizedBox(height: 6),
+              Flexible(child: all.isEmpty
+                ? Center(child: Text(strings('noRecentMatches'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: CodmColors.muted)))
+                : ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: all.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      final record = all[index];
+                      final won = _won(record), lost = _lost(record);
+                      final color = won ? CodmColors.good
+                          : lost ? CodmColors.loss : CodmColors.muted;
+                      return Container(
+                        height: 74,
+                        decoration: BoxDecoration(
+                          color: CodmColors.panel2,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: color.withValues(alpha: .7)),
+                        ),
+                        child: Row(children: [
+                          ClipRRect(
+                            borderRadius: const BorderRadius.horizontal(
+                              left: Radius.circular(9)),
+                            child: FutureBuilder<Uint8List?>(
+                              future: _MapArtwork.imageFor(record.map),
+                              builder: (context, snapshot) => SizedBox(
+                                width: 88, height: 74,
+                                child: snapshot.data == null
+                                  ? const ColoredBox(color: CodmColors.panel,
+                                      child: Icon(Icons.map_outlined,
+                                        color: CodmColors.muted))
+                                  : Image.memory(snapshot.data!, fit: BoxFit.cover),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(record.map.toUpperCase(), maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(color: CodmColors.text,
+                                  fontSize: 11, fontWeight: FontWeight.w900)),
+                              const SizedBox(height: 4),
+                              Text(record.score, style: const TextStyle(
+                                color: CodmColors.text, fontSize: 13,
+                                fontWeight: FontWeight.w800)),
+                            ],
+                          )),
+                          Container(
+                            width: 34, height: 34,
+                            margin: const EdgeInsets.only(right: 10),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: color.withValues(alpha: .14),
+                              borderRadius: BorderRadius.circular(7),
+                              border: Border.all(color: color),
+                            ),
+                            child: Text(won ? 'V' : lost ? 'D' : '•',
+                              style: TextStyle(color: color, fontSize: 19,
+                                fontWeight: FontWeight.w900)),
+                          ),
+                        ]),
+                      );
+                    },
+                  ),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _showPremiumInfo(BuildContext context) async {
     await showGeneralDialog<void>(
       context: context,
@@ -1614,21 +1720,47 @@ class _CompetitivePanel extends StatelessWidget {
         ),
       ]),
       SizedBox(height: compact ? 6 : 13),
-      Row(key: const Key('competitive-top-row'),
+      Column(key: const Key('competitive-top-row'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(flex: compact ? 13 : 15, child: Container(key: const Key('competitive-last-five'),
-            padding: EdgeInsets.all(compact ? 6 : 11),
+          Container(key: const Key('competitive-last-five'),
+            padding: EdgeInsets.all(compact ? 7 : 11),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF10283B), Color(0xFF091927)]),
+              gradient: const LinearGradient(colors: [
+                Color(0xFF10283B), Color(0xFF091927)]),
               borderRadius: BorderRadius.circular(compact ? 10 : 16),
               border: Border.all(color: const Color(0xB315506A))),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _PremiumLabel(strings('lastFive'), compact: compact), SizedBox(height: compact ? 4 : 8),
+              Row(children: [
+                Expanded(child: _PremiumLabel(strings('lastFive'), compact: compact)),
+                TextButton(
+                  key: const Key('competitive-view-all'),
+                  onPressed: () => _showAllMatches(context),
+                  style: TextButton.styleFrom(
+                    minimumSize: Size.zero,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: compact ? 4 : 8, vertical: compact ? 2 : 4),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    foregroundColor: CodmColors.good,
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(strings('viewAllMatches'),
+                      style: TextStyle(fontSize: compact ? 8 : 10,
+                        fontWeight: FontWeight.w900)),
+                    SizedBox(width: compact ? 1 : 3),
+                    Icon(Icons.chevron_right_rounded,
+                      size: compact ? 15 : 18, color: CodmColors.good),
+                  ]),
+                ),
+              ]),
+              SizedBox(height: compact ? 5 : 8),
               Row(children: [
                 for (var i = 0; i < 5; i++)
                   Expanded(child: Padding(
-                    padding: EdgeInsets.only(right: i == 4 ? 0 : (compact ? 3 : 5)),
+                    padding: EdgeInsets.only(
+                      right: i == 4 ? 0 : (compact ? 3 : 5)),
                     child: _RecentResult(
+                      key: ValueKey('competitive-result-$i'),
                       record: i < recent.length ? recent[recent.length - 1 - i] : null,
                       won: i < recent.length && _won(recent[recent.length - 1 - i]),
                       lost: i < recent.length && _lost(recent[recent.length - 1 - i]),
@@ -1637,29 +1769,42 @@ class _CompetitivePanel extends StatelessWidget {
                   )),
               ]),
             ]),
-          )),
-          SizedBox(width: compact ? 6 : 8),
-          Expanded(flex: 9, child: Container(key: const Key('competitive-recent-kd'),
-            padding: EdgeInsets.all(compact ? 6 : 11),
+          ),
+          SizedBox(height: compact ? 6 : 8),
+          Container(key: const Key('competitive-recent-kd'),
+            padding: EdgeInsets.all(compact ? 7 : 11),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF10283B), Color(0xFF091927)]),
+              gradient: const LinearGradient(colors: [
+                Color(0xFF10283B), Color(0xFF091927)]),
               borderRadius: BorderRadius.circular(compact ? 10 : 16),
               border: Border.all(color: const Color(0xB315506A))),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _PremiumLabel(strings('recentKd'), compact: compact), SizedBox(height: compact ? 5 : 10),
-              Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
-                Text(recent.isEmpty ? '—' : recentKd.toStringAsFixed(2),
-                    style: TextStyle(fontSize: compact ? 20 : 25, height: 1.05, fontWeight: FontWeight.w900,
+            child: Row(children: [
+              Expanded(child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _PremiumLabel(strings('recentKd'), compact: compact),
+                  SizedBox(height: compact ? 4 : 7),
+                  Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
+                    Text(recent.isEmpty ? '—' : recentKd.toStringAsFixed(2),
+                      style: TextStyle(fontSize: compact ? 18 : 23,
+                        height: 1.05, fontWeight: FontWeight.w900,
                         color: CodmColors.text)),
-                if (hasComparison)
-                  Text('${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}',
-                      style: TextStyle(fontSize: compact ? 9 : 12, fontWeight: FontWeight.w800, color: trendColor)),
-              ]),
-              const SizedBox(height: 5),
-              Text(recent.isEmpty ? strings('noMatches') : '${recent.length}${strings('recentAvailable')}',
-                  style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, height: 1.35)),
+                    if (hasComparison)
+                      Text('${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}',
+                        style: TextStyle(fontSize: compact ? 9 : 11,
+                          fontWeight: FontWeight.w800, color: trendColor)),
+                  ]),
+                ],
+              )),
+              const SizedBox(width: 8),
+              Expanded(child: Text(
+                recent.isEmpty ? strings('noMatches')
+                  : '${recent.length}${strings('recentAvailable')}',
+                textAlign: TextAlign.end,
+                style: TextStyle(color: CodmColors.muted,
+                  fontSize: compact ? 8 : 10, height: 1.35))),
             ]),
-          )),
+          ),
         ]),
       SizedBox(height: compact ? 5 : 9),
       Row(key: const Key('competitive-stats-grid'), children: [
@@ -1918,28 +2063,80 @@ class _MapArtwork {
 }
 
 class _RecentResult extends StatelessWidget {
-  const _RecentResult({required this.record, required this.won, required this.lost, this.compact = false});
-  final MatchRecord? record; final bool won, lost; final bool compact;
+  const _RecentResult({super.key, required this.record, required this.won,
+    required this.lost, this.compact = false});
+  final MatchRecord? record;
+  final bool won, lost;
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
-    final color = record == null ? CodmColors.muted :
-        won ? CodmColors.good : lost ? CodmColors.loss : CodmColors.muted;
+    final color = record == null ? CodmColors.muted
+        : won ? CodmColors.good : lost ? CodmColors.loss : CodmColors.muted;
+    final height = compact ? 78.0 : 116.0;
     final result = record == null ? '—' : won ? 'V' : lost ? 'D' : '•';
-    return Container(height: compact ? 28 : 38,
-      decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 6 : 8),
-        border: Border.all(color: color.withValues(alpha: .85))),
-      child: ClipRRect(borderRadius: BorderRadius.circular(compact ? 6 : 8),
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        color: CodmColors.panel2,
+        borderRadius: BorderRadius.circular(compact ? 7 : 11),
+        border: Border.all(color: color.withValues(alpha: .9), width: 1),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(compact ? 6 : 10),
         child: Stack(fit: StackFit.expand, children: [
           if (record != null)
-            FutureBuilder<Uint8List?>(future: _MapArtwork.imageFor(record!.map),
+            FutureBuilder<Uint8List?>(
+              future: _MapArtwork.imageFor(record!.map),
               builder: (context, snapshot) => snapshot.data == null
-                  ? const ColoredBox(color: CodmColors.panel2)
-                  : Image.memory(snapshot.data!, fit: BoxFit.cover)),
-          const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
-            begin: Alignment.topCenter, end: Alignment.bottomCenter,
-            colors: [Color(0x33020C16), Color(0x99020C16)]))),
-          Center(child: Text(result, style: TextStyle(color: color, fontSize: compact ? 15 : 20, height: 1,
-            fontWeight: FontWeight.w900, shadows: const [Shadow(color: Colors.black, blurRadius: 5)]))),
+                ? const ColoredBox(color: CodmColors.panel2)
+                : Image.memory(snapshot.data!, fit: BoxFit.cover),
+            ),
+          const DecoratedBox(decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter, end: Alignment.bottomCenter,
+              colors: [Color(0x22020C16), Color(0xC9020C16)],
+              stops: [0, 1],
+            ),
+          )),
+          Positioned(
+            top: 0, right: 0,
+            child: Container(
+              width: compact ? 20 : 30, height: compact ? 22 : 30,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: .94),
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(7)),
+                border: Border.all(color: color, width: .8),
+              ),
+              child: Text(result, style: TextStyle(
+                color: const Color(0xFF03111D),
+                fontSize: compact ? 13 : 19, height: 1,
+                fontWeight: FontWeight.w900,
+              )),
+            ),
+          ),
+          Positioned(
+            left: 2, right: 2, bottom: compact ? 5 : 8,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(record?.map.toUpperCase() ?? '—',
+                maxLines: 2, textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: Colors.white,
+                  fontSize: compact ? 7 : 11, height: 1.05,
+                  fontWeight: FontWeight.w900,
+                  shadows: const [Shadow(color: Colors.black, blurRadius: 4)])),
+              SizedBox(height: compact ? 3 : 5),
+              Text(record?.score ?? '—',
+                maxLines: 1, textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: Colors.white,
+                  fontSize: compact ? 8 : 13, height: 1,
+                  fontWeight: FontWeight.w900,
+                  shadows: const [Shadow(color: Colors.black, blurRadius: 4)])),
+            ]),
+          ),
         ]),
       ),
     );
