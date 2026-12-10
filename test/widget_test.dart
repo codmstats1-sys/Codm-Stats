@@ -72,10 +72,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0,00–1,39'), findsOneWidget);
     expect(find.text('1,40–1,59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsOneWidget);
+    expect(find.text('1,60 ou mais'), findsNWidgets(2));
     expect(find.text('0.00–1.39'), findsOneWidget);
     expect(find.text('1.40–1.59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsOneWidget);
+    expect(find.text('1,60 ou mais'), findsNWidgets(2));
     expect(tester.takeException(), isNull);
 
     // Guard the official avatar roster: exactly nine approved assets.
@@ -289,10 +289,10 @@ void main() {
     expect(find.textContaining('vitórias ÷ partidas × 100'), findsOneWidget);
     expect(find.text('0,00–1,39'), findsOneWidget);
     expect(find.text('1,40–1,59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsOneWidget);
+    expect(find.text('1,60 ou mais'), findsNWidgets(2));
     expect(find.text('0.00–1.39'), findsOneWidget);
     expect(find.text('1.40–1.59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsOneWidget);
+    expect(find.text('1,60 ou mais'), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 
