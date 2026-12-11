@@ -3242,6 +3242,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     final kdRows=all.map((r)=>(r:r,v:(r.kills+r.assists)/(r.deaths>0?r.deaths:1))).toList()..sort((a,b)=>b.v.compareTo(a.v));
     final impactRows=all.where((r)=>_pos(r.impact)).toList()..sort((a,b)=>b.impact!.compareTo(a.impact!));
     final maps=CodmStatsCalculator.byMap(all);
+    final recent=[...all]..sort((a,b)=>b.date.compareTo(a.date));
     final storedRecentMapOrder=<String>[];
     for(final record in records){
       final mapName=record.map.trim();
