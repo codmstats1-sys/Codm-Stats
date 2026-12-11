@@ -55,12 +55,15 @@ void main() {
     expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0);
     await tester.drag(find.byKey(const Key('codm-main-scroll')), const Offset(0, -360));
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, lessThan(0),
+    // O sliver pode sair da árvore quando fica fora da área de cache;
+    // sua ausência confirma que o cabeçalho rolou para fora da tela.
+    expect(find.byKey(const Key('codm-header')), findsNothing,
       reason: 'O banner deve desaparecer para cima conforme a rolagem da tela.');
     await tester.drag(find.byKey(const Key('codm-main-scroll')), const Offset(0, 420));
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0,
+    expect(find.byKey(const Key('codm-header')), findsOneWidget,
       reason: 'O banner deve reaparecer quando a tela volta ao topo.');
+    expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
     expect(find.byKey(const Key('profile-ring-win-rate')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
