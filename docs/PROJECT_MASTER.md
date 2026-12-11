@@ -569,3 +569,18 @@ Começar com:
 - Artefato: `codm-stats-android-release`, artifact ID `16510707069`, APK `app-release.apk` (91.382.745 bytes). SHA-256: `1357938dfc076ba1128a5f592c01533d07f492cc60a08ef29fb28a33197f8e8c`.
 - A branch `flutter-migration` está no commit de documentação `5228c0d39e8e5b0df568bd96f00c96134e7b94f9`, descendente do commit de teste validado.
 - CI aprovada não substitui validação visual no aparelho. Pendente: instalar o APK e confirmar que o fundo quadrado/retangular desapareceu e o glow ciano permaneceu intacto.
+
+
+## GO 520 — Estrutura da fila de prints em lote (11/12/2026)
+- Referência funcional conferida no index.html legado enviado em 11/12/2026: fila com limite de 20 imagens, 15 MB por arquivo, deduplicação, inclusão incremental sem apagar itens já analisados, processamento sequencial e progresso geral/print atual.
+- Criado lib/widgets/match_batch_queue.dart e integrado à aba PARTIDAS em lib/main.dart.
+- Seleção múltipla pela galeria (pickMultiImage), validação de tamanho, limite de 20, detecção de duplicados por nome/tamanho, miniaturas, estados por imagem e progresso do processamento sequencial.
+- Reutiliza CodmOcrService sem alterar sua implementação; o leitor é inicializado sob demanda. Resultados e falhas individuais ficam mantidos na fila para a próxima etapa.
+- Adicionadas traduções para os textos da fila em português, inglês e espanhol em lib/i18n/app_strings.dart.
+- Teste de widget cobre a apresentação inicial da fila e seus controles em test/widget_test.dart.
+- Arquivos alterados: lib/widgets/match_batch_queue.dart, lib/main.dart, lib/i18n/app_strings.dart, test/widget_test.dart.
+- Nenhuma alteração em avatares, OCR, fórmulas, persistência, Perfil, Análise, Backups, Sobre, cabeçalho/banner ou navegação.
+- CI #561, run ID 48869521966, commit testado c649e054c4db9240210f8de479b959e0795d18c6: Analyze SUCCESS e Run tests SUCCESS; Build Release falhou por HTTP 429 (Too Many Requests) ao baixar artefatos Maven/Kotlin, não por erro de compilação Dart/Flutter. APK não foi gerado nessa execução.
+- Correção de sintaxe no teste após a execução #561: commit 9454cf7701055239f9b268b636b6b331559f5742. Aguardar nova execução completa em cima da ponta atual da branch antes de declarar a etapa validada.
+- Próxima etapa após aprovação do GO 520: GO 521 — cartões de resultados, prévia ampliada do print, conferência/edição/exclusão e seleção individual para salvar. Não iniciar sem novo GO.
+- Validação visual em aparelho: pendente.
