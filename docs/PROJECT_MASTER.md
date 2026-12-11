@@ -551,3 +551,5 @@ Começar com:
 - Commit de correção dos testes: `308788dc1fb3fa02bb8d171f124d57dafd1e6beb`.
 - A nova execução GitHub Actions deve validar Analyze, testes, Build Release e Upload APK em uma única execução. APK da GO 519 ainda não está disponível até essa validação.
 - Validação visual no aparelho permanece pendente.
+
+- CI adicional #547 (run ID `48755892172`) também falhou no Analyze, antes dos testes: foi usado o parâmetro `alignment` em `WidgetTester.ensureVisible`, não suportado pela versão Flutter da pipeline. Corrigido removendo somente esse argumento; a chamada de visibilidade permanece. Commit: `6b78ed8cb4550cfe0e935955ef01e9ce0c26dc48`. Aguardar nova CI completa.
