@@ -109,3 +109,13 @@ Nunca depender apenas do histórico da conversa.
 - Reutilizar CodmOcrService; não alterar regras, zonas, heurísticas ou contrato OCR.
 - Não implementar cartões de conferência, edição, exclusão ou salvamento em lote antes do GO 521.
 - Avatares, demais abas, cabeçalho/banner, navegação e identidade visual aprovada permanecem fora do escopo.
+
+
+## GO 521 — Conferência e salvamento seletivo da fila
+- Cada imagem da fila deve manter cartão/estado individual, prévia ampliada, campos de resultado reconhecidos, indicação de dados faltantes, edição e exclusão individual com confirmação.
+- O usuário pode selecionar individualmente quais resultados prontos serão salvos; não salvar automaticamente todos os prints.
+- Reutilizar o serviço OCR existente sem alterar OCR, zonas, heurísticas, regras ou contrato.
+- Testes que usam imagens de amostra devem evitar I/O temporário real quando não for necessário; para `XFile.fromData`, fornecer `Uint8List` (por exemplo, `Uint8List.fromList([...])`).
+- CI de referência aprovada: #577 / run ID `48883085314`, commit `69d8f1a853eae038f9889934f93021637f1eab8a`; Analyze, Run tests, Build release APK e Upload APK SUCCESS.
+- APK gerado: artifact ID `16573246545`; SHA-256 do APK `67d59683c3e919efccecb0895a96951b50cf6b37d4b4b1998c99a2baa87a6604`.
+- A CI aprovada não substitui a instalação e conferência visual/funcional no aparelho. Avatares, OCR, Perfil, cabeçalho/banner e navegação continuam protegidos contra alterações fora de autorização específica.
