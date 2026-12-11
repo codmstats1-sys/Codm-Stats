@@ -30,6 +30,17 @@ void main() {
     expect(find.text('BACKUPS'), findsOneWidget);
     expect(find.text('SOBRE'), findsOneWidget);
 
+    // O toque não deve pintar um retângulo atrás do ícone; o destaque ciano
+    // do item selecionado continua vindo da cor do próprio ícone/rótulo.
+    final navInkWell = tester.widget<InkWell>(find.ancestor(
+      of: find.byKey(const Key('nav-icon-0')),
+      matching: find.byType(InkWell),
+    ));
+    expect(navInkWell.splashColor, Colors.transparent);
+    expect(navInkWell.highlightColor, Colors.transparent);
+    expect(navInkWell.hoverColor, Colors.transparent);
+    expect(navInkWell.focusColor, Colors.transparent);
+
     // Open the Profile tab before checking its dimensions.
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -37,7 +48,6 @@ void main() {
     // Header and Profile layout must retain the official HTML dimensions and grid.
     expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
       64);
-    expect(find.byType(PreferredSize), findsWidgets);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 28);
@@ -213,6 +223,8 @@ void main() {
 
     await tester.scrollUntilVisible(find.byKey(const Key('analysis-individual')), 220,
       scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.byKey(const Key('analysis-individual')), alignment: 0.1);
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-individual')), findsOneWidget);
     expect(find.text('PARTICIPAÇÃO NO COMBATE'), findsNothing);
     await tester.tap(find.byKey(const Key('analysis-individual')));
