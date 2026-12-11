@@ -542,3 +542,12 @@ Começar com:
 - Commit de implementação: `0e8edcb93ebe8a43f9ac140f8aa275101e507fab`.
 - A GitHub Actions deve validar Analyze, testes, Build Release e Upload APK na mesma execução. Não declarar a etapa compilada até conferir o run e o artefato.
 - Validação visual no aparelho permanece pendente; confirmar que o fundo quadrado desapareceu e que o brilho ciano permanece como solicitado.
+
+### Correção pós-CI — GO 519
+- A execução #543 (run ID `48755472757`, commit `0e8edcb93ebe8a43f9ac140f8aa275101e507fab`) aprovou Analyze, mas falhou em dois testes de widget antigos; Build Release e Upload APK foram ignorados.
+- Falha 1: o teste ainda exigia `PreferredSize` para o cabeçalho, mas o GO 518 moveu corretamente o cabeçalho para `SliverToBoxAdapter` dentro do `NestedScrollView`. Removida somente essa expectativa obsoleta; os testes de dimensões e comportamento de rolagem do cabeçalho permanecem.
+- Falha 2: a navegação do teste da Análise deixava o grupo individual parcialmente sob a barra inferior após rolagem. O teste agora garante a visibilidade do grupo com alinhamento superior antes do toque; nenhum widget ou layout de produção foi alterado.
+- Adicionadas asserções no teste da navegação para garantir que splash, highlight, hover e focus permaneçam transparentes no InkWell; a cor ciano do ícone selecionado e o indicador inferior continuam preservados.
+- Commit de correção dos testes: `308788dc1fb3fa02bb8d171f124d57dafd1e6beb`.
+- A nova execução GitHub Actions deve validar Analyze, testes, Build Release e Upload APK em uma única execução. APK da GO 519 ainda não está disponível até essa validação.
+- Validação visual no aparelho permanece pendente.
