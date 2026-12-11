@@ -3410,7 +3410,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                 width:fullWidth?constraints.maxWidth:cardWidth,
                 child:Column(children:[
                 InkWell(
-                  key:Key('analysis-map-card-\${m.map}'),
+                  key:Key('analysis-map-card-${m.map}'),
                   onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),
                   borderRadius:BorderRadius.circular(11),
                   child:_HudIntro(child:SizedBox(height:142,child:ClipRRect(
@@ -3468,10 +3468,10 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                   padding:const EdgeInsets.only(top:4),
                   child:Align(alignment:Alignment.centerLeft,child:Text(
                     _t('$incompleteCount INCOMPLETA(S)','$incompleteCount INCOMPLETE','$incompleteCount INCOMPLETAS'),
-                    key:Key('analysis-map-incomplete-\${m.map}'),
+                    key:Key('analysis-map-incomplete-${m.map}'),
                     style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8,fontWeight:FontWeight.w800)))),
                 if(expanded)Container(
-                  key:Key('analysis-map-details-\${m.map}'),
+                  key:Key('analysis-map-details-${m.map}'),
                   width:double.infinity,
                   margin:const EdgeInsets.only(top:5),
                   padding:const EdgeInsets.all(8),
@@ -3486,7 +3486,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                       _MapDetailChip(label:strings('totalAssists'),value:mapAverage((r)=>r.assists).toStringAsFixed(1)),
                     ]),
                     const SizedBox(height:7),
-                    Text(_t('KD ACUMULADO: \${m.mapKd.toStringAsFixed(2)}','CUMULATIVE K/D: \${m.mapKd.toStringAsFixed(2)}','K/D ACUMULADO: \${m.mapKd.toStringAsFixed(2)}'),style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
+                    Text(_t('KD ACUMULADO: ${m.mapKd.toStringAsFixed(2)}','CUMULATIVE K/D: ${m.mapKd.toStringAsFixed(2)}','K/D ACUMULADO: ${m.mapKd.toStringAsFixed(2)}'),style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
                     if(incompleteCount>0)Padding(padding:const EdgeInsets.only(top:4),child:Text(_t('$incompleteCount partida(s) incompleta(s), fora dos cálculos.','$incompleteCount incomplete match(es), excluded from calculations.','$incompleteCount partida(s) incompleta(s), excluidas de los cálculos.'),style:const TextStyle(color:CodmColors.muted,fontSize:9))),
                     if(mapLastFive.isNotEmpty)...[
                       const SizedBox(height:8),
