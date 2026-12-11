@@ -513,3 +513,13 @@ Começar com:
 - Base técnica vigente: commit `7963f4c9c64263813c490da0b3064e81c9330372`; GitHub Actions #531, run ID `48674656202`, Analyze/Run tests/Build release APK/Upload APK SUCCESS.
 - APK vigente: artefato `codm-stats-android-release`, artifact ID `16468398270`; link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48674656202.
 - Validação no aparelho: ainda depende de o usuário confirmar que o banner permanece no topo durante a rolagem. Se o comportamento ainda ocorrer nesse APK, investigar a reprodução específica antes de alterar qualquer componente visual.
+
+
+## GO 517 — Brilho neon pulsante nas barras por mapa (11/12/2026)
+- Auditoria comparou a implementação Flutter atual com o bloco `codm-map-performance-neon-animation` do `index.html`.
+- Divergência comprovada na aba Análise: as barras por mapa já cresciam na entrada (Tween de 650 ms), mas não reproduziam o brilho neon pulsante contínuo definido no HTML (`codmMapBarsGlow`, ciclo de 1,8 s).
+- `lib/main.dart`: adicionada animação de brilho contínuo às barras existentes, com luminosidade e halo ciano pulsantes e início escalonado de 150 ms entre barras. A animação de crescimento, altura, proporção do KD, dados, gradiente-base e geometria dos cartões foram preservados.
+- `test/widget_test.dart`: adicionadas verificações da presença do novo componente animado em cartões RAID e STANDOFF.
+- Nenhuma alteração em cabeçalho/banner, Perfil, avatares, OCR, cálculos, persistência, navegação ou demais abas.
+- Commits: implementação `6939189da6695391174dd41455f4dea35615791b`; teste `e875fc1c8b3d268e09113c0e35464cd0f12d25de`.
+- GitHub Actions e APK: aguardando validação completa. Aprovação visual no aparelho permanece separada.
