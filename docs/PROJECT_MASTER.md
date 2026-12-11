@@ -648,14 +648,14 @@ Começar com:
 
 
 ## GO 525 — Paridade dos cartões de estatísticas por mapa na aba Análise (11/12/2026)
-- Implementada expansão individual dos cartões de mapa na aba Análise, mantendo a identidade visual e os elementos existentes dos cartões, miniaturas, barras neon, pesquisa, ordenação e paginação.
-- Detalhes expandidos: vitórias, derrotas, taxa de vitória, médias por partida de baixas/mortes/assistências e KD acumulado. O gráfico existente continua mostrando as últimas partidas do mapa.
-- Mapas presentes somente em partidas incompletas também entram na lista. O cartão informa a quantidade de incompletas; elas ficam fora das estatísticas calculadas.
-- Ordenação de recência dos mapas e seleção das cinco partidas recentes seguem a ordem do histórico entregue por MatchRepository.getAll() (mais recente primeiro), sem reordenar pela data digitada.
+- Cartões de mapa na aba Análise agora são expansíveis, mantendo as miniaturas, a arte de fundo, as barras neon, pesquisa, ordenação e paginação.
+- O painel expandido apresenta vitórias, derrotas, taxa de vitória, médias por partida de baixas/mortes/assistências e KD acumulado. O gráfico das últimas partidas permanece no cartão.
+- Mapas presentes somente em partidas incompletas também entram na lista. O contador informa as incompletas; elas ficam fora de todas as estatísticas calculadas.
+- Recência dos mapas e seleção das cinco partidas seguem a ordem do histórico fornecida por MatchRepository.getAll() (mais recente primeiro), sem reordenar pela data digitada.
 - Fórmula de KD por mapa preservada: baixas ÷ mortes, denominador mínimo 1; assistências não entram.
-- Teste de widget cobre mapa existente apenas em registro incompleto (FIRING RANGE), presença, contador e expansão.
+- Teste de widget inclui um mapa existente apenas em registro incompleto (FIRING RANGE), verificando presença, contador e expansão.
 - Arquivos alterados: lib/main.dart e test/widget_test.dart. OCR, avatares, Perfil, cabeçalho/banner e navegação não foram alterados.
-- Commits de implementação: 6ce6e3df4d9f52f4b0c8ab962c5bcac60a11e33e3 (código); 94a90c2476c971d779539140f3a4310fa8670f09 (teste).
-- A primeira tentativa de CI (#604) identificou erros de escopo causados por uma montagem incorreta do trecho de cartões. O arquivo foi reconstruído a partir do commit-base GO 524 e a estrutura foi conferida: uma única declaração de AnalysisScreen e uma única BackupScreen.
-- Nova validação: GitHub Actions #610, run ID 48899470603, em execução. Aguardar Analyze, testes, Build Release e Upload APK antes de declarar a etapa concluída.
-- Validação visual em aparelho permanece pendente após instalar o APK validado.
+- Commit final de correção do código: defe1f8a23477205707cab3dcc1009f2a2629c49. Teste adicionado em 94a90c2476c971d779539140f3a4310fa8670f09.
+- As tentativas CI #604 e #610 detectaram problemas na montagem do widget; o cartão foi simplificado e a árvore corrigida (remoção de um parêntese de fechamento excedente). Não considerar concluído antes da CI atual.
+- GitHub Actions #612, run ID 48899650933, executando sobre o commit de código corrigido. Aguardar Analyze, testes, Build Release e Upload APK.
+- Validação visual em aparelho permanece pendente após instalação do APK aprovado.
