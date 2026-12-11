@@ -223,7 +223,7 @@ void main() {
 
     await tester.scrollUntilVisible(find.byKey(const Key('analysis-individual')), 220,
       scrollable: find.byType(Scrollable).first);
-    await tester.ensureVisible(find.byKey(const Key('analysis-individual')), alignment: 0.1);
+    await tester.ensureVisible(find.byKey(const Key('analysis-individual')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-individual')), findsOneWidget);
     expect(find.text('PARTICIPAÇÃO NO COMBATE'), findsNothing);
