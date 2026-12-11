@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 import 'package:codm_stats/i18n/app_strings.dart';
 import 'package:codm_stats/widgets/match_batch_queue.dart';
 import 'package:flutter/material.dart';
@@ -391,7 +391,7 @@ void main() {
   testWidgets('fila apresenta resultado editável e salva somente os prints selecionados', (tester) async {
     final saved = <MatchRecord>[];
     final image = XFile.fromData(
-      [1, 2, 3],
+      Uint8List.fromList([1, 2, 3]),
       name: 'match.jpg',
       mimeType: 'image/jpeg',
     );
