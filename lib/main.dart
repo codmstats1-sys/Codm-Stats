@@ -3407,7 +3407,6 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             children:List.generate(mapCards.length,(index){
               final m=mapCards[index];
               final mapRecent=records.where((r)=>r.isComplete&&r.map==m.map).take(5).toList().reversed.toList();
-              final fullWidth=mapCards.length.isOdd&&index==mapCards.length-1;
               final incompleteCount=incompleteByMap[m.map]?.length??0;
               final complete=records.where((r)=>r.isComplete&&r.map==m.map).toList();
               final wins=complete.where((r)=>_win(r.outcome)).length;
@@ -3416,16 +3415,58 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
               final winRate=resultCount==0?0:(wins/resultCount*100).round();
               double avg(int Function(MatchRecord) f)=>complete.isEmpty?0:complete.fold<int>(0,(sum,r)=>sum+f(r))/complete.length;
               final expanded=_expandedAnalysisMap==m.map;
-              return SizedBox(width:fullWidth?constraints.maxWidth:cardWidth,child:Column(children:[
-                InkWell(key:Key('analysis-map-card-${m.map}'),onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),child:_HudIntro(child:SizedBox(height:142,child:ClipRRect(
-                  borderRadius:BorderRadius.circular(11),child:Stack(fit:StackFit.expand,children:[
-                    FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(m.map),builder:(context,s)=>s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30)):Image.memory(s.data!,fit:BoxFit.cover)),
+              final fullWidth=mapCards.length.isOdd&&index==mapCards.length-1;
+              return Column(children:[SizedBox(
+                width:fullWidth?constraints.maxWidth:cardWidth,
+                height:142,
+                child:InkWell(onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),child:_HudIntro(child:ClipRRect(
+                  borderRadius:BorderRadius.circular(11),
+                  child:Stack(fit:StackFit.expand,children:[
+                    FutureBuilder<Uint8List?>(
+                      future:_MapArtwork.imageFor(m.map),
+                      builder:(context,snapshot)=>snapshot.data==null
+                        ?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30))
+                        :Image.memory(snapshot.data!,fit:BoxFit.cover),
+                    ),
                     const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x18020A12),Color(0xF5020A12)],stops:[.12,1]))),
-                    Positioned(left:10,right:10,top:9,child:Text(m.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12))),
-                    Positioned(left:10,right:10,bottom:8,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                      Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
-                      SizedBox(key:Key('analysis-map-bars-${m.map}'),height:27,child:Row(crossAxisAlignment:CrossAxisAlignment.end,children:mapRecent.asMap().entries.map((e)=>Expanded(child:TweenAnimationBuilder<double>(tween:Tween<double>(begin:0,end:((e.value.kills+e.value.assists)/(e.value.deaths>0?e.value.deaths:1)/3).clamp(.08,1).toDouble()),duration:const Duration(milliseconds:650),curve:Curves.elasticOut,builder:(context,v,child)=>Align(alignment:Alignment.bottomCenter,child:_MapBarNeonGlow(map:m.map,index:e.key,height:4+v*23)))).toList())),
-                      Text('${m.matches} PARTIDAS · ${m.kills} K · ${m.deaths} D · ${m.assists} A',style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9)),
+                    Positioned(left:10,right:10,top:9,child:Text(m.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12,letterSpacing:.5))),
+                    Positioned(left:10,right:10,bottom:8,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+                      Row(crossAxisAlignment:CrossAxisAlignment.end,children:[
+                        Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
+                        const SizedBox(width:4),
+                        Expanded(child:Text(_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','PARTIDAS RECIENTES'),maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.right,style:const TextStyle(color:Color(0xFF91ADBA),fontSize:7,fontWeight:FontWeight.w800,letterSpacing:.35))),
+                      ]),
+                      const SizedBox(height:3),
+                      SizedBox(
+                        key:Key('analysis-map-bars-${m.map}'),
+                        height:27,
+                        child:Row(
+                          crossAxisAlignment:CrossAxisAlignment.end,
+                          mainAxisAlignment:MainAxisAlignment.end,
+                          children:mapRecent.asMap().entries.map((entry){
+                            final index=entry.key;
+                            final record=entry.value;
+                            return Expanded(child:Padding(
+                              padding:const EdgeInsets.symmetric(horizontal:2),
+                              child:TweenAnimationBuilder<double>(
+                                tween:Tween<double>(begin:0,end:((record.kills+record.assists)/(record.deaths>0?record.deaths:1)/3).clamp(.08,1).toDouble()),
+                                duration:const Duration(milliseconds:650),
+                                curve:Curves.elasticOut,
+                                builder:(context,value,child)=>Align(
+                                  alignment:Alignment.bottomCenter,
+                                  child:_MapBarNeonGlow(
+                                    map:m.map,
+                                    index:index,
+                                    height:4+value*23,
+                                  ),
+                                ),
+                              ),
+                            ));
+                          }).toList(),
+                        ),
+                      ),
+                      const SizedBox(height:3),
+                      Text('${m.matches} ${_t('PARTIDAS','MATCHES','PARTIDAS')}  ·  ${m.kills} K  ·  ${m.deaths} D  ·  ${m.assists} A',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9,fontWeight:FontWeight.w700)),
                     ])),
                   ]),
                 )))),
@@ -3442,7 +3483,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                   Text('KD ACUMULADO: ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
                   if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
                 ])),
-              ]));
+              ]);
             }),
           );
         }),
