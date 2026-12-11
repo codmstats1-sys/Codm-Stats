@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:codm_stats/services/codm_ocr_service.dart';
 import 'package:codm_stats/main.dart';
+import 'package:codm_stats/models/match_record.dart';
 
 void main() {
   testWidgets('abre a estrutura nativa e exibe as cinco abas', (tester) async {
