@@ -608,3 +608,18 @@ Começar com:
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48883085314.
 - Validação automatizada concluída; validação visual/funcional no aparelho continua pendente. Não confundir CI aprovada com aprovação visual do usuário.
 - Nenhuma alteração em avatares, OCR, Perfil, cabeçalho/banner ou navegação nesta etapa. Não iniciar GO 522 sem novo comando explícito.
+
+
+## GO 522 — Salvamento em lote e persistência dos prints da fila (11/12/2026)
+- Objetivo: salvar em uma única operação os resultados selecionados na fila da aba PARTIDAS e preservar permanentemente os prints no diretório interno de documentos do aplicativo (match_prints).
+- Implementação consolidada na branch flutter-migration: callback de salvamento em lote onSaveBatch, integração com _saveMatchesBatch em lib/main.dart, persistência dos arquivos de imagem e uso do repositório para gravação conjunta.
+- O fluxo mantém a fila incremental, não deve duplicar partidas, preserva a ordem e o limite oficial de 20 imagens/partidas. Em caso de falha de persistência, a implementação prevê reversão das cópias dos prints e manutenção dos itens selecionados para nova tentativa.
+- Reutilizado o serviço OCR existente. Nenhuma regra, zona, heurística ou contrato OCR foi alterado. Avatares, Perfil, cabeçalho/banner, navegação e identidade visual protegidos permaneceram fora do escopo.
+- Arquivos envolvidos: lib/widgets/match_batch_queue.dart, lib/main.dart, repositório de partidas, pubspec.yaml e testes de repositório/widget.
+- Correções durante a etapa: uma primeira implementação fora da classe causou falhas de Analyze; o arquivo da fila foi reconstruído sobre o baseline aprovado GO 521. A validação da extensão de imagem também foi corrigida. O commit final de código testado é d8ec44ff26e6c1cc548c20372654701d485f1a86.
+- GitHub Actions #588, run ID 48886474132, branch flutter-migration: SUCCESS. Analyze, Run tests, preinstalação do NDK, Build release APK e Upload APK concluídos com sucesso na mesma execução. A primeira tentativa de preinstalação do NDK falhou por erro transitório de leitura do ZIP; a repetição do job concluiu a instalação e a compilação sem nova alteração de código.
+- Artefato codm-stats-android-release, artifact ID 16574982835, ZIP 47.008.636 bytes; SHA-256 do ZIP: 487412208e39fa6cbf8648b9d453459b36f417039c14dd4ee2ba38285c814992. Expiração informada pelo GitHub: 25/12/2026 22:21:29 UTC.
+- APK extraído e validado como pacote Android: /mnt/data/codm_stats_go522/app-release.apk, 92.054.993 bytes. Integridade ZIP interna verificada sem erros. SHA-256 do APK: bc5c253f3ac674de716df5f2a3d070999e58e41989562b5c26dec3fbe4da63f9.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48886474132.
+- Validação automatizada e geração/publicação do APK concluídas. Validação visual/funcional no aparelho permanece pendente; não presumir aprovação do usuário antes da instalação e conferência.
+- Próximo passo: aguardar o usuário instalar e verificar o fluxo de salvamento em lote, a persistência dos prints após reiniciar o app e a ausência de duplicações. Não iniciar outra etapa sem novo GO.
