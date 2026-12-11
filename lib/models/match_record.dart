@@ -73,7 +73,7 @@ class MatchRecord {
     if (const ['STANDOFF', 'RAID', 'CROSSROADS', 'CROSSROADS STRIKE'].contains(normalized)) {
       return 'CONTROLE';
     }
-    if (const ['HACIENDA', 'COMBINE', 'SUMMIT', 'ARSENAL'].contains(normalized)) {
+    if (const ['HACIENDA', 'COMBINE', 'SUMMIT', 'ARSENAL', 'TAKEOFF'].contains(normalized)) {
       return 'ZONA DE CONFLITO';
     }
     return '';
