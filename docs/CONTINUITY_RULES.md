@@ -94,3 +94,9 @@ Nunca depender apenas do histórico da conversa.
 - Manter as cinco abas originais. Não aplicar brilho/halo/pulso de fundo aos ícones; usar ícones estáticos com indicação simples da aba selecionada.
 - Não alterar avatares, OCR, cálculos, dados ou o limite de conteúdo do Perfil no cartão da Fase Competitiva.
 - Exigir Analyze, testes, Build Release e Upload APK aprovados na mesma execução antes de entregar APK como validado.
+
+
+## GO 519 — Fundo quadrado da navegação inferior
+- Remover apenas o fundo quadrado/retangular de interação atrás do ícone da aba.
+- Preservar o brilho ciano; não alterar ícones, textos, dimensões, indicador inferior, cores, ordem, destinos ou comportamento das cinco abas.
+- Não aplicar alterações adicionais à navegação sem autorização explícita.
