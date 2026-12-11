@@ -422,13 +422,15 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
     if (widget.preservePrint != null) {
       return widget.preservePrint!(file, record);
     }
-    final documents = await getApplicationDocumentsDirectory();
-    final directory = Directory('${documents.path}/match_prints');
-    await directory.create(recursive: true);
+    final directory = await getApplicationDocumentsDirectory();
+    final printsDirectory = Directory('${directory.path}/match_prints');
+    if (!await printsDirectory.exists()) {
+      await printsDirectory.create(recursive: true);
+    }
     final rawExtension = file.name.contains('.')
-        ? file.name.substring(file.name.lastIndexOf('.')).toLowerCase()
-        : '.jpg';
-    final extension = RegExp(r'^\\.[a-z0-9]{1,8}
+        ? '.${file.name.split('.').last.toLowerCase()}'
+        : '';
+    final extension = RegExp(r'^\\.(jpg|jpeg|png|webp|heic)
 
   @override
   Widget build(BuildContext context) {
@@ -633,12 +635,13 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
   Widget _metric(String label, String value) => Text('$label: $value',
     style: const TextStyle(color: Color(0xFFB8CEDA), fontSize: 10));
 }
-).hasMatch(rawExtension)
+)
+            .hasMatch(rawExtension)
         ? rawExtension
         : '.jpg';
-    var target = File('${directory.path}/${record.id}$extension');
+    var target = File('${printsDirectory.path}/${record.id}$extension');
     if (await target.exists()) {
-      target = File('${directory.path}/${record.id}-${DateTime.now().microsecondsSinceEpoch}$extension');
+      target = File('${printsDirectory.path}/${record.id}-${DateTime.now().microsecondsSinceEpoch}$extension');
     }
     return (await File(file.path).copy(target.path)).path;
   }
@@ -667,6 +670,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
         final persisted = await widget.onSaveBatch!(records);
         if (!persisted) throw StateError('Não foi possível persistir o lote.');
       } else {
+        // Compatibilidade com consumidores antigos; a tela principal usa saveAll.
         for (final record in records) {
           await widget.onSave!(record);
         }
@@ -683,11 +687,13 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
         _saving = false;
         _notice = '${records.length}/${selected.length} ${widget.strings('batchSavedCount')}';
       });
-    } catch (error) {
+    } catch (_) {
       for (final file in copiedFiles) {
         try {
           if (await file.exists()) await file.delete();
-        } catch (_) {}
+        } catch (_) {
+          // Preserva o erro original e tenta reverter todos os arquivos copiados.
+        }
       }
       if (!mounted) return;
       setState(() {
