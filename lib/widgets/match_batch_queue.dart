@@ -62,9 +62,9 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
   Future<void> _addImages() async {
     if (_processing) return;
     try {
-      final selected = await (widget.pickImages ?? _picker.pickMultiImage)(
-        imageQuality: 100,
-      );
+      final selected = widget.pickImages != null
+          ? await widget.pickImages!()
+          : await _picker.pickMultiImage(imageQuality: 100);
       if (!mounted || selected.isEmpty) return;
 
       var skipped = 0;
