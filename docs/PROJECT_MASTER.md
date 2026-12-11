@@ -593,3 +593,18 @@ Começar com:
 - Artefato não expirado; expiração informada pelo GitHub: 25/12/2026 20:36:51 UTC.
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48869551585.
 - A execução #561 falhou apenas no Build Release por HTTP 429 do Maven Central; a execução #562 confirmou a compilação completa e publicou o APK.
+
+
+## GO 521 — Conferência, edição e salvamento seletivo dos resultados da fila (11/12/2026)
+- Implementação na branch `flutter-migration`: cartões individuais por print com estado (aguardando/analisando/pronto/falha), resumo dos campos reconhecidos e indicação de campos faltantes; prévia ampliada com zoom; edição dos dados disponíveis; exclusão individual com confirmação; seleção individual e salvamento somente dos registros selecionados.
+- Reutilizada a integração existente com `CodmOcrService`; nenhum código, regra, zona, heurística ou contrato do OCR foi alterado.
+- Traduções da fila mantidas em português, inglês e espanhol.
+- Arquivos de produção envolvidos na implementação: `lib/widgets/match_batch_queue.dart`, `lib/main.dart` e `lib/i18n/app_strings.dart`. Testes em `test/widget_test.dart`.
+- O primeiro teste widget sofreu timeout na execução #575. O teste foi tornado determinístico usando `XFile.fromData`, removendo I/O temporário real; em seguida, a execução #576 identificou tipo de bytes incompatível e import não utilizado. Correção final restrita a `test/widget_test.dart`: remover `dart:io` e usar `Uint8List.fromList` em `XFile.fromData`.
+- Commit final validado: `69d8f1a853eae038f9889934f93021637f1eab8a`.
+- GitHub Actions #577, run ID `48883085314`, branch `flutter-migration`: SUCCESS. Analyze, Run tests, Build release APK e Upload APK concluídos com sucesso na mesma execução.
+- Artefato `codm-stats-android-release`, artifact ID `16573246545`, ZIP 46.988.421 bytes; SHA-256 informado pelo GitHub para o ZIP: `d5fb65df407dd954cd80edc8ec8042f25f5cfa20c5521c88b810fb6b738565da`; expira em 25/12/2026 21:55:21 UTC.
+- APK extraído e identificado como pacote Android: `/mnt/data/codm_stats_go521/app-release.apk`, 91.956.681 bytes. SHA-256 APK: `67d59683c3e919efccecb0895a96951b50cf6b37d4b4b1998c99a2baa87a6604`.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48883085314.
+- Validação automatizada concluída; validação visual/funcional no aparelho continua pendente. Não confundir CI aprovada com aprovação visual do usuário.
+- Nenhuma alteração em avatares, OCR, Perfil, cabeçalho/banner ou navegação nesta etapa. Não iniciar GO 522 sem novo comando explícito.
