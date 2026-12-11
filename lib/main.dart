@@ -1237,7 +1237,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         label: _readingScreenshot ? 'LENDO PRINT...' : 'LER PRINT AUTOMATICAMENTE',
       ),
       const SizedBox(height: 12),
-      MatchBatchQueue(strings: s),
+      MatchBatchQueue(strings: s, onSave: widget.onSave),
       _Panel(child: Form(key: _formKey, child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
