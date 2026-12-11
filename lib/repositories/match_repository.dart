@@ -41,6 +41,24 @@ class MatchRepository {
     return _preferences.setString(storageKey, jsonEncode(payload));
   }
 
+  /// Persiste um lote em uma única gravação, sem duplicar IDs existentes.
+  /// Mantém a ordem da fila (mais recente primeiro) e o limite oficial de 20.
+  Future<bool> saveAll(List<MatchRecord> incoming) async {
+    if (incoming.isEmpty) return true;
+    final uniqueIncoming = <MatchRecord>[];
+    final seenIds = <String>{};
+    for (final record in incoming) {
+      if (seenIds.add(record.id)) uniqueIncoming.add(record);
+    }
+    final incomingIds = uniqueIncoming.map((record) => record.id).toSet();
+    final merged = <MatchRecord>[
+      ...uniqueIncoming,
+      ...getAll().where((record) => !incomingIds.contains(record.id)),
+    ];
+    final payload = merged.take(20).map((record) => record.toLegacyJson()).toList();
+    return _preferences.setString(storageKey, jsonEncode(payload));
+  }
+
   Future<bool> delete(String id) async {
     final records = getAll().where((item) => item.id != id);
     return _preferences.setString(
