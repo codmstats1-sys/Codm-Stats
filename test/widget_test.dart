@@ -225,6 +225,8 @@ void main() {
     expect(find.text('STANDOFF'), findsWidgets);
     expect(find.byKey(const Key('analysis-map-bars-RAID')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-bars-STANDOFF')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-bar-glow-RAID-0')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-bar-glow-STANDOFF-0')), findsOneWidget);
     expect(find.byType(TweenAnimationBuilder<double>), findsWidgets);
 
     await tester.scrollUntilVisible(find.byKey(const Key('analysis-recent-matches')), 220,
