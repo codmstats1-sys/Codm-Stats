@@ -645,3 +645,16 @@ Começar com:
 - A função `CodmStatsCalculator.byMap` já consolida por mapa e calcula corretamente K/D sem assistências. Não alterar essa fórmula.
 - Nenhum código de produção ou OCR foi alterado nesta auditoria. Avatares, Perfil, cabeçalho/banner e navegação ficaram fora do escopo.
 - Próxima etapa proposta: GO 525 — reproduzir na aba Análise os detalhes expansíveis do HTML e incluir mapas com partidas incompletas/contador de incompletas, preservando filtros, pesquisa, paginação, miniaturas e animações existentes. Antes de mexer na ordenação recente, verificar a ordem real de persistência do MatchRepository.
+
+
+## GO 525 — Paridade dos cartões de estatísticas por mapa na aba Análise (11/12/2026)
+- Implementada expansão individual dos cartões de mapa na aba Análise, preservando o cartão/arte, barras neon, pesquisa, ordenação e paginação existentes.
+- Detalhes expandidos: vitórias, derrotas, taxa de vitória, médias por partida de baixas/mortes/assistências, KD acumulado e gráfico das últimas cinco partidas.
+- Mapas presentes somente em partidas incompletas agora também entram na lista. O cartão informa a quantidade de partidas incompletas; esses registros ficam fora de todas as estatísticas e gráficos calculados, sem contaminar vitórias, derrotas, médias ou KD.
+- Ordenação de recência dos mapas e seleção das cinco partidas recentes passam a respeitar a ordem do histórico entregue pelo MatchRepository.getAll() (mais recente primeiro), sem reordenar por data digitada.
+- A fórmula de KD por mapa permanece inalterada: baixas ÷ mortes, com denominador mínimo 1; assistências não entram.
+- Teste de widget ampliado com mapa exclusivo de registro incompleto (FIRING RANGE), verificando sua presença, contador e abertura do painel de detalhes.
+- Arquivos de código/teste alterados: lib/main.dart, test/widget_test.dart. Não houve alteração em lib/services/codm_ocr_service.dart, avatares, Perfil, cabeçalho/banner ou navegação.
+- Commits: implementação 2aa141e0779686cc8969e72e298d33441a260965; correção de interpolação 5804536c1142fe46b420efc2ac614a6c5b209bc1; inclusão dos mapas incompletos na lista inicial becc3a0a7ab329dd1165d19aa76b4ea0b6c66ca4; teste 94a90c2476c971d779539140f3a4310fa8670f09.
+- Validação CI da revisão: GitHub Actions #604, run ID 48898224265, em execução no momento do registro. Aguardar Analyze, testes, Build Release e Upload APK; não declarar GO 525 concluída até todos passarem.
+- Validação visual em aparelho permanece pendente após instalação do APK gerado.
