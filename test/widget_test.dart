@@ -486,8 +486,9 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byKey(const Key('matches-batch-select')));
-    await tester.pump();
-    expect(find.textContaining('2/20'), findsOneWidget);
+    await tester.pumpAndSettle();
+    final queueCount = tester.widget<Text>(find.byKey(const Key('matches-batch-count')));
+    expect(queueCount.data, startsWith('2/20'), reason: 'As duas imagens selecionadas devem entrar na fila.');
 
     await tester.tap(find.byKey(const Key('matches-batch-analyze')));
     await tester.pump();
