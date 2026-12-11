@@ -3243,7 +3243,6 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     final impactRows=all.where((r)=>_pos(r.impact)).toList()..sort((a,b)=>b.impact!.compareTo(a.impact!));
     final maps=CodmStatsCalculator.byMap(all);
     // MatchRepository.getAll() returns the persisted history newest-first.
-    // Preserve that order for map recency; do not re-sort by user-entered dates.
     final storedRecentMapOrder=<String>[];
     for(final record in records){
       final mapName=record.map.trim();
@@ -3443,10 +3442,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                   tween:Tween<double>(begin:0,end:((record.kills+record.assists)/(record.deaths>0?record.deaths:1)/3).clamp(.08,1).toDouble()),
                                   duration:const Duration(milliseconds:650),
                                   curve:Curves.elasticOut,
-                                  builder:(context,value,child)=>Align(
-                                    alignment:Alignment.bottomCenter,
-                                    child:_MapBarNeonGlow(map:m.map,index:barIndex,height:4+value*23),
-                                  ),
+                                  builder:(context,value,child)=>Align(alignment:Alignment.bottomCenter,child:_MapBarNeonGlow(map:m.map,index:barIndex,height:4+value*23)),
                                 ),
                               ));
                             }).toList()),
@@ -3795,9 +3791,7 @@ class _MetricLine extends StatelessWidget {
     ]));
 }
 ,caseSensitive:false).hasMatch(mapName) &&
-          !storedRecentMapOrder.contains(mapName)){
-        storedRecentMapOrder.add(mapName);
-      }
+          !storedRecentMapOrder.contains(mapName)) storedRecentMapOrder.add(mapName);
     }
     final incompleteByMap=<String,List<MatchRecord>>{};
     for(final record in records.where((r)=>!r.isComplete)){
@@ -4308,8 +4302,7 @@ class _MetricLine extends StatelessWidget {
     }
     final performanceByMap={for(final item in maps)item.map:item};
     for(final mapName in incompleteByMap.keys){
-      performanceByMap.putIfAbsent(mapName,()=>MapPerformance(
-        map:mapName,matches:0,kills:0,deaths:0,assists:0,mapKd:0));
+      performanceByMap.putIfAbsent(mapName,()=>MapPerformance(map:mapName,matches:0,kills:0,deaths:0,assists:0,mapKd:0));
     }
     final allMapPerformance=performanceByMap.values.toList();
     allMapPerformance.sort((a,b){
