@@ -430,7 +430,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
     final rawExtension = file.name.contains('.')
         ? '.${file.name.split('.').last.toLowerCase()}'
         : '';
-    final extension = RegExp(r'^\\.(jpg|jpeg|png|webp|heic)$')
+    final extension = RegExp(r'^\.(jpg|jpeg|png|webp|heic)$')
             .hasMatch(rawExtension)
         ? rawExtension
         : '.jpg';
