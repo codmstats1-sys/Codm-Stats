@@ -533,3 +533,12 @@ Começar com:
 - Avatares, OCR, fórmulas, dados, conteúdo do Perfil abaixo da Fase Competitiva e demais telas não fazem parte desta alteração.
 - Commits: código `9fa54c0c86b61b9354ad0221e0eeb3e859050e2a`; testes `5bd5c0c1a64181b525dab4fbd76d4fbf26c5ecaa`.
 - GitHub Actions e APK: aguardando validação completa de Analyze, testes, Build Release e Upload APK. Validação visual no aparelho também permanece pendente.
+
+
+## GO 519 — Remover fundo quadrado de interação da navegação inferior (11/12/2026)
+- Solicitação explícita: remover somente o fundo quadrado/retangular que aparece atrás do ícone ao interagir com uma aba; preservar o brilho ciano e todos os demais elementos.
+- Auditoria de `lib/main.dart`: a navegação inferior usa `InkWell` dentro de `_CodmBottomNavigation`; o feedback Material de toque/realce podia produzir o bloco de fundo. Não havia um container quadrado de seleção explícito nesse widget.
+- Alteração mínima em `lib/main.dart`: `splashColor`, `highlightColor`, `hoverColor` e `focusColor` definidos como transparentes no `InkWell`, eliminando somente a sobreposição retangular de interação. Mantidos ícones, rótulos, cor ciano do item selecionado, indicador inferior, dimensões, destinos e comportamento da navegação.
+- Commit de implementação: `0e8edcb93ebe8a43f9ac140f8aa275101e507fab`.
+- A GitHub Actions deve validar Analyze, testes, Build Release e Upload APK na mesma execução. Não declarar a etapa compilada até conferir o run e o artefato.
+- Validação visual no aparelho permanece pendente; confirmar que o fundo quadrado desapareceu e que o brilho ciano permanece como solicitado.
