@@ -438,23 +438,25 @@ class _CodmHomePageState extends State<CodmHomePage>
 
     final headerHeight = MediaQuery.sizeOf(context).width <= 600 ? 64.0 : 100.0;
     return Scaffold(
-      // Use Scaffold.appBar so the banner is pinned by the Scaffold layout,
-      // independently of every page's scrollable content.
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(headerHeight),
-        child: SafeArea(
-          bottom: false,
-          child: _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
-        ),
-      ),
       body: SafeArea(
-        top: false,
+        top: true,
         bottom: false,
-        child: FadeTransition(
-          opacity: _tabFade,
-          child: SlideTransition(
-            position: _tabSlide,
-            child: IndexedStack(index: _selectedIndex, children: pages),
+        child: NestedScrollView(
+          key: const Key('codm-main-scroll'),
+          headerSliverBuilder: (context, innerBoxIsScrolled) => [
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: headerHeight,
+                child: _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
+              ),
+            ),
+          ],
+          body: FadeTransition(
+            opacity: _tabFade,
+            child: SlideTransition(
+              position: _tabSlide,
+              child: IndexedStack(index: _selectedIndex, children: pages),
+            ),
           ),
         ),
       ),
@@ -869,20 +871,6 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
   );
 }
 
-class _CodmNavPulseTween extends Tween<double> {
-  _CodmNavPulseTween() : super(begin: .92, end: 1.0);
-
-  @override
-  double lerp(double t) {
-    if (t <= .65) {
-      final phase = Curves.easeOutCubic.transform(t / .65);
-      return .92 + .17 * phase;
-    }
-    final phase = Curves.easeOut.transform((t - .65) / .35);
-    return 1.09 - .09 * phase;
-  }
-}
-
 class _CodmBottomNavigation extends StatelessWidget {
   const _CodmBottomNavigation({
     required this.selectedIndex, required this.labels, required this.onSelected,
@@ -903,39 +891,11 @@ class _CodmBottomNavigation extends StatelessWidget {
             Expanded(child: InkWell(
               onTap: () => onSelected(i),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                TweenAnimationBuilder<double>(
-                  key: ValueKey('nav-icon-$i-$selectedIndex'),
-                  tween: selectedIndex == i
-                      ? _CodmNavPulseTween()
-                      : Tween<double>(begin: 1, end: 1),
-                  duration: const Duration(milliseconds: 420),
-                  builder: (context, scale, child) {
-                    final rise = ((scale - .92) / .17).clamp(0.0, 1.0);
-                    final settle = ((1.09 - scale) / .09).clamp(0.0, 1.0);
-                    final isRising = scale <= 1.09;
-                    final offsetY = isRising ? 2 - 3 * rise : -1 + settle;
-                    final glow = isRising ? .55 * rise : .55 - .30 * settle;
-                    return Transform.translate(
-                      offset: Offset(0, offsetY),
-                      child: Transform.scale(
-                        scale: scale,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF00CFFF).withValues(alpha: glow),
-                              blurRadius: 8 * glow,
-                            ),
-                          ]),
-                          child: child,
-                        ),
-                      ),
-                    );
-                  },
-                  child: Icon(
-                    CodmSection.values[i].icon,
-                    size: 22,
-                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text,
-                  ),
+                Icon(
+                  CodmSection.values[i].icon,
+                  key: ValueKey('nav-icon-$i'),
+                  size: 22,
+                  color: selectedIndex == i ? CodmColors.accent : CodmColors.text,
                 ),
                 const SizedBox(height: 4),
                 AnimatedDefaultTextStyle(
