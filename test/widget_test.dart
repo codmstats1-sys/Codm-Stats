@@ -416,7 +416,8 @@ void main() {
               impact: 180,
               accuracy: 30,
             ),
-            onSave: (record) async { saved.add(record); },
+            onSaveBatch: (records) async { saved.addAll(records); return true; },
+            preservePrint: (_, record) async => '/mock/${record.id}.jpg',
           ),
         ),
       ),
@@ -443,6 +444,7 @@ void main() {
     expect(saved, hasLength(1));
     expect(saved.single.map, 'RAID');
     expect(saved.single.kills, 25);
+    expect(saved.single.printPartida, startsWith('/mock/'));
     expect(find.text('SALVA'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
