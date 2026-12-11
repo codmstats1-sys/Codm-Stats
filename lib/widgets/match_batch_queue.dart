@@ -38,7 +38,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
   static const int _maxBytes = 15 * 1024 * 1024;
 
   final ImagePicker _picker = ImagePicker();
-  final CodmOcrService _ocr = CodmOcrService();
+  CodmOcrService? _ocr;
   final List<_BatchImage> _queue = [];
   bool _processing = false;
   int _completedThisRun = 0;
@@ -52,7 +52,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
 
   @override
   void dispose() {
-    _ocr.dispose();
+    _ocr?.dispose();
     super.dispose();
   }
 
@@ -125,8 +125,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
         _notice = 'Analisando print ${index + 1} de ${pending.length}...';
       });
       try {
-        item.result = await (widget.analyzeImage ??
-            (file) => _ocr.recognizeFile(file.path))(item.file);
+        if (widget.analyzeImage != null) {
+          item.result = await widget.analyzeImage!(item.file);
+        } else {
+          _ocr ??= CodmOcrService();
+          item.result = await _ocr!.recognizeFile(item.file.path);
+        }
         item.status = _BatchImageStatus.complete;
         item.error = null;
       } catch (error) {
