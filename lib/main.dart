@@ -3187,6 +3187,65 @@ Future<MatchRecord?> _showProfileMatchEditor(
 }
 
 
+class _AnalysisMapCard extends StatelessWidget {
+  const _AnalysisMapCard({super.key,required this.performance,required this.records,required this.incompleteCount,required this.expanded,required this.strings,required this.translate,required this.onTap});
+  final MapPerformance performance;
+  final List<MatchRecord> records;
+  final int incompleteCount;
+  final bool expanded;
+  final AppStrings strings;
+  final String Function(String,String,String) translate;
+  final VoidCallback onTap;
+  bool _win(MatchRecord r)=>RegExp(r'^(VIT[ÓO]RIA|VICTORIA|VICTORY)$',caseSensitive:false).hasMatch(r.outcome.trim());
+  @override Widget build(BuildContext context){
+    final wins=records.where(_win).length;
+    final losses=records.length-wins;
+    final results=wins+losses;
+    final rate=results==0?0:(wins/results*100).round();
+    double average(int Function(MatchRecord) value)=>records.isEmpty?0:records.fold<int>(0,(sum,r)=>sum+value(r))/records.length;
+    final recent=records.take(5).toList().reversed.toList();
+    final color=rate<50?CodmColors.indicatorBad:rate<60?CodmColors.indicatorMedium:CodmColors.indicatorGood;
+    return Column(children:[
+      InkWell(onTap:onTap,borderRadius:BorderRadius.circular(11),child:_HudIntro(child:SizedBox(height:142,child:ClipRRect(borderRadius:BorderRadius.circular(11),child:Stack(fit:StackFit.expand,children:[
+        FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(performance.map),builder:(context,s)=>s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30)):Image.memory(s.data!,fit:BoxFit.cover)),
+        const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x18020A12),Color(0xF5020A12)],stops:[.12,1]))),
+        Positioned(left:10,right:10,top:9,child:Text(performance.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12,letterSpacing:.5))),
+        Positioned(left:10,right:10,bottom:8,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
+          Row(crossAxisAlignment:CrossAxisAlignment.end,children:[Text('KD ${performance.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),const SizedBox(width:4),Expanded(child:Text(translate('ÚLTIMAS PARTIDAS','RECENT MATCHES','PARTIDAS RECIENTES'),maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.right,style:const TextStyle(color:Color(0xFF91ADBA),fontSize:7,fontWeight:FontWeight.w800,letterSpacing:.35)))]),
+          const SizedBox(height:3),
+          SizedBox(key:Key('analysis-map-bars-${performance.map}'),height:27,child:Row(crossAxisAlignment:CrossAxisAlignment.end,children:recent.asMap().entries.map((entry)=>Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:2),child:TweenAnimationBuilder<double>(
+            tween:Tween<double>(begin:0,end:((entry.value.kills+entry.value.assists)/(entry.value.deaths>0?entry.value.deaths:1)/3).clamp(.08,1).toDouble()),duration:const Duration(milliseconds:650),curve:Curves.elasticOut,
+            builder:(context,value,child)=>Align(alignment:Alignment.bottomCenter,child:_MapBarNeonGlow(map:performance.map,index:entry.key,height:4+value*23)),
+          )))).toList())),
+          const SizedBox(height:3),
+          Text('${performance.matches} ${translate('PARTIDAS','MATCHES','PARTIDAS')}  ·  ${performance.kills} K  ·  ${performance.deaths} D  ·  ${performance.assists} A',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9,fontWeight:FontWeight.w700)),
+        ])),
+      ]))))),
+      if(incompleteCount>0)Padding(padding:const EdgeInsets.only(top:4),child:Align(alignment:Alignment.centerLeft,child:Text(translate('$incompleteCount INCOMPLETA(S)','$incompleteCount INCOMPLETE','$incompleteCount INCOMPLETAS'),key:Key('analysis-map-incomplete-${performance.map}'),style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8,fontWeight:FontWeight.w800)))),
+      if(expanded)Container(key:Key('analysis-map-details-${performance.map}'),width:double.infinity,margin:const EdgeInsets.only(top:5),padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(9),border:Border.all(color:CodmColors.line)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Wrap(spacing:5,runSpacing:5,children:[
+          _MapDetailChip(label:strings('wins'),value:wins.toString(),color:CodmColors.good),
+          _MapDetailChip(label:strings('losses'),value:losses.toString(),color:CodmColors.loss),
+          _MapDetailChip(label:strings('winRate'),value:'$rate%',color:color),
+          _MapDetailChip(label:strings('totalKills'),value:average((r)=>r.kills).toStringAsFixed(1)),
+          _MapDetailChip(label:strings('totalDeaths'),value:average((r)=>r.deaths).toStringAsFixed(1)),
+          _MapDetailChip(label:strings('totalAssists'),value:average((r)=>r.assists).toStringAsFixed(1)),
+        ]),
+        const SizedBox(height:7),
+        Text(translate('KD ACUMULADO: ${performance.mapKd.toStringAsFixed(2)}','CUMULATIVE K/D: ${performance.mapKd.toStringAsFixed(2)}','K/D ACUMULADO: ${performance.mapKd.toStringAsFixed(2)}'),style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
+        if(incompleteCount>0)Padding(padding:const EdgeInsets.only(top:4),child:Text(translate('$incompleteCount partida(s) incompleta(s), fora dos cálculos.','$incompleteCount incomplete match(es), excluded from calculations.','$incompleteCount partida(s) incompleta(s), excluidas de los cálculos.'),style:const TextStyle(color:CodmColors.muted,fontSize:9))),
+        if(recent.isNotEmpty)...[
+          const SizedBox(height:8),Text(strings('lastMatchesKd'),style:const TextStyle(color:CodmColors.muted,fontSize:9,fontWeight:FontWeight.w900)),const SizedBox(height:5),
+          Row(crossAxisAlignment:CrossAxisAlignment.end,children:[for(final record in recent)Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:3),child:Column(children:[
+            Text(CodmStatsCalculator.mapKd(kills:record.kills,deaths:record.deaths).toStringAsFixed(1),style:const TextStyle(color:CodmColors.text,fontSize:8,fontWeight:FontWeight.w800)),
+            const SizedBox(height:3),Container(height:10+CodmStatsCalculator.mapKd(kills:record.kills,deaths:record.deaths).clamp(0.0,4.0)*8,decoration:BoxDecoration(color:_win(record)?CodmColors.good:CodmColors.loss,borderRadius:BorderRadius.circular(3))),
+          ]))))]),
+        ],
+      ])),
+    ]);
+  }
+}
+
 class AnalysisScreen extends StatefulWidget {
   const AnalysisScreen({super.key, required this.strings, required this.records});
   final AppStrings strings;
@@ -3242,7 +3301,6 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     final kdRows=all.map((r)=>(r:r,v:(r.kills+r.assists)/(r.deaths>0?r.deaths:1))).toList()..sort((a,b)=>b.v.compareTo(a.v));
     final impactRows=all.where((r)=>_pos(r.impact)).toList()..sort((a,b)=>b.impact!.compareTo(a.impact!));
     final maps=CodmStatsCalculator.byMap(all);
-    // MatchRepository.getAll() returns the persisted history newest-first.
     final storedRecentMapOrder=<String>[];
     for(final record in records){
       final mapName=record.map.trim();
@@ -3393,71 +3451,17 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             runSpacing:gap,
             children:List.generate(mapCards.length,(index){
               final m=mapCards[index];
-              final mapRecent=records.where((r)=>r.isComplete&&r.map==m.map).take(5).toList().reversed.toList();
-              final fullWidth=mapCards.length.isOdd&&index==mapCards.length-1;
-              final incompleteCount=incompleteByMap[m.map]?.length??0;
               final completeMapRecords=records.where((r)=>r.isComplete&&r.map==m.map).toList();
-              final mapWins=completeMapRecords.where((r)=>_win(r.outcome)).length;
-              final mapLosses=completeMapRecords.where((r)=>_known(r.outcome)&&!_win(r.outcome)).length;
-              final mapResults=mapWins+mapLosses;
-              final mapWinRate=mapResults==0?0:(mapWins/mapResults*100).round();
-              double mapAverage(int Function(MatchRecord) value)=>completeMapRecords.isEmpty?0:
-                completeMapRecords.fold<int>(0,(sum,r)=>sum+value(r))/completeMapRecords.length;
-              final mapLastFive=completeMapRecords.take(5).toList().reversed.toList();
-              final expanded=_expandedAnalysisMap==m.map;
-              return SizedBox(width:fullWidth?constraints.maxWidth:cardWidth,child:Column(children:[
-                InkWell(key:Key('analysis-map-card-${m.map}'),onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),borderRadius:BorderRadius.circular(11),
-                  child:_HudIntro(child:SizedBox(height:142,child:ClipRRect(borderRadius:BorderRadius.circular(11),child:Stack(fit:StackFit.expand,children:[
-                    FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(m.map),builder:(context,snapshot)=>snapshot.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30)):Image.memory(snapshot.data!,fit:BoxFit.cover)),
-                    const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x18020A12),Color(0xF5020A12)],stops:[.12,1]))),
-                    Positioned(left:10,right:10,top:9,child:Text(m.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12,letterSpacing:.5))),
-                    Positioned(left:10,right:10,bottom:8,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
-                      Row(crossAxisAlignment:CrossAxisAlignment.end,children:[
-                        Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
-                        const SizedBox(width:4),
-                        Expanded(child:Text(_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','PARTIDAS RECIENTES'),maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.right,style:const TextStyle(color:Color(0xFF91ADBA),fontSize:7,fontWeight:FontWeight.w800,letterSpacing:.35))),
-                      ]),
-                      const SizedBox(height:3),
-                      SizedBox(key:Key('analysis-map-bars-${m.map}'),height:27,child:Row(crossAxisAlignment:CrossAxisAlignment.end,mainAxisAlignment:MainAxisAlignment.end,children:mapRecent.asMap().entries.map((entry){
-                        final barIndex=entry.key;final record=entry.value;
-                        return Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:2),child:TweenAnimationBuilder<double>(
-                          tween:Tween<double>(begin:0,end:((record.kills+record.assists)/(record.deaths>0?record.deaths:1)/3).clamp(.08,1).toDouble()),
-                          duration:const Duration(milliseconds:650),curve:Curves.elasticOut,
-                          builder:(context,value,child)=>Align(alignment:Alignment.bottomCenter,child:_MapBarNeonGlow(map:m.map,index:barIndex,height:4+value*23)),
-                        )));
-                      }).toList())),
-                      const SizedBox(height:3),
-                      Text('${m.matches} ${_t('PARTIDAS','MATCHES','PARTIDAS')}  ·  ${m.kills} K  ·  ${m.deaths} D  ·  ${m.assists} A',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9,fontWeight:FontWeight.w700)),
-                    ])),
-                  ]))))),
-                ),
-                if(incompleteCount>0)Padding(padding:const EdgeInsets.only(top:4),child:Align(alignment:Alignment.centerLeft,child:Text(
-                  _t('$incompleteCount INCOMPLETA(S)','$incompleteCount INCOMPLETE','$incompleteCount INCOMPLETAS'),
-                  key:Key('analysis-map-incomplete-${m.map}'),style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8,fontWeight:FontWeight.w800)))),
-                if(expanded)Container(key:Key('analysis-map-details-${m.map}'),width:double.infinity,margin:const EdgeInsets.only(top:5),padding:const EdgeInsets.all(8),
-                  decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(9),border:Border.all(color:CodmColors.line)),
-                  child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                    Wrap(spacing:5,runSpacing:5,children:[
-                      _MapDetailChip(label:strings('wins'),value:mapWins.toString(),color:CodmColors.good),
-                      _MapDetailChip(label:strings('losses'),value:mapLosses.toString(),color:CodmColors.loss),
-                      _MapDetailChip(label:strings('winRate'),value:'$mapWinRate%',color:mapWinRate<50?CodmColors.indicatorBad:mapWinRate<60?CodmColors.indicatorMedium:CodmColors.indicatorGood),
-                      _MapDetailChip(label:strings('totalKills'),value:mapAverage((r)=>r.kills).toStringAsFixed(1)),
-                      _MapDetailChip(label:strings('totalDeaths'),value:mapAverage((r)=>r.deaths).toStringAsFixed(1)),
-                      _MapDetailChip(label:strings('totalAssists'),value:mapAverage((r)=>r.assists).toStringAsFixed(1)),
-                    ]),
-                    const SizedBox(height:7),
-                    Text(_t('KD ACUMULADO: ${m.mapKd.toStringAsFixed(2)}','CUMULATIVE K/D: ${m.mapKd.toStringAsFixed(2)}','K/D ACUMULADO: ${m.mapKd.toStringAsFixed(2)}'),style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
-                    if(incompleteCount>0)Padding(padding:const EdgeInsets.only(top:4),child:Text(_t('$incompleteCount partida(s) incompleta(s), fora dos cálculos.','$incompleteCount incomplete match(es), excluded from calculations.','$incompleteCount partida(s) incompleta(s), excluidas de los cálculos.'),style:const TextStyle(color:CodmColors.muted,fontSize:9))),
-                    if(mapLastFive.isNotEmpty)...[
-                      const SizedBox(height:8),Text(strings('lastMatchesKd'),style:const TextStyle(color:CodmColors.muted,fontSize:9,fontWeight:FontWeight.w900)),const SizedBox(height:5),
-                      Row(crossAxisAlignment:CrossAxisAlignment.end,children:[for(final record in mapLastFive)Expanded(child:Padding(padding:const EdgeInsets.symmetric(horizontal:3),child:Column(children:[
-                        Text(CodmStatsCalculator.mapKd(kills:record.kills,deaths:record.deaths).toStringAsFixed(1),style:const TextStyle(color:CodmColors.text,fontSize:8,fontWeight:FontWeight.w800)),
-                        const SizedBox(height:3),Container(height:10+CodmStatsCalculator.mapKd(kills:record.kills,deaths:record.deaths).clamp(0.0,4.0)*8,decoration:BoxDecoration(color:_win(record.outcome)?CodmColors.good:CodmColors.loss,borderRadius:BorderRadius.circular(3))),
-                      ]))))]),
-                    ],
-                  ]),
-                ),
-              ]));
+              return _AnalysisMapCard(
+                key:Key('analysis-map-card-${m.map}'),
+                performance:m,
+                records:completeMapRecords,
+                incompleteCount:incompleteByMap[m.map]?.length??0,
+                expanded:_expandedAnalysisMap==m.map,
+                strings:strings,
+                translate:_t,
+                onTap:()=>setState(()=>_expandedAnalysisMap=_expandedAnalysisMap==m.map?null:m.map),
+              );
             }),
           );
         }),
@@ -3761,8 +3765,7 @@ class _MetricLine extends StatelessWidget {
     final incompleteByMap=<String,List<MatchRecord>>{};
     for(final record in records.where((r)=>!r.isComplete)){
       final mapName=record.map.trim();
-      if(mapName.isEmpty ||
-          RegExp(r'^(DESCONHECIDO|UNKNOWN|MAPA DESCONHECIDO|MAPA NÃO IDENTIFICADO|NÃO IDENTIFICADO|MAP NOT IDENTIFIED)
+      if(mapName.isEmpty || RegExp(r'^(DESCONHECIDO|UNKNOWN|MAPA DESCONHECIDO|MAPA NÃO IDENTIFICADO|NÃO IDENTIFICADO|MAP NOT IDENTIFIED)
     if(_mapSort=='kdHigh')searchedMaps.sort((a,b)=>b.mapKd.compareTo(a.mapKd));
     if(_mapSort=='kdLow')searchedMaps.sort((a,b)=>a.mapKd.compareTo(b.mapKd));
     if(_mapSort=='matches')searchedMaps.sort((a,b)=>b.matches.compareTo(a.matches));
