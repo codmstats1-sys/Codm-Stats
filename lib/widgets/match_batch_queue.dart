@@ -50,8 +50,9 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
       item.status == _BatchImageStatus.complete ||
       item.status == _BatchImageStatus.failed).length;
 
-  double get _progress =>
-      _runTotal == 0 ? 0 : (_completedThisRun / _runTotal).clamp(0.0, 1.0);
+  double get _progress => _runTotal == 0
+      ? 0.0
+      : (_completedThisRun / _runTotal).clamp(0.0, 1.0).toDouble();
 
   @override
   void dispose() {
