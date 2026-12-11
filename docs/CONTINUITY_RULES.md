@@ -100,3 +100,12 @@ Nunca depender apenas do histórico da conversa.
 - Remover apenas o fundo quadrado/retangular de interação atrás do ícone da aba.
 - Preservar o brilho ciano; não alterar ícones, textos, dimensões, indicador inferior, cores, ordem, destinos ou comportamento das cinco abas.
 - Não aplicar alterações adicionais à navegação sem autorização explícita.
+
+
+## GO 520 — Fila de prints em lote
+- Preservar limite de 20 imagens e 15 MB por arquivo conforme HTML de referência.
+- Manter seleção incremental e resultados já processados quando novos prints forem adicionados.
+- Processar imagens sequencialmente e exibir progresso geral e identificação do print atual.
+- Reutilizar CodmOcrService; não alterar regras, zonas, heurísticas ou contrato OCR.
+- Não implementar cartões de conferência, edição, exclusão ou salvamento em lote antes do GO 521.
+- Avatares, demais abas, cabeçalho/banner, navegação e identidade visual aprovada permanecem fora do escopo.
