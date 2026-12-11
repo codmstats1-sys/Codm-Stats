@@ -3428,7 +3428,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                       Text('${m.matches} PARTIDAS · ${m.kills} K · ${m.deaths} D · ${m.assists} A',style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9)),
                     ])),
                   ]),
-                ))))),
+                )))),
                 if(incompleteCount>0)Text('$incompleteCount INCOMPLETA(S)',key:Key('analysis-map-incomplete-${m.map}'),style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8)),
                 if(expanded)Container(key:Key('analysis-map-details-${m.map}'),width:double.infinity,margin:const EdgeInsets.only(top:5),padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(9),border:Border.all(color:CodmColors.line)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                   Wrap(spacing:5,runSpacing:5,children:[
