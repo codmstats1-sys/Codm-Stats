@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../i18n/app_strings.dart';
 import '../models/match_record.dart';
@@ -28,12 +29,16 @@ class MatchBatchQueue extends StatefulWidget {
     this.pickImages,
     this.analyzeImage,
     this.onSave,
+    this.onSaveBatch,
+    this.preservePrint,
   });
 
   final AppStrings strings;
   final Future<List<XFile>> Function()? pickImages;
   final Future<CodmOcrResult> Function(XFile file)? analyzeImage;
   final Future<void> Function(MatchRecord record)? onSave;
+  final Future<bool> Function(List<MatchRecord> records)? onSaveBatch;
+  final Future<String> Function(XFile file, MatchRecord record)? preservePrint;
 
   @override
   State<MatchBatchQueue> createState() => _MatchBatchQueueState();
@@ -394,8 +399,253 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
     }
   }
 
+  MatchRecord _recordWithPrintPath(MatchRecord record, String path) {
+    return MatchRecord(
+      id: record.id,
+      date: record.date,
+      mode: record.mode,
+      map: record.map,
+      score: record.score,
+      kills: record.kills,
+      deaths: record.deaths,
+      assists: record.assists,
+      impact: record.impact,
+      accuracy: record.accuracy,
+      outcome: record.outcome,
+      missingFields: record.missingFields,
+      printPartida: path,
+      printIncompleto: record.missingFields.isEmpty ? null : path,
+    );
+  }
+
+  Future<String> _preservePrint(XFile file, MatchRecord record) async {
+    if (widget.preservePrint != null) {
+      return widget.preservePrint!(file, record);
+    }
+    final documents = await getApplicationDocumentsDirectory();
+    final directory = Directory('${documents.path}/match_prints');
+    await directory.create(recursive: true);
+    final rawExtension = file.name.contains('.')
+        ? file.name.substring(file.name.lastIndexOf('.')).toLowerCase()
+        : '.jpg';
+    final extension = RegExp(r'^\\.[a-z0-9]{1,8}
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.strings;
+    final percent = (_progress * 100).round();
+    return Container(
+      key: const Key('matches-batch-queue'),
+      margin: const EdgeInsets.only(top: 12, bottom: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF071A28),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFF1B5269)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(s('batchTitle'), style: const TextStyle(
+            color: Color(0xFFE5F8FF), fontSize: 13, fontWeight: FontWeight.w900,
+            letterSpacing: .35,
+          )),
+          const SizedBox(height: 5),
+          Text(s('batchSubtitle'), style: const TextStyle(
+            color: Color(0xFF8AA4B5), fontSize: 10, height: 1.4,
+          )),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const Key('matches-batch-select'),
+            onPressed: _processing || _saving ? null : _addImages,
+            icon: const Icon(Icons.collections_outlined, size: 17),
+            label: Text(_queue.isEmpty ? s('batchSelect') : s('batchAdd')),
+          ),
+          Text(
+            '${_queue.length}/$_maxImages ${s('batchQueueCount')}',
+            key: const Key('matches-batch-count'),
+            style: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 10),
+          ),
+          if (_queue.isNotEmpty) ...[
+            const SizedBox(height: 9),
+            SizedBox(
+              height: 116,
+              child: ListView.separated(
+                key: const Key('matches-batch-thumbnails'),
+                scrollDirection: Axis.horizontal,
+                itemCount: _queue.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final item = _queue[index];
+                  return SizedBox(
+                    width: 88,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => _showImage(item),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: SizedBox(
+                                width: 88,
+                                child: Image.file(
+                                  File(item.file.path), fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) => const ColoredBox(
+                                    color: Color(0xFF102B3D),
+                                    child: Center(child: Icon(
+                                      Icons.image_not_supported_outlined,
+                                      color: Color(0xFF7895A8), size: 25,
+                                    )),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(_statusText(item), maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: _statusColor(item), fontSize: 8,
+                            fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+            FilledButton.icon(
+              key: const Key('matches-batch-analyze'),
+              onPressed: _processing || _saving ? null : _analyzeQueue,
+              icon: const Icon(Icons.bolt, size: 17),
+              label: Text(_processing ? s('batchProcessing') : s('batchAnalyze')),
+            ),
+            if (_queue.any((item) => item.record != null || item.status == _BatchImageStatus.failed)) ...[
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(child: Text(s('batchReviewTitle'),
+                  style: const TextStyle(color: Color(0xFFE5F8FF), fontSize: 12,
+                    fontWeight: FontWeight.w900))),
+                Text('$_selectedCount ${s('batchSelected')}',
+                  style: const TextStyle(color: Color(0xFF00CFFF), fontSize: 10)),
+              ]),
+              const SizedBox(height: 8),
+              ..._queue.asMap().entries.where((entry) =>
+                entry.value.record != null || entry.value.status == _BatchImageStatus.failed)
+                .map((entry) => _resultCard(entry.key, entry.value)),
+              FilledButton.icon(
+                key: const Key('matches-batch-save-selected'),
+                onPressed: _selectedCount > 0 && !_saving && !_processing ? _saveSelected : null,
+                icon: const Icon(Icons.save_alt, size: 17),
+                label: Text(s('batchSaveSelected')),
+              ),
+            ],
+          ],
+          if (_processing || _completedThisRun > 0) ...[
+            const SizedBox(height: 10),
+            Row(children: [
+              Expanded(child: Text(
+                _processing ? '${s('batchCurrent')} $_currentIndex/$_runTotal' : s('batchFinished'),
+                key: const Key('matches-batch-progress-label'),
+                style: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 10))),
+              Text('$percent%', style: const TextStyle(color: Color(0xFF00CFFF),
+                fontSize: 11, fontWeight: FontWeight.w900)),
+            ]),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                key: const Key('matches-batch-progress'),
+                value: _progress, minHeight: 6,
+                backgroundColor: const Color(0xFF17364B),
+                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00CFFF)),
+              ),
+            ),
+          ],
+          if (_notice != null) ...[
+            const SizedBox(height: 8),
+            Text(_notice!, key: const Key('matches-batch-notice'),
+              style: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 10)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _resultCard(int index, _BatchImage item) {
+    final record = item.record;
+    final s = widget.strings;
+    return Container(
+      key: Key('matches-batch-result-$index'),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0A2030),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFF1B5269)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Checkbox(
+            value: item.selected,
+            onChanged: item.saved || _saving ? null : (value) => setState(() => item.selected = value ?? false),
+            activeColor: const Color(0xFF00CFFF),
+          ),
+          Expanded(child: Text('${s('batchPrint')} ${index + 1}',
+            style: const TextStyle(color: Color(0xFFE5F8FF), fontWeight: FontWeight.w900))),
+          Text(item.saved ? s('batchSaved') : (record?.isComplete == true ? s('complete') : s('incomplete')),
+            style: TextStyle(color: item.saved ? const Color(0xFF31D68B) :
+              (record?.isComplete == true ? const Color(0xFF31D68B) : const Color(0xFFFFC857)),
+              fontSize: 9, fontWeight: FontWeight.w900)),
+        ]),
+        if (record != null) ...[
+          Text('${record.map.isEmpty ? s('unknownMap') : record.map}  ·  ${record.score.isEmpty ? '—' : record.score}',
+            style: const TextStyle(color: Color(0xFF00CFFF), fontSize: 12, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 5),
+          Wrap(spacing: 10, runSpacing: 4, children: [
+            _metric(s('kills'), record.kills.toString()),
+            _metric(s('deaths'), record.deaths.toString()),
+            _metric(s('assists'), record.assists.toString()),
+            _metric(s('impact'), record.impact?.toString() ?? '—'),
+            _metric(s('accuracy'), record.accuracy == null ? '—' : '${record.accuracy}%'),
+            _metric(s('result'), record.outcome.isEmpty ? '—' : record.outcome),
+          ]),
+          if (record.missingFields.isNotEmpty)
+            Padding(padding: const EdgeInsets.only(top: 6),
+              child: Text('${s('batchMissing')}: ${record.missingFields.join(', ')}',
+                style: const TextStyle(color: Color(0xFFFFC857), fontSize: 9))),
+        ] else if (item.error != null)
+          Text(item.error!, style: const TextStyle(color: Color(0xFFFF626C), fontSize: 10)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 6, children: [
+          TextButton.icon(onPressed: () => _showImage(item),
+            icon: const Icon(Icons.zoom_in, size: 15), label: Text(s('batchViewPrint'))),
+          if (record != null)
+            TextButton.icon(onPressed: item.saved || _saving ? null : () => _editItem(item),
+              icon: const Icon(Icons.edit_outlined, size: 15), label: Text(s('edit'))),
+          TextButton.icon(onPressed: _saving || _processing ? null : () => _deleteItem(item),
+            icon: const Icon(Icons.delete_outline, size: 15), label: Text(s('delete'))),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _metric(String label, String value) => Text('$label: $value',
+    style: const TextStyle(color: Color(0xFFB8CEDA), fontSize: 10));
+}
+).hasMatch(rawExtension)
+        ? rawExtension
+        : '.jpg';
+    var target = File('${directory.path}/${record.id}$extension');
+    if (await target.exists()) {
+      target = File('${directory.path}/${record.id}-${DateTime.now().microsecondsSinceEpoch}$extension');
+    }
+    return (await File(file.path).copy(target.path)).path;
+  }
+
   Future<void> _saveSelected() async {
-    if (_saving || _processing || widget.onSave == null) return;
+    if (_saving || _processing ||
+        (widget.onSaveBatch == null && widget.onSave == null)) return;
     final selected = _queue.where((item) =>
         item.selected && !item.saved && item.record != null).toList();
     if (selected.isEmpty) return;
@@ -403,23 +653,48 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
       _saving = true;
       _notice = widget.strings('batchSaving');
     });
-    var saved = 0;
-    for (final item in selected) {
-      try {
-        await widget.onSave!(item.record!);
-        item.saved = true;
-        item.selected = false;
-        saved++;
-      } catch (_) {
-        // Mantém o item selecionado para permitir nova tentativa.
+
+    final copiedFiles = <File>[];
+    try {
+      final records = <MatchRecord>[];
+      for (final item in selected) {
+        final path = await _preservePrint(item.file, item.record!);
+        if (widget.preservePrint == null) copiedFiles.add(File(path));
+        records.add(_recordWithPrintPath(item.record!, path));
       }
-      if (mounted) setState(() {});
+
+      if (widget.onSaveBatch != null) {
+        final persisted = await widget.onSaveBatch!(records);
+        if (!persisted) throw StateError('Não foi possível persistir o lote.');
+      } else {
+        for (final record in records) {
+          await widget.onSave!(record);
+        }
+      }
+
+      if (!mounted) return;
+      for (var index = 0; index < selected.length; index++) {
+        selected[index]
+          ..record = records[index]
+          ..saved = true
+          ..selected = false;
+      }
+      setState(() {
+        _saving = false;
+        _notice = '${records.length}/${selected.length} ${widget.strings('batchSavedCount')}';
+      });
+    } catch (error) {
+      for (final file in copiedFiles) {
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {}
+      }
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _notice = 'Falha ao salvar o lote. Os itens continuam selecionados para nova tentativa.';
+      });
     }
-    if (!mounted) return;
-    setState(() {
-      _saving = false;
-      _notice = '$saved/${selected.length} ${widget.strings('batchSavedCount')}';
-    });
   }
 
   @override
