@@ -140,3 +140,12 @@ Nunca depender apenas do histórico da conversa.
 - Commits de código/teste: 20cbc76ca7dcb82dc5962a8f03132e3f176f17fa e 983499d5e61504897cd1d9e81130331cddcb7def.
 - Aguardando GitHub Actions completa para o commit final; sem APK GO 523 até Analyze, testes, Build Release e Upload aprovados. Validação no aparelho deve incluir selecionar pelo menos dois itens na galeria e reiniciar o app para confirmar persistência dos prints.
 - OCR, avatares, Perfil, cabeçalho/banner, navegação e identidade visual permanecem protegidos.
+
+
+## GO 524 — Auditoria de estatísticas por mapa
+- Confirmado: KD por mapa = baixas ÷ mortes (denominador mínimo 1), sem assistências; agrupamento não separa por modo.
+- HTML inclui mapas existentes apenas em partidas incompletas e exibe o contador de incompletas; Flutter ainda não inclui esses mapas nem mostra esse contador.
+- HTML oferece painel expansível com vitórias, derrotas, taxa de vitória, médias K/D/A por partida, KD acumulado e últimas cinco partidas; cartão da Análise Flutter ainda não reproduz todos esses detalhes.
+- Ordenação/recência exige conferir a ordem efetiva do MatchRepository antes de qualquer ajuste.
+- GO 524 foi auditoria somente leitura; nenhum código de produção/OCR alterado.
+- Próxima etapa proposta: GO 525 para paridade do painel detalhado e contagem de partidas incompletas, sem alterar fórmula de KD, filtros, pesquisa, paginação, miniaturas ou animações já existentes.
