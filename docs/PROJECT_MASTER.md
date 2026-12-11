@@ -560,3 +560,12 @@ Começar com:
 - Ajuste restrito a `test/widget_test.dart`: validar que o cabeçalho não está mais na árvore após rolar para baixo e que reaparece ao retornar ao topo; nenhuma alteração no código visual ou funcional do app.
 - A transparência de splash/highlight/hover/focus do InkWell da navegação inferior continua coberta por asserções específicas.
 - Próximo passo: executar CI completa e confirmar Analyze, Run tests, Build Release APK e Upload APK na mesma execução. A validação visual no aparelho permanece pendente.
+
+
+## GO 519 — remoção do fundo retangular de interação na navegação inferior (validação concluída)
+- Implementação mínima em `lib/main.dart`: `splashColor`, `highlightColor`, `hoverColor` e `focusColor` transparentes no InkWell das abas. Ícones, rótulos, dimensões, indicador inferior, brilho ciano, ordem e destinos preservados.
+- Correção de teste em `test/widget_test.dart`: o cabeçalho é um sliver e pode sair da árvore de widgets quando rola para fora da área de cache; o teste agora valida ausência após rolagem e reaparecimento ao retornar ao topo.
+- GitHub Actions #550: run ID `48760408550`, commit testado `5d84f61177844f2341ed85ce2406af20a12e256d`, conclusão SUCCESS. Analyze, Run tests, Build release APK e Upload APK concluídos com sucesso.
+- Artefato: `codm-stats-android-release`, artifact ID `16510707069`, APK `app-release.apk` (91.382.745 bytes). SHA-256: `1357938dfc076ba1128a5f592c01533d07f492cc60a08ef29fb28a33197f8e8c`.
+- A branch `flutter-migration` está no commit de documentação `5228c0d39e8e5b0df568bd96f00c96134e7b94f9`, descendente do commit de teste validado.
+- CI aprovada não substitui validação visual no aparelho. Pendente: instalar o APK e confirmar que o fundo quadrado/retangular desapareceu e o glow ciano permaneceu intacto.
