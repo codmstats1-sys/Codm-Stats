@@ -131,3 +131,12 @@ Nunca depender apenas do histórico da conversa.
 - Artefato: codm-stats-android-release, artifact ID 16574982835; SHA-256 ZIP 487412208e39fa6cbf8648b9d453459b36f417039c14dd4ee2ba38285c814992.
 - APK extraído: /mnt/data/codm_stats_go522/app-release.apk; SHA-256 APK bc5c253f3ac674de716df5f2a3d070999e58e41989562b5c26dec3fbe4da63f9.
 - A aprovação da CI não substitui a validação no aparelho. Aguardar o usuário instalar e conferir salvamento em lote, persistência após reinício e ausência de duplicações.
+
+
+## GO 523 — Diagnóstico e correção da fila
+- A gravação de 11/12/2026 às 19:42 não testou a fila em lote: contador 0/20 e uso posterior do botão separado de leitura automática.
+- TAKEOFF já é reconhecido pelo serviço OCR, mas deve ser mapeado por MatchRecord.modeForMap para ZONA DE CONFLITO. Essa associação não autoriza alterar o OCR.
+- Teste widget adicionado para dois prints simulados, análise sequencial e salvamento em lote com TAKEOFF.
+- Commits de código/teste: 20cbc76ca7dcb82dc5962a8f03132e3f176f17fa e 983499d5e61504897cd1d9e81130331cddcb7def.
+- Aguardando GitHub Actions completa para o commit final; sem APK GO 523 até Analyze, testes, Build Release e Upload aprovados. Validação no aparelho deve incluir selecionar pelo menos dois itens na galeria e reiniciar o app para confirmar persistência dos prints.
+- OCR, avatares, Perfil, cabeçalho/banner, navegação e identidade visual permanecem protegidos.
