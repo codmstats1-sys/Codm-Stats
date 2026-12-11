@@ -623,3 +623,14 @@ Começar com:
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48886474132.
 - Validação automatizada e geração/publicação do APK concluídas. Validação visual/funcional no aparelho permanece pendente; não presumir aprovação do usuário antes da instalação e conferência.
 - Próximo passo: aguardar o usuário instalar e verificar o fluxo de salvamento em lote, a persistência dos prints após reiniciar o app e a ausência de duplicações. Não iniciar outra etapa sem novo GO.
+
+
+## GO 523 — Diagnóstico da fila em lote e correção da associação TAKEOFF (11/12/2026)
+- Evidência de aparelho: gravação de tela recebida em 11/12/2026 (19:42). O contador da fila permaneceu em 0/20; em seguida, o usuário acionou o fluxo separado “LER PRINT AUTOMATICAMENTE”, que preencheu o formulário manual. Portanto, esta gravação não comprova seleção/análise/salvamento de múltiplos prints pela fila.
+- Diagnóstico estático confirmado: CodmOcrService.detectMap já reconhece TAKEOFF, mas MatchRecord.modeForMap não associava TAKEOFF a um modo. Como _recordFromResult exige mapa com modo válido, a fila classificava o campo map como pendente mesmo quando TAKEOFF fosse reconhecido pelo OCR.
+- Correção mínima em lib/models/match_record.dart: TAKEOFF associado exclusivamente a ZONA DE CONFLITO, respeitando a regra já documentada. Não foram alterados OCR, detecção de mapas, zonas, heurísticas, contrato ou interface.
+- Teste adicional em test/widget_test.dart: dois prints simulados entram na fila, são analisados sequencialmente e salvos em lote; valida TAKEOFF → ZONA DE CONFLITO, placar 47-250 válido, dois registros e ausência de campos pendentes.
+- Commits: correção 20cbc76ca7dcb82dc5962a8f03132e3f176f17fa; teste 983499d5e61504897cd1d9e81130331cddcb7def.
+- A gravação de tela ainda não demonstra seleção de dois ou mais itens no seletor Android. A integração do seletor real e a persistência após reiniciar o app continuam pendentes de validação em aparelho.
+- Estado da CI para o commit final: consulta de execuções associadas ao evento push retornou vazia. Não há ainda validação Analyze/Test/Build/Upload nem APK GO 523; não reutilizar o APK GO 522 como se contivesse a correção.
+- Próximo passo: obter uma execução completa da GitHub Actions para o commit final e, depois, validar no aparelho a seleção de múltiplos prints e a persistência dos arquivos. Não alterar o OCR.
