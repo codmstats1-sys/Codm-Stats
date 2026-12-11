@@ -381,6 +381,6 @@ void main() {
     expect(find.text('REGISTRO RÁPIDO DE VÁRIAS PARTIDAS'), findsOneWidget);
     expect(find.text('0/20 prints na fila · limite de 20'), findsOneWidget);
     expect(tester.takeException(), isNull);
-  });;
+  });
 
 }
