@@ -79,3 +79,10 @@ Nunca depender apenas do histórico da conversa.
 - A única finalidade autorizada nessa área é manter o cabeçalho/banner fixo enquanto o conteúdo da tela rola.
 - A implementação atual usa `Scaffold.appBar` fora de `Scaffold.body`; preservar essa separação e o teste de regressão de rolagem.
 - Não introduzir SliverAppBar, não mover o banner para dentro de ListView/SingleChildScrollView e não fazer redesenho. Se houver relato de falha, reproduzir e diagnosticar antes de editar.
+
+
+## GO 517 — Animação neon das barras de mapas
+- Único escopo: reproduzir nas barras da aba Análise o brilho neon pulsante do HTML de referência; manter a animação de crescimento existente.
+- Não alterar valores, alturas proporcionais, fórmulas, cores-base, cartões, layout ou conteúdo.
+- Cabeçalho/banner absolutamente fora do escopo; não modificar arte, dimensões, controles ou animações dessa área.
+- Avatares e OCR permanecem protegidos. Exigir Analyze, testes, Build Release e Upload APK na mesma execução antes de declarar a etapa compilada.
