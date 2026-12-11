@@ -1084,7 +1084,7 @@ class MatchEntryScreen extends StatefulWidget {
   const MatchEntryScreen({super.key, required this.strings, required this.records, required this.onSave});
   final AppStrings strings;
   final List<MatchRecord> records;
-  final ValueChanged<MatchRecord> onSave;
+  final Future<void> Function(MatchRecord) onSave;
 
   @override
   State<MatchEntryScreen> createState() => _MatchEntryScreenState();
