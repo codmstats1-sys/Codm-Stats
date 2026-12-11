@@ -206,8 +206,8 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final records = List.generate(6, (index) => {
-      'id': 'analysis-' + index.toString(),
-      'dateISO': '2026-12-' + (9-index).toString().padLeft(2, '0'),
+      'id': 'analysis-$index',
+      'dateISO': '2026-12-${(9-index).toString().padLeft(2, '0')}',
       'mode': 'CONTROLE',
       'map': index.isEven ? 'RAID' : 'STANDOFF',
       'score': '3-1',
