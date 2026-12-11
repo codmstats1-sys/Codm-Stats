@@ -454,7 +454,7 @@ void main() {
     final saved = <MatchRecord>[];
     final images = [
       XFile.fromData(Uint8List.fromList([1, 2, 3]), name: 'takeoff-1.jpg', mimeType: 'image/jpeg'),
-      XFile.fromData(Uint8List.fromList([4, 5, 6]), name: 'takeoff-2.jpg', mimeType: 'image/jpeg'),
+      XFile.fromData(Uint8List.fromList([4, 5, 6, 7]), name: 'takeoff-2.jpg', mimeType: 'image/jpeg'),
     ];
 
     await tester.pumpWidget(MaterialApp(
