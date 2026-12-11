@@ -423,9 +423,9 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byKey(const Key('matches-batch-select')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.byKey(const Key('matches-batch-analyze')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.byKey(const Key('matches-batch-result-0')), findsOneWidget);
     expect(find.text('RAID  ·  3-1'), findsOneWidget);
@@ -434,7 +434,7 @@ void main() {
 
     await tester.ensureVisible(find.byKey(const Key('matches-batch-save-selected')));
     await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(saved, hasLength(1));
     expect(saved.single.map, 'RAID');
