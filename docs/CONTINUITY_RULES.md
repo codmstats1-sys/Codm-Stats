@@ -72,3 +72,10 @@ Nunca depender apenas do histórico da conversa.
 
 
 - GO 397 (correções solicitadas após GO 396): manter o banner/cabeçalho fixo fora da área rolável; selo do painel competitivo passa a exibir `INFO`; na seção Participação no Combate, rótulos passam a `BAIXAS`, `MORTES` e `ASSISTÊNCIAS` (com traduções equivalentes em inglês/espanhol), sem a palavra “totais”. Avatares, OCR e cálculos permanecem intocados.
+
+
+## GO 516 — Restrição absoluta do cabeçalho/banner
+- Não alterar o cabeçalho nem o banner: arte, conteúdo, dimensões, posição interna dos controles, cores, efeitos ou animações.
+- A única finalidade autorizada nessa área é manter o cabeçalho/banner fixo enquanto o conteúdo da tela rola.
+- A implementação atual usa `Scaffold.appBar` fora de `Scaffold.body`; preservar essa separação e o teste de regressão de rolagem.
+- Não introduzir SliverAppBar, não mover o banner para dentro de ListView/SingleChildScrollView e não fazer redesenho. Se houver relato de falha, reproduzir e diagnosticar antes de editar.
