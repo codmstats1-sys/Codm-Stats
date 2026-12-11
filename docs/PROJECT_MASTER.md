@@ -634,3 +634,14 @@ Começar com:
 - A gravação de tela ainda não demonstra seleção de dois ou mais itens no seletor Android. A integração do seletor real e a persistência após reiniciar o app continuam pendentes de validação em aparelho.
 - Estado da CI para o commit final: consulta de execuções associadas ao evento push retornou vazia. Não há ainda validação Analyze/Test/Build/Upload nem APK GO 523; não reutilizar o APK GO 522 como se contivesse a correção.
 - Próximo passo: obter uma execução completa da GitHub Actions para o commit final e, depois, validar no aparelho a seleção de múltiplos prints e a persistência dos arquivos. Não alterar o OCR.
+
+
+## GO 524 — Auditoria de paridade das estatísticas por mapa (11/12/2026)
+- Auditoria somente leitura da branch `flutter-migration`, commit-base `cc0871c2a7033a19d81ba37b01c86a143f6794dd`, comparando `index.html`, `lib/main.dart`, `lib/services/codm_stats_calculator.dart` e testes.
+- Regra confirmada no HTML e no Flutter: KD acumulado por mapa = baixas ÷ mortes, com denominador mínimo 1; assistências não entram no KD por mapa. O agrupamento é consolidado por mapa, sem separar por modo.
+- Divergência 1: HTML acrescenta à lista os mapas que aparecem apenas em partidas incompletas e exibe a quantidade de incompletas. A Análise Flutter deriva os mapas somente de registros completos e não apresenta essa contagem; mapas exclusivamente incompletos deixam de aparecer.
+- Divergência 2: cartão HTML expansível apresenta vitórias, derrotas, taxa de vitória, médias de baixas/mortes/assistências por partida, KD acumulado e gráfico das últimas cinco partidas. O cartão Flutter na aba Análise é estático e mostra KD, gráfico recente e totais de partidas/K/D/A, sem os indicadores detalhados.
+- Divergência 3: ordenação recente do HTML considera a ordem do histórico armazenado (mais recente primeiro). Flutter usa datas para ordenar mapas e seleciona as últimas partidas por data; é necessário confirmar equivalência com a ordenação efetiva do repositório antes de alterar.
+- A função `CodmStatsCalculator.byMap` já consolida por mapa e calcula corretamente K/D sem assistências. Não alterar essa fórmula.
+- Nenhum código de produção ou OCR foi alterado nesta auditoria. Avatares, Perfil, cabeçalho/banner e navegação ficaram fora do escopo.
+- Próxima etapa proposta: GO 525 — reproduzir na aba Análise os detalhes expansíveis do HTML e incluir mapas com partidas incompletas/contador de incompletas, preservando filtros, pesquisa, paginação, miniaturas e animações existentes. Antes de mexer na ordenação recente, verificar a ordem real de persistência do MatchRepository.
