@@ -1,4 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
+import 'package:codm_stats/i18n/app_strings.dart';
+import 'package:codm_stats/services/codm_ocr_service.dart';
+import 'package:codm_stats/widgets/match_batch_queue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -364,5 +369,40 @@ void main() {
 
 
 
+
+
+  testWidgets('fila de prints aceita seleção múltipla e exibe progresso sequencial', (tester) async {
+    final directory = await Directory.systemTemp.createTemp('codm_batch_test_');
+    addTearDown(() async => directory.delete(recursive: true));
+    final imageFile = File('${directory.path}/match-1.png');
+    await imageFile.writeAsBytes([1, 2, 3, 4]);
+    final selectedFile = XFile(imageFile.path, name: 'match-1.png');
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: MatchBatchQueue(
+          strings: AppStrings('pt'),
+          pickImages: () async => [selectedFile],
+          analyzeImage: (_) async => const CodmOcrResult(
+            fullText: 'resultado de teste',
+            lines: [],
+            rowDetectionConfident: true,
+          ),
+        ),
+      ),
+    ));
+
+    await tester.tap(find.byKey(const Key('matches-batch-select')));
+    await tester.pumpAndSettle();
+    expect(find.text('1/20 prints na fila · limite de 20'), findsOneWidget);
+    expect(find.byKey(const Key('matches-batch-thumbnails')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('matches-batch-progress')), findsOneWidget);
+    expect(find.text('100%'), findsOneWidget);
+    expect(find.text('ANÁLISE CONCLUÍDA'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
 }
