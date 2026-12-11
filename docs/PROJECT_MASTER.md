@@ -648,13 +648,14 @@ Começar com:
 
 
 ## GO 525 — Paridade dos cartões de estatísticas por mapa na aba Análise (11/12/2026)
-- Implementada expansão individual dos cartões de mapa na aba Análise, preservando o cartão/arte, barras neon, pesquisa, ordenação e paginação existentes.
-- Detalhes expandidos: vitórias, derrotas, taxa de vitória, médias por partida de baixas/mortes/assistências, KD acumulado e gráfico das últimas cinco partidas.
-- Mapas presentes somente em partidas incompletas agora também entram na lista. O cartão informa a quantidade de partidas incompletas; esses registros ficam fora de todas as estatísticas e gráficos calculados, sem contaminar vitórias, derrotas, médias ou KD.
-- Ordenação de recência dos mapas e seleção das cinco partidas recentes passam a respeitar a ordem do histórico entregue pelo MatchRepository.getAll() (mais recente primeiro), sem reordenar por data digitada.
-- A fórmula de KD por mapa permanece inalterada: baixas ÷ mortes, com denominador mínimo 1; assistências não entram.
-- Teste de widget ampliado com mapa exclusivo de registro incompleto (FIRING RANGE), verificando sua presença, contador e abertura do painel de detalhes.
-- Arquivos de código/teste alterados: lib/main.dart, test/widget_test.dart. Não houve alteração em lib/services/codm_ocr_service.dart, avatares, Perfil, cabeçalho/banner ou navegação.
-- Commits: implementação 2aa141e0779686cc8969e72e298d33441a260965; correção de interpolação 5804536c1142fe46b420efc2ac614a6c5b209bc1; inclusão dos mapas incompletos na lista inicial becc3a0a7ab329dd1165d19aa76b4ea0b6c66ca4; teste 94a90c2476c971d779539140f3a4310fa8670f09.
-- Validação CI da revisão: GitHub Actions #604, run ID 48898224265, em execução no momento do registro. Aguardar Analyze, testes, Build Release e Upload APK; não declarar GO 525 concluída até todos passarem.
-- Validação visual em aparelho permanece pendente após instalação do APK gerado.
+- Implementada expansão individual dos cartões de mapa na aba Análise, mantendo a identidade visual e os elementos existentes dos cartões, miniaturas, barras neon, pesquisa, ordenação e paginação.
+- Detalhes expandidos: vitórias, derrotas, taxa de vitória, médias por partida de baixas/mortes/assistências e KD acumulado. O gráfico existente continua mostrando as últimas partidas do mapa.
+- Mapas presentes somente em partidas incompletas também entram na lista. O cartão informa a quantidade de incompletas; elas ficam fora das estatísticas calculadas.
+- Ordenação de recência dos mapas e seleção das cinco partidas recentes seguem a ordem do histórico entregue por MatchRepository.getAll() (mais recente primeiro), sem reordenar pela data digitada.
+- Fórmula de KD por mapa preservada: baixas ÷ mortes, denominador mínimo 1; assistências não entram.
+- Teste de widget cobre mapa existente apenas em registro incompleto (FIRING RANGE), presença, contador e expansão.
+- Arquivos alterados: lib/main.dart e test/widget_test.dart. OCR, avatares, Perfil, cabeçalho/banner e navegação não foram alterados.
+- Commits de implementação: 6ce6e3df4d9f52f4b0c8ab962c5bcac60a11e33e3 (código); 94a90c2476c971d779539140f3a4310fa8670f09 (teste).
+- A primeira tentativa de CI (#604) identificou erros de escopo causados por uma montagem incorreta do trecho de cartões. O arquivo foi reconstruído a partir do commit-base GO 524 e a estrutura foi conferida: uma única declaração de AnalysisScreen e uma única BackupScreen.
+- Nova validação: GitHub Actions #610, run ID 48899470603, em execução. Aguardar Analyze, testes, Build Release e Upload APK antes de declarar a etapa concluída.
+- Validação visual em aparelho permanece pendente após instalar o APK validado.
