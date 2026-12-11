@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-07 — GO 261 (auditoria do cabeçalho do Perfil; validação de CI pendente).
+> Última atualização: 2026-12-11 — GO 520 (fila de prints em lote; validação de CI e APK concluída).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -584,3 +584,12 @@ Começar com:
 - Correção de sintaxe no teste após a execução #561: commit 9454cf7701055239f9b268b636b6b331559f5742. Aguardar nova execução completa em cima da ponta atual da branch antes de declarar a etapa validada.
 - Próxima etapa após aprovação do GO 520: GO 521 — cartões de resultados, prévia ampliada do print, conferência/edição/exclusão e seleção individual para salvar. Não iniciar sem novo GO.
 - Validação visual em aparelho: pendente.
+
+
+### Validação complementar do GO 520 — GitHub Actions #562
+- Execução #562, run ID 48869551585, commit 9454cf7701055239f9b268b636b6b331559f5742: SUCCESS.
+- Analyze, Run tests, Build release APK e Upload APK concluídos com sucesso na mesma execução.
+- Artefato codm-stats-android-release, artifact ID 16567787209, 46.790.339 bytes; SHA-256 do ZIP: 805ff99703b4d9bd4db752de397a99e89d7dee387377e7d5a250d805e43728c4.
+- Artefato não expirado; expiração informada pelo GitHub: 25/12/2026 20:36:51 UTC.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48869551585.
+- A execução #561 falhou apenas no Build Release por HTTP 429 do Maven Central; a execução #562 confirmou a compilação completa e publicou o APK.
