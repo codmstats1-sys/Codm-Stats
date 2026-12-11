@@ -216,6 +216,17 @@ void main() {
       'o': index.isEven ? 'VITÓRIA' : 'DERROTA',
       'camposEmBranco': <String>[],
     });
+    records.add({
+      'id': 'analysis-incomplete-map',
+      'dateISO': '2026-12-02',
+      'mode': 'LOCALIZAR E DESTRUIR',
+      'map': 'FIRING RANGE',
+      'score': '9-7',
+      'k': 12, 'd': 8, 'a': 3,
+      'acc': 0, 'impact': 0,
+      'o': '',
+      'camposEmBranco': <String>['impact', 'accuracy', 'o'],
+    });
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
@@ -249,6 +260,12 @@ void main() {
     expect(find.text('STANDOFF'), findsWidgets);
     expect(find.byKey(const Key('analysis-map-bars-RAID')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-bars-STANDOFF')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-card-FIRING RANGE')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-incomplete-FIRING RANGE')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('analysis-map-card-FIRING RANGE')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('analysis-map-details-FIRING RANGE')), findsOneWidget);
+    expect(find.textContaining('1 partida(s) incompleta(s)'), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-bar-glow-RAID-0')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-bar-glow-STANDOFF-0')), findsOneWidget);
     expect(find.byType(TweenAnimationBuilder<double>), findsWidgets);
