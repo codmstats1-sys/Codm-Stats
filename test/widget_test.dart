@@ -41,13 +41,16 @@ void main() {
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 28);
-    final headerTopBeforeScroll = tester.getTopLeft(find.byKey(const Key('codm-header'))).dy;
-    await tester.dragFrom(const Offset(190, 760), const Offset(0, -280));
+    expect(find.byKey(const Key('codm-main-scroll')), findsOneWidget);
+    expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0);
+    await tester.drag(find.byKey(const Key('codm-main-scroll')), const Offset(0, -360));
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, headerTopBeforeScroll,
-      reason: 'O banner permanece fixo enquanto o conteúdo do Perfil rola.');
-    await tester.dragFrom(const Offset(190, 350), const Offset(0, 280));
+    expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, lessThan(0),
+      reason: 'O banner deve desaparecer para cima conforme a rolagem da tela.');
+    await tester.drag(find.byKey(const Key('codm-main-scroll')), const Offset(0, 420));
     await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0,
+      reason: 'O banner deve reaparecer quando a tela volta ao topo.');
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
     expect(find.byKey(const Key('profile-ring-win-rate')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
