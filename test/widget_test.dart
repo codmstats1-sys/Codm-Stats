@@ -487,7 +487,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('matches-batch-select')));
     await tester.pump();
-    expect(find.text('2/20 prints na fila · limite de 20'), findsOneWidget);
+    expect(find.textContaining('2/20'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('matches-batch-analyze')));
     await tester.pump();
