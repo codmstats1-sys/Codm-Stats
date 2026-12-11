@@ -86,3 +86,11 @@ Nunca depender apenas do histórico da conversa.
 - Não alterar valores, alturas proporcionais, fórmulas, cores-base, cartões, layout ou conteúdo.
 - Cabeçalho/banner absolutamente fora do escopo; não modificar arte, dimensões, controles ou animações dessa área.
 - Avatares e OCR permanecem protegidos. Exigir Analyze, testes, Build Release e Upload APK na mesma execução antes de declarar a etapa compilada.
+
+
+## GO 518 — Comportamento atualizado do cabeçalho e navegação
+- A instrução mais recente do usuário revoga a restrição GO 516 de cabeçalho fixo: o banner/cabeçalho deve rolar para fora da tela junto com o conteúdo e reaparecer ao retornar ao topo.
+- Preservar arte, dimensões e composição visual do cabeçalho; alterar somente seu comportamento de rolagem.
+- Manter as cinco abas originais. Não aplicar brilho/halo/pulso de fundo aos ícones; usar ícones estáticos com indicação simples da aba selecionada.
+- Não alterar avatares, OCR, cálculos, dados ou o limite de conteúdo do Perfil no cartão da Fase Competitiva.
+- Exigir Analyze, testes, Build Release e Upload APK aprovados na mesma execução antes de entregar APK como validado.
