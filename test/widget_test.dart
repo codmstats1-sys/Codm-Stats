@@ -262,6 +262,8 @@ void main() {
     expect(find.byKey(const Key('analysis-map-bars-STANDOFF')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-card-FIRING RANGE')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-incomplete-FIRING RANGE')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('analysis-map-card-FIRING RANGE')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('analysis-map-card-FIRING RANGE')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-map-details-FIRING RANGE')), findsOneWidget);
