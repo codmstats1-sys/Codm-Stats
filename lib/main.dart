@@ -890,6 +890,12 @@ class _CodmBottomNavigation extends StatelessWidget {
           for (var i = 0; i < CodmSection.values.length; i++)
             Expanded(child: InkWell(
               onTap: () => onSelected(i),
+              // Remove somente o retângulo de feedback ao tocar; preserva
+              // a cor ciano do item selecionado e o restante da navegação.
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              hoverColor: Colors.transparent,
+              focusColor: Colors.transparent,
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(
                   CodmSection.values[i].icon,
