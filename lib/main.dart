@@ -3254,7 +3254,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     if(_mapSort=='matches')searchedMaps.sort((a,b)=>b.matches.compareTo(a.matches));
     final mapPageCount=(searchedMaps.length/12).ceil();
     if(mapPageCount>0&&_mapPage>=mapPageCount)_mapPage=mapPageCount-1;
-    final pagedMaps=_showAllMaps?searchedMaps.skip(_mapPage*12).take(12).toList():maps.take(3).toList();
+    final pagedMaps=_showAllMaps?searchedMaps.skip(_mapPage*12).take(12).toList():allMapPerformance.take(3).toList();
     final totalK=byKd.fold<int>(0,(s,r)=>s+r.kills), totalA=byKd.fold<int>(0,(s,r)=>s+r.assists), totalD=byKd.fold<int>(0,(s,r)=>s+r.deaths);
     final actions=totalK+totalA, killPct=actions==0?0.0:totalK/actions*100, assistPct=100.0-killPct;
     final contributionKd=actions/(totalD>0?totalD:1);
@@ -3394,7 +3394,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             runSpacing:gap,
             children:List.generate(mapCards.length,(index){
               final m=mapCards[index];
-              final mapRecent=recent.where((r)=>r.map==m.map).take(5).toList().reversed.toList();
+              final mapRecent=records.where((r)=>r.isComplete&&r.map==m.map).take(5).toList().reversed.toList();
               final fullWidth=mapCards.length.isOdd&&index==mapCards.length-1;
               final incompleteCount=incompleteByMap[m.map]?.length??0;
               final completeMapRecords=records.where((r)=>r.isComplete&&r.map==m.map).toList();
