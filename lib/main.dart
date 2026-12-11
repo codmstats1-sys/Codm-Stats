@@ -16,6 +16,7 @@ import 'models/match_record.dart';
 import 'repositories/match_repository.dart';
 import 'services/codm_stats_calculator.dart';
 import 'services/codm_ocr_service.dart';
+import 'widgets/match_batch_queue.dart';
 import 'theme/codm_theme.dart';
 
 Future<void> main() async {
@@ -1236,6 +1237,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         label: _readingScreenshot ? 'LENDO PRINT...' : 'LER PRINT AUTOMATICAMENTE',
       ),
       const SizedBox(height: 12),
+      MatchBatchQueue(strings: s),
       _Panel(child: Form(key: _formKey, child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
