@@ -2084,6 +2084,69 @@ class _PremiumMetric extends StatelessWidget {
   );
 }
 
+class _MapBarNeonGlow extends StatefulWidget {
+  const _MapBarNeonGlow({required this.map, required this.index, required this.height});
+  final String map;
+  final int index;
+  final double height;
+
+  @override
+  State<_MapBarNeonGlow> createState() => _MapBarNeonGlowState();
+}
+
+class _MapBarNeonGlowState extends State<_MapBarNeonGlow>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!kDebugMode) {
+      Future<void>.delayed(Duration(milliseconds: widget.index * 150), () {
+        if (mounted) _pulse.repeat(reverse: true);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _pulse,
+    builder: (context, child) {
+      final phase = Curves.easeInOut.transform(_pulse.value);
+      return Container(
+        key: Key('analysis-map-bar-glow-${widget.map}-${widget.index}'),
+        height: widget.height,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color.lerp(const Color(0xFF65F5FF), const Color(0xFFB9FAFF), phase)!,
+              Color.lerp(const Color(0xFF008FCB), const Color(0xFF00DFFF), phase)!,
+            ],
+          ),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF00CDFF).withValues(alpha: .45 + phase * .45),
+              blurRadius: 4 + phase * 5,
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
 class _MapArtwork {
   static Future<Map<String, Uint8List>>? _cache;
 
@@ -3370,25 +3433,26 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                         child:Row(
                           crossAxisAlignment:CrossAxisAlignment.end,
                           mainAxisAlignment:MainAxisAlignment.end,
-                          children:mapRecent.map((record)=>Expanded(child:Padding(
-                            padding:const EdgeInsets.symmetric(horizontal:2),
-                            child:TweenAnimationBuilder<double>(
-                              tween:Tween<double>(begin:0,end:((record.kills+record.assists)/(record.deaths>0?record.deaths:1)/3).clamp(.08,1).toDouble()),
-                              duration:const Duration(milliseconds:650),
-                              curve:Curves.elasticOut,
-                              builder:(context,value,child)=>Align(
-                                alignment:Alignment.bottomCenter,
-                                child:Container(
-                                  height:4+value*23,
-                                  decoration:BoxDecoration(
-                                    gradient:const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF65F5FF),Color(0xFF008FCB)]),
-                                    borderRadius:const BorderRadius.vertical(top:Radius.circular(4)),
-                                    boxShadow:[BoxShadow(color:const Color(0xFF00CDFF).withValues(alpha:.62),blurRadius:5)],
+                          children:mapRecent.asMap().entries.map((entry){
+                            final index=entry.key;
+                            final record=entry.value;
+                            return Expanded(child:Padding(
+                              padding:const EdgeInsets.symmetric(horizontal:2),
+                              child:TweenAnimationBuilder<double>(
+                                tween:Tween<double>(begin:0,end:((record.kills+record.assists)/(record.deaths>0?record.deaths:1)/3).clamp(.08,1).toDouble()),
+                                duration:const Duration(milliseconds:650),
+                                curve:Curves.elasticOut,
+                                builder:(context,value,child)=>Align(
+                                  alignment:Alignment.bottomCenter,
+                                  child:_MapBarNeonGlow(
+                                    map:m.map,
+                                    index:index,
+                                    height:4+value*23,
                                   ),
                                 ),
                               ),
-                            ),
-                          ))).toList(),
+                            ));
+                          }).toList(),
                         ),
                       ),
                       const SizedBox(height:3),
