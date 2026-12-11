@@ -1,9 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:codm_stats/i18n/app_strings.dart';
 import 'package:codm_stats/widgets/match_batch_queue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:codm_stats/services/codm_ocr_service.dart';
 import 'package:codm_stats/main.dart';
 
 void main() {
@@ -380,6 +383,63 @@ void main() {
     expect(find.byKey(const Key('matches-batch-select')), findsOneWidget);
     expect(find.text('REGISTRO RÁPIDO DE VÁRIAS PARTIDAS'), findsOneWidget);
     expect(find.text('0/20 prints na fila · limite de 20'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+
+  testWidgets('fila apresenta resultado editável e salva somente os prints selecionados', (tester) async {
+    final directory = await Directory.systemTemp.createTemp('codm_batch_test_');
+    addTearDown(() => directory.delete(recursive: true));
+    final imageFile = File('${directory.path}/match.jpg');
+    await imageFile.writeAsBytes([1, 2, 3]);
+    final saved = <MatchRecord>[];
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: MatchBatchQueue(
+            strings: AppStrings('pt'),
+            pickImages: () async => [XFile(imageFile.path)],
+            analyzeImage: (_) async => const CodmOcrResult(
+              fullText: 'RAID 3:1',
+              lines: [],
+              detectedMap: 'RAID',
+              detectedOutcome: 'VITÓRIA',
+              detectedScore: '3-1',
+              highlightedBlueRow: 1,
+              rowDetectionConfident: true,
+              kills: 25,
+              deaths: 10,
+              assists: 5,
+              impact: 180,
+              accuracy: 30,
+            ),
+            onSave: (record) async { saved.add(record); },
+          ),
+        ),
+      ),
+    ));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('matches-batch-select')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('matches-batch-result-0')), findsOneWidget);
+    expect(find.text('RAID  ·  3-1'), findsOneWidget);
+    expect(find.textContaining('BAIXAS: 25'), findsOneWidget);
+    expect(find.byKey(const Key('matches-batch-save-selected')), findsOneWidget);
+
+    await tester.ensureVisible(find.byKey(const Key('matches-batch-save-selected')));
+    await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
+    await tester.pumpAndSettle();
+
+    expect(saved, hasLength(1));
+    expect(saved.single.map, 'RAID');
+    expect(saved.single.kills, 25);
+    expect(saved.single.printPartida, imageFile.path);
+    expect(find.text('SALVA'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
