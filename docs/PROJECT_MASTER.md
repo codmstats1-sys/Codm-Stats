@@ -503,3 +503,13 @@ Começar com:
 - Link Actions: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48674656202
 - Validação visual no aparelho: pendente. O pulso está implementado e aprovado pela CI, mas a equivalência visual final depende da conferência do usuário no aparelho.
 - Próxima divergência da auditoria GO 512: movimento/filete luminoso dos controles do cabeçalho. Não iniciar até novo GO.
+
+
+## GO 516 — Cabeçalho e banner fora da rolagem (11/12/2026)
+- Escopo autorizado pelo usuário: impedir que o cabeçalho/banner acompanhe a rolagem; não alterar arte, conteúdo, dimensões, cores, controles, animações ou qualquer aspecto visual do cabeçalho/banner.
+- Auditoria da branch `flutter-migration`: `_CodmHeader` já é fornecido por `Scaffold.appBar`, separado do `Scaffold.body` e das listas/áreas roláveis das cinco abas. Não é um `SliverAppBar` nem filho de um scrollable.
+- `test/widget_test.dart` já contém teste de regressão que arrasta o conteúdo do Perfil e confirma que a coordenada vertical de `codm-header` não muda. O teste foi executado com sucesso na GitHub Actions #531.
+- Conclusão técnica: o comportamento solicitado já está implementado na revisão atual; nenhuma alteração de código foi necessária e nenhuma alteração visual foi feita. Não criar uma modificação redundante que possa afetar o banner.
+- Base técnica vigente: commit `7963f4c9c64263813c490da0b3064e81c9330372`; GitHub Actions #531, run ID `48674656202`, Analyze/Run tests/Build release APK/Upload APK SUCCESS.
+- APK vigente: artefato `codm-stats-android-release`, artifact ID `16468398270`; link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48674656202.
+- Validação no aparelho: ainda depende de o usuário confirmar que o banner permanece no topo durante a rolagem. Se o comportamento ainda ocorrer nesse APK, investigar a reprodução específica antes de alterar qualquer componente visual.
