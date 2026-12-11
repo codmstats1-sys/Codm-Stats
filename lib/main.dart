@@ -367,6 +367,16 @@ class _CodmHomePageState extends State<CodmHomePage>
     );
   }
 
+  Future<bool> _saveMatchesBatch(List<MatchRecord> records) async {
+    final ok = await widget.repository.saveAll(records);
+    if (!mounted) return false;
+    if (ok) await _refresh();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(ok ? s('saved') : s('saveError'))),
+    );
+    return ok;
+  }
+
   Future<void> _updateMatch(MatchRecord updated) async {
     final current = widget.repository.getAll();
     final index = current.indexWhere((item) => item.id == updated.id);
@@ -425,7 +435,10 @@ class _CodmHomePageState extends State<CodmHomePage>
   Widget build(BuildContext context) {
     final labels = [s('matches'), s('profile'), s('analysis'), s('backups'), s('about')];
     final pages = <Widget>[
-      MatchEntryScreen(strings: s, records: _records, onSave: _saveMatch),
+      MatchEntryScreen(
+        strings: s, records: _records, onSave: _saveMatch,
+        onSaveBatch: _saveMatchesBatch,
+      ),
       ProfileScreen(strings: s, name: _playerName, records: _records,
           animationVersion: _profileIntroVersion,
           onNameChanged: _setName, avatarId: _avatarId, onAvatarChanged: _setAvatar,
@@ -1081,10 +1094,17 @@ class _HolographicScanlines extends CustomPainter {
 }
 
 class MatchEntryScreen extends StatefulWidget {
-  const MatchEntryScreen({super.key, required this.strings, required this.records, required this.onSave});
+  const MatchEntryScreen({
+    super.key,
+    required this.strings,
+    required this.records,
+    required this.onSave,
+    required this.onSaveBatch,
+  });
   final AppStrings strings;
   final List<MatchRecord> records;
   final Future<void> Function(MatchRecord) onSave;
+  final Future<bool> Function(List<MatchRecord>) onSaveBatch;
 
   @override
   State<MatchEntryScreen> createState() => _MatchEntryScreenState();
@@ -1237,7 +1257,11 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         label: _readingScreenshot ? 'LENDO PRINT...' : 'LER PRINT AUTOMATICAMENTE',
       ),
       const SizedBox(height: 12),
-      MatchBatchQueue(strings: s, onSave: widget.onSave),
+      MatchBatchQueue(
+        strings: s,
+        onSave: widget.onSave,
+        onSaveBatch: widget.onSaveBatch,
+      ),
       _Panel(child: Form(key: _formKey, child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
