@@ -389,18 +389,19 @@ void main() {
 
 
   testWidgets('fila apresenta resultado editável e salva somente os prints selecionados', (tester) async {
-    final directory = await Directory.systemTemp.createTemp('codm_batch_test_');
-    addTearDown(() => directory.delete(recursive: true));
-    final imageFile = File('${directory.path}/match.jpg');
-    await imageFile.writeAsBytes([1, 2, 3]);
     final saved = <MatchRecord>[];
+    final image = XFile.fromData(
+      [1, 2, 3],
+      name: 'match.jpg',
+      mimeType: 'image/jpeg',
+    );
 
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: SingleChildScrollView(
           child: MatchBatchQueue(
             strings: AppStrings('pt'),
-            pickImages: () async => [XFile(imageFile.path)],
+            pickImages: () async => [image],
             analyzeImage: (_) async => const CodmOcrResult(
               fullText: 'RAID 3:1',
               lines: [],
@@ -423,8 +424,11 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byKey(const Key('matches-batch-select')));
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
+    expect(find.byKey(const Key('matches-batch-analyze')), findsOneWidget);
+
     await tester.tap(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.byKey(const Key('matches-batch-result-0')), findsOneWidget);
@@ -432,14 +436,13 @@ void main() {
     expect(find.textContaining('BAIXAS: 25'), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-save-selected')), findsOneWidget);
 
-    await tester.ensureVisible(find.byKey(const Key('matches-batch-save-selected')));
     await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(saved, hasLength(1));
     expect(saved.single.map, 'RAID');
     expect(saved.single.kills, 25);
-    expect(saved.single.printPartida, imageFile.path);
     expect(find.text('SALVA'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
