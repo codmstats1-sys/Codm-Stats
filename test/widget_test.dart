@@ -449,4 +449,66 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+
+  testWidgets('fila analisa e salva dois prints TAKEOFF como Zona de Conflito', (tester) async {
+    final saved = <MatchRecord>[];
+    final images = [
+      XFile.fromData(Uint8List.fromList([1, 2, 3]), name: 'takeoff-1.jpg', mimeType: 'image/jpeg'),
+      XFile.fromData(Uint8List.fromList([4, 5, 6]), name: 'takeoff-2.jpg', mimeType: 'image/jpeg'),
+    ];
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: MatchBatchQueue(
+            strings: AppStrings('pt'),
+            pickImages: () async => images,
+            analyzeImage: (_) async => const CodmOcrResult(
+              fullText: 'TAKEOFF 47:250',
+              lines: [],
+              detectedMap: 'TAKEOFF',
+              detectedOutcome: 'VITÓRIA',
+              detectedScore: '47-250',
+              highlightedBlueRow: 1,
+              rowDetectionConfident: true,
+              kills: 25,
+              deaths: 10,
+              assists: 5,
+              impact: 180,
+              accuracy: 30,
+            ),
+            onSaveBatch: (records) async { saved.addAll(records); return true; },
+            preservePrint: (_, record) async => '/mock/${record.id}.jpg',
+          ),
+        ),
+      ),
+    ));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('matches-batch-select')));
+    await tester.pump();
+    expect(find.text('2/20 prints na fila · limite de 20'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.byKey(const Key('matches-batch-result-0')), findsOneWidget);
+    expect(find.byKey(const Key('matches-batch-result-1')), findsOneWidget);
+    expect(find.text('TAKEOFF  ·  47-250'), findsNWidgets(2));
+
+    await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(saved, hasLength(2));
+    for (final record in saved) {
+      expect(record.map, 'TAKEOFF');
+      expect(record.mode, 'ZONA DE CONFLITO');
+      expect(MatchRecord.isValidScoreForMap(record.map, record.score), isTrue);
+      expect(record.missingFields, isEmpty);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
 }
