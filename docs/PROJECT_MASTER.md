@@ -523,3 +523,13 @@ Começar com:
 - Nenhuma alteração em cabeçalho/banner, Perfil, avatares, OCR, cálculos, persistência, navegação ou demais abas.
 - Commits: implementação `6939189da6695391174dd41455f4dea35615791b`; teste `e875fc1c8b3d268e09113c0e35464cd0f12d25de`.
 - GitHub Actions e APK: aguardando validação completa. Aprovação visual no aparelho permanece separada.
+
+
+## GO 518 — Cabeçalho recolhível e navegação estática de cinco abas (11/12/2026)
+- Nova solicitação explícita do usuário substitui a decisão anterior de manter o banner fixo: ao rolar qualquer aba, o banner/cabeçalho deve subir e desaparecer junto com o conteúdo; ao retornar ao topo, deve reaparecer.
+- `lib/main.dart`: o cabeçalho foi movido da região fixa `Scaffold.appBar` para `SliverToBoxAdapter` no cabeçalho do `NestedScrollView`. A arte, altura, controles, posições internas, cores e efeitos do cabeçalho não foram redesenhados.
+- Navegação: preservadas as cinco abas e seus destinos/ordem/rótulos; removido o pulso ciano e o halo de fundo dos ícones, retornando a ícones estáticos com destaque simples da aba selecionada.
+- `test/widget_test.dart`: o teste agora exige que o banner saia da tela ao rolar e reapareça ao voltar ao topo. O restante dos testes de layout e funcionalidades permanece.
+- Avatares, OCR, fórmulas, dados, conteúdo do Perfil abaixo da Fase Competitiva e demais telas não fazem parte desta alteração.
+- Commits: código `9fa54c0c86b61b9354ad0221e0eeb3e859050e2a`; testes `5bd5c0c1a64181b525dab4fbd76d4fbf26c5ecaa`.
+- GitHub Actions e APK: aguardando validação completa de Analyze, testes, Build Release e Upload APK. Validação visual no aparelho também permanece pendente.
