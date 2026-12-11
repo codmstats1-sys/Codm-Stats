@@ -46,10 +46,6 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
   int _currentIndex = 0;
   String? _notice;
 
-  int get _completedCount => _queue.where((item) =>
-      item.status == _BatchImageStatus.complete ||
-      item.status == _BatchImageStatus.failed).length;
-
   double get _progress => _runTotal == 0
       ? 0.0
       : (_completedThisRun / _runTotal).clamp(0.0, 1.0).toDouble();
