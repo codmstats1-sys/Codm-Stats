@@ -3420,7 +3420,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
               return Column(children:[SizedBox(
                 width:fullWidth?constraints.maxWidth:cardWidth,
                 height:142,
-                child:InkWell(onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),child:_HudIntro(child:ClipRRect(
+                child:InkWell(key:Key('analysis-map-card-${m.map}'),onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),child:_HudIntro(child:ClipRRect(
                   borderRadius:BorderRadius.circular(11),
                   child:Stack(fit:StackFit.expand,children:[
                     FutureBuilder<Uint8List?>(
