@@ -553,3 +553,10 @@ Começar com:
 - Validação visual no aparelho permanece pendente.
 
 - CI adicional #547 (run ID `48755892172`) também falhou no Analyze, antes dos testes: foi usado o parâmetro `alignment` em `WidgetTester.ensureVisible`, não suportado pela versão Flutter da pipeline. Corrigido removendo somente esse argumento; a chamada de visibilidade permanece. Commit: `6b78ed8cb4550cfe0e935955ef01e9ce0c26dc48`. Aguardar nova CI completa.
+
+
+## GO 519 — Correção da regressão de teste após rolagem do cabeçalho
+- A CI #548 passou em Analyze, mas o teste de widget falhou porque tentava consultar a posição de `codm-header` depois que o SliverToBoxAdapter já havia saído da árvore de widgets durante a rolagem.
+- Ajuste restrito a `test/widget_test.dart`: validar que o cabeçalho não está mais na árvore após rolar para baixo e que reaparece ao retornar ao topo; nenhuma alteração no código visual ou funcional do app.
+- A transparência de splash/highlight/hover/focus do InkWell da navegação inferior continua coberta por asserções específicas.
+- Próximo passo: executar CI completa e confirmar Analyze, Run tests, Build Release APK e Upload APK na mesma execução. A validação visual no aparelho permanece pendente.
