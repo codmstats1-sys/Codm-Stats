@@ -119,3 +119,15 @@ Nunca depender apenas do histórico da conversa.
 - CI de referência aprovada: #577 / run ID `48883085314`, commit `69d8f1a853eae038f9889934f93021637f1eab8a`; Analyze, Run tests, Build release APK e Upload APK SUCCESS.
 - APK gerado: artifact ID `16573246545`; SHA-256 do APK `67d59683c3e919efccecb0895a96951b50cf6b37d4b4b1998c99a2baa87a6604`.
 - A CI aprovada não substitui a instalação e conferência visual/funcional no aparelho. Avatares, OCR, Perfil, cabeçalho/banner e navegação continuam protegidos contra alterações fora de autorização específica.
+
+
+## GO 522 — Salvamento em lote e persistência de prints
+- Salvar os resultados selecionados da fila em uma única operação de lote; não retornar ao salvamento individual sequencial da GO 521.
+- Preservar os prints no armazenamento interno do app, em match_prints, e manter referências dos arquivos nos registros salvos.
+- Em falha de persistência, reverter os arquivos copiados e manter os itens selecionados na fila para nova tentativa.
+- Preservar ordem, limite oficial de 20 partidas/imagens, inclusão incremental e prevenção de duplicações.
+- Não alterar OCR: reutilizar CodmOcrService sem tocar em regras, zonas, heurísticas ou contrato.
+- CI aprovada: #588 / run ID 48886474132, commit d8ec44ff26e6c1cc548c20372654701d485f1a86; Analyze, Run tests, NDK, Build release APK e Upload APK SUCCESS.
+- Artefato: codm-stats-android-release, artifact ID 16574982835; SHA-256 ZIP 487412208e39fa6cbf8648b9d453459b36f417039c14dd4ee2ba38285c814992.
+- APK extraído: /mnt/data/codm_stats_go522/app-release.apk; SHA-256 APK bc5c253f3ac674de716df5f2a3d070999e58e41989562b5c26dec3fbe4da63f9.
+- A aprovação da CI não substitui a validação no aparelho. Aguardar o usuário instalar e conferir salvamento em lote, persistência após reinício e ausência de duplicações.
