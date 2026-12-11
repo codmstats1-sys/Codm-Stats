@@ -42,11 +42,6 @@ class MatchBatchQueue extends StatefulWidget {
 class _MatchBatchQueueState extends State<MatchBatchQueue> {
   static const int _maxImages = 20;
   static const int _maxBytes = 15 * 1024 * 1024;
-  static const _maps = [
-    'FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
-    'HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL',
-  ];
-
   final ImagePicker _picker = ImagePicker();
   CodmOcrService? _ocr;
   final List<_BatchImage> _queue = [];
@@ -296,7 +291,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
                 _editField(impact, widget.strings('impact'), numeric: true),
                 _editField(accuracy, widget.strings('accuracy'), numeric: true),
                 DropdownButtonFormField<String>(
-                  value: outcome.isEmpty ? null : outcome,
+                  initialValue: outcome.isEmpty ? null : outcome,
                   dropdownColor: const Color(0xFF102B3D),
                   decoration: InputDecoration(labelText: widget.strings('result')),
                   items: [
