@@ -498,9 +498,11 @@ void main() {
     expect(find.byKey(const Key('matches-batch-result-1')), findsOneWidget);
     expect(find.text('TAKEOFF  ·  47-250'), findsNWidgets(2));
 
-    await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    final saveButton = find.byKey(const Key('matches-batch-save-selected'));
+    await tester.ensureVisible(saveButton);
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
+    await tester.pumpAndSettle();
 
     expect(saved, hasLength(2));
     for (final record in saved) {
