@@ -715,5 +715,6 @@ Começar com:
 - `test/widget_test.dart`: testes atualizados para exigir cartão de 90 px e cinco barras KD identificáveis.
 - Áreas protegidas: OCR, avatares, Perfil, cabeçalho/banner, navegação inferior e demais abas não foram alterados.
 - Estado de CI antes da alteração: Actions #633 (run ID `49031322909`) estava verde para o commit documental anterior `3b70358652e7ffa62e0e846ce0d9a292e2c2c1f0`; não representa esta GO.
-- Validação pendente: Analyze, testes, Build Release e Upload APK na execução disparada pelo commit desta GO; depois, instalação e conferência visual no aparelho.
+- GitHub Actions #634 (run ID `49038216240`), commit inicial `439ca5c383cd1a5de8bf91c85229e1f0b6220e4c`: Analyze SUCCESS; Run tests falhou por ausência de uma key de teste no wrapper das cinco barras (sem falha de Analyze); Build Release e Upload foram ignorados. Correção aplicada ao widget e o teste foi mantido para validar a estrutura visual.
+- Nova execução será exigida para validar a correção; não reutilizar nem considerar a #634 como APK aprovado.
 - Próximo passo após CI: disponibilizar o APK para validação do usuário; não declarar aprovação visual antes da confirmação no aparelho.

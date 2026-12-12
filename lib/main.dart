@@ -2137,6 +2137,7 @@ class _MapKdBarsState extends State<_MapKdBars>
       final phase = Curves.easeInOut.transform(_pulse.value);
       final border = Color.lerp(widget.color, Colors.white, .48)!;
       return Transform(
+        key: Key('analysis-map-kd-bars-${widget.map}'),
         transform: Matrix4.skewX(-.466),
         child: Row(mainAxisSize: MainAxisSize.min, children: List.generate(5, (index) =>
           Padding(
