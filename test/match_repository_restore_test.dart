@@ -113,8 +113,10 @@ void main() {
     await tester.scrollUntilVisible(find.text('DESCONHECIDO'), 220,
       scrollable: find.byType(Scrollable).first);
     expect(find.text('DESCONHECIDO'), findsOneWidget);
-    expect(find.text('RAID'), findsWidgets);
     expect(find.text('9-6  ·  15/7/3'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('RAID'), 220,
+      scrollable: find.byType(Scrollable).first);
+    expect(find.text('RAID'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }
