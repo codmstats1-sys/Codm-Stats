@@ -669,3 +669,17 @@ Começar com:
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48900375554.
 - CI e geração do APK aprovadas. Instalação e validação visual/funcional em aparelho ainda pendentes; não registrar como aprovação visual.
 - Nenhuma alteração em OCR, avatares, Perfil, cabeçalho/banner ou navegação.
+
+
+## GO 526 — Correção da restauração de backup e carregamento da aba Partidas (12/12/2026)
+- Backup real recebido e inspecionado: formato `codm-stats-backup`, schemaVersion 1, 19 partidas armazenadas como JSON serializado em `data.matches`, perfil/avatar/idioma em strings e prints anexados como Base64. Há uma partida incompleta com mapa DESCONHECIDO e `camposEmBranco: ["map"]`; essa partida deve ser preservada, sem bloquear a restauração.
+- Causa reproduzida em teste: `MatchRepository.avatarId` tentava ler primeiro `perfilAvatar` como inteiro. O backup contém o avatar como string (ex.: "1"), e `SharedPreferences.getInt` lançava TypeError durante `_CodmHomePageState.initState`, impedindo a montagem das telas, inclusive PARTIDAS.
+- Correção em `lib/repositories/match_repository.dart`: leitura de avatar compatível com valor string ou int, com fallback seguro; exportação de backup também tolera ambos os tipos. `getAll()` agora isola falhas por registro, para que um item malformado não esconda o restante do histórico. A validação do pacote ocorre antes da gravação e os prints Base64 são preservados.
+- Novo teste em `test/match_repository_restore_test.dart`: restauração de 19 partidas, preservação dos dois campos de print Base64, manutenção da partida incompleta, leitura do avatar string, proteção do histórico anterior diante de backup inválido e montagem da aba Partidas com o histórico restaurado.
+- Commits relevantes na branch `flutter-migration`: repositório resiliente `bdc96d2d90dac01f702876cad7409b99535b1e2c`; correção do tipo do avatar `1258e38b45cbf91af7d00ea14fe1bc66d7d375b1`; teste de regressão e ajustes finais até o commit validado `cbc260a636d062997c5f72cbf8d65bfc99cd0695`.
+- GitHub Actions #627, run ID `48993895426`, commit `cbc260a636d062997c5f72cbf8d65bfc99cd0695`: SUCCESS. Analyze, Run tests, preinstalação do NDK, Build release APK e Upload APK concluídos com sucesso.
+- Artefato `codm-stats-android-release`, ID `16624972788`, ZIP 47.026.818 bytes, SHA-256 `8c68a3c116516717918625ef2e823a095577455f21c562aa88e996a82ba5de8f`. Expiração do artefato: 26/12/2026 15:55:29 UTC.
+- APK extraído e validado: `app-release.apk`, 92.071.377 bytes. SHA-256 `25e88bf5f3e542f540b9ab8d56aa8075fbf2490401969f456c62943e0436cbc2`. Teste de integridade ZIP interno concluído sem erros.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48993895426.
+- Limite da validação: os testes automatizados confirmam o caminho de restauração e a montagem da aba Partidas; ainda falta instalar este APK no aparelho e confirmar visualmente a restauração do backup real do usuário. Não registrar validação em aparelho como concluída.
+- Nenhuma alteração em OCR, avatares/arte aprovada, layout do Perfil, cabeçalho/banner ou navegação; somente compatibilidade de leitura do valor de avatar e carregamento do histórico foram tocados.
