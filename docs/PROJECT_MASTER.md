@@ -724,3 +724,13 @@ Começar com:
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49038504416.
 - Validação automatizada e geração do APK concluídas. Instalação e conferência visual/funcional no aparelho permanecem pendentes; não registrar aprovação visual antes da confirmação do usuário.
 - Próximo passo: usuário instalar o APK GO 530 e validar visualmente os cartões de Desempenho por Mapas.
+
+
+## GO 531 — Padronização de textos em letras maiúsculas (12/12/2026)
+- Regra solicitada: todo texto visível do aplicativo deve ser apresentado em LETRAS MAIÚSCULAS, nos três idiomas disponíveis (português, inglês e espanhol).
+- `lib/i18n/app_strings.dart`: `AppStrings.call` converte centralmente todas as traduções e mensagens localizadas para maiúsculas, incluindo descrições, confirmações, mensagens de erro e textos da fila de prints.
+- `lib/main.dart`: nomes de mapas e mensagens literais identificadas foram ajustados para exibição em maiúsculas; removida a conversão para minúsculas nos rótulos de métricas por mapa.
+- `lib/widgets/match_batch_queue.dart`: nomes de mapas e mensagens de erro dinâmicas da fila são exibidos em maiúsculas.
+- `test/widget_test.dart`: teste de regressão percorre os três idiomas e verifica chaves representativas de navegação, formulário, mapas, backups, fila e mensagens.
+- Preservados cálculos, dados armazenados, OCR, avatares, Perfil, cabeçalho/banner, navegação, miniaturas, animações e estrutura visual. Esta etapa altera apenas a apresentação textual.
+- A validação de Analyze, testes, Build Release e Upload APK será registrada após a execução CI desta revisão. A validação visual no aparelho permanece separada.
