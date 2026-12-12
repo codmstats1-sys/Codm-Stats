@@ -23,6 +23,12 @@ void main() {
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
+    final mainContentFade = tester.widget<FadeTransition>(
+      find.byType(FadeTransition).first,
+    );
+    expect(mainContentFade.opacity.value, 1.0,
+      reason: 'O conteúdo da aba inicial deve estar visível sem exigir toque na navegação.');
+
     expect(find.byWidgetPredicate((widget) =>
       widget is MaterialApp && widget.title == 'CODM STATS'), findsOneWidget);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
