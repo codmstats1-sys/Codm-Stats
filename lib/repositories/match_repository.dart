@@ -16,6 +16,22 @@ class MatchRepository {
 
   final SharedPreferences _preferences;
 
+  String? _stringValue(String key) {
+    try {
+      return _preferences.getString(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  int? _intValue(String key) {
+    try {
+      return _preferences.getInt(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
   List<MatchRecord> getAll() {
     final raw = _preferences.getString(storageKey);
     if (raw == null || raw.isEmpty) return const [];
@@ -80,11 +96,11 @@ class MatchRepository {
   Map<String, Object?> createLegacyBackup() {
     final data = <String, String>{};
     for (final key in ['matches', 'perfilNome', 'perfilRegiao', 'idioma']) {
-      final value = _preferences.getString(key);
+      final value = _stringValue(key);
       if (value != null) data[key] = value;
     }
-    final avatar = _preferences.getString(avatarKey) ??
-        _preferences.getInt(avatarKey)?.toString();
+    final avatar = _stringValue(avatarKey) ??
+        _intValue(avatarKey)?.toString();
     if (avatar != null) data['perfilAvatar'] = avatar;
 
     return {
@@ -198,8 +214,8 @@ class MatchRepository {
   Future<bool> saveProfileName(String value) =>
       _preferences.setString(profileNameKey, value);
 
-  int get avatarId => _preferences.getInt(avatarKey) ??
-      int.tryParse(_preferences.getString(avatarKey) ?? '') ?? 1;
+  int get avatarId =>
+      int.tryParse(_stringValue(avatarKey) ?? '') ?? _intValue(avatarKey) ?? 1;
   Future<bool> saveAvatarId(int value) =>
       _preferences.setString(avatarKey, value.toString());
 
