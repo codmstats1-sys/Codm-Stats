@@ -1200,7 +1200,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Falha ao ler o print: $error')),
+          SnackBar(content: Text('FALHA AO LER O PRINT: $error'.toUpperCase())),
         );
       }
     } finally {
@@ -1329,7 +1329,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           padding: const EdgeInsets.only(bottom: 8),
           child: _Panel(child: Row(children: [
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(m.map.isEmpty ? s('unknownMap') : m.map, style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+              Text(m.map.isEmpty ? s('unknownMap') : m.map.toUpperCase(), style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
               Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
                 style: const TextStyle(color: CodmColors.muted, fontSize: 12)),
               Text(m.missingFields.contains('date') ? '—' : _dateText(m.date),
@@ -2995,9 +2995,9 @@ class _ProfileMapCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text('KD ' + kd.toStringAsFixed(2) + ' · ' +
                     performance.kills.toString() + ' ' +
-                    strings('totalKills').toLowerCase() + ' · ' +
+                    strings('totalKills') + ' · ' +
                     performance.deaths.toString() + ' ' +
-                    strings('totalDeaths').toLowerCase(),
+                    strings('totalDeaths'),
                     style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
                 ])),
         ])));
@@ -3637,7 +3637,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         ClipRRect(borderRadius:BorderRadius.circular(9),child:FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(r.map),builder:(context,s)=>SizedBox(width:72,height:66,child:s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted)):Image.memory(s.data!,fit:BoxFit.cover)))),
         const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
           Text(_win(r.outcome)?_t('VITÓRIA','VICTORY','VICTORIA'):_t('DERROTA','DEFEAT','DERROTA'),style:TextStyle(color:_win(r.outcome)?const Color(0xFF00F078):const Color(0xFFFF3157),fontWeight:FontWeight.w900,fontSize:12)),
-          Text(r.map,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w800)),
+          Text(r.map.toUpperCase(),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w800)),
           Text('${r.score} · ${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year}',style:const TextStyle(color:CodmColors.muted,fontSize:10))
         ])),Text('KD ${_f((r.kills+r.assists)/(r.deaths>0?r.deaths:1))}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w800,fontSize:11))
       ]))))).toList())),
