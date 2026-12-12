@@ -664,7 +664,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
               fontSize: 9, fontWeight: FontWeight.w900)),
         ]),
         if (record != null) ...[
-          Text('${record.map.isEmpty ? s('unknownMap') : record.map}  ·  ${record.score.isEmpty ? '—' : record.score}',
+          Text('${record.map.isEmpty ? s('unknownMap') : record.map.toUpperCase()}  ·  ${record.score.isEmpty ? '—' : record.score}',
             style: const TextStyle(color: Color(0xFF00CFFF), fontSize: 12, fontWeight: FontWeight.w900)),
           const SizedBox(height: 5),
           Wrap(spacing: 10, runSpacing: 4, children: [
@@ -680,7 +680,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
               child: Text('${s('batchMissing')}: ${record.missingFields.join(', ')}',
                 style: const TextStyle(color: Color(0xFFFFC857), fontSize: 9))),
         ] else if (item.error != null)
-          Text(item.error!, style: const TextStyle(color: Color(0xFFFF626C), fontSize: 10)),
+          Text(item.error!.toUpperCase(), style: const TextStyle(color: Color(0xFFFF626C), fontSize: 10)),
         const SizedBox(height: 6),
         Wrap(spacing: 6, children: [
           TextButton.icon(onPressed: () => _showImage(item),
