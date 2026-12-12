@@ -110,7 +110,7 @@ void main() {
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
-    expect(find.text('DESCONHECIDO'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('DESCONHECIDO'), 220,\n      scrollable: find.byType(Scrollable).first);\n    expect(find.text('DESCONHECIDO'), findsOneWidget);
     expect(find.text('RAID'), findsWidgets);
     expect(find.text('9-6  ·  15/7/3'), findsOneWidget);
     expect(tester.takeException(), isNull);
