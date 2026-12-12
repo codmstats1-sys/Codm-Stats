@@ -659,3 +659,13 @@ Começar com:
 - As tentativas CI #604 e #610 detectaram problemas na montagem do widget; o cartão foi simplificado e a árvore corrigida (remoção de um parêntese de fechamento excedente). Não considerar concluído antes da CI atual.
 - GitHub Actions #612, run ID 48899650933, executando sobre o commit de código corrigido. Aguardar Analyze, testes, Build Release e Upload APK.
 - Validação visual em aparelho permanece pendente após instalação do APK aprovado.
+
+
+### GO 525 — Resultado final da validação (12/12/2026)
+- Commit final validado na branch `flutter-migration`: `0fca49087bcd78e7e1fbd12023472e1686cab24f` (teste ajustado para tornar o cartão visível antes da expansão).
+- GitHub Actions #617, run ID `48900375554`: SUCCESS. Analyze, Run tests, Build release APK e Upload APK concluídos com sucesso.
+- Artefato `codm-stats-android-release`, ID `16583292011`, ZIP 47.026.489 bytes. Expiração informada pelo GitHub: 25/12/2026 23:51:02 UTC.
+- APK extraído: `app-release.apk`, 92.071.377 bytes. SHA-256: `cfbf33247f9e8ad601c75206dee0ef1a1477942fe87c715420517bf82baed972`.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48900375554.
+- CI e geração do APK aprovadas. Instalação e validação visual/funcional em aparelho ainda pendentes; não registrar como aprovação visual.
+- Nenhuma alteração em OCR, avatares, Perfil, cabeçalho/banner ou navegação.
