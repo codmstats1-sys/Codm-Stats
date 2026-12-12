@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:codm_stats/main.dart';
 import 'package:codm_stats/repositories/match_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  Map<String, Object?> _match(int index) {
+  Map<String, Object?> matchForBackup(int index) {
     if (index == 0) {
       return {
         'id': 'backup-incomplete',
@@ -46,8 +46,8 @@ void main() {
     };
   }
 
-  String _backup({bool includeAll = true}) {
-    final matches = List.generate(includeAll ? 19 : 2, _match);
+  String backupJson({bool includeAll = true}) {
+    final matches = List.generate(includeAll ? 19 : 2, matchForBackup);
     return jsonEncode({
       'format': 'codm-stats-backup',
       'schemaVersion': 1,
@@ -67,7 +67,7 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     final repository = MatchRepository(preferences);
 
-    expect(await repository.restoreLegacyBackup(_backup()), isTrue);
+    expect(await repository.restoreLegacyBackup(backupJson()), isTrue);
 
     final restored = repository.getAll();
     expect(restored, hasLength(19));
@@ -84,14 +84,14 @@ void main() {
 
   test('backup inválido não substitui histórico já salvo', () async {
     SharedPreferences.setMockInitialValues({
-      'matches': jsonEncode([_match(1)]),
+      'matches': jsonEncode([matchForBackup(1)]),
       'perfilNome': 'PERFIL ANTERIOR',
     });
     final preferences = await SharedPreferences.getInstance();
     final repository = MatchRepository(preferences);
     final before = repository.getAll().single.id;
 
-    final invalid = _backup().replaceFirst('"schemaVersion":1', '"schemaVersion":99');
+    final invalid = backupJson().replaceFirst('"schemaVersion":1', '"schemaVersion":99');
     expect(await repository.restoreLegacyBackup(invalid), isFalse);
     expect(repository.getAll().single.id, before);
     expect(repository.profileName, 'PERFIL ANTERIOR');
@@ -106,7 +106,7 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     final repository = MatchRepository(preferences);
 
-    expect(await repository.restoreLegacyBackup(_backup()), isTrue);
+    expect(await repository.restoreLegacyBackup(backupJson()), isTrue);
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
