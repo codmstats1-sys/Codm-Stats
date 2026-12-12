@@ -2596,7 +2596,7 @@ class _ProfileHero extends StatelessWidget {
             child: const Icon(Icons.add, size: 10, color: CodmColors.background))),
         ])),
       const SizedBox(width: 10),
-      Expanded(child: Text(name.trim().isEmpty ? strings('player') : name.trim(),
+      Expanded(child: Text(name.trim().isEmpty ? strings('player') : name.trim().toUpperCase(),
         maxLines: 1, overflow: TextOverflow.ellipsis,
         style: TextStyle(color: CodmColors.text, fontSize: narrow ? 15 : 16, height: 1.15, fontWeight: FontWeight.w900))),
       const SizedBox(width: 10),
@@ -3291,7 +3291,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   AppStrings get strings => widget.strings;
   List<MatchRecord> get records => widget.records;
 
-  String _t(String pt,String en,String es) => strings.language=='en'?en:strings.language=='es'?es:pt;
+  String _t(String pt,String en,String es) => (strings.language=='en'?en:strings.language=='es'?es:pt).toUpperCase();
   String _f(double v,[int d=2])=>v.toStringAsFixed(d).replaceAll('.',',');
   bool _pos(num? v)=>v!=null&&v.isFinite&&v>0;
   bool _known(String v)=>RegExp(r'^(VIT[ÓO]RIA|VICTORIA|VICTORY|DERROTA|DEFEAT|DEFEATED|LOSS)$',caseSensitive:false).hasMatch(v.trim());
