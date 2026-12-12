@@ -683,3 +683,17 @@ Começar com:
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48993895426.
 - Limite da validação: os testes automatizados confirmam o caminho de restauração e a montagem da aba Partidas; ainda falta instalar este APK no aparelho e confirmar visualmente a restauração do backup real do usuário. Não registrar validação em aparelho como concluída.
 - Nenhuma alteração em OCR, avatares/arte aprovada, layout do Perfil, cabeçalho/banner ou navegação; somente compatibilidade de leitura do valor de avatar e carregamento do histórico foram tocados.
+
+## GO 527 — correção da aba inicial invisível (2026-12-12)
+
+- Evidência do aparelho: a versão anterior abria com cabeçalho/navegação, mas o conteúdo da área PARTIDAS ficava invisível.
+- Causa identificada no código: `CodmHomePage` envolve o conteúdo das abas em `FadeTransition(opacity: _tabFade)`; o `AnimationController` `_tabTransition` começava em zero e só era iniciado ao trocar de aba. Na primeira abertura, o conteúdo permanecia com opacidade zero.
+- Correção em `lib/main.dart`: iniciar `_tabTransition.forward()` durante `initState` da página principal. A mudança anterior de rolagem automática do histórico foi removida por não corrigir a causa.
+- Regressão coberta em `test/widget_test.dart`: verificar que a opacidade do `FadeTransition` inicial é 1 após a montagem da aplicação.
+- Commit de código: `e5a58eed495480966c1a8cd11e71508ac60e5ecd`.
+- Commit de teste: `2e9083caafa91478e813278db17c3eaaf9b9fe05`.
+- GitHub Actions #631 (run ID `49027967252`): Analyze, Run tests, Build release APK e Upload APK — todos aprovados.
+- Artefato: `codm-stats-android-release`, artifact ID `16639263337`, SHA-256 do ZIP `caaed491c251595df3f6de495d0048578775b4ed978e73c4d2279c589c4be7cf`.
+- APK extraído: `app-release.apk`, 92.071.377 bytes; SHA-256 `921d2c6c74fd44fc59026853d3ceea7d0b01529d1c717ff427abbd1e5db22e09`.
+- Validação automatizada aprovada; validação visual/física no aparelho ainda pendente. Não afirmar que a tela PARTIDAS foi confirmada no dispositivo até o usuário instalar e verificar esta versão.
+- Nenhuma alteração em OCR, avatares, identidade visual, cabeçalho/banner ou navegação inferior.
