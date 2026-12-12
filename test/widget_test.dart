@@ -11,6 +11,21 @@ import 'package:codm_stats/main.dart';
 import 'package:codm_stats/models/match_record.dart';
 
 void main() {
+  test('todos os textos traduzidos são exibidos em letras maiúsculas', () {
+    for (final language in AppStrings.supported) {
+      final strings = AppStrings(language);
+      for (final key in [
+        'matches', 'profile', 'analysis', 'backups', 'about',
+        'save', 'history', 'maps', 'backupDescription',
+        'batchSubtitle', 'deleteWarning', 'independence',
+      ]) {
+        final value = strings.call(key);
+        expect(value, value.toUpperCase(),
+          reason: 'A chave $key deve estar em maiúsculas no idioma $language.');
+      }
+    }
+  });
+
   testWidgets('abre a estrutura nativa e exibe as cinco abas', (tester) async {
     // Use a phone-sized viewport so the full avatar picker is visible.
     tester.view.physicalSize = const Size(1080, 2400);
