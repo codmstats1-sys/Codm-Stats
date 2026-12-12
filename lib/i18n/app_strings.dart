@@ -159,5 +159,5 @@ class AppStrings {
   };
 
   String call(String key) =>
-      _values[language]?[key] ?? _values['pt']![key] ?? key;
+      (_values[language]?[key] ?? _values['pt']![key] ?? key).toUpperCase();
 }
