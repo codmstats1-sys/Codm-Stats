@@ -22,13 +22,22 @@ class MatchRepository {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is! List) return const [];
-      return decoded
-          .whereType<Map>()
-          .map((item) => MatchRecord.fromJson(
-                item.map((key, value) => MapEntry(key.toString(), value)),
-              ))
-          .toList(growable: false);
-    } on FormatException {
+      final records = <MatchRecord>[];
+      for (final item in decoded) {
+        if (item is! Map) continue;
+        try {
+          records.add(MatchRecord.fromJson(
+            item.map((key, value) => MapEntry(key.toString(), value)),
+          ));
+        } catch (_) {
+          // Um registro legado malformado não pode ocultar todo o histórico.
+          // Os demais registros válidos continuam disponíveis para a tela.
+          continue;
+        }
+      }
+      return records;
+    } catch (_) {
+      // JSON inválido ou incompatível: não propagar erro para a inicialização.
       return const [];
     }
   }
@@ -116,7 +125,10 @@ class MatchRepository {
               return false;
             }
           }
-          MatchRecord.fromJson(Map<String, Object?>.from(item));
+          // Validar a conversão de cada registro antes de qualquer gravação.
+          // Campos opcionais de imagem permanecem como strings Base64 originais.
+          final record = MatchRecord.fromJson(Map<String, Object?>.from(item));
+          if (record.id.isEmpty) return false;
         }
       }
       if (updates.containsKey('notas') && jsonDecode(updates['notas']!) is! List) {
