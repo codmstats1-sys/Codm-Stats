@@ -344,6 +344,9 @@ class _CodmHomePageState extends State<CodmHomePage>
     _avatarId = widget.repository.avatarId;
     _kdGoal = widget.repository.kdGoal;
     _records = widget.repository.getAll();
+    // A tela principal usa FadeTransition; iniciar o controller é obrigatório
+    // para que PARTIDAS apareça já na primeira abertura do aplicativo.
+    _tabTransition.forward();
   }
 
   AppStrings get s => AppStrings(_language);
@@ -1111,27 +1114,7 @@ class MatchEntryScreen extends StatefulWidget {
 }
 
 class _MatchEntryScreenState extends State<MatchEntryScreen> {
-  final _historyScrollController = ScrollController();
   final _formKey = GlobalKey<FormState>();
-
-  @override
-  void didUpdateWidget(covariant MatchEntryScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Após importar um backup, levar o usuário diretamente ao histórico
-    // atualizado. Sem isso, a tela permanece no topo do formulário e pode
-    // dar a impressão incorreta de que nenhuma partida foi restaurada.
-    if (widget.records.length > oldWidget.records.length &&
-        widget.records.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted || !_historyScrollController.hasClients) return;
-        _historyScrollController.animateTo(
-          _historyScrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 420),
-          curve: Curves.easeOutCubic,
-        );
-      });
-    }
-  }
   final _score = TextEditingController();
   final _kills = TextEditingController();
   final _deaths = TextEditingController();
@@ -1153,8 +1136,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   @override
   void dispose() {
     _score.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
-    _accuracy.dispose(); _impact.dispose(); _ocr.dispose();
-    _historyScrollController.dispose(); super.dispose();
+    _accuracy.dispose(); _impact.dispose(); _ocr.dispose(); super.dispose();
   }
 
   String _dateText(DateTime d) =>
@@ -1268,10 +1250,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.strings;
-    return ListView(
-      controller: _historyScrollController,
-      padding: const EdgeInsets.all(14),
-      children: [
+    return ListView(padding: const EdgeInsets.all(14), children: [
       _SectionTitle(s('matches')),
       const SizedBox(height: 10),
       _HolographicScanButton(
