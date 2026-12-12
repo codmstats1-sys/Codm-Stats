@@ -266,7 +266,7 @@ void main() {
     expect(find.text('STANDOFF'), findsWidgets);
     expect(find.byKey(const Key('analysis-map-kd-bars-RAID')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('analysis-map-card-RAID'))).height, 90);
-    expect(find.byKey(const Key('analysis-map-bars-STANDOFF')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-kd-bars-STANDOFF')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-card-FIRING RANGE')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-incomplete-FIRING RANGE')), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('analysis-map-card-FIRING RANGE')));

@@ -717,4 +717,5 @@ Começar com:
 - Estado de CI antes da alteração: Actions #633 (run ID `49031322909`) estava verde para o commit documental anterior `3b70358652e7ffa62e0e846ce0d9a292e2c2c1f0`; não representa esta GO.
 - GitHub Actions #634 (run ID `49038216240`), commit inicial `439ca5c383cd1a5de8bf91c85229e1f0b6220e4c`: Analyze SUCCESS; Run tests falhou por ausência de uma key de teste no wrapper das cinco barras (sem falha de Analyze); Build Release e Upload foram ignorados. Correção aplicada ao widget e o teste foi mantido para validar a estrutura visual.
 - Nova execução será exigida para validar a correção; não reutilizar nem considerar a #634 como APK aprovado.
+- GitHub Actions #635 (run ID `49038356046`), commit `51eace56233a8912a9efac70b522a74ef8c67bf0`: Analyze SUCCESS; Run tests falhou por uma segunda expectativa de teste ainda apontando para a key antiga `analysis-map-bars-STANDOFF`. A key foi atualizada para `analysis-map-kd-bars-STANDOFF`; nova execução necessária.
 - Próximo passo após CI: disponibilizar o APK para validação do usuário; não declarar aprovação visual antes da confirmação no aparelho.
