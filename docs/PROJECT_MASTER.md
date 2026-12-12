@@ -718,4 +718,9 @@ Começar com:
 - GitHub Actions #634 (run ID `49038216240`), commit inicial `439ca5c383cd1a5de8bf91c85229e1f0b6220e4c`: Analyze SUCCESS; Run tests falhou por ausência de uma key de teste no wrapper das cinco barras (sem falha de Analyze); Build Release e Upload foram ignorados. Correção aplicada ao widget e o teste foi mantido para validar a estrutura visual.
 - Nova execução será exigida para validar a correção; não reutilizar nem considerar a #634 como APK aprovado.
 - GitHub Actions #635 (run ID `49038356046`), commit `51eace56233a8912a9efac70b522a74ef8c67bf0`: Analyze SUCCESS; Run tests falhou por uma segunda expectativa de teste ainda apontando para a key antiga `analysis-map-bars-STANDOFF`. A key foi atualizada para `analysis-map-kd-bars-STANDOFF`; nova execução necessária.
-- Próximo passo após CI: disponibilizar o APK para validação do usuário; não declarar aprovação visual antes da confirmação no aparelho.
+- GitHub Actions #636 (run ID `49038504416`), commit `13217643dfe57d0bee38f1348beee7fd02485227`: SUCCESS. Analyze, Run tests, preinstalação do NDK, Build release APK e Upload APK aprovados na mesma execução.
+- Artefato `codm-stats-android-release`, artifact ID `16644501163`, ZIP 47.017.519 bytes; SHA-256 ZIP `4c717035c39d820565e8dd926b85effe3884849c67405afa771440b3aff9eaee`; expira em 26/12/2026 23:15:13 UTC.
+- APK extraído e verificado: `/mnt/data/codm_stats_go530/app-release.apk`, 92.071.377 bytes; SHA-256 APK `5b36be4031ed36e9c393bde6124df4a0ce9068ad2ef2c7d7dc8b7ab8616dbf1f`. Integridade do ZIP confirmada sem erros.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49038504416.
+- Validação automatizada e geração do APK concluídas. Instalação e conferência visual/funcional no aparelho permanecem pendentes; não registrar aprovação visual antes da confirmação do usuário.
+- Próximo passo: usuário instalar o APK GO 530 e validar visualmente os cartões de Desempenho por Mapas.

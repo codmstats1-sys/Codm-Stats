@@ -155,4 +155,5 @@ Nunca depender apenas do histórico da conversa.
 - Referência: HTML oficial enviado em 12/12/2026. Cartões recolhidos em coluna única, largura total, 90 px de altura, miniatura full-bleed, título no topo, KD/partidas na base, cinco barras KD e seta de expansão.
 - Barras KD: <1,30 vermelho; 1,30–1,59 amarelo; >=1,60 verde; sem partidas completas cinza. Manter a animação neon e as miniaturas originais de `FOTOS_MAPAS` em `index.html`.
 - Não alterar cálculos, filtros, ordenação, paginação ou detalhes expansíveis. OCR, avatares, Perfil, cabeçalho/banner e navegação permanecem protegidos.
-- Exigir Analyze, testes, Build Release e Upload APK aprovados na mesma execução; validação visual no aparelho é etapa separada.
+- CI #636 / run ID `49038504416`, commit `13217643dfe57d0bee38f1348beee7fd02485227`: Analyze, testes, NDK, Build Release e Upload APK SUCCESS. Artifact ID `16644501163`; SHA-256 APK `5b36be4031ed36e9c393bde6124df4a0ce9068ad2ef2c7d7dc8b7ab8616dbf1f`.
+- APK gerado e conferido; a validação visual no aparelho permanece separada e depende da instalação/confirmação do usuário.
