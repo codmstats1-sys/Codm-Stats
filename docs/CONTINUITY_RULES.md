@@ -157,3 +157,11 @@ Nunca depender apenas do histórico da conversa.
 - Não alterar cálculos, filtros, ordenação, paginação ou detalhes expansíveis. OCR, avatares, Perfil, cabeçalho/banner e navegação permanecem protegidos.
 - CI #636 / run ID `49038504416`, commit `13217643dfe57d0bee38f1348beee7fd02485227`: Analyze, testes, NDK, Build Release e Upload APK SUCCESS. Artifact ID `16644501163`; SHA-256 APK `5b36be4031ed36e9c393bde6124df4a0ce9068ad2ef2c7d7dc8b7ab8616dbf1f`.
 - APK gerado e conferido; a validação visual no aparelho permanece separada e depende da instalação/confirmação do usuário.
+
+
+## GO 531 — REGRA GLOBAL DE CAIXA ALTA
+- Todo texto apresentado ao usuário no aplicativo deve ser renderizado em LETRAS MAIÚSCULAS nos idiomas português, inglês e espanhol.
+- Aplicar a regra a rótulos, títulos, botões, descrições, confirmações, mensagens de estado/erro, nomes de mapas e textos dinâmicos.
+- Não alterar o conteúdo original persistido apenas para atender à apresentação; transformar os textos no momento de exibição.
+- Não alterar OCR, avatares, cálculos, identidade visual, Perfil, cabeçalho/banner ou navegação como consequência desta regra.
+- Incluir testes de regressão para garantir que novas traduções permaneçam em maiúsculas.
