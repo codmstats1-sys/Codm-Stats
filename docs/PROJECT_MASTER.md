@@ -695,5 +695,13 @@ Começar com:
 - GitHub Actions #631 (run ID `49027967252`): Analyze, Run tests, Build release APK e Upload APK — todos aprovados.
 - Artefato: `codm-stats-android-release`, artifact ID `16639263337`, SHA-256 do ZIP `caaed491c251595df3f6de495d0048578775b4ed978e73c4d2279c589c4be7cf`.
 - APK extraído: `app-release.apk`, 92.071.377 bytes; SHA-256 `921d2c6c74fd44fc59026853d3ceea7d0b01529d1c717ff427abbd1e5db22e09`.
-- Validação automatizada aprovada; validação visual/física no aparelho ainda pendente. Não afirmar que a tela PARTIDAS foi confirmada no dispositivo até o usuário instalar e verificar esta versão.
+- Validação automatizada aprovada. Em 12/12/2026, o usuário confirmou que a correção foi resolvida no aparelho; GO 527 encerrada com validação visual/funcional confirmada.
 - Nenhuma alteração em OCR, avatares, identidade visual, cabeçalho/banner ou navegação inferior.
+
+
+## GO 527 — confirmação no aparelho e fechamento (2026-12-12)
+- O usuário confirmou: “Resolvido”. A correção da opacidade inicial da aba PARTIDAS foi validada no aparelho e a pendência está encerrada.
+- Não foram solicitadas nem realizadas alterações adicionais de interface, OCR, avatares, Perfil, cabeçalho/banner ou navegação.
+- A execução documental #632 (run ID `49030751589`) passou em Analyze e Run tests, mas falhou somente no Build release APK porque Maven Central respondeu HTTP 429 (Too Many Requests) ao baixar dependências Kotlin/Gradle. O Upload APK foi ignorado. Essa falha é de limitação temporária de repositório externo e não invalida o APK de código já gerado e aprovado na #631.
+- APK GO 527 permanece o artefato aprovado da execução #631; não substituir por artefato de execução falha.
+- Próxima etapa: aguardar nova solicitação funcional do usuário; não inventar escopo adicional.
