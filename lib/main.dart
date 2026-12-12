@@ -2079,6 +2079,87 @@ class _PremiumMetric extends StatelessWidget {
   );
 }
 
+class _MapCardNeonFrame extends StatefulWidget {
+  const _MapCardNeonFrame({required this.child});
+  final Widget child;
+  @override
+  State<_MapCardNeonFrame> createState() => _MapCardNeonFrameState();
+}
+class _MapCardNeonFrameState extends State<_MapCardNeonFrame>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 3200));
+  @override
+  void initState() { super.initState(); if (!kDebugMode) _pulse.repeat(reverse: true); }
+  @override
+  void dispose() { _pulse.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _pulse,
+    builder: (context, child) {
+      final phase = Curves.easeInOut.transform(_pulse.value);
+      final cyan = Color.lerp(const Color(0xFF087DA5), const Color(0xFF27EAFF), phase)!;
+      return Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF071521),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: cyan, width: 2),
+          boxShadow: [BoxShadow(
+            color: const Color(0xFF00CFFF).withValues(alpha: .18 + phase * .34),
+            blurRadius: 6 + phase * 5, spreadRadius: .2,
+          )],
+        ),
+        child: ClipRRect(borderRadius: BorderRadius.circular(20), child: child),
+      );
+    },
+    child: widget.child,
+  );
+}
+class _MapKdBars extends StatefulWidget {
+  const _MapKdBars({required this.map, required this.color});
+  final String map;
+  final Color color;
+  @override
+  State<_MapKdBars> createState() => _MapKdBarsState();
+}
+class _MapKdBarsState extends State<_MapKdBars>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 1800));
+  @override
+  void initState() { super.initState(); if (!kDebugMode) _pulse.repeat(reverse: true); }
+  @override
+  void dispose() { _pulse.dispose(); super.dispose(); }
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _pulse,
+    builder: (context, child) {
+      final phase = Curves.easeInOut.transform(_pulse.value);
+      final border = Color.lerp(widget.color, Colors.white, .48)!;
+      return Transform(
+        transform: Matrix4.skewX(-.466),
+        child: Row(mainAxisSize: MainAxisSize.min, children: List.generate(5, (index) =>
+          Padding(
+            padding: EdgeInsets.only(right: index == 4 ? 0 : 4),
+            child: Container(
+              key: Key('analysis-map-kd-bar-${widget.map}-$index'),
+              width: 8, height: 22,
+              decoration: BoxDecoration(
+                color: widget.color.withValues(alpha: .86 + phase * .14),
+                border: Border.all(color: border),
+                boxShadow: [BoxShadow(
+                  color: widget.color.withValues(alpha: .42 + phase * .36),
+                  blurRadius: 5 + phase * 5,
+                )],
+              ),
+            ),
+          )),
+        ),
+      );
+    },
+  );
+}
+
 class _MapBarNeonGlow extends StatefulWidget {
   const _MapBarNeonGlow({required this.map, required this.index, required this.height});
   final String map;
@@ -3401,16 +3482,12 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           ]),
         ),
         LayoutBuilder(builder:(context,constraints){
-          const gap=9.0;
-          final cardWidth=(constraints.maxWidth-gap)/2;
           final mapCards=pagedMaps;
-          return Wrap(
+          return Column(
             key:const Key('analysis-maps-grid'),
-            spacing:gap,
-            runSpacing:gap,
+            crossAxisAlignment:CrossAxisAlignment.stretch,
             children:List.generate(mapCards.length,(index){
               final m=mapCards[index];
-              final mapRecent=records.where((r)=>r.isComplete&&r.map==m.map).take(5).toList().reversed.toList();
               final incompleteCount=incompleteByMap[m.map]?.length??0;
               final complete=records.where((r)=>r.isComplete&&r.map==m.map).toList();
               final wins=complete.where((r)=>_win(r.outcome)).length;
@@ -3419,75 +3496,115 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
               final winRate=resultCount==0?0:(wins/resultCount*100).round();
               double avg(int Function(MatchRecord) f)=>complete.isEmpty?0:complete.fold<int>(0,(sum,r)=>sum+f(r))/complete.length;
               final expanded=_expandedAnalysisMap==m.map;
-              final fullWidth=mapCards.length.isOdd&&index==mapCards.length-1;
-              return Column(children:[SizedBox(
-                width:fullWidth?constraints.maxWidth:cardWidth,
-                height:142,
-                child:InkWell(key:Key('analysis-map-card-${m.map}'),onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),child:_HudIntro(child:ClipRRect(
-                  borderRadius:BorderRadius.circular(11),
-                  child:Stack(fit:StackFit.expand,children:[
-                    FutureBuilder<Uint8List?>(
-                      future:_MapArtwork.imageFor(m.map),
-                      builder:(context,snapshot)=>snapshot.data==null
-                        ?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30))
-                        :Image.memory(snapshot.data!,fit:BoxFit.cover),
-                    ),
-                    const DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0x18020A12),Color(0xF5020A12)],stops:[.12,1]))),
-                    Positioned(left:10,right:10,top:9,child:Text(m.map.toUpperCase(),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:12,letterSpacing:.5))),
-                    Positioned(left:10,right:10,bottom:8,child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
-                      Row(crossAxisAlignment:CrossAxisAlignment.end,children:[
-                        Text('KD ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:17)),
-                        const SizedBox(width:4),
-                        Expanded(child:Text(_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','PARTIDAS RECIENTES'),maxLines:1,overflow:TextOverflow.ellipsis,textAlign:TextAlign.right,style:const TextStyle(color:Color(0xFF91ADBA),fontSize:7,fontWeight:FontWeight.w800,letterSpacing:.35))),
-                      ]),
-                      const SizedBox(height:3),
-                      SizedBox(
-                        key:Key('analysis-map-bars-${m.map}'),
-                        height:27,
-                        child:Row(
-                          crossAxisAlignment:CrossAxisAlignment.end,
-                          mainAxisAlignment:MainAxisAlignment.end,
-                          children:mapRecent.asMap().entries.map((entry){
-                            final index=entry.key;
-                            final record=entry.value;
-                            return Expanded(child:Padding(
-                              padding:const EdgeInsets.symmetric(horizontal:2),
-                              child:TweenAnimationBuilder<double>(
-                                tween:Tween<double>(begin:0,end:((record.kills+record.assists)/(record.deaths>0?record.deaths:1)/3).clamp(.08,1).toDouble()),
-                                duration:const Duration(milliseconds:650),
-                                curve:Curves.elasticOut,
-                                builder:(context,value,child)=>Align(
-                                  alignment:Alignment.bottomCenter,
-                                  child:_MapBarNeonGlow(
-                                    map:m.map,
-                                    index:index,
-                                    height:4+value*23,
-                                  ),
-                                ),
+              final kdColor=m.matches<=0
+                ?const Color(0xFF64748B)
+                :m.mapKd<1.30?const Color(0xFFFF294F)
+                :m.mapKd<1.60?const Color(0xFFFFD52A)
+                :const Color(0xFF00EF83);
+              return Padding(
+                padding:EdgeInsets.only(bottom:index==mapCards.length-1?0:10),
+                child:Column(
+                  crossAxisAlignment:CrossAxisAlignment.stretch,
+                  children:[
+                    SizedBox(
+                      height:90,
+                      child:InkWell(
+                        key:Key('analysis-map-card-${m.map}'),
+                        onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),
+                        child:_HudIntro(child:_MapCardNeonFrame(child:Stack(
+                          fit:StackFit.expand,
+                          children:[
+                            FutureBuilder<Uint8List?>(
+                              future:_MapArtwork.imageFor(m.map),
+                              builder:(context,snapshot)=>snapshot.data==null
+                                ?const ColoredBox(color:Color(0xFF071521),
+                                    child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30))
+                                :Image.memory(snapshot.data!,fit:BoxFit.cover),
+                            ),
+                            const DecoratedBox(decoration:BoxDecoration(
+                              gradient:LinearGradient(
+                                begin:Alignment.topCenter,end:Alignment.bottomCenter,
+                                colors:[Color(0x20020A12),Color(0xF5020A12)],
+                                stops:[.12,1],
                               ),
-                            ));
-                          }).toList(),
-                        ),
+                            )),
+                            Positioned(
+                              left:12,right:108,top:7,
+                              child:Text(m.map.toUpperCase(),maxLines:1,
+                                overflow:TextOverflow.ellipsis,
+                                style:const TextStyle(color:Color(0xFFF7FBFF),
+                                  fontWeight:FontWeight.w900,fontSize:14,letterSpacing:.2,
+                                  shadows:[Shadow(color:Colors.black,blurRadius:3)])),
+                            ),
+                            Positioned(
+                              left:12,right:108,bottom:6,
+                              child:Row(children:[
+                                SizedBox(width:25,height:16,child:Row(
+                                  crossAxisAlignment:CrossAxisAlignment.end,
+                                  children:[
+                                    Container(width:4,height:6,color:const Color(0xFF00DFFF)),
+                                    const SizedBox(width:3),
+                                    Container(width:4,height:10,color:const Color(0xFF00DFFF)),
+                                    const SizedBox(width:3),
+                                    Container(width:4,height:14,color:const Color(0xFF00DFFF)),
+                                  ],
+                                )),
+                                const SizedBox(width:5),
+                                Text('KD ${_f(m.mapKd)}',
+                                  style:const TextStyle(color:Color(0xFFEAF8FF),
+                                    fontSize:10,fontWeight:FontWeight.w900,
+                                    shadows:[Shadow(color:Colors.black,blurRadius:3)])),
+                                Container(width:1,height:11,
+                                  margin:const EdgeInsets.symmetric(horizontal:6),
+                                  color:const Color(0xFFB9D8E8).withValues(alpha:.75)),
+                                Expanded(child:Text(
+                                  '${m.matches} PARTIDAS${incompleteCount>0?' · $incompleteCount INCOMPLETA(S)':''}',
+                                  maxLines:1,overflow:TextOverflow.ellipsis,
+                                  style:const TextStyle(color:Color(0xFFEAF8FF),
+                                    fontSize:9,fontWeight:FontWeight.w800,
+                                    shadows:[Shadow(color:Colors.black,blurRadius:3)]))),
+                              ]),
+                            ),
+                            Positioned(right:57,top:0,bottom:0,
+                              child:Center(child:_MapKdBars(map:m.map,color:kdColor))),
+                            const Positioned(right:3,top:0,bottom:0,
+                              child:SizedBox(width:30,child:Center(child:Text('»',
+                                style:TextStyle(color:Color(0xFFF0FBFF),
+                                  fontSize:29,height:1,fontWeight:FontWeight.w400))))),
+                          ],
+                        ))),
                       ),
-                      const SizedBox(height:3),
-                      Text('${m.matches} ${_t('PARTIDAS','MATCHES','PARTIDAS')}  ·  ${m.kills} K  ·  ${m.deaths} D  ·  ${m.assists} A',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Color(0xFFD1E0EA),fontSize:9,fontWeight:FontWeight.w700)),
-                    ])),
-                  ]),
-                )))),
-                if(incompleteCount>0)Text('$incompleteCount INCOMPLETA(S)',key:Key('analysis-map-incomplete-${m.map}'),style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8)),
-                if(expanded)Container(key:Key('analysis-map-details-${m.map}'),width:double.infinity,margin:const EdgeInsets.only(top:5),padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(9),border:Border.all(color:CodmColors.line)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                  Wrap(spacing:5,runSpacing:5,children:[
-                    _MapDetailChip(label:strings('wins'),value:wins.toString(),color:CodmColors.good),
-                    _MapDetailChip(label:strings('losses'),value:losses.toString(),color:CodmColors.loss),
-                    _MapDetailChip(label:strings('winRate'),value:'$winRate%'),
-                    _MapDetailChip(label:strings('totalKills'),value:avg((r)=>r.kills).toStringAsFixed(1)),
-                    _MapDetailChip(label:strings('totalDeaths'),value:avg((r)=>r.deaths).toStringAsFixed(1)),
-                    _MapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1)),
-                  ]),
-                  Text('KD ACUMULADO: ${m.mapKd.toStringAsFixed(2)}',style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
-                  if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
-                ])),
-              ]);
+                    ),
+                    if(incompleteCount>0)Padding(
+                      padding:const EdgeInsets.only(top:3),
+                      child:Text('$incompleteCount INCOMPLETA(S)',
+                        key:Key('analysis-map-incomplete-${m.map}'),
+                        style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8)),
+                    ),
+                    if(expanded)Container(
+                      key:Key('analysis-map-details-${m.map}'),
+                      width:double.infinity,margin:const EdgeInsets.only(top:5),
+                      padding:const EdgeInsets.all(8),
+                      decoration:BoxDecoration(color:CodmColors.panel2,
+                        borderRadius:BorderRadius.circular(9),
+                        border:Border.all(color:CodmColors.line)),
+                      child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                        Wrap(spacing:5,runSpacing:5,children:[
+                          _MapDetailChip(label:strings('wins'),value:wins.toString(),color:CodmColors.good),
+                          _MapDetailChip(label:strings('losses'),value:losses.toString(),color:CodmColors.loss),
+                          _MapDetailChip(label:strings('winRate'),value:'$winRate%'),
+                          _MapDetailChip(label:strings('totalKills'),value:avg((r)=>r.kills).toStringAsFixed(1)),
+                          _MapDetailChip(label:strings('totalDeaths'),value:avg((r)=>r.deaths).toStringAsFixed(1)),
+                          _MapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1)),
+                        ]),
+                        Text('KD ACUMULADO: ${_f(m.mapKd)}',
+                          style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
+                        if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
+                      ]),
+                    ),
+                  ],
+                ),
+              );
             }),
           );
         }),

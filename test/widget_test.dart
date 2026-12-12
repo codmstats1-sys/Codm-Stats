@@ -264,7 +264,8 @@ void main() {
     expect(find.byKey(const Key('analysis-maps')), findsOneWidget);
     expect(find.text('RAID'), findsWidgets);
     expect(find.text('STANDOFF'), findsWidgets);
-    expect(find.byKey(const Key('analysis-map-bars-RAID')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-kd-bars-RAID')), findsOneWidget);
+    expect(tester.getSize(find.byKey(const Key('analysis-map-card-RAID'))).height, 90);
     expect(find.byKey(const Key('analysis-map-bars-STANDOFF')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-card-FIRING RANGE')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-incomplete-FIRING RANGE')), findsOneWidget);
@@ -274,8 +275,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-map-details-FIRING RANGE')), findsOneWidget);
     expect(find.textContaining('1 partida(s) incompleta(s)'), findsOneWidget);
-    expect(find.byKey(const Key('analysis-map-bar-glow-RAID-0')), findsOneWidget);
-    expect(find.byKey(const Key('analysis-map-bar-glow-STANDOFF-0')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-kd-bar-RAID-0')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-map-kd-bar-STANDOFF-0')), findsOneWidget);
     expect(find.byType(TweenAnimationBuilder<double>), findsWidgets);
 
     await tester.scrollUntilVisible(find.byKey(const Key('analysis-recent-matches')), 220,

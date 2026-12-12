@@ -705,3 +705,15 @@ Começar com:
 - A execução documental #632 (run ID `49030751589`) passou em Analyze e Run tests, mas falhou somente no Build release APK porque Maven Central respondeu HTTP 429 (Too Many Requests) ao baixar dependências Kotlin/Gradle. O Upload APK foi ignorado. Essa falha é de limitação temporária de repositório externo e não invalida o APK de código já gerado e aprovado na #631.
 - APK GO 527 permanece o artefato aprovado da execução #631; não substituir por artefato de execução falha.
 - Próxima etapa: aguardar nova solicitação funcional do usuário; não inventar escopo adicional.
+
+
+## GO 530 — Paridade visual dos cartões de Desempenho por Mapas (12/12/2026)
+- Escopo autorizado: alinhar os cartões recolhidos da aba Análise ao HTML de referência enviado pelo usuário; não redesenhar outras áreas.
+- `lib/main.dart`: lista em coluna única, cartão de largura total com 90 px de altura, miniatura de mapa em fundo integral, título no topo, metadados KD/partidas na base, cinco barras KD inclinadas à direita e seta de expansão.
+- Aplicada a classificação de cor do HTML para as barras KD: abaixo de 1,30 vermelho; 1,30 a 1,59 amarelo; 1,60 ou mais verde; mapa sem partidas completas cinza. Mantidos cálculos, agrupamento por mapa, busca, ordenação, paginação, inclusão de mapas incompletos e painel de detalhes existente.
+- Animação neon ciano do contorno e pulsação das cinco barras mantidas no escopo dos cartões. Miniaturas continuam sendo lidas do `FOTOS_MAPAS` embutido em `index.html`; nenhum asset de mapa foi substituído.
+- `test/widget_test.dart`: testes atualizados para exigir cartão de 90 px e cinco barras KD identificáveis.
+- Áreas protegidas: OCR, avatares, Perfil, cabeçalho/banner, navegação inferior e demais abas não foram alterados.
+- Estado de CI antes da alteração: Actions #633 (run ID `49031322909`) estava verde para o commit documental anterior `3b70358652e7ffa62e0e846ce0d9a292e2c2c1f0`; não representa esta GO.
+- Validação pendente: Analyze, testes, Build Release e Upload APK na execução disparada pelo commit desta GO; depois, instalação e conferência visual no aparelho.
+- Próximo passo após CI: disponibilizar o APK para validação do usuário; não declarar aprovação visual antes da confirmação no aparelho.
