@@ -236,3 +236,14 @@ Nunca depender apenas do histórico da conversa.
 - APK: 92.054.817 bytes, SHA-256 `1ecba9ecdc98ea051dbbcfa8c936b8247cd09accbc4a4422c8c510e437815930`.
 - Link CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49054654041.
 - Pendente: usuário validar exportação de JSON no aparelho Android. Não afirmar validação em dispositivo antes da confirmação.
+
+
+## GO 537 — BACKUPS / SOBRE (13/12/2026)
+- Corrigido export para salvar diretamente em Downloads/CODM STATS usando `PublicFileSaver().save(...)`; mostrar confirmação/erro; manter JSON oficial e restauração.
+- Setas da aba SOBRE corrigidas nos dois estados via `iconColor` e `collapsedIconColor` = `CodmColors.accent` (ciano).
+- Commit: `7ca6aad2c52f3a0c1e4f092b7e7f5bc0350ea2aa`.
+- CI #689 / run ID `49056019693`: SUCCESS integral — Analyze, testes, NDK, Build release APK e Upload APK.
+- Artefato ID `16652285209`; ZIP 47.048.591 bytes; SHA-256 `c76965e5444308f2a2ab267935d1647b63104d1ff76ee9d088c3d3f54c07246b`.
+- APK: 92.087.585 bytes; SHA-256 `a896631685e942147377abb86a3676e9aaaa6e6a6000fd1d6525801de6b7439a`.
+- Pendente: validação do usuário no aparelho para exportação e cor das setas. Não declarar teste físico concluído.
+- CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49056019693.
