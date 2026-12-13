@@ -734,3 +734,12 @@ Começar com:
 - `test/widget_test.dart`: teste de regressão percorre os três idiomas e verifica chaves representativas de navegação, formulário, mapas, backups, fila e mensagens.
 - Preservados cálculos, dados armazenados, OCR, avatares, Perfil, cabeçalho/banner, navegação, miniaturas, animações e estrutura visual. Esta etapa altera apenas a apresentação textual.
 - A validação de Analyze, testes, Build Release e Upload APK será registrada após a execução CI desta revisão. A validação visual no aparelho permanece separada.
+
+
+## GO 531 — VALIDAÇÃO FINAL E APK (13/12/2026)
+- Commit de código/testes: `562a5becab2cbdf43e5a23eb3c86d87cec13b130`.
+- GitHub Actions #646 (run ID `49043358245`): SUCCESS integral — Analyze, Run tests, preinstalação do NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16646565849`, ZIP 47.018.042 bytes; SHA-256 ZIP `a0a779c0a330fddb3506e8386e03476d1de71d17a5a3932c4ebfec8705dd0b18`; expira em 27/12/2026 00:07:45 UTC.
+- APK extraído e validado: 92.071.377 bytes; SHA-256 APK `3405e120f56d498bbe582c03d632819930f3936a7102122aa47e3cc11dc092a8`. Arquivo ZIP passou no teste de integridade.
+- A compilação aprovada contém a padronização global de textos em maiúsculas para português, inglês e espanhol. O commit documental posterior não altera o código binário deste APK.
+- Validação automatizada concluída; instalação e conferência visual no aparelho ainda dependem do usuário.
