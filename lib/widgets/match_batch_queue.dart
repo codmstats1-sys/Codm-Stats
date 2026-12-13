@@ -504,9 +504,17 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
       margin: const EdgeInsets.only(top: 12, bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF071A28),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFF1B5269)),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF031E30), Color(0xFF061522), Color(0xFF032337)],
+        ),
+        border: Border.all(color: const Color(0xFF20CDFF).withValues(alpha: .72)),
+        boxShadow: const [
+          BoxShadow(color: Color(0x2200BEFF), blurRadius: 16),
+          BoxShadow(color: Color(0x1600BEFF), blurRadius: 26, spreadRadius: -8),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -520,11 +528,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
             color: Color(0xFF8AA4B5), fontSize: 10, height: 1.4,
           )),
           const SizedBox(height: 10),
-          OutlinedButton.icon(
+          _BatchHolographicButton(
             key: const Key('matches-batch-select'),
+            actionKey: const Key('matches-batch-select-action'),
             onPressed: _processing || _saving ? null : _addImages,
-            icon: const Icon(Icons.collections_outlined, size: 17),
-            label: Text(_queue.isEmpty ? s('batchSelect') : s('batchAdd')),
+            icon: Icons.collections_outlined,
+            label: _queue.isEmpty ? s('batchSelect') : s('batchAdd'),
           ),
           Text(
             '${_queue.length}/$_maxImages ${s('batchQueueCount')}',
@@ -579,11 +588,13 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
               ),
             ),
             const SizedBox(height: 10),
-            FilledButton.icon(
+            _BatchHolographicButton(
               key: const Key('matches-batch-analyze'),
+              actionKey: const Key('matches-batch-analyze-action'),
               onPressed: _processing || _saving ? null : _analyzeQueue,
-              icon: const Icon(Icons.bolt, size: 17),
-              label: Text(_processing ? s('batchProcessing') : s('batchAnalyze')),
+              icon: Icons.bolt,
+              label: _processing ? s('batchProcessing') : s('batchAnalyze'),
+              busy: _processing,
             ),
             if (_queue.any((item) => item.record != null || item.status == _BatchImageStatus.failed)) ...[
               const SizedBox(height: 12),
@@ -697,4 +708,149 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
 
   Widget _metric(String label, String value) => Text('$label: $value',
     style: const TextStyle(color: Color(0xFFB8CEDA), fontSize: 10));
+}
+
+
+class _BatchHolographicButton extends StatefulWidget {
+  const _BatchHolographicButton({
+    super.key,
+    required this.actionKey,
+    required this.onPressed,
+    required this.icon,
+    required this.label,
+    this.busy = false,
+  });
+
+  final Key actionKey;
+  final VoidCallback? onPressed;
+  final IconData icon;
+  final String label;
+  final bool busy;
+
+  @override
+  State<_BatchHolographicButton> createState() => _BatchHolographicButtonState();
+}
+
+class _BatchHolographicButtonState extends State<_BatchHolographicButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _motion = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3800),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!kDebugMode) _motion.repeat();
+  }
+
+  @override
+  void dispose() {
+    _motion.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _motion,
+    builder: (context, _) => LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth.isFinite ? constraints.maxWidth : 320.0;
+        final beamWidth = width * .19;
+        final beamLeft = -beamWidth + (width + beamWidth) * _motion.value;
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFF20CDFF).withValues(alpha: .62)),
+            gradient: const LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [Color(0xFF031E30), Color(0xFF051323), Color(0xFF032337)],
+            ),
+            boxShadow: const [
+              BoxShadow(color: Color(0x1900BEFF), blurRadius: 13),
+              BoxShadow(color: Color(0x1900BEFF), blurRadius: 22, spreadRadius: -8),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(11),
+            child: Stack(
+              children: [
+                const Positioned.fill(child: CustomPaint(painter: _BatchHolographicScanlines())),
+                Positioned(
+                  left: beamLeft,
+                  top: -8,
+                  bottom: -8,
+                  width: beamWidth,
+                  child: IgnorePointer(
+                    child: Transform(
+                      alignment: Alignment.center,
+                      transform: Matrix4.skewX(-.32),
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Color(0x0000CFFF), Color(0x1453E7FF),
+                              Color(0xB85EEeff), Color(0x1453E7FF),
+                              Color(0x0000CFFF),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    key: widget.actionKey,
+                    onPressed: widget.onPressed,
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: const Color(0xFFB8F6FF),
+                      disabledForegroundColor: const Color(0xFFB8F6FF),
+                      side: BorderSide.none,
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                    ),
+                    icon: widget.busy
+                      ? const SizedBox(
+                          width: 19, height: 19,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2, color: Color(0xFF12DFFF),
+                          ),
+                        )
+                      : Transform.translate(
+                          offset: Offset(0, -2 * _motion.value),
+                          child: Icon(widget.icon, size: 21, color: const Color(0xFF12DFFF)),
+                        ),
+                    label: Text(
+                      widget.label.toUpperCase(),
+                      style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: .25),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _BatchHolographicScanlines extends CustomPainter {
+  const _BatchHolographicScanlines();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0x0D3FD7FF)
+      ..strokeWidth = 1;
+    for (double y = 11; y < size.height; y += 12) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _BatchHolographicScanlines oldDelegate) => false;
 }
