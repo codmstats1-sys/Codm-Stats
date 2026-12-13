@@ -1045,6 +1045,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         children: [
           _FieldLabel(s('date')),
           OutlinedButton.icon(
+            key: const Key('manual-entry-date'),
             onPressed: () async {
               final value = await showDatePicker(context: context, initialDate: _date ?? DateTime.now(),
                 firstDate: DateTime(2018), lastDate: DateTime.now());
