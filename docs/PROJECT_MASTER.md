@@ -760,4 +760,11 @@ Começar com:
 ## GO 533 — Renomear o título do leitor (13/12/2026)
 - Alteração visual estritamente textual: título da ferramenta passa a `LEITOR DE PARTIDAS` em português, `MATCH READER` em inglês e `LECTOR DE PARTIDAS` em espanhol.
 - Fluxo em lote mantido: seleção/leitura sequencial de até 20 prints, revisão e salvamento. Nenhuma mudança no OCR, calibrações, campos, fila, limites ou identidade visual.
-- Teste de widget atualizado para validar o novo título. CI desta etapa pendente; validação visual no aparelho permanece separada.
+- Teste de widget atualizado para validar o novo título.
+- Código e testes: commits `814bed94a1db5df97adca4fdb295518308d91f9a` e `8ac502a6712cc462e6b424715f1316b9f8437b5c`.
+- GitHub Actions #655 (run ID `49047128419`), commit `29a9f50e47476a5cba6ef8569fbd89bfd9b5f69e`: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16647981697`, ZIP 47.008.483 bytes; SHA-256 ZIP `217d5c92008d1b4483e97ae9228af1853e93ec757ec99faf6206951ebd390ec5`.
+- APK GO 533: 91.989.357 bytes; SHA-256 `76eed05d9aea29990c5512dbfc340653d8d29683180bb760db07b46dd3934f6f`; integridade do ZIP confirmada.
+- A execução #656 (run ID `49047132250`), disparada pelo commit documental posterior `c57a95978f6f70aaefaafb7dc888940f7a73cbdc`, passou Analyze, testes e NDK, mas falhou em Build release APK e não gerou artefato. O APK válido desta etapa é o gerado na #655, que aprovou todas as etapas para o commit de código/testes; #656 contém apenas documentação.
+- CI #655: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49047128419. CI #656: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49047132250.
+- Validação visual no aparelho permanece pendente.
