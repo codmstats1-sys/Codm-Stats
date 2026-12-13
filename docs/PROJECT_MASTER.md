@@ -768,3 +768,13 @@ Começar com:
 - A execução #656 (run ID `49047132250`), disparada pelo commit documental posterior `c57a95978f6f70aaefaafb7dc888940f7a73cbdc`, passou Analyze, testes e NDK, mas falhou em Build release APK e não gerou artefato. O APK válido desta etapa é o gerado na #655, que aprovou todas as etapas para o commit de código/testes; #656 contém apenas documentação.
 - CI #655: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49047128419. CI #656: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49047132250.
 - Validação visual no aparelho permanece pendente.
+
+
+## GO 534 — Registro Manual e data automática (13/12/2026)
+- Abaixo do `LEITOR DE PARTIDAS`, o formulário manual recebe o título `REGISTRO MANUAL` em português e espanhol e `MANUAL ENTRY` em inglês. O formulário e seus campos permanecem visual e funcionalmente iguais.
+- A data inicial do formulário manual é preenchida automaticamente com a data local atual do dispositivo (`DateTime.now()`). Após salvar e limpar o formulário, a data volta para o dia atual. O seletor de data continua disponível para correção manual quando necessário.
+- Toda partida criada pelo leitor de prints em lote continua recebendo automaticamente `DateTime.now()` no momento da leitura (`_recordFromResult`); não alterar OCR, calibrações ou extração para implementar a regra.
+- Removida a exigência de selecionar uma data manualmente para salvar. A data atual deixa de ser um campo pendente.
+- Teste de widget adicionado para confirmar que o formulário manual mostra o título e inicia com a data atual. Teste da fila OCR ampliado para validar a data atual nos registros lidos.
+- Alterações limitadas a `lib/main.dart`, `lib/i18n/app_strings.dart` e `test/widget_test.dart`. Áreas protegidas e identidade visual preservadas.
+- CI/APK desta etapa pendentes. Validação visual/funcional no aparelho permanece separada.
