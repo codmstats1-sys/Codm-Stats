@@ -605,16 +605,23 @@ void main() {
     await tester.tap(find.text('AVISO DE INDEPENDÊNCIA'));
     await tester.pumpAndSettle();
     expect(find.textContaining('INDEPENDENTE E NÃO OFICIAL'), findsOneWidget);
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('não coleta dados de jogo diretamente')), findsOneWidget);
+    final legalP3 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('não coleta dados de jogo diretamente'));
+    await tester.scrollUntilVisible(legalP3, 80, scrollable: find.byType(Scrollable).last);
+    expect(legalP3, findsOneWidget);
 
     await tester.tap(find.text('PRIVACIDADE E USO DE DADOS'));
     await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('no próprio aparelho')), findsOneWidget);
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('apenas no seu aparelho')), findsOneWidget);
+    final privacyP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('no próprio aparelho'));
+    final privacyP2 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('apenas no seu aparelho'));
+    expect(privacyP1, findsOneWidget);
+    await tester.scrollUntilVisible(privacyP2, 80, scrollable: find.byType(Scrollable).last);
+    expect(privacyP2, findsOneWidget);
 
     await tester.tap(find.text('CONEXÃO COM A INTERNET'));
     await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('exige conexão com a internet para funcionar')), findsOneWidget);
+    final connectionP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('exige conexão com a internet para funcionar'));
+    await tester.scrollUntilVisible(connectionP1, 80, scrollable: find.byType(Scrollable).last);
+    expect(connectionP1, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
