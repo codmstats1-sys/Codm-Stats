@@ -3375,6 +3375,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                           _MapDetailChip(label:strings('totalDeaths'),value:avg((r)=>r.deaths).toStringAsFixed(1)),
                           _MapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1)),
                         ]),
+                        const SizedBox(height: 8),
                         Text('KD ACUMULADO: ${_f(m.mapKd)}',
                           style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
                         if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
