@@ -751,4 +751,13 @@ Começar com:
 - Mantidos o serviço OCR e todas as regras/calibrações já aprovadas, utilizados pelo leitor em lote. Não alterar reconhecimento da linha azul destacada, campos extraídos ou validações.
 - Cadastro manual de partidas permanece disponível. Nenhuma alteração em avatares, Perfil, cabeçalho/banner, navegação, cálculos ou identidade visual.
 - Teste de widget atualizado para não exigir o leitor individual; testes da fila em lote permanecem.
-- CI e APK pendentes de validação após este commit. A aprovação automatizada não substitui a validação no aparelho.
+- GitHub Actions #652 (run ID `49045715814`), commit final `d2192088b3c9d069b60a17b7720b87f3ef04f814`: SUCCESS integral — Analyze, Run tests, preinstalação do NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16647022195`, ZIP 47.008.406 bytes; SHA-256 ZIP `04e49dff27e8a56d9a813b74a4285aa6c98bb140070606244ca1cc37760e49ec`.
+- APK GO 532: 91.989.357 bytes; SHA-256 `bc3aa13bfd6f17ccc27b18f62e4b30b45d3fe595d26e8ce0e3639a154f30e9b4`. Integridade do ZIP confirmada. Validação no aparelho permanece pendente.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49045715814.
+
+
+## GO 533 — Renomear o título do leitor (13/12/2026)
+- Alteração visual estritamente textual: título da ferramenta passa a `LEITOR DE PARTIDAS` em português, `MATCH READER` em inglês e `LECTOR DE PARTIDAS` em espanhol.
+- Fluxo em lote mantido: seleção/leitura sequencial de até 20 prints, revisão e salvamento. Nenhuma mudança no OCR, calibrações, campos, fila, limites ou identidade visual.
+- Teste de widget atualizado para validar o novo título. CI desta etapa pendente; validação visual no aparelho permanece separada.
