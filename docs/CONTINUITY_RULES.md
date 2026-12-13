@@ -247,3 +247,13 @@ Nunca depender apenas do histórico da conversa.
 - APK: 92.087.585 bytes; SHA-256 `a896631685e942147377abb86a3676e9aaaa6e6a6000fd1d6525801de6b7439a`.
 - Pendente: validação do usuário no aparelho para exportação e cor das setas. Não declarar teste físico concluído.
 - CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49056019693.
+
+
+## GO 538 — Espaçamento KD acumulado (13/12/2026)
+- Adicionado espaçamento vertical de 8 px entre os chips de estatísticas por mapa e o texto KD ACUMULADO. Nenhuma outra propriedade visual ou lógica alterada.
+- Commit: `7210a19ebeb5479a2dd94047cf07abe72b08adf6`.
+- CI #692 / run ID `49057546810`: SUCCESS integral — Analyze, testes, NDK, Build release APK e Upload APK.
+- Artefato ID `16652582243`; ZIP 47.048.653 bytes; SHA-256 ZIP `02b9a64eda899b3d6224510838dac24636e8e4fbcb80c00c499b20f71ee928a2`.
+- APK 92.087.585 bytes; SHA-256 `c0edc491ea9deaefcae285d0ed9af6e30855ca646488e8c2efd8a00c691fd995`.
+- CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49057546810.
+- Aguardar confirmação visual do usuário no aparelho.
