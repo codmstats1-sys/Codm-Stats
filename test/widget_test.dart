@@ -119,10 +119,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0,00–1,39'), findsOneWidget);
     expect(find.text('1,40–1,59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsNWidgets(2));
+    expect(find.text('1,60 OU MAIS'), findsNWidgets(2));
     expect(find.text('0.00–1.39'), findsOneWidget);
     expect(find.text('1.40–1.59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsNWidgets(2));
+    expect(find.text('1,60 OU MAIS'), findsNWidgets(2));
     expect(tester.takeException(), isNull);
 
     // Guard the official avatar roster: exactly nine approved assets.
@@ -358,15 +358,15 @@ void main() {
 
     expect(find.text('K/D NORMAL'), findsWidgets);
     expect(find.text('KD DE IMPACTO'), findsWidgets);
-    expect(find.textContaining('(baixas + assistências) ÷ mortes'), findsOneWidget);
-    expect(find.textContaining('média dos valores de Impacto preenchidos ÷ 100'), findsOneWidget);
-    expect(find.textContaining('vitórias ÷ partidas × 100'), findsOneWidget);
+    expect(find.textContaining('(BAIXAS + ASSISTÊNCIAS) ÷ MORTES'), findsOneWidget);
+    expect(find.textContaining('MÉDIA DOS VALORES DE IMPACTO PREENCHIDOS ÷ 100'), findsOneWidget);
+    expect(find.textContaining('VITÓRIAS ÷ PARTIDAS × 100'), findsOneWidget);
     expect(find.text('0,00–1,39'), findsOneWidget);
     expect(find.text('1,40–1,59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsNWidgets(2));
+    expect(find.text('1,60 OU MAIS'), findsNWidgets(2));
     expect(find.text('0.00–1.39'), findsOneWidget);
     expect(find.text('1.40–1.59'), findsOneWidget);
-    expect(find.text('1,60 ou mais'), findsNWidgets(2));
+    expect(find.text('1,60 OU MAIS'), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 
@@ -424,7 +424,7 @@ void main() {
     expect(find.byKey(const Key('matches-batch-queue')), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-select')), findsOneWidget);
     expect(find.text('REGISTRO RÁPIDO DE VÁRIAS PARTIDAS'), findsOneWidget);
-    expect(find.text('0/20 prints na fila · limite de 20'), findsOneWidget);
+    expect(find.text('0/20 PRINTS NA FILA · LIMITE DE 20'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
