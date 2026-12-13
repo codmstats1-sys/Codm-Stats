@@ -3453,26 +3453,31 @@ class _BackupScreenState extends State<BackupScreen> {
   }
 
   Future<void> _exportBackup() async {
+    if (_busy) return;
     setState(() => _busy = true);
     try {
       final backup = jsonEncode(widget.repository.createLegacyBackup());
       final bytes = Uint8List.fromList(utf8.encode(backup));
-      final saved = await PublicFileSaver().saveBytesWithDialog(
+      final saved = await PublicFileSaver().save(
         bytes: bytes,
         fileName: _todayFileName(),
         mimeType: 'application/json',
+        subDir: 'CODM STATS',
       );
       if (!mounted) return;
-      final success = saved != null && saved.isSuccess;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(widget.strings(
-          success ? 'backupExported' : 'backupExportCancelled',
-        ))),
-      );
-    } catch (_) {
+      if (saved?.isSuccess == true) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(widget.strings('backupExported'))),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(widget.strings('backupFailed'))),
+        );
+      }
+    } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(widget.strings('backupFailed'))),
+        SnackBar(content: Text('${widget.strings('backupFailed')}: $error')),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -3598,8 +3603,8 @@ class AboutScreen extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 12, 12),
           title: Text(strings(titleKey), style: const TextStyle(
             color: CodmColors.accent, fontSize: 13, fontWeight: FontWeight.w900)),
-          iconColor: CodmColors.good,
-          collapsedIconColor: CodmColors.good,
+          iconColor: CodmColors.accent,
+          collapsedIconColor: CodmColors.accent,
           children: [
             SizedBox(
               height: maxHeight.clamp(145.0, 280.0),
