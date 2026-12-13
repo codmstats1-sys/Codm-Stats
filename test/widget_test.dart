@@ -613,7 +613,7 @@ void main() {
     await tester.ensureVisible(privacyTitle);
     await tester.tap(privacyTitle);
     await tester.pumpAndSettle();
-    final privacyP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('no próprio aparelho'));
+    final privacyP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('NO PRÓPRIO APARELHO'));
     expect(privacyP1, findsOneWidget);
     expect(AppStrings('pt').call('privacyP2'), contains('APENAS NO SEU APARELHO'));
 
