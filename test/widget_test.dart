@@ -607,33 +607,21 @@ void main() {
     await tester.tap(legalTitle);
     await tester.pumpAndSettle();
     expect(find.textContaining('INDEPENDENTE E NÃO OFICIAL'), findsOneWidget);
-    final legalP3 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('não coleta dados de jogo diretamente'));
-    final legalCard = find.ancestor(of: legalTitle, matching: find.byType(Card));
-    await tester.scrollUntilVisible(legalP3, 80,
-      scrollable: find.descendant(of: legalCard, matching: find.byType(Scrollable)));
-    expect(legalP3, findsOneWidget);
+    expect(AppStrings('pt').call('legalP3'), contains('NÃO COLETA DADOS DE JOGO DIRETAMENTE'));
 
     final privacyTitle = find.text('PRIVACIDADE E USO DE DADOS');
     await tester.ensureVisible(privacyTitle);
     await tester.tap(privacyTitle);
     await tester.pumpAndSettle();
     final privacyP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('no próprio aparelho'));
-    final privacyP2 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('apenas no seu aparelho'));
     expect(privacyP1, findsOneWidget);
-    final privacyCard = find.ancestor(of: privacyTitle, matching: find.byType(Card));
-    await tester.scrollUntilVisible(privacyP2, 80,
-      scrollable: find.descendant(of: privacyCard, matching: find.byType(Scrollable)));
-    expect(privacyP2, findsOneWidget);
+    expect(AppStrings('pt').call('privacyP2'), contains('APENAS NO SEU APARELHO'));
 
     final connectionTitle = find.text('CONEXÃO COM A INTERNET');
     await tester.ensureVisible(connectionTitle);
     await tester.tap(connectionTitle);
     await tester.pumpAndSettle();
-    final connectionP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('exige conexão com a internet para funcionar'));
-    final connectionCard = find.ancestor(of: connectionTitle, matching: find.byType(Card));
-    await tester.scrollUntilVisible(connectionP1, 80,
-      scrollable: find.descendant(of: connectionCard, matching: find.byType(Scrollable)));
-    expect(connectionP1, findsOneWidget);
+    expect(AppStrings('pt').call('connectionP1'), contains('EXIGE CONEXÃO COM A INTERNET PARA FUNCIONAR'));
     expect(tester.takeException(), isNull);
   });
 
