@@ -3594,7 +3594,7 @@ class AboutScreen extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 12, 12),
           title: Text(strings(titleKey), style: const TextStyle(
-            color: CodmColors.yellow, fontSize: 13, fontWeight: FontWeight.w900)),
+            color: CodmColors.good, fontSize: 13, fontWeight: FontWeight.w900)),
           iconColor: CodmColors.green,
           collapsedIconColor: CodmColors.green,
           children: [
@@ -3619,7 +3619,7 @@ class AboutScreen extends StatelessWidget {
 
   Widget _aboutRichText(String value) {
     final spans = <TextSpan>[];
-    final pattern = RegExp(r'<b>(.*?)</b>', dotAll: true);
+    final pattern = RegExp(r'<b>(.*?)</b>', dotAll: true, caseSensitive: false);
     var cursor = 0;
     for (final match in pattern.allMatches(value)) {
       if (match.start > cursor) {
