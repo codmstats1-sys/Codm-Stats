@@ -970,7 +970,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   final _impact = TextEditingController();
   String _map = '';
   String _outcome = '';
-  DateTime? _date;
+  DateTime? _date = DateTime.now();
 
   static const _maps = [
     'DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS','MELTDOWN',
@@ -1005,7 +1005,6 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     if (_accuracy.text.trim().isEmpty) missing.add('acc');
     if (_impact.text.trim().isEmpty) missing.add('impact');
     if (_outcome.isEmpty) missing.add('o');
-    if (_date == null) missing.add('date');
     final record = MatchRecord(
       id: 'm${DateTime.now().microsecondsSinceEpoch}',
       date: _date ?? DateTime.now(),
@@ -1024,7 +1023,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     _formKey.currentState?.reset();
     _score.clear(); _kills.clear(); _deaths.clear(); _assists.clear();
     _accuracy.clear(); _impact.clear();
-    setState(() { _map = ''; _outcome = ''; _date = null; });
+    setState(() { _map = ''; _outcome = ''; _date = DateTime.now(); });
   }
 
   @override
@@ -1039,6 +1038,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         onSave: widget.onSave,
         onSaveBatch: widget.onSaveBatch,
       ),
+      _SectionTitle(s('manualEntryTitle')),
+      const SizedBox(height: 10),
       _Panel(child: Form(key: _formKey, child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
