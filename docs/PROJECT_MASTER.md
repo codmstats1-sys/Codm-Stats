@@ -796,3 +796,17 @@ Começar com:
 - Validação automatizada aprovada. Instalação e conferência visual no aparelho ainda dependem do usuário; não declarar validação em dispositivo.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49053328489.
 - GO 535 concluída. Aguardar escopo funcional explícito para a próxima etapa; não inventar mudanças.
+
+
+## GO 536 — Correção da exportação de backup e identidade visual SOBRE (13/12/2026)
+- O usuário confirmou que a falha da aba BACKUPS ocorria especificamente ao exportar.
+- Exportação alterada para usar o diálogo nativo de criação de documento do Android por meio de `public_file_saver`; o JSON continua no envelope compatível com o HTML (`format: codm-stats-backup`, `schemaVersion: 1`). Restauração mantida sem alterações.
+- Aba SOBRE: títulos, setas e bordas dos três painéis alinhados à paleta ciano do app; textos e estrutura preservados.
+- Commits de código: `a896941477928fdbcae4efcd1391813dda440728` (dependência de exportação), `4a8e7cf2481d75b4516ff626cd6e0f27871aa18a` (fluxo de exportação), `202bac59ef91b7bb97e39fa0a026eed4c3ff752b` (paleta SOBRE).
+- GitHub Actions #686 (run ID `49054654041`), commit final `202bac59ef91b7bb97e39fa0a026eed4c3ff752b`: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16651077830`, ZIP 47.045.766 bytes; SHA-256 ZIP `045a5f18c9c373217417b02e5f25515be933fdb799d847d5e5a240a83118a0a8`; expira em 27/12/2026.
+- APK GO 536 extraído e validado como pacote Android: 92.054.817 bytes; SHA-256 `1ecba9ecdc98ea051dbbcfa8c936b8247cd09accbc4a4422c8c510e437815930`.
+- CI #684 e #685 também concluíram com sucesso para commits intermediários. A compilação final aplicável é #686.
+- A exportação precisa de validação funcional no aparelho (salvar JSON pelo diálogo e conferir arquivo); não declarar teste físico concluído até confirmação do usuário.
+- Execução final: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49054654041.
+- GO 536 entregue; aguardar retorno do usuário sobre exportação no Android.
