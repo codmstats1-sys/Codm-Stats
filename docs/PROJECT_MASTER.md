@@ -833,3 +833,15 @@ Começar com:
 - APK extraído e validado como Android package: 92.087.585 bytes; SHA-256 `c0edc491ea9deaefcae285d0ed9af6e30855ca646488e8c2efd8a00c691fd995`.
 - A validação visual no aparelho depende da confirmação do usuário.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49057546810.
+
+
+## GO 539 — Restauração visual holográfica do leitor em lote (13/12/2026)
+- O leitor individual removido não foi reintroduzido. O leitor atual em lote (até 20 prints) recebeu restauração da identidade visual holográfica: fundo em degradê azul-escuro, borda ciano iluminada, linhas de varredura, feixe animado e botões holográficos para seleção e análise.
+- Fila, miniaturas, revisão, edição, exclusão, salvamento em lote e serviço OCR permaneceram sem alteração funcional.
+- Commit visual inicial: `dc3b3f64e1c8ddf80190601ecf214a33f361d1ed`. CI #695 falhou em Analyze por import ausente de `flutter/foundation.dart` para `kDebugMode`.
+- Correção: commit `93e98aa18b21399a9472954cbb19b23d712885ad`, adicionando o import necessário.
+- GitHub Actions #696 (run ID `49087707258`): SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16664899114`, ZIP 47.047.042 bytes, SHA-256 `eb53bc555d33aabee2f5803d76d258d32f10876364f4959f61c03bc94c86bade`, expira em 27/12/2026.
+- APK extraído: 92.087.585 bytes; SHA-256 `3adfe45ab7616e51261fdae53e621313529e70595a96d4879e90b49bfae0b67d`.
+- CI aprovado e APK extraído/verificado. Validação visual no aparelho ainda depende do usuário.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49087707258.
