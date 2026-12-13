@@ -548,6 +548,10 @@ void main() {
       expect(record.mode, 'ZONA DE CONFLITO');
       expect(MatchRecord.isValidScoreForMap(record.map, record.score), isTrue);
       expect(record.missingFields, isEmpty);
+      final now = DateTime.now();
+      expect(record.date.year, now.year);
+      expect(record.date.month, now.month);
+      expect(record.date.day, now.day);
     }
     expect(tester.takeException(), isNull);
   });
