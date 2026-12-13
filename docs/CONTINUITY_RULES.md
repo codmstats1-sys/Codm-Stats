@@ -257,3 +257,14 @@ Nunca depender apenas do histórico da conversa.
 - APK 92.087.585 bytes; SHA-256 `c0edc491ea9deaefcae285d0ed9af6e30855ca646488e8c2efd8a00c691fd995`.
 - CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49057546810.
 - Aguardar confirmação visual do usuário no aparelho.
+
+
+## GO 539 — Leitor holográfico em lote (13/12/2026)
+- Restaurado o visual holográfico no leitor atual em lote: degradê navy, borda/glow ciano, scanlines, feixe animado e botões holográficos. Não reintroduzir leitor individual.
+- Preservados fluxo de até 20 prints, fila, miniaturas, revisão, edição, exclusão, salvamento e OCR.
+- Commit final: `93e98aa18b21399a9472954cbb19b23d712885ad`. CI #695 falhou por import ausente; corrigido com import de foundation.
+- CI #696 / run ID `49087707258`: SUCCESS integral — Analyze, testes, NDK, Build release APK e Upload APK.
+- Artefato ID `16664899114`, ZIP 47.047.042 bytes, SHA-256 `eb53bc555d33aabee2f5803d76d258d32f10876364f4959f61c03bc94c86bade`.
+- APK 92.087.585 bytes, SHA-256 `3adfe45ab7616e51261fdae53e621313529e70595a96d4879e90b49bfae0b67d`.
+- Link CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49087707258.
+- Aguardar validação visual no aparelho.
