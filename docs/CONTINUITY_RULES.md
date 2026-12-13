@@ -206,4 +206,9 @@ Nunca depender apenas do histórico da conversa.
 - Removida a exigência de selecionar uma data manualmente para salvar. A data atual deixa de ser um campo pendente.
 - Teste de widget adicionado para confirmar que o formulário manual mostra o título e inicia com a data atual. Teste da fila OCR ampliado para validar a data atual nos registros lidos.
 - Alterações limitadas a `lib/main.dart`, `lib/i18n/app_strings.dart` e `test/widget_test.dart`. Áreas protegidas e identidade visual preservadas.
-- CI/APK desta etapa pendentes. Validação visual/funcional no aparelho permanece separada.
+- GitHub Actions #665 (run ID `49048372259`), commit `b46430b9e421cef3d01b47392de29ce1a850fecd`: SUCCESS integral — Analyze, testes, NDK, Build Release APK e Upload APK.
+- GitHub Actions #666 (run ID `49048375888`), commit final `05ba8c8af51509d4059183d05beb42e3e5e0fc2a`: SUCCESS integral — Analyze, testes, NDK, Build Release APK e Upload APK. Artefato `codm-stats-android-release`, ID `16647884976`, ZIP 47.007.534 bytes; SHA-256 ZIP `8846b9c85090336f6d730ae18ebbe6faa06f397722342174195e983488e376a3`.
+- APK final GO 534 extraído e validado como Android APK: 91.989.357 bytes; SHA-256 `c43ec8552ddcedafc52516218db879732aca7873c25650683f838c5808535a33`. Integridade do ZIP confirmada sem erros.
+- O usuário instalou/conferiu a versão GO 534 e confirmou: “Tudo certo”. Validação visual/funcional no aparelho considerada concluída por confirmação do usuário.
+- Execução final: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49048375888.
+- GO 534 encerrada. Aguardar escopo funcional explícito para a próxima etapa; não inventar mudanças.
