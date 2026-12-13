@@ -420,7 +420,7 @@ void main() {
 
     expect(find.byKey(const Key('matches-batch-queue')), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-select')), findsOneWidget);
-    expect(find.text('REGISTRO RÁPIDO DE VÁRIAS PARTIDAS'), findsOneWidget);
+    expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
     expect(find.text('0/20 PRINTS NA FILA · LIMITE DE 20'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
