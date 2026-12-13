@@ -605,16 +605,16 @@ void main() {
     await tester.tap(find.text('AVISO DE INDEPENDÊNCIA'));
     await tester.pumpAndSettle();
     expect(find.textContaining('INDEPENDENTE E NÃO OFICIAL'), findsOneWidget);
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('NÃO COLETA DADOS DE JOGO DIRETAMENTE')), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('não coleta dados de jogo diretamente')), findsOneWidget);
 
     await tester.tap(find.text('PRIVACIDADE E USO DE DADOS'));
     await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('NO PRÓPRIO APARELHO')), findsOneWidget);
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('APENAS NO SEU APARELHO')), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('no próprio aparelho')), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('apenas no seu aparelho')), findsOneWidget);
 
     await tester.tap(find.text('CONEXÃO COM A INTERNET'));
     await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('EXIGE CONEXÃO COM A INTERNET PARA FUNCIONAR')), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('exige conexão com a internet para funcionar')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
