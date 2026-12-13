@@ -743,3 +743,12 @@ Começar com:
 - APK extraído e validado: 92.071.377 bytes; SHA-256 APK `3405e120f56d498bbe582c03d632819930f3936a7102122aa47e3cc11dc092a8`. Arquivo ZIP passou no teste de integridade.
 - A compilação aprovada contém a padronização global de textos em maiúsculas para português, inglês e espanhol. O commit documental posterior não altera o código binário deste APK.
 - Validação automatizada concluída; instalação e conferência visual no aparelho ainda dependem do usuário.
+
+
+## GO 532 — Leitor único de prints (13/12/2026)
+- Removido da tela de cadastro o leitor individual de um print (botão holográfico e fluxo `_readScreenshot`).
+- Mantido como único fluxo de importação por imagem o `MatchBatchQueue`, com seleção e leitura sequencial de até 20 prints, revisão dos resultados e salvamento em lote.
+- Mantidos o serviço OCR e todas as regras/calibrações já aprovadas, utilizados pelo leitor em lote. Não alterar reconhecimento da linha azul destacada, campos extraídos ou validações.
+- Cadastro manual de partidas permanece disponível. Nenhuma alteração em avatares, Perfil, cabeçalho/banner, navegação, cálculos ou identidade visual.
+- Teste de widget atualizado para não exigir o leitor individual; testes da fila em lote permanecem.
+- CI e APK pendentes de validação após este commit. A aprovação automatizada não substitui a validação no aparelho.
