@@ -7,7 +7,6 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -15,7 +14,6 @@ import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
 import 'repositories/match_repository.dart';
 import 'services/codm_stats_calculator.dart';
-import 'services/codm_ocr_service.dart';
 import 'widgets/match_batch_queue.dart';
 import 'theme/codm_theme.dart';
 
@@ -945,157 +943,6 @@ class _CodmBottomNavigation extends StatelessWidget {
       );
 }
 
-class _HolographicScanButton extends StatefulWidget {
-  const _HolographicScanButton({
-    super.key,
-    required this.busy,
-    required this.onPressed,
-    required this.label,
-  });
-
-  final bool busy;
-  final VoidCallback? onPressed;
-  final String label;
-
-  @override
-  State<_HolographicScanButton> createState() => _HolographicScanButtonState();
-}
-
-class _HolographicScanButtonState extends State<_HolographicScanButton>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _motion = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3800),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    // Mantém o widget estável nos testes; a animação contínua é ativada no APK Release.
-    if (!kDebugMode) _motion.repeat();
-  }
-
-  @override
-  void dispose() {
-    _motion.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _motion,
-    builder: (context, _) => LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth.isFinite ? constraints.maxWidth : 320.0;
-        final beamWidth = width * .19;
-        final beamLeft = -beamWidth + (width + beamWidth) * _motion.value;
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFF20CDFF).withValues(alpha: .62)),
-            gradient: const LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-              colors: [Color(0xFF031E30), Color(0xFF051323), Color(0xFF032337)],
-            ),
-            boxShadow: const [
-              BoxShadow(color: Color(0x1900BEFF), blurRadius: 13),
-              BoxShadow(color: Color(0x1900BEFF), blurRadius: 22, spreadRadius: -8),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(11),
-            child: Stack(
-              children: [
-                const Positioned.fill(child: CustomPaint(painter: _HolographicScanlines())),
-                Positioned(
-                  left: beamLeft,
-                  top: -8,
-                  bottom: -8,
-                  width: beamWidth,
-                  child: IgnorePointer(
-                    child: Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.skewX(-.32),
-                      child: const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Color(0x0000CFFF),
-                              Color(0x1453E7FF),
-                              Color(0xB85EEeff),
-                              Color(0x1453E7FF),
-                              Color(0x0000CFFF),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    key: const Key('matches-holo-scan-action'),
-                    onPressed: widget.onPressed,
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      foregroundColor: const Color(0xFFB8F6FF),
-                      disabledForegroundColor: const Color(0xFFB8F6FF),
-                      side: BorderSide.none,
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                    ),
-                    icon: widget.busy
-                      ? const SizedBox(
-                          key: Key('matches-holo-camera'),
-                          width: 19,
-                          height: 19,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Color(0xFF12DFFF),
-                          ),
-                        )
-                      : Transform.translate(
-                          offset: Offset(0, -2 * _motion.value),
-                          child: const Icon(
-                            Icons.photo_camera_outlined,
-                            key: Key('matches-holo-camera'),
-                            size: 22,
-                            color: Color(0xFF12DFFF),
-                          ),
-                        ),
-                    label: Text(
-                      widget.label,
-                      style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: .25),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    ),
-  );
-}
-
-class _HolographicScanlines extends CustomPainter {
-  const _HolographicScanlines();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0x0D3FD7FF)
-      ..strokeWidth = 1;
-    for (double y = 11; y < size.height; y += 12) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _HolographicScanlines oldDelegate) => false;
-}
-
 class MatchEntryScreen extends StatefulWidget {
   const MatchEntryScreen({
     super.key,
@@ -1121,9 +968,6 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   final _assists = TextEditingController();
   final _accuracy = TextEditingController();
   final _impact = TextEditingController();
-  final _imagePicker = ImagePicker();
-  final _ocr = CodmOcrService();
-  bool _readingScreenshot = false;
   String _map = '';
   String _outcome = '';
   DateTime? _date;
@@ -1136,77 +980,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   @override
   void dispose() {
     _score.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
-    _accuracy.dispose(); _impact.dispose(); _ocr.dispose(); super.dispose();
+    _accuracy.dispose(); _impact.dispose(); super.dispose();
   }
 
   String _dateText(DateTime d) =>
       '${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
 
   String _modeForMap(String map) => MatchRecord.modeForMap(map);
-
-  Future<void> _readScreenshot() async {
-    if (_readingScreenshot) return;
-    final image = await _imagePicker.pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 100,
-    );
-    if (image == null || !mounted) return;
-    setState(() => _readingScreenshot = true);
-    try {
-      final result = await _ocr.recognizeFile(image.path);
-      if (!mounted) return;
-      final detectedMap = result.detectedMap;
-      final detectedOutcome = result.detectedOutcome;
-      final detectedScore = result.detectedScore;
-      setState(() {
-        if (detectedMap != null && _maps.contains(detectedMap)) {
-          _map = detectedMap;
-        }
-        if (detectedOutcome != null) _outcome = detectedOutcome;
-        if (detectedScore != null) _score.text = detectedScore;
-        // Estatísticas só são aceitas quando a linha destacada do time azul
-        // foi identificada com confiança. Nunca usar a tabela vermelha.
-        if (result.rowDetectionConfident) {
-          if (result.kills != null) _kills.text = result.kills.toString();
-          if (result.deaths != null) _deaths.text = result.deaths.toString();
-          if (result.assists != null) _assists.text = result.assists.toString();
-          if (result.impact != null) _impact.text = result.impact.toString();
-        }
-        // Precisão vem do cabeçalho geral da partida, não depende da
-        // identificação da linha destacada do time azul.
-        if (result.accuracy != null) {
-          _accuracy.text = result.accuracy!.toString().replaceAll('.', ',');
-        }
-      });
-      // Exibir e revisar exclusivamente os oito campos autorizados,
-      // na mesma ordem definida para o preenchimento do formulário.
-      final found = <String>[
-        if (detectedMap != null) 'MAPA: $detectedMap',
-        if (detectedScore != null) 'PLACAR: $detectedScore',
-        if (result.kills != null) 'BAIXAS: ${result.kills}',
-        if (result.deaths != null) 'MORTES: ${result.deaths}',
-        if (result.assists != null) 'ASSISTÊNCIAS: ${result.assists}',
-        if (result.accuracy != null) 'PRECISÃO: ${result.accuracy}%',
-        if (result.impact != null) 'IMPACTO: ${result.impact}',
-        if (detectedOutcome != null) 'RESULTADO: $detectedOutcome',
-      ];
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(!result.rowDetectionConfident
-          ? 'Não foi possível confirmar o jogador destacado do time azul. Estatísticas não preenchidas; confira manualmente.'
-          : found.isEmpty
-            ? 'Não foi possível reconhecer os dados. Confira o print e preencha manualmente.'
-            : 'Reconhecido: ${found.join(' · ')}')),
-      );
-    } catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('FALHA AO LER O PRINT: $error'.toUpperCase())),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _readingScreenshot = false);
-    }
-  }
 
   void _save() {
     final missing = <String>[];
@@ -1253,13 +1033,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     return ListView(padding: const EdgeInsets.all(14), children: [
       _SectionTitle(s('matches')),
       const SizedBox(height: 10),
-      _HolographicScanButton(
-        key: const Key('matches-holo-scan-button'),
-        busy: _readingScreenshot,
-        onPressed: _readingScreenshot ? null : _readScreenshot,
-        label: _readingScreenshot ? 'LENDO PRINT...' : 'LER PRINT AUTOMATICAMENTE',
-      ),
-      const SizedBox(height: 12),
+
       MatchBatchQueue(
         strings: s,
         onSave: widget.onSave,
