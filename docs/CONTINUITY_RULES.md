@@ -172,3 +172,12 @@ Nunca depender apenas do histórico da conversa.
 - CI #646 / run ID `49043358245`, commit de código `562a5becab2cbdf43e5a23eb3c86d87cec13b130`: Analyze, testes, NDK, Build Release e Upload APK SUCCESS.
 - Artifact ID `16646565849`; SHA-256 APK `3405e120f56d498bbe582c03d632819930f3936a7102122aa47e3cc11dc092a8`.
 - APK disponibilizado como CODM_STATS_GO531.apk. A validação visual no dispositivo permanece pendente.
+
+
+## GO 532 — Leitor único de prints (13/12/2026)
+- Removido da tela de cadastro o leitor individual de um print (botão holográfico e fluxo `_readScreenshot`).
+- Mantido como único fluxo de importação por imagem o `MatchBatchQueue`, com seleção e leitura sequencial de até 20 prints, revisão dos resultados e salvamento em lote.
+- Mantidos o serviço OCR e todas as regras/calibrações já aprovadas, utilizados pelo leitor em lote. Não alterar reconhecimento da linha azul destacada, campos extraídos ou validações.
+- Cadastro manual de partidas permanece disponível. Nenhuma alteração em avatares, Perfil, cabeçalho/banner, navegação, cálculos ou identidade visual.
+- Teste de widget atualizado para não exigir o leitor individual; testes da fila em lote permanecem.
+- CI e APK pendentes de validação após este commit. A aprovação automatizada não substitui a validação no aparelho.
