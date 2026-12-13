@@ -602,25 +602,37 @@ void main() {
     expect(find.text('PRIVACIDADE E USO DE DADOS'), findsOneWidget);
     expect(find.text('CONEXÃO COM A INTERNET'), findsOneWidget);
 
-    await tester.tap(find.text('AVISO DE INDEPENDÊNCIA'));
+    final legalTitle = find.text('AVISO DE INDEPENDÊNCIA');
+    await tester.ensureVisible(legalTitle);
+    await tester.tap(legalTitle);
     await tester.pumpAndSettle();
     expect(find.textContaining('INDEPENDENTE E NÃO OFICIAL'), findsOneWidget);
     final legalP3 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('não coleta dados de jogo diretamente'));
-    await tester.scrollUntilVisible(legalP3, 80, scrollable: find.byType(Scrollable).last);
+    final legalCard = find.ancestor(of: legalTitle, matching: find.byType(Card));
+    await tester.scrollUntilVisible(legalP3, 80,
+      scrollable: find.descendant(of: legalCard, matching: find.byType(Scrollable)));
     expect(legalP3, findsOneWidget);
 
-    await tester.tap(find.text('PRIVACIDADE E USO DE DADOS'));
+    final privacyTitle = find.text('PRIVACIDADE E USO DE DADOS');
+    await tester.ensureVisible(privacyTitle);
+    await tester.tap(privacyTitle);
     await tester.pumpAndSettle();
     final privacyP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('no próprio aparelho'));
     final privacyP2 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('apenas no seu aparelho'));
     expect(privacyP1, findsOneWidget);
-    await tester.scrollUntilVisible(privacyP2, 80, scrollable: find.byType(Scrollable).last);
+    final privacyCard = find.ancestor(of: privacyTitle, matching: find.byType(Card));
+    await tester.scrollUntilVisible(privacyP2, 80,
+      scrollable: find.descendant(of: privacyCard, matching: find.byType(Scrollable)));
     expect(privacyP2, findsOneWidget);
 
-    await tester.tap(find.text('CONEXÃO COM A INTERNET'));
+    final connectionTitle = find.text('CONEXÃO COM A INTERNET');
+    await tester.ensureVisible(connectionTitle);
+    await tester.tap(connectionTitle);
     await tester.pumpAndSettle();
     final connectionP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('exige conexão com a internet para funcionar'));
-    await tester.scrollUntilVisible(connectionP1, 80, scrollable: find.byType(Scrollable).last);
+    final connectionCard = find.ancestor(of: connectionTitle, matching: find.byType(Card));
+    await tester.scrollUntilVisible(connectionP1, 80,
+      scrollable: find.descendant(of: connectionCard, matching: find.byType(Scrollable)));
     expect(connectionP1, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
