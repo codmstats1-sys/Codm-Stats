@@ -3588,7 +3588,7 @@ class AboutScreen extends StatelessWidget {
       color: CodmColors.panel,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: Color(0x663D2F0A)),
+        side: const BorderSide(color: Color(0xFF1B5269), width: 1),
       ),
       clipBehavior: Clip.antiAlias,
       child: Theme(
@@ -3597,7 +3597,7 @@ class AboutScreen extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 12, 12),
           title: Text(strings(titleKey), style: const TextStyle(
-            color: CodmColors.good, fontSize: 13, fontWeight: FontWeight.w900)),
+            color: CodmColors.accent, fontSize: 13, fontWeight: FontWeight.w900)),
           iconColor: CodmColors.good,
           collapsedIconColor: CodmColors.good,
           children: [
