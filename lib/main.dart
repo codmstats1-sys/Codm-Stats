@@ -3595,8 +3595,8 @@ class AboutScreen extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 12, 12),
           title: Text(strings(titleKey), style: const TextStyle(
             color: CodmColors.good, fontSize: 13, fontWeight: FontWeight.w900)),
-          iconColor: CodmColors.green,
-          collapsedIconColor: CodmColors.green,
+          iconColor: CodmColors.good,
+          collapsedIconColor: CodmColors.good,
           children: [
             SizedBox(
               height: maxHeight.clamp(145.0, 280.0),
