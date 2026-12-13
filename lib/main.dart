@@ -16,6 +16,7 @@ import 'repositories/match_repository.dart';
 import 'services/codm_stats_calculator.dart';
 import 'widgets/match_batch_queue.dart';
 import 'theme/codm_theme.dart';
+import 'package:public_file_saver/public_file_saver.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -3455,16 +3456,18 @@ class _BackupScreenState extends State<BackupScreen> {
     setState(() => _busy = true);
     try {
       final backup = jsonEncode(widget.repository.createLegacyBackup());
-      final path = await FilePicker.platform.saveFile(
-        dialogTitle: widget.strings('backupExport'),
+      final bytes = Uint8List.fromList(utf8.encode(backup));
+      final saved = await PublicFileSaver().saveBytesWithDialog(
+        bytes: bytes,
         fileName: _todayFileName(),
-        type: FileType.custom,
-        allowedExtensions: ['json'],
-        bytes: Uint8List.fromList(utf8.encode(backup)),
+        mimeType: 'application/json',
       );
       if (!mounted) return;
+      final success = saved != null && saved.isSuccess;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(widget.strings(path == null ? 'backupExportCancelled' : 'backupExported'))),
+        SnackBar(content: Text(widget.strings(
+          success ? 'backupExported' : 'backupExportCancelled',
+        ))),
       );
     } catch (_) {
       if (!mounted) return;
