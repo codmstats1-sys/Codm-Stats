@@ -16,7 +16,7 @@ void main() {
       final strings = AppStrings(language);
       for (final key in [
         'matches', 'profile', 'analysis', 'backups', 'about',
-        'save', 'history', 'maps', 'backupDescription',
+        'save', 'history', 'maps', 'backupDescription', 'backupHint', 'backupExport', 'backupRestore', 'legalTitle', 'privacyTitle', 'connectionTitle',
         'batchSubtitle', 'deleteWarning', 'independence',
       ]) {
         final value = strings.call(key);
@@ -578,5 +578,45 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
+
+
+  testWidgets('BACKUPS e SOBRE reproduzem a estrutura e o conteúdo do HTML', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('BACKUPS'));
+    await tester.pumpAndSettle();
+    expect(find.text('Exporte seus registros para um arquivo ou restaure um backup anterior.'.toUpperCase()), findsOneWidget);
+    expect(find.text('EXPORTAR BACKUP'), findsOneWidget);
+    expect(find.text('RESTAURAR BACKUP'), findsOneWidget);
+
+    await tester.tap(find.text('SOBRE'));
+    await tester.pumpAndSettle();
+    expect(find.text('AVISO DE INDEPENDÊNCIA'), findsOneWidget);
+    expect(find.text('PRIVACIDADE E USO DE DADOS'), findsOneWidget);
+    expect(find.text('CONEXÃO COM A INTERNET'), findsOneWidget);
+
+    await tester.tap(find.text('AVISO DE INDEPENDÊNCIA'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('INDEPENDENTE E NÃO OFICIAL'), findsOneWidget);
+    expect(find.textContaining('NÃO COLETA DADOS DE JOGO DIRETAMENTE'), findsOneWidget);
+
+    await tester.tap(find.text('PRIVACIDADE E USO DE DADOS'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('NO PRÓPRIO APARELHO'), findsOneWidget);
+    expect(find.textContaining('APENAS NO SEU APARELHO'), findsOneWidget);
+
+    await tester.tap(find.text('CONEXÃO COM A INTERNET'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('EXIGE CONEXÃO COM A INTERNET PARA FUNCIONAR'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
 
 }
