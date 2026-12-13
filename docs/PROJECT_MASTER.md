@@ -822,3 +822,14 @@ Começar com:
 - APK extraído e validado: 92.087.585 bytes; SHA-256 `a896631685e942147377abb86a3676e9aaaa6e6a6000fd1d6525801de6b7439a`.
 - A compilação e os testes automatizados foram aprovados. Ainda depende de confirmação do usuário que a exportação realmente cria o arquivo no aparelho e que as setas aparecem ciano.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49056019693.
+
+
+## GO 538 — Espaçamento do KD acumulado por mapa (13/12/2026)
+- Ajuste estritamente visual na seção expandida de desempenho por mapas: adicionado `SizedBox(height: 8)` entre a grade de indicadores e o texto `KD ACUMULADO`.
+- Nenhum cálculo, dado, cor, dimensão dos cartões ou outro componente foi alterado.
+- Commit de código: `7210a19ebeb5479a2dd94047cf07abe72b08adf6`.
+- GitHub Actions #692 (run ID `49057546810`): SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16652582243`, ZIP 47.048.653 bytes; SHA-256 ZIP `02b9a64eda899b3d6224510838dac24636e8e4fbcb80c00c499b20f71ee928a2`.
+- APK extraído e validado como Android package: 92.087.585 bytes; SHA-256 `c0edc491ea9deaefcae285d0ed9af6e30855ca646488e8c2efd8a00c691fd995`.
+- A validação visual no aparelho depende da confirmação do usuário.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49057546810.
