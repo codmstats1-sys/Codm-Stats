@@ -3445,18 +3445,39 @@ class BackupScreen extends StatefulWidget {
 class _BackupScreenState extends State<BackupScreen> {
   bool _busy = false;
 
-  Future<void> _copyBackup() async {
-    setState(() => _busy = true);
-    final backup = jsonEncode(widget.repository.createLegacyBackup());
-    await Clipboard.setData(ClipboardData(text: backup));
-    if (!mounted) return;
-    setState(() => _busy = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(widget.strings('backupCopied'))),
-    );
+  String _todayFileName() {
+    final now = DateTime.now();
+    final date = '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    return 'codm-stats-backup-$date.json';
   }
 
-  Future<void> _selectBackupFile(TextEditingController controller) async {
+  Future<void> _exportBackup() async {
+    setState(() => _busy = true);
+    try {
+      final backup = jsonEncode(widget.repository.createLegacyBackup());
+      final path = await FilePicker.platform.saveFile(
+        dialogTitle: widget.strings('backupExport'),
+        fileName: _todayFileName(),
+        type: FileType.custom,
+        allowedExtensions: ['json'],
+        bytes: Uint8List.fromList(utf8.encode(backup)),
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.strings(path == null ? 'backupExportCancelled' : 'backupExported'))),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.strings('backupFailed'))),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _restoreBackup() async {
+    setState(() => _busy = true);
     try {
       final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -3467,98 +3488,57 @@ class _BackupScreenState extends State<BackupScreen> {
       final bytes = result.files.single.bytes;
       if (bytes == null || bytes.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(widget.strings('backupFileReadError'))),
+          SnackBar(content: Text(widget.strings('backupInvalid'))),
         );
         return;
       }
-      controller.text = utf8.decode(bytes, allowMalformed: false);
+      final source = utf8.decode(bytes, allowMalformed: false);
+      final decoded = jsonDecode(source);
+      if (decoded is! Map || decoded['format'] != 'codm-stats-backup' ||
+          decoded['schemaVersion'] != 1 || decoded['data'] is! Map) {
+        throw const FormatException('Invalid backup envelope');
+      }
+      if (!mounted) return;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          backgroundColor: CodmColors.panel,
+          title: Text(widget.strings('backupRestore')),
+          content: Text(widget.strings('backupConfirm'),
+            style: const TextStyle(color: CodmColors.muted)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(widget.strings('backupCancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(widget.strings('backupRestore')),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      final restored = await widget.repository.restoreLegacyBackup(source);
+      if (!mounted) return;
+      if (restored) await widget.onRestored();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.strings(restored ? 'backupRestored' : 'backupInvalid'))),
+      );
     } on FormatException {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(widget.strings('backupFileReadError'))),
+        SnackBar(content: Text(widget.strings('backupInvalid'))),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(widget.strings('backupFileReadError'))),
+        SnackBar(content: Text(widget.strings('backupFailed'))),
       );
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-  }
-
-  Future<void> _restoreBackup() async {
-    final controller = TextEditingController();
-    final source = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: CodmColors.panel,
-        title: Text(widget.strings('restoreBackup')),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              OutlinedButton.icon(
-                onPressed: () => _selectBackupFile(controller),
-                icon: const Icon(Icons.folder_open),
-                label: Text(widget.strings('selectBackupFile')),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: controller,
-                minLines: 5,
-                maxLines: 9,
-                decoration: InputDecoration(
-                  hintText: widget.strings('pasteBackup'),
-                  alignLabelWithHint: true,
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(widget.strings('cancel')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: Text(widget.strings('restore')),
-          ),
-        ],
-      ),
-    );
-    controller.dispose();
-    if (source == null || source.trim().isEmpty || !mounted) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: CodmColors.panel,
-        title: Text(widget.strings('restoreBackup')),
-        content: Text(widget.strings('backupConfirm'),
-          style: const TextStyle(color: CodmColors.muted)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(widget.strings('cancel')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(widget.strings('restore')),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !mounted) return;
-
-    setState(() => _busy = true);
-    final restored = await widget.repository.restoreLegacyBackup(source);
-    if (!mounted) return;
-    if (restored) await widget.onRestored();
-    if (!mounted) return;
-    setState(() => _busy = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(widget.strings(restored ? 'backupRestored' : 'backupInvalid'))),
-    );
   }
 
   @override
@@ -3570,20 +3550,20 @@ class _BackupScreenState extends State<BackupScreen> {
       _Panel(child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(widget.strings('backupDescription'),
+          Text(widget.strings('backupHint'),
             style: const TextStyle(color: CodmColors.muted, height: 1.5)),
           const SizedBox(height: 14),
-          FilledButton.icon(
-            onPressed: _busy ? null : _copyBackup,
-            icon: const Icon(Icons.copy),
-            label: Text(widget.strings('exportBackup')),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _busy ? null : _restoreBackup,
-            icon: const Icon(Icons.restore),
-            label: Text(widget.strings('restoreBackup')),
-          ),
+          Row(children: [
+            Expanded(child: FilledButton(
+              onPressed: _busy ? null : _exportBackup,
+              child: Text(widget.strings('backupExport')),
+            )),
+            const SizedBox(width: 8),
+            Expanded(child: FilledButton(
+              onPressed: _busy ? null : _restoreBackup,
+              child: Text(widget.strings('backupRestore')),
+            )),
+          ]),
           if (_busy) const Padding(
             padding: EdgeInsets.only(top: 12),
             child: LinearProgressIndicator(minHeight: 2),
@@ -3597,15 +3577,74 @@ class _BackupScreenState extends State<BackupScreen> {
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key, required this.strings});
   final AppStrings strings;
+
+  Widget _notice(BuildContext context, String titleKey, List<String> paragraphKeys) {
+    final maxHeight = MediaQuery.sizeOf(context).height * .28;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      color: CodmColors.panel,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0x663D2F0A)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 12, 12),
+          title: Text(strings(titleKey), style: const TextStyle(
+            color: CodmColors.yellow, fontSize: 13, fontWeight: FontWeight.w900)),
+          iconColor: CodmColors.green,
+          collapsedIconColor: CodmColors.green,
+          children: [
+            SizedBox(
+              height: maxHeight.clamp(145.0, 280.0),
+              child: Scrollbar(
+                thumbVisibility: true,
+                child: ListView(
+                  padding: const EdgeInsets.only(right: 8),
+                  children: paragraphKeys.map((key) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: _aboutRichText(strings(key)),
+                  )).toList(),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _aboutRichText(String value) {
+    final spans = <TextSpan>[];
+    final pattern = RegExp(r'<b>(.*?)</b>', dotAll: true);
+    var cursor = 0;
+    for (final match in pattern.allMatches(value)) {
+      if (match.start > cursor) {
+        spans.add(TextSpan(text: value.substring(cursor, match.start)));
+      }
+      spans.add(TextSpan(text: match.group(1), style: const TextStyle(
+        color: CodmColors.text, fontWeight: FontWeight.w900)));
+      cursor = match.end;
+    }
+    if (cursor < value.length) spans.add(TextSpan(text: value.substring(cursor)));
+    return Text.rich(TextSpan(children: spans), style: const TextStyle(
+      color: CodmColors.muted, fontSize: 12, height: 1.5));
+  }
+
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(14), children: [
-    _SectionTitle(strings('about')),
-    _Panel(child: Text(strings('independence'),
-      style: const TextStyle(color: CodmColors.muted, height: 1.6))),
-    const SizedBox(height: 8),
-    _Panel(child: Text(strings('online'),
-      style: const TextStyle(color: CodmColors.muted, height: 1.6))),
-  ]);
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.all(14),
+    children: [
+      _SectionTitle(strings('about')),
+      const SizedBox(height: 12),
+      _notice(context, 'legalTitle', ['legalP1', 'legalP2', 'legalP3', 'legalP4']),
+      _notice(context, 'privacyTitle', ['privacyP1', 'privacyP2']),
+      _notice(context, 'connectionTitle', ['connectionP1', 'connectionP2']),
+    ],
+  );
 }
 
 class _SectionTitle extends StatelessWidget {
