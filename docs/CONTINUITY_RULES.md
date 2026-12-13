@@ -165,3 +165,10 @@ Nunca depender apenas do histórico da conversa.
 - Não alterar o conteúdo original persistido apenas para atender à apresentação; transformar os textos no momento de exibição.
 - Não alterar OCR, avatares, cálculos, identidade visual, Perfil, cabeçalho/banner ou navegação como consequência desta regra.
 - Incluir testes de regressão para garantir que novas traduções permaneçam em maiúsculas.
+
+
+## GO 531 — STATUS DE ENTREGA
+- Regra global de caixa alta implementada no código e coberta por testes nos três idiomas.
+- CI #646 / run ID `49043358245`, commit de código `562a5becab2cbdf43e5a23eb3c86d87cec13b130`: Analyze, testes, NDK, Build Release e Upload APK SUCCESS.
+- Artifact ID `16646565849`; SHA-256 APK `3405e120f56d498bbe582c03d632819930f3936a7102122aa47e3cc11dc092a8`.
+- APK disponibilizado como CODM_STATS_GO531.apk. A validação visual no dispositivo permanece pendente.
