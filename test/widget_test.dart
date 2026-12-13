@@ -410,6 +410,29 @@ void main() {
 
 
 
+  testWidgets('registro manual recebe a data atual automaticamente', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: MatchEntryScreen(
+          strings: AppStrings('pt'),
+          records: const [],
+          onSave: (_) async {},
+          onSaveBatch: (_) async => true,
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('REGISTRO MANUAL'), findsOneWidget);
+    final dateButton = find.byKey(const Key('manual-entry-date'));
+    await tester.ensureVisible(dateButton);
+    await tester.pumpAndSettle();
+    final now = DateTime.now();
+    final expectedDate = '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    expect(find.text(expectedDate), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('fila de prints em lote é apresentada na aba Partidas', (tester) async {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
