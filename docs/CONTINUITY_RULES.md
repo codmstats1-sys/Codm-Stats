@@ -225,3 +225,14 @@ Nunca depender apenas do histórico da conversa.
 - APK gerado e publicado como artifact. Instalação/conferência visual no dispositivo permanece pendente de confirmação do usuário.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49053328489.
 - Não iniciar nova alteração sem escopo explícito do usuário.
+
+
+## GO 536 — BACKUPS / SOBRE (13/12/2026)
+- Falha confirmada pelo usuário: exportação de backup. Corrigida para diálogo nativo de criação de documento Android via `public_file_saver`; preservar formato JSON oficial e fluxo de restauração.
+- SOBRE: títulos, indicadores/setas e bordas dos três painéis usam paleta ciano do app; não alterar textos ou estrutura.
+- Commits: `a896941477928fdbcae4efcd1391813dda440728`, `4a8e7cf2481d75b4516ff626cd6e0f27871aa18a`, `202bac59ef91b7bb97e39fa0a026eed4c3ff752b`.
+- CI #686 / run ID `49054654041`: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16651077830`, ZIP 47.045.766 bytes, SHA-256 `045a5f18c9c373217417b02e5f25515be933fdb799d847d5e5a240a83118a0a8`; expira 27/12/2026.
+- APK: 92.054.817 bytes, SHA-256 `1ecba9ecdc98ea051dbbcfa8c936b8247cd09accbc4a4422c8c510e437815930`.
+- Link CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49054654041.
+- Pendente: usuário validar exportação de JSON no aparelho Android. Não afirmar validação em dispositivo antes da confirmação.
