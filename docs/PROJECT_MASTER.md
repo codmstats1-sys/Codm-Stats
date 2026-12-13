@@ -783,3 +783,16 @@ Começar com:
 - O usuário instalou/conferiu a versão GO 534 e confirmou: “Tudo certo”. Validação visual/funcional no aparelho considerada concluída por confirmação do usuário.
 - Execução final: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49048375888.
 - GO 534 encerrada. Aguardar escopo funcional explícito para a próxima etapa; não inventar mudanças.
+
+
+
+## GO 535 — Fidelidade das abas BACKUPS e SOBRE (13/12/2026)
+- Escopo: validar que as abas BACKUPS e SOBRE preservam o conteúdo e a estrutura definidos no HTML oficial, sem redesenho visual.
+- Mantidos os textos legais, de privacidade e conexão nos três idiomas; nenhum texto ou comportamento de produção foi alterado nesta correção de testes.
+- Ajustes de teste em `test/widget_test.dart`: removida a rolagem frágil de listas internas aninhadas; verificações de conteúdo não visível passaram a consultar as strings oficiais em `AppStrings`. Corrigida a comparação de texto renderizado em maiúsculas.
+- Commits de correção dos testes: `44347db0d228deb2446e5ed3d903b7eac86a3f04`, `e89ca90f5044123ddfdd0f6156a455db5ec65bdb`, `e18c86d49127533a03f2c215fdbd0b5889631fcb`, `554e7137e476c3358a5acc5e8b662efb3255a6d1`.
+- GitHub Actions #681 (run ID `49053328489`), commit final `554e7137e476c3358a5acc5e8b662efb3255a6d1`: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16649948481`, ZIP 47.021.663 bytes; SHA-256 ZIP `7690f1416fd1518f79da78037504be0d7b2077e00fcf571cf7cbcee9485dabb4`; expira em 27/12/2026.
+- Validação automatizada aprovada. Instalação e conferência visual no aparelho ainda dependem do usuário; não declarar validação em dispositivo.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49053328489.
+- GO 535 concluída. Aguardar escopo funcional explícito para a próxima etapa; não inventar mudanças.
