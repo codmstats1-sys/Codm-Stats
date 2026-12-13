@@ -810,3 +810,15 @@ Começar com:
 - A exportação precisa de validação funcional no aparelho (salvar JSON pelo diálogo e conferir arquivo); não declarar teste físico concluído até confirmação do usuário.
 - Execução final: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49054654041.
 - GO 536 entregue; aguardar retorno do usuário sobre exportação no Android.
+
+
+## GO 537 — Correção da exportação e setas da aba SOBRE (13/12/2026)
+- Após vídeo do usuário demonstrar que o diálogo de exportação não aparecia na GO 536, a exportação foi alterada para salvar o JSON diretamente em Downloads/CODM STATS por meio de `PublicFileSaver().save(...)`, evitando o fluxo de diálogo que falhou no aparelho.
+- O método agora apresenta confirmação de sucesso ou mensagem de erro; o formato JSON oficial e a restauração foram preservados.
+- Corrigidas explicitamente as duas propriedades do ExpansionTile da aba SOBRE: `iconColor` e `collapsedIconColor` agora usam `CodmColors.accent` (ciano), removendo `CodmColors.good` (verde).
+- Commit de código: `7ca6aad2c52f3a0c1e4f092b7e7f5bc0350ea2aa`.
+- GitHub Actions #689 (run ID `49056019693`): SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `16652285209`, ZIP 47.048.591 bytes; SHA-256 ZIP `c76965e5444308f2a2ab267935d1647b63104d1ff76ee9d088c3d3f54c07246b`; expira em 27/12/2026.
+- APK extraído e validado: 92.087.585 bytes; SHA-256 `a896631685e942147377abb86a3676e9aaaa6e6a6000fd1d6525801de6b7439a`.
+- A compilação e os testes automatizados foram aprovados. Ainda depende de confirmação do usuário que a exportação realmente cria o arquivo no aparelho e que as setas aparecem ciano.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49056019693.
