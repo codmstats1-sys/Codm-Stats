@@ -3600,16 +3600,21 @@ class AboutScreen extends StatelessWidget {
           children: [
             SizedBox(
               height: maxHeight.clamp(145.0, 280.0),
-              child: Scrollbar(
-                thumbVisibility: true,
-                child: ListView(
-                  padding: const EdgeInsets.only(right: 8),
-                  children: paragraphKeys.map((key) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: _aboutRichText(strings(key)),
-                  )).toList(),
-                ),
-              ),
+              child: Builder(builder: (context) {
+                final scrollController = ScrollController();
+                return Scrollbar(
+                  controller: scrollController,
+                  thumbVisibility: true,
+                  child: ListView(
+                    controller: scrollController,
+                    padding: const EdgeInsets.only(right: 8),
+                    children: paragraphKeys.map((key) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: _aboutRichText(strings(key)),
+                    )).toList(),
+                  ),
+                );
+              }),
             ),
           ],
         ),
