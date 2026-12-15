@@ -859,3 +859,16 @@ Começar com:
 - APK extraído e identificado como pacote Android: 92.087.585 bytes; SHA-256 `7baa60284f33822b7aefda1e0aadf76033d44382e438a4a68362dc8967f041ef`; arquivo local `/mnt/data/codm-stats-go540/app-release.apk`.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49500203323.
 - Validação automatizada concluída. A conferência visual no aparelho permanece pendente da instalação pelo usuário.
+
+## GO 541 — Edição e exclusão de partidas no histórico (15/12/2026)
+- A aba de partidas/histórico agora apresenta ações de editar e excluir em cada registro, mantendo os cartões e a estrutura visual existentes.
+- Editar reutiliza o editor já existente no Perfil e encaminha a partida atualizada ao fluxo central de persistência/atualização de estatísticas.
+- Excluir solicita confirmação antes de remover o registro e atualiza os dados pelo fluxo central já existente.
+- Ajustes de compatibilidade no editor: opção de mapa `DESCONHECIDO`, validação de placar somente para mapas com modo reconhecido e data inicial segura para registros sem data.
+- Avatares e OCR não foram modificados.
+- Teste de widget atualizado para fornecer os callbacks obrigatórios da tela de histórico.
+- Commits: `226f48d37aad405c0655e304fe860a9be1823d6f`, `13c73c881f20545c7e975fbca399e34465c0e9ee`, `e5fc14675124b83b08411333aaca9e273c2fe314` e `e9c3fdc36e61ca8276aa633167499e0198e23e76`.
+- GitHub Actions #712 (run ID `49651336071`), commit final `e9c3fdc36e61ca8276aa633167499e0198e23e76`, tentativa 2: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK. A tentativa 1 passou Analyze e testes, mas o Maven Central respondeu HTTP 429 durante a resolução de dependências; a repetição da etapa falha concluiu com sucesso.
+- Artefato `codm-stats-android-release`, ID `16932199648`, ZIP 47.070.733 bytes; SHA-256 `529be94938b8dde72d8fa0e7c8fc181eb313e7633212ec123d21347bdddedb35`; expira em 29/12/2026.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49651336071.
+- Validação automatizada aprovada. A instalação e a conferência funcional no aparelho (editar, salvar e excluir partidas reais, incluindo registros incompletos) permanecem pendentes de validação pelo usuário.
