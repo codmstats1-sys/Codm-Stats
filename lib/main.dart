@@ -1169,6 +1169,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               onPressed: () => _deleteHistoryMatch(m),
             ),
           ]),
+          ])),
         )),
     ]);
   }
