@@ -275,4 +275,6 @@ Nunca depender apenas do histórico da conversa.
 - Usar `CodmStatsCalculator.formatKd` para novos locais de exibição de KD.
 - Inclui KD normal, KD de Impacto, meta, tendência, histórico, partidas, mapas, KD acumulado e análises.
 - Não alterar cálculos, classificações, cores, dados armazenados nem a formatação de outros números.
-- Implementação e validação de CI/APK devem ser registradas no Documento Mestre.
+- Implementação concluída nos commits `c8d6718e2532eb424977b16cbfe60760767588c9`, `6991af05173ba3ca72dd4df84086afe727dd1950`, `af89da37e5c2c6f59c5aa3ca91fc28f0a54d6aaf` e testes finais `1cb3e699631aaf6418d87ba552dca61b7658c904`.
+- CI #706 / run ID `49500203323`: SUCCESS integral; APK artifact ID `16859633522`; SHA-256 APK `7baa60284f33822b7aefda1e0aadf76033d44382e438a4a68362dc8967f041ef`.
+- Validação visual no aparelho ainda pendente; ver relatório completo no Documento Mestre.
