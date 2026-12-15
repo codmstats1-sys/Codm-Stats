@@ -853,5 +853,9 @@ Começar com:
 - Os intervalos textuais de KD também exibem ponto decimal. O campo de edição da meta usa exemplo `1.50`.
 - Nenhum cálculo, classificação, cor, valor persistido, OCR, avatar ou componente visual foi alterado. Outros números e percentuais mantêm a formatação anterior.
 - Teste unitário adicionado para garantir ponto decimal e precisão configurável.
-- Commit de implementação, CI e artefato APK: preencher após validação desta etapa.
-- Validação visual no aparelho: pendente de instalação e conferência pelo usuário.
+- Implementação: commits `c8d6718e2532eb424977b16cbfe60760767588c9` (formatador central), `6991af05173ba3ca72dd4df84086afe727dd1950` e `af89da37e5c2c6f59c5aa3ca91fc28f0a54d6aaf` (aplicação em todas as exibições de KD); teste unitário e ajustes de widget nos commits `66c9af6093976f89905c4b12e65169449bbe5bdf`, `021898cd0ed73766a77d813a937e04a54f727bd4` e `1cb3e699631aaf6418d87ba552dca61b7658c904`.
+- GitHub Actions #706 (run ID `49500203323`), commit final de código/testes `1cb3e699631aaf6418d87ba552dca61b7658c904`: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK. As execuções #704 e #705 falharam somente por expectativas antigas nos testes de widget; corrigidas antes da execução final.
+- Artefato `codm-stats-android-release`, ID `16859633522`, ZIP 47.047.412 bytes; SHA-256 ZIP `6b5c47737203172d2ad6f017bd6b397cb730d72102c39aa65f3b2b3d0c172873`, expira em 29/12/2026.
+- APK extraído e identificado como pacote Android: 92.087.585 bytes; SHA-256 `7baa60284f33822b7aefda1e0aadf76033d44382e438a4a68362dc8967f041ef`; arquivo local `/mnt/data/codm-stats-go540/app-release.apk`.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49500203323.
+- Validação automatizada concluída. A conferência visual no aparelho permanece pendente da instalação pelo usuário.
