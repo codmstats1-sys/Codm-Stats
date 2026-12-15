@@ -23,6 +23,10 @@ class MapPerformance {
 class CodmStatsCalculator {
   const CodmStatsCalculator._();
 
+  /// Formatação única de KD: ponto decimal em todos os idiomas e telas.
+  static String formatKd(num value, {int decimals = 2}) =>
+      value.toStringAsFixed(decimals);
+
   /// Regra confirmada: KD normal = (baixas + assistências) / mortes.
   /// Replica a regra do HTML: mortes zero usa denominador mínimo 1.
   static double? normalKd({
