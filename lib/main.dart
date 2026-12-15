@@ -440,6 +440,7 @@ class _CodmHomePageState extends State<CodmHomePage>
       MatchEntryScreen(
         strings: s, records: _records, onSave: _saveMatch,
         onSaveBatch: _saveMatchesBatch,
+        onEdit: _updateMatch, onDelete: _deleteMatch,
       ),
       ProfileScreen(strings: s, name: _playerName, records: _records,
           animationVersion: _profileIntroVersion,
@@ -951,11 +952,15 @@ class MatchEntryScreen extends StatefulWidget {
     required this.records,
     required this.onSave,
     required this.onSaveBatch,
+    required this.onEdit,
+    required this.onDelete,
   });
   final AppStrings strings;
   final List<MatchRecord> records;
   final Future<void> Function(MatchRecord) onSave;
   final Future<bool> Function(List<MatchRecord>) onSaveBatch;
+  final Future<void> Function(MatchRecord) onEdit;
+  final Future<void> Function(String) onDelete;
 
   @override
   State<MatchEntryScreen> createState() => _MatchEntryScreenState();
@@ -988,6 +993,34 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       '${d.year.toString().padLeft(4,'0')}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
 
   String _modeForMap(String map) => MatchRecord.modeForMap(map);
+
+  Future<void> _editHistoryMatch(MatchRecord record) async {
+    final edited = await _showProfileMatchEditor(context, widget.strings, record);
+    if (edited != null) await widget.onEdit(edited);
+  }
+
+  Future<void> _deleteHistoryMatch(MatchRecord record) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(widget.strings('confirmDelete')),
+        content: Text(widget.strings('deleteWarning')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(widget.strings('cancel')),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(widget.strings('delete')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await widget.onDelete(record.id);
+  }
 
   void _save() {
     final missing = <String>[];
@@ -1116,6 +1149,27 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold,
                 color: m.isComplete ? CodmColors.good : CodmColors.medium)),
           ])),
+          const SizedBox(width: 8),
+          Column(mainAxisSize: MainAxisSize.min, children: [
+            IconButton(
+              key: Key('history-edit-' + m.id),
+              tooltip: s('edit'),
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              padding: EdgeInsets.zero,
+              icon: const Icon(Icons.edit_outlined, color: CodmColors.accent, size: 18),
+              onPressed: () => _editHistoryMatch(m),
+            ),
+            IconButton(
+              key: Key('history-delete-' + m.id),
+              tooltip: s('delete'),
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              padding: EdgeInsets.zero,
+              icon: const Icon(Icons.delete_outline, color: CodmColors.loss, size: 18),
+              onPressed: () => _deleteHistoryMatch(m),
+            ),
+          ]),
         )),
     ]);
   }
@@ -2956,11 +3010,11 @@ Future<MatchRecord?> _showProfileMatchEditor(
   final assists = TextEditingController(text: record.assists.toString());
   final accuracy = TextEditingController(text: (record.accuracy ?? 0).toString());
   final impact = TextEditingController(text: (record.impact ?? 0).toString());
-  const maps = ['FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS',
+  const maps = ['DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS',
     'MELTDOWN','HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL'];
-  var map = maps.contains(record.map) ? record.map : maps.first;
+  var map = maps.contains(record.map) ? record.map : 'DESCONHECIDO';
   var outcome = record.outcome;
-  var date = record.date;
+  var date = record.date.millisecondsSinceEpoch > 0 ? record.date : DateTime.now();
   MatchRecord? result;
   await showDialog<void>(context: context,
     builder: (dialogContext) => StatefulBuilder(
@@ -3027,7 +3081,8 @@ Future<MatchRecord?> _showProfileMatchEditor(
             if (k == null || d == null || a == null || imp == null || acc == null ||
                 k < 0 || d < 0 || a < 0 || imp < 0 || acc < 0 || acc > 100 ||
                 score.text.trim().isEmpty ||
-                !MatchRecord.isValidScoreForMap(map, score.text.trim())) {
+                (MatchRecord.modeForMap(map).isNotEmpty &&
+                 !MatchRecord.isValidScoreForMap(map, score.text.trim()))) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(strings('editValidationError'))));
               return;
