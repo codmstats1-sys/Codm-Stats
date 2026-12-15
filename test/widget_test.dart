@@ -418,6 +418,8 @@ void main() {
           records: const [],
           onSave: (_) async {},
           onSaveBatch: (_) async => true,
+          onEdit: (_) async {},
+          onDelete: (_) async {},
         ),
       ),
     ));
