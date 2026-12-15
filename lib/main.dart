@@ -1148,7 +1148,6 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             Text(m.isComplete ? s('complete') : s('incomplete'),
               style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold,
                 color: m.isComplete ? CodmColors.good : CodmColors.medium)),
-          ])),
           const SizedBox(width: 8),
           Column(mainAxisSize: MainAxisSize.min, children: [
             IconButton(
