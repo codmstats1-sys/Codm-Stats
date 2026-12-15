@@ -268,3 +268,11 @@ Nunca depender apenas do histórico da conversa.
 - APK 92.087.585 bytes, SHA-256 `3adfe45ab7616e51261fdae53e621313529e70595a96d4879e90b49bfae0b67d`.
 - Link CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49087707258.
 - Aguardar validação visual no aparelho.
+
+
+## GO 540 — Formatação global de KD (15/12/2026)
+- Regra obrigatória: todo valor exibido como KD usa ponto decimal em PT/EN/ES; nunca converter KD para vírgula.
+- Usar `CodmStatsCalculator.formatKd` para novos locais de exibição de KD.
+- Inclui KD normal, KD de Impacto, meta, tendência, histórico, partidas, mapas, KD acumulado e análises.
+- Não alterar cálculos, classificações, cores, dados armazenados nem a formatação de outros números.
+- Implementação e validação de CI/APK devem ser registradas no Documento Mestre.
