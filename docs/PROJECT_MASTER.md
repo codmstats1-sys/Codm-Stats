@@ -845,3 +845,13 @@ Começar com:
 - APK extraído: 92.087.585 bytes; SHA-256 `3adfe45ab7616e51261fdae53e621313529e70595a96d4879e90b49bfae0b67d`.
 - CI aprovado e APK extraído/verificado. Validação visual no aparelho ainda depende do usuário.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49087707258.
+
+
+## GO 540 — Padronização global do separador decimal de KD (15/12/2026)
+- Todos os valores apresentados como KD passam a usar ponto decimal, independentemente do idioma: exemplos `1.50`, `1.69`, `1.70` e `2.57`.
+- Criado `CodmStatsCalculator.formatKd` como formatador central e aplicado aos indicadores do Perfil, KD de Impacto, metas, tendências, partidas recentes, estatísticas por mapa, KD acumulado, análises e melhores/piores partidas.
+- Os intervalos textuais de KD também exibem ponto decimal. O campo de edição da meta usa exemplo `1.50`.
+- Nenhum cálculo, classificação, cor, valor persistido, OCR, avatar ou componente visual foi alterado. Outros números e percentuais mantêm a formatação anterior.
+- Teste unitário adicionado para garantir ponto decimal e precisão configurável.
+- Commit de implementação, CI e artefato APK: preencher após validação desta etapa.
+- Validação visual no aparelho: pendente de instalação e conferência pelo usuário.
