@@ -3,6 +3,16 @@ import 'package:codm_stats/models/match_record.dart';
 import 'package:codm_stats/services/codm_stats_calculator.dart';
 
 void main() {
+  group('Formatação de KD', () {
+    test('mantém ponto decimal em qualquer idioma e precisão', () {
+      expect(CodmStatsCalculator.formatKd(1.5), '1.50');
+      expect(CodmStatsCalculator.formatKd(1.69), '1.69');
+      expect(CodmStatsCalculator.formatKd(2.57), '2.57');
+      expect(CodmStatsCalculator.formatKd(1.5, decimals: 1), '1.5');
+      expect(CodmStatsCalculator.formatKd(-0.25), '-0.25');
+    });
+  });
+
   group('KD normal', () {
     test('uses kills plus assists divided by deaths', () {
       expect(
