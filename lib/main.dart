@@ -1180,11 +1180,11 @@ class ProfileScreen extends StatelessWidget {
             children: [
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
-                  display: (kd ?? 0).toStringAsFixed(2), color: kdColor),
+                  display: CodmStatsCalculator.formatKd(kd ?? 0), color: kdColor),
               const SizedBox(width: 18),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
-                  display: impactKd.toStringAsFixed(2), color: impactColor),
+                  display: CodmStatsCalculator.formatKd(impactKd), color: impactColor),
               const SizedBox(width: 12),
               _ProfileRing(animationVersion: animationVersion,
                   circleKey: const Key('profile-ring-win-rate'),
@@ -1254,15 +1254,15 @@ class ProfileScreen extends StatelessWidget {
         children: [
           _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
               ranges: [
-                (strings.language == 'en' ? '0.00–1.39' : '0,00–1,39', CodmColors.indicatorBad),
-                (strings.language == 'en' ? '1.40–1.59' : '1,40–1,59', CodmColors.indicatorMedium),
-                (strings.language == 'en' ? '1.60 OR HIGHER' : strings.language == 'es' ? '1,60 O MÁS' : '1,60 OU MAIS', CodmColors.indicatorGood),
+                (strings.language == 'en' ? '0.00–1.39' : '0.00–1.39', CodmColors.indicatorBad),
+                (strings.language == 'en' ? '1.40–1.59' : '1.40–1.59', CodmColors.indicatorMedium),
+                (strings.language == 'en' ? '1.60 OR HIGHER' : strings.language == 'es' ? '1.60 O MÁS' : '1.60 OU MAIS', CodmColors.indicatorGood),
               ]),
           _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
               ranges: [
                 ('0.00–1.39', CodmColors.indicatorBad),
                 ('1.40–1.59', CodmColors.indicatorMedium),
-                (strings.language == 'en' ? '1.60 OR HIGHER' : strings.language == 'es' ? '1,60 O MÁS' : '1,60 OU MAIS', CodmColors.indicatorGood),
+                (strings.language == 'en' ? '1.60 OR HIGHER' : strings.language == 'es' ? '1.60 O MÁS' : '1.60 OU MAIS', CodmColors.indicatorGood),
               ]),
           _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
         ],
@@ -1449,12 +1449,12 @@ class _CompetitivePanel extends StatelessWidget {
   }
 
   Future<void> _editGoal(BuildContext context) async {
-    final controller = TextEditingController(text: kdGoal.toStringAsFixed(2));
+    final controller = TextEditingController(text: CodmStatsCalculator.formatKd(kdGoal));
     final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
       backgroundColor: CodmColors.panel, title: Text(strings('editKdGoal')),
       content: TextField(controller: controller, autofocus: true,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        decoration: const InputDecoration(hintText: '1,50')),
+        decoration: const InputDecoration(hintText: '1.50')),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx), child: Text(strings('cancel'))),
         FilledButton(onPressed: () => Navigator.pop(ctx, controller.text), child: Text(strings('save'))),
@@ -1511,7 +1511,7 @@ class _CompetitivePanel extends StatelessWidget {
     final goalComplete = records.isNotEmpty && overall >= kdGoal;
     final goalNote = records.isEmpty ? strings('goalEmpty') :
         goalComplete ? strings('goalAchieved') :
-        '${strings('goalGap')} ${(kdGoal - overall).toStringAsFixed(2)} ${strings('goalReachedSuffix')}';
+        '${strings('goalGap')} ${CodmStatsCalculator.formatKd(kdGoal - overall)} ${strings('goalReachedSuffix')}';
 
     return Container(
       width: double.infinity,
@@ -1634,12 +1634,12 @@ class _CompetitivePanel extends StatelessWidget {
                   _PremiumLabel(strings('recentKd'), compact: compact),
                   SizedBox(height: compact ? 4 : 7),
                   Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
-                    Text(recent.isEmpty ? '—' : recentKd.toStringAsFixed(2),
+                    Text(recent.isEmpty ? '—' : CodmStatsCalculator.formatKd(recentKd),
                       style: TextStyle(fontSize: compact ? 18 : 23,
                         height: 1.05, fontWeight: FontWeight.w900,
                         color: CodmColors.text)),
                     if (hasComparison)
-                      Text('${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)}',
+                      Text('${delta > 0 ? '+' : ''}${CodmStatsCalculator.formatKd(delta.abs())}',
                         style: TextStyle(fontSize: compact ? 9 : 11,
                           fontWeight: FontWeight.w800, color: trendColor)),
                   ]),
@@ -1666,7 +1666,7 @@ class _CompetitivePanel extends StatelessWidget {
             bestWin > 0 ? strings('bestWinStreak') : strings('noBestWinStreak'), compact: compact)),
         SizedBox(width: compact ? 5 : 8),
         Expanded(child: _PremiumMetric(strings('trend'), trend,
-            hasTrend ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} ${strings('deltaComparison')}'
+            hasTrend ? '${delta > 0 ? '+' : ''}${CodmStatsCalculator.formatKd(delta.abs())} ${strings('deltaComparison')}'
                 : strings('recordMore'), valueColor: trendColor, compact: compact)),
       ]),
       SizedBox(height: compact ? 5 : 10),
@@ -1694,14 +1694,14 @@ class _CompetitivePanel extends StatelessWidget {
           SizedBox(height: compact ? 4 : 10),
           RichText(text: TextSpan(style: TextStyle(color: CodmColors.text,
               fontSize: compact ? 11 : 14, fontWeight: FontWeight.w700),
-            children: [TextSpan(text: strings('goalPrefix')), TextSpan(text: kdGoal.toStringAsFixed(2))])),
+            children: [TextSpan(text: strings('goalPrefix')), TextSpan(text: CodmStatsCalculator.formatKd(kdGoal))])),
           SizedBox(height: compact ? 4 : 12),
           Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Expanded(child: Row(children: [
-              Expanded(child: _GoalValue(strings('currentKd'), overall.toStringAsFixed(2),
+              Expanded(child: _GoalValue(strings('currentKd'), CodmStatsCalculator.formatKd(overall),
                   valueColor: const Color(0xFFFFB4BB), compact: compact)),
               SizedBox(width: compact ? 5 : 10),
-              Expanded(child: _GoalValue(strings('target'), kdGoal.toStringAsFixed(2), showDivider: false, compact: compact)),
+              Expanded(child: _GoalValue(strings('target'), CodmStatsCalculator.formatKd(kdGoal), showDivider: false, compact: compact)),
             ])),
             SizedBox(width: compact ? 6 : 12),
             _GoalProgressRing(key: ValueKey('goal-ring-$animationVersion'), progress: progress / 100, label: '$progress%', complete: goalComplete),
@@ -2703,7 +2703,7 @@ class _ProfileMapCard extends StatelessWidget {
                     strings('matches').toLowerCase(),
                     style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
                   const SizedBox(height: 4),
-                  Text('KD ' + kd.toStringAsFixed(2),
+                  Text('KD ' + CodmStatsCalculator.formatKd(kd),
                     style: TextStyle(color: kdColor, fontSize: 12,
                       fontWeight: FontWeight.w900)),
                 ])),
@@ -2770,7 +2770,7 @@ class _ProfileMapCard extends StatelessWidget {
                         ]))),
                   ]),
                   const SizedBox(height: 4),
-                  Text('KD ' + kd.toStringAsFixed(2) + ' · ' +
+                  Text('KD ' + CodmStatsCalculator.formatKd(kd) + ' · ' +
                     performance.kills.toString() + ' ' +
                     strings('totalKills') + ' · ' +
                     performance.deaths.toString() + ' ' +
@@ -2891,9 +2891,8 @@ class ProfileRecentMatches extends StatelessWidget {
                             _RecentStat(label: 'D', value: record.deaths.toString()),
                             _RecentStat(label: 'A', value: record.assists.toString()),
                             _RecentStat(label: 'KD', value:
-                              (CodmStatsCalculator.normalKd(kills: record.kills,
-                                assists: record.assists, deaths: record.deaths) ?? 0)
-                                .toStringAsFixed(2)),
+                              CodmStatsCalculator.formatKd(CodmStatsCalculator.normalKd(kills: record.kills,
+                                assists: record.assists, deaths: record.deaths) ?? 0)),
                             _RecentStat(label: '%', value:
                               (record.accuracy ?? 0).toStringAsFixed(0)),
                           ]),
@@ -3183,7 +3182,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             _stat(_t('BAIXAS','KILLS','BAJAS'),'$totalK',_t('Média ${_f(totalK/byKd.length)}/jogo','Avg. ${_f(totalK/byKd.length)}/match','Prom. ${_f(totalK/byKd.length)}/partida')),
             _stat(_t('ASSISTÊNCIAS','ASSISTS','ASISTENCIAS'),'$totalA',_t('Média ${_f(totalA/byKd.length)}/jogo','Avg. ${_f(totalA/byKd.length)}/match','Prom. ${_f(totalA/byKd.length)}/partida')),
             _stat(_t('MORTES','DEATHS','MUERTES'),'$totalD',_t('Média ${_f(totalD/byKd.length)}/jogo','Avg. ${_f(totalD/byKd.length)}/match','Prom. ${_f(totalD/byKd.length)}/partida')),
-            _stat(_t('KD de participação','Contribution K/D','K/D de participación'),_f(contributionKd)),
+            _stat(_t('KD de participação','Contribution K/D','K/D de participación'),CodmStatsCalculator.formatKd(contributionKd)),
           ]),
           const SizedBox(height:12),
           Text(_t('COMPOSIÇÃO DAS AÇÕES OFENSIVAS','OFFENSIVE ACTIONS BREAKDOWN','COMPOSICIÓN DE ACCIONES OFENSIVAS'),style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),
@@ -3203,8 +3202,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         const SizedBox(height:10),
         if(kdRows.isEmpty&&impactRows.isEmpty)Text(_t('Não há partidas com KD ou Impacto numérico suficiente para esta análise.','There are no matches with enough numeric K/D or Impact data.','No hay partidas con datos numéricos suficientes de K/D o Impacto.'),style:const TextStyle(color:CodmColors.muted))
         else GridView.count(key:const Key('analysis-highlights-grid'),crossAxisCount:2,shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisSpacing:8,mainAxisSpacing:8,childAspectRatio:1.55,children:[
-          _HudIntro(child:_highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:_f(kdRows.first.v))),
-          _HudIntro(child:_highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:_f(kdRows.last.v))),
+          _HudIntro(child:_highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:CodmStatsCalculator.formatKd(kdRows.first.v))),
+          _HudIntro(child:_highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:CodmStatsCalculator.formatKd(kdRows.last.v))),
           _HudIntro(child:_highlight(_t('Maior Impacto','Highest Impact','Impacto más alto'),impactRows.isEmpty?null:impactRows.first,impactRows.isEmpty?null:impactRows.first.impact.toString())),
           _HudIntro(child:_highlight(_t('Menor Impacto','Lowest Impact','Impacto más bajo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString())),
         ]),
@@ -3328,7 +3327,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                   ],
                                 )),
                                 const SizedBox(width:5),
-                                Text('KD ${_f(m.mapKd)}',
+                                Text('KD ${CodmStatsCalculator.formatKd(m.mapKd)}',
                                   style:const TextStyle(color:Color(0xFFEAF8FF),
                                     fontSize:10,fontWeight:FontWeight.w900,
                                     shadows:[Shadow(color:Colors.black,blurRadius:3)])),
@@ -3376,7 +3375,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                           _MapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1)),
                         ]),
                         const SizedBox(height: 8),
-                        Text('KD ACUMULADO: ${_f(m.mapKd)}',
+                        Text('KD ACUMULADO: ${CodmStatsCalculator.formatKd(m.mapKd)}',
                           style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
                         if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
                       ]),
@@ -3417,7 +3416,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           Text(_win(r.outcome)?_t('VITÓRIA','VICTORY','VICTORIA'):_t('DERROTA','DEFEAT','DERROTA'),style:TextStyle(color:_win(r.outcome)?const Color(0xFF00F078):const Color(0xFFFF3157),fontWeight:FontWeight.w900,fontSize:12)),
           Text(r.map.toUpperCase(),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w800)),
           Text('${r.score} · ${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year}',style:const TextStyle(color:CodmColors.muted,fontSize:10))
-        ])),Text('KD ${_f((r.kills+r.assists)/(r.deaths>0?r.deaths:1))}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w800,fontSize:11))
+        ])),Text('KD ${CodmStatsCalculator.formatKd((r.kills+r.assists)/(r.deaths>0?r.deaths:1))}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w800,fontSize:11))
       ]))))).toList())),
     ]);
   }
