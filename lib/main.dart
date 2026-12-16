@@ -1139,6 +1139,22 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         ...widget.records.map((m) => Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: _Panel(child: Row(children: [
+            if (((m.printPartida ?? m.printIncompleto)?.toString() ?? '').isNotEmpty &&
+                File((m.printPartida ?? m.printIncompleto).toString()).existsSync())
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: InkWell(
+                  key: Key('history-print-' + m.id),
+                  onTap: () => _showStoredMatchPrint(context, m),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.file(
+                      File((m.printPartida ?? m.printIncompleto).toString()),
+                      width: 58, height: 58, fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(m.map.isEmpty ? s('unknownMap') : m.map.toUpperCase(), style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
               Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
@@ -3003,6 +3019,29 @@ class _RecentStat extends StatelessWidget {
 String _profileDate(DateTime d) => d.day.toString().padLeft(2, '0') + '/' +
   d.month.toString().padLeft(2, '0') + '/' + d.year.toString();
 
+Future<void> _showStoredMatchPrint(BuildContext context, MatchRecord record) async {
+  final path = (record.printPartida ?? record.printIncompleto)?.toString() ?? '';
+  if (path.isEmpty || !await File(path).exists() || !context.mounted) return;
+  await showDialog<void>(
+    context: context,
+    barrierColor: Colors.black87,
+    builder: (dialogContext) => Dialog(
+      backgroundColor: const Color(0xFF061522),
+      insetPadding: const EdgeInsets.all(12),
+      child: Stack(children: [
+        InteractiveViewer(minScale: .8, maxScale: 5,
+          child: Image.file(File(path), fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => const Center(
+              child: Icon(Icons.broken_image_outlined,
+                color: Colors.white54, size: 48)))),
+        Positioned(top: 4, right: 4, child: IconButton(
+          onPressed: () => Navigator.pop(dialogContext),
+          icon: const Icon(Icons.close, color: Colors.white))),
+      ]),
+    ),
+  );
+}
+
 Future<MatchRecord?> _showProfileMatchEditor(
   BuildContext context, AppStrings strings, MatchRecord record) async {
   final score = TextEditingController(text: record.score);
@@ -3025,6 +3064,29 @@ Future<MatchRecord?> _showProfileMatchEditor(
         content: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (((record.printPartida ?? record.printIncompleto)?.toString() ?? '').isNotEmpty &&
+                File((record.printPartida ?? record.printIncompleto).toString()).existsSync())
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const Text('PRINT ORIGINAL DA PARTIDA · TOQUE PARA AMPLIAR',
+                    style: TextStyle(color: CodmColors.muted, fontSize: 9,
+                      fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 5),
+                  InkWell(
+                    key: Key('edit-match-print-${record.id}'),
+                    onTap: () => _showStoredMatchPrint(dialogContext, record),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: SizedBox(height: 150, width: double.infinity,
+                        child: Image.file(
+                          File((record.printPartida ?? record.printIncompleto).toString()),
+                          fit: BoxFit.contain,
+                        )),
+                    ),
+                  ),
+                ]),
+              ),
             DropdownButtonFormField<String>(
               initialValue: map, isExpanded: true,
               decoration: InputDecoration(labelText: strings('map')),
