@@ -278,3 +278,12 @@ Nunca depender apenas do histórico da conversa.
 - Implementação concluída nos commits `c8d6718e2532eb424977b16cbfe60760767588c9`, `6991af05173ba3ca72dd4df84086afe727dd1950`, `af89da37e5c2c6f59c5aa3ca91fc28f0a54d6aaf` e testes finais `1cb3e699631aaf6418d87ba552dca61b7658c904`.
 - CI #706 / run ID `49500203323`: SUCCESS integral; APK artifact ID `16859633522`; SHA-256 APK `7baa60284f33822b7aefda1e0aadf76033d44382e438a4a68362dc8967f041ef`.
 - Validação visual no aparelho ainda pendente; ver relatório completo no Documento Mestre.
+
+
+## GO 542 — Regras específicas de continuidade
+- Referência visual aprovada: captura HTML dos cards VITÓRIA/DERROTA enviada em 16/12/2026. A aba Análise deve reproduzir estrutura e conteúdo completos: miniatura do print/mapa, resultado, mapa, modo, placar, baixas, mortes, assistências, KD com ponto, precisão, data, Impacto e ação EDITAR; vitória verde e derrota vermelha.
+- Análise: permitir visualização ampliada do print e edição usando o mesmo fluxo central do Histórico. Não exibir ação EXCLUIR na Análise.
+- Histórico/Partidas: manter edição e exclusão com confirmação e permitir ver o print ampliado. Editor deve exibir o print atual e preservar sua referência quando salvar.
+- Não considerar miniatura de mapa equivalente ao print original. Usar printPartida; recorrer a printIncompleto quando aplicável. Se arquivo não estiver acessível, sinalizar ausência sem quebrar o card.
+- Atualização de um registro deve refletir no Histórico, Análise e cálculos derivados. Avatares, OCR, cabeçalho/banner, Backups e Sobre são áreas protegidas.
+- GO 542 ainda depende da validação da GitHub Actions para o commit final e de conferência visual/funcional no aparelho.
