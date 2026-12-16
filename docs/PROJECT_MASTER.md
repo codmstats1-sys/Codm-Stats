@@ -872,3 +872,15 @@ Começar com:
 - Artefato `codm-stats-android-release`, ID `16932199648`, ZIP 47.070.733 bytes; SHA-256 `529be94938b8dde72d8fa0e7c8fc181eb313e7633212ec123d21347bdddedb35`; expira em 29/12/2026.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49651336071.
 - Validação automatizada aprovada. A instalação e a conferência funcional no aparelho (editar, salvar e excluir partidas reais, incluindo registros incompletos) permanecem pendentes de validação pelo usuário.
+
+
+## GO 542 — Paridade dos cards de partidas e visualização de prints (16/12/2026)
+- Referência visual obrigatória: captura HTML enviada pelo usuário em 16/12/2026. Na seção ÚLTIMAS PARTIDAS da aba ANÁLISE, os cartões devem preservar o arranjo e a hierarquia da captura: borda/brilho verde para vitória e vermelho para derrota; miniatura à esquerda; resultado em destaque; mapa, modo e placar; baixas, mortes, assistências, KD com ponto decimal, precisão; data e Impacto; ação EDITAR à direita em ciano.
+- A exclusão permanece somente no Histórico/aba PARTIDAS, conforme decisão aprovada. A Análise oferece edição e visualização do print, sem ação de exclusão.
+- Alteração inicial em lib/main.dart: AnalysisScreen recebe callback central onEditMatch; os cinco registros recentes agora usam cartão dedicado com todas as informações aprovadas, ação de edição e cores por resultado. O KD usa CodmStatsCalculator.formatKd.
+- Adicionada miniatura do print original (printPartida, com fallback printIncompleto) na seção de Análise quando o arquivo está disponível; toque abre visualizador ampliável. Se não houver print acessível, permanece miniatura do mapa.
+- Adicionada prévia clicável do print no editor compartilhado e miniatura clicável nos registros do Histórico, com visualizador ampliável. A edição mantém as referências de print existentes no MatchRecord.
+- Avatares, OCR, cabeçalho/banner, Backups, Sobre e regras de cálculo não foram intencionalmente alterados.
+- Commits de código: 5f754069b824d5d29198d96e8230b61f2ab41278 (cartões da Análise) e fe7e4b3b14999b5b1f04a89bef9580de784596d4 (prévia de print no editor e Histórico).
+- GitHub Actions #714 (run ID 49828638787) e #715 (run ID 49828696292) foram iniciadas para commits sequenciais da etapa. No momento deste registro, ambas estavam em andamento; ainda não declarar compilação validada nem entregar APK.
+- Pendências obrigatórias: aguardar CI do commit final; corrigir eventuais falhas; confirmar visualmente a paridade em aparelho; testar print de registro antigo e recente, edição e persistência, sincronização dos cálculos e exclusão somente no Histórico.
