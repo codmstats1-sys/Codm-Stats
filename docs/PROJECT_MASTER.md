@@ -884,3 +884,15 @@ Começar com:
 - Commits de código: 5f754069b824d5d29198d96e8230b61f2ab41278 (cartões da Análise) e fe7e4b3b14999b5b1f04a89bef9580de784596d4 (prévia de print no editor e Histórico).
 - GitHub Actions #714 (run ID 49828638787) e #715 (run ID 49828696292) foram iniciadas para commits sequenciais da etapa. No momento deste registro, ambas estavam em andamento; ainda não declarar compilação validada nem entregar APK.
 - Pendências obrigatórias: aguardar CI do commit final; corrigir eventuais falhas; confirmar visualmente a paridade em aparelho; testar print de registro antigo e recente, edição e persistência, sincronização dos cálculos e exclusão somente no Histórico.
+
+
+## GO 542 — Paridade dos cards de partidas e visualização de prints (16/12/2026)
+- Referência visual: captura HTML enviada pelo usuário em 16/12/2026. Na seção ÚLTIMAS PARTIDAS da aba ANÁLISE, cartões exibem resultado, mapa, modo, placar, baixas, mortes, assistências, KD com ponto decimal, precisão, data, impacto e ação EDITAR.
+- Cores: borda/brilho verde para vitória e vermelho para derrota; ação EDITAR em ciano.
+- A exclusão permanece somente no Histórico/aba PARTIDAS. A Análise oferece edição e visualização do print, sem ação de exclusão.
+- A miniatura do print original (printPartida, com fallback printIncompleto) aparece na Análise quando o arquivo está disponível; toque abre visualizador ampliável. Sem print acessível, permanece miniatura do mapa.
+- Adicionada prévia clicável do print no editor compartilhado e miniatura clicável nos registros do Histórico, com visualizador ampliável. A edição mantém as referências de print existentes no MatchRecord.
+- Avatares, OCR, cabeçalho/banner, Backups, Sobre e regras de cálculo não foram intencionalmente alterados.
+- Commits de código: 5f754069b824d5d29198d96e8230b61f2ab41278 (cartões da Análise) e fe7e4b3b14999b5b1f04a89bef9580de784596d4 (prévia de print no editor e Histórico).
+- GitHub Actions #714 (run ID 49828638787) e #715 (run ID 49828696292) foram iniciadas para commits sequenciais da etapa. Ambas estavam em andamento no último registro; ainda não declarar compilação validada nem entregar APK.
+- Pendências: aguardar CI do commit final; corrigir eventuais falhas; validar visualmente em aparelho; testar prints antigos e recentes, edição e persistência, atualização dos cálculos e exclusão somente no Histórico.
