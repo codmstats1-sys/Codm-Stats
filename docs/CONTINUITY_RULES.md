@@ -295,3 +295,6 @@ Nunca depender apenas do histórico da conversa.
 - Artefato `codm-stats-android-release`, ID `17013594124`; SHA-256 ZIP `1f58e07e001abd68bb55648704131d6720335ca2a0ad64c3a487b29f0e85da5b`; expira em 30/12/2026.
 - CI não substitui validação no dispositivo. Confirmar prévia de prints locais e persistência de edição/exclusão.
 - Preservar como pendência: edição de registros incompletos ainda não reproduz integralmente o comportamento HTML; não declarar paridade total até corrigir e testar.
+
+
+- GO 543: compactar somente os cards de partidas da aba Análise, preservando métricas, miniaturas, cores, edição e identidade. Commit de código `6aa3d2890e15691329e411d573d5cab4c07714f1`; dimensões e espaçamentos estão documentados em `docs/PROJECT_MASTER.md`. OCR, avatares e outras abas permanecem fora do escopo.
