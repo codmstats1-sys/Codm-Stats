@@ -906,3 +906,12 @@ Começar com:
 - CI confirma análise, testes, compilação Release e publicação do artefato. Não equivale a teste visual/funcional em aparelho.
 - Pendências de validação no aparelho: abrir miniaturas/prints locais em Análise, editor e Histórico; confirmar persistência após edição e exclusão apenas no Histórico. A prévia depende de o caminho local do arquivo ainda existir; formatos antigos/base64 ainda precisam de verificação específica.
 - Paridade do editor para registros incompletos ainda não está integralmente resolvida: o editor compartilhado exige campos e pode limpar `missingFields`; comparar e corrigir em etapa própria com base no HTML.
+
+
+## GO 543 — Compactação visual dos cards da aba Análise
+- Commit de implementação: `6aa3d2890e15691329e411d573d5cab4c07714f1`.
+- Em `lib/main.dart`, a miniatura dos cards de partidas da Análise foi reduzida de 112×126 para 96×108 logical px; padding vertical e espaçamentos internos foram recalibrados para reduzir altura sem remover métricas.
+- Hierarquia textual refinada: título 14 px, linha de mapa/modo/placar 10,5 px com altura de linha controlada, métricas 10,5 px; ícones 13 px. Espaçamento entre grupos e linhas de métricas foi ampliado para evitar textos visualmente colados.
+- Botão EDITAR ficou ligeiramente mais estreito (68 px), mantendo ação, cor ciano, borda e ícone.
+- Mantidos: miniatura/preview, mapa, modo, placar, baixas, mortes, assistências, KD, precisão, data, impacto, cor vitória/derrota, edição e demais funcionalidades. Nenhuma alteração em OCR, avatares ou outras abas.
+- Aguardando resultado da GitHub Actions para validar Analyze, testes e APK Release. Validação visual no aparelho ainda pendente.
