@@ -896,3 +896,13 @@ Começar com:
 - Commits de código: 5f754069b824d5d29198d96e8230b61f2ab41278 (cartões da Análise) e fe7e4b3b14999b5b1f04a89bef9580de784596d4 (prévia de print no editor e Histórico).
 - GitHub Actions #714 (run ID 49828638787) e #715 (run ID 49828696292) foram iniciadas para commits sequenciais da etapa. Ambas estavam em andamento no último registro; ainda não declarar compilação validada nem entregar APK.
 - Pendências: aguardar CI do commit final; corrigir eventuais falhas; validar visualmente em aparelho; testar prints antigos e recentes, edição e persistência, atualização dos cálculos e exclusão somente no Histórico.
+
+
+### GO542 — Fechamento e validação final (16/12/2026)
+- Commit final da branch: `a7bb02a209c3765ac340951abc10eddfc4d6f4ae`.
+- GitHub Actions #718 / run ID `49829075786`: SUCCESS integral. Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK concluídos com sucesso.
+- Artefato `codm-stats-android-release`, ID `17013594124`, ZIP 47.089.840 bytes; SHA-256 do ZIP `1f58e07e001abd68bb55648704131d6720335ca2a0ad64c3a487b29f0e85da5b`; expira em 30/12/2026.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49829075786.
+- CI confirma análise, testes, compilação Release e publicação do artefato. Não equivale a teste visual/funcional em aparelho.
+- Pendências de validação no aparelho: abrir miniaturas/prints locais em Análise, editor e Histórico; confirmar persistência após edição e exclusão apenas no Histórico. A prévia depende de o caminho local do arquivo ainda existir; formatos antigos/base64 ainda precisam de verificação específica.
+- Paridade do editor para registros incompletos ainda não está integralmente resolvida: o editor compartilhado exige campos e pode limpar `missingFields`; comparar e corrigir em etapa própria com base no HTML.
