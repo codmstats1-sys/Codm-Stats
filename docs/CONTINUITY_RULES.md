@@ -287,3 +287,11 @@ Nunca depender apenas do histórico da conversa.
 - Não considerar miniatura de mapa equivalente ao print original. Usar printPartida; recorrer a printIncompleto quando aplicável. Se arquivo não estiver acessível, sinalizar ausência sem quebrar o card.
 - Atualização de um registro deve refletir no Histórico, Análise e cálculos derivados. Avatares, OCR, cabeçalho/banner, Backups e Sobre são áreas protegidas.
 - GO 542 ainda depende da validação da GitHub Actions para o commit final e de conferência visual/funcional no aparelho.
+
+
+## GO542 — status de execução atualizado (16/12/2026)
+- Commit final: `a7bb02a209c3765ac340951abc10eddfc4d6f4ae`.
+- GitHub Actions #718 / run ID `49829075786`: SUCCESS integral, incluindo Analyze, testes, NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `17013594124`; SHA-256 ZIP `1f58e07e001abd68bb55648704131d6720335ca2a0ad64c3a487b29f0e85da5b`; expira em 30/12/2026.
+- CI não substitui validação no dispositivo. Confirmar prévia de prints locais e persistência de edição/exclusão.
+- Preservar como pendência: edição de registros incompletos ainda não reproduz integralmente o comportamento HTML; não declarar paridade total até corrigir e testar.
