@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -448,7 +449,7 @@ class _CodmHomePageState extends State<CodmHomePage>
           language: _language, onLanguageChanged: _setLanguage,
           kdGoal: _kdGoal, onKdGoalChanged: _setKdGoal,
           onEditMatch: _updateMatch, onDeleteMatch: _deleteMatch),
-      AnalysisScreen(strings: s, records: _records),
+      AnalysisScreen(strings: s, records: _records, onEditMatch: _updateMatch),
       BackupScreen(strings: s, repository: widget.repository, onRestored: _afterBackupRestore),
       AboutScreen(strings: s),
     ];
@@ -3104,9 +3105,10 @@ Future<MatchRecord?> _showProfileMatchEditor(
 
 
 class AnalysisScreen extends StatefulWidget {
-  const AnalysisScreen({super.key, required this.strings, required this.records});
+  const AnalysisScreen({super.key, required this.strings, required this.records, required this.onEditMatch});
   final AppStrings strings;
   final List<MatchRecord> records;
+  final Future<void> Function(MatchRecord) onEditMatch;
 
   @override
   State<AnalysisScreen> createState() => _AnalysisScreenState();
@@ -3465,20 +3467,159 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           child:Text(_t('Nenhum mapa encontrado.','No maps found.','No se encontraron mapas.'),style:const TextStyle(color:CodmColors.muted))),
       ])), 
       const SizedBox(height:10),
-      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_HudIntro(child:Padding(padding:const EdgeInsets.only(bottom:7),child:_Panel(padding:const EdgeInsets.all(9),child:Row(children:[
-        ClipRRect(borderRadius:BorderRadius.circular(9),child:FutureBuilder<Uint8List?>(future:_MapArtwork.imageFor(r.map),builder:(context,s)=>SizedBox(width:72,height:66,child:s.data==null?const ColoredBox(color:CodmColors.panel2,child:Icon(Icons.map_outlined,color:CodmColors.muted)):Image.memory(s.data!,fit:BoxFit.cover)))),
-        const SizedBox(width:9),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisAlignment:MainAxisAlignment.center,children:[
-          Text(_win(r.outcome)?_t('VITÓRIA','VICTORY','VICTORIA'):_t('DERROTA','DEFEAT','DERROTA'),style:TextStyle(color:_win(r.outcome)?const Color(0xFF00F078):const Color(0xFFFF3157),fontWeight:FontWeight.w900,fontSize:12)),
-          Text(r.map.toUpperCase(),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w800)),
-          Text('${r.score} · ${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year}',style:const TextStyle(color:CodmColors.muted,fontSize:10))
-        ])),Text('KD ${CodmStatsCalculator.formatKd((r.kills+r.assists)/(r.deaths>0?r.deaths:1))}',style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w800,fontSize:11))
-      ]))))).toList())),
+      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_AnalysisMatchCard(
+        record:r, strings:strings, won:_win(r.outcome),
+        onEdit:()=>_editAnalysisMatch(context,r),
+      )).toList())),
     ]);
+  }
+
+  Future<void> _editAnalysisMatch(BuildContext context, MatchRecord record) async {
+    final edited = await _showProfileMatchEditor(context, strings, record);
+    if (edited != null) await widget.onEditMatch(edited);
   }
 
   Widget _group(Key key,String title,String desc,Widget child,{bool initiallyExpanded=true})=>_Panel(padding:EdgeInsets.zero,child:Material(color:Colors.transparent,child:ExpansionTile(key:key,initiallyExpanded:initiallyExpanded,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:CodmColors.muted,iconColor:CodmColors.accent,title:Text(title,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:CodmColors.muted,fontSize:10)),children:[child])));
   Widget _stat(String label,String value,[String? sub])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
   Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${r.outcome}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
+}
+
+class _AnalysisMatchCard extends StatelessWidget {
+  const _AnalysisMatchCard({required this.record, required this.strings,
+    required this.won, required this.onEdit});
+  final MatchRecord record;
+  final AppStrings strings;
+  final bool won;
+  final VoidCallback onEdit;
+
+  String _date(DateTime d) =>
+      '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
+
+  Future<void> _showPrint(BuildContext context, String path) async {
+    if (path.isEmpty || !await File(path).exists()) return;
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      barrierColor: Colors.black87,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: const Color(0xFF061522),
+        insetPadding: const EdgeInsets.all(12),
+        child: Stack(children: [
+          InteractiveViewer(minScale: .8, maxScale: 5,
+            child: Image.file(File(path), fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const Center(
+                child: Icon(Icons.broken_image_outlined,
+                  color: Colors.white54, size: 48)))),
+          Positioned(top: 4, right: 4, child: IconButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            icon: const Icon(Icons.close, color: Colors.white))),
+        ]),
+      ),
+    );
+  }
+
+  Widget _stat(IconData icon, String value) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 14, color: const Color(0xFF58DFF8)),
+      const SizedBox(width: 4),
+      Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: Color(0xFFB8CAD5), fontSize: 11))),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = won ? const Color(0xFF00E96B) : const Color(0xFFFF3157);
+    final kd = CodmStatsCalculator.formatKd(
+      (record.kills + record.assists) / (record.deaths > 0 ? record.deaths : 1));
+    final printPath = (record.printPartida ?? record.printIncompleto)?.toString() ?? '';
+    final thumb = FutureBuilder<bool>(
+      future: printPath.isEmpty ? Future<bool>.value(false) : File(printPath).exists(),
+      builder: (context, snapshot) {
+        final hasPrint = snapshot.data == true;
+        return GestureDetector(
+          key: Key('analysis-print-${record.id}'),
+          onTap: hasPrint ? () => _showPrint(context, printPath) : null,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(2),
+            child: SizedBox(
+              width: 112, height: 126,
+              child: hasPrint
+                ? Image.file(File(printPath), fit: BoxFit.cover)
+                : FutureBuilder<Uint8List?>(
+                    future: _MapArtwork.imageFor(record.map),
+                    builder: (context, map) => map.data == null
+                      ? const ColoredBox(color: Color(0xFF071521),
+                          child: Icon(Icons.map_outlined, color: CodmColors.muted))
+                      : Image.memory(map.data!, fit: BoxFit.cover)),
+            ),
+          ),
+        );
+      },
+    );
+    return _HudIntro(child: Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Container(
+        key: Key('analysis-match-card-${record.id}'),
+        padding: const EdgeInsets.all(9),
+        decoration: BoxDecoration(
+          color: const Color(0xFF031522),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: accent, width: 1.6),
+          boxShadow: [BoxShadow(color: accent.withValues(alpha: .22),
+            blurRadius: 9, spreadRadius: .4)],
+        ),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          thumb,
+          const SizedBox(width: 9),
+          Expanded(child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(won ? strings('win').toUpperCase() : strings('loss').toUpperCase(),
+                style: TextStyle(color: accent, fontSize: 16,
+                  fontWeight: FontWeight.w900)),
+              const SizedBox(height: 4),
+              Text('${record.map.toUpperCase()}  ·  ${record.mode}  ·  ${record.score}',
+                maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Color(0xFFE5F4FB),
+                  fontSize: 11, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 8),
+              Wrap(spacing: 9, runSpacing: 6, children: [
+                _stat(Icons.bar_chart, '${record.kills} ${strings('kills').toUpperCase()}'),
+                _stat(Icons.sports_kabaddi, '${record.deaths} ${strings('deaths').toUpperCase()}'),
+                _stat(Icons.groups_2_outlined, '${record.assists} ${strings('assists').toUpperCase()}'),
+                _stat(Icons.analytics_outlined, 'K/D $kd'),
+                _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
+              ]),
+              const SizedBox(height: 8),
+              Wrap(spacing: 8, children: [
+                _stat(Icons.calendar_month, _date(record.date)),
+                _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
+              ]),
+            ],
+          )),
+          const SizedBox(width: 5),
+          SizedBox(width: 76, child: OutlinedButton(
+            key: Key('analysis-edit-${record.id}'),
+            onPressed: onEdit,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: const Color(0xFF55DFFF),
+              side: const BorderSide(color: Color(0xFF00CFFF), width: 1.2),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.edit_outlined, size: 16),
+              const SizedBox(height: 3),
+              Text(strings('edit').toUpperCase(),
+                style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w900)),
+            ]),
+          )),
+        ]),
+      ),
+    ));
+  }
 }
 
 double _sqrt(double value) {
