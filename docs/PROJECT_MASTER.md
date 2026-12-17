@@ -915,3 +915,11 @@ Começar com:
 - Botão EDITAR ficou ligeiramente mais estreito (68 px), mantendo ação, cor ciano, borda e ícone.
 - Mantidos: miniatura/preview, mapa, modo, placar, baixas, mortes, assistências, KD, precisão, data, impacto, cor vitória/derrota, edição e demais funcionalidades. Nenhuma alteração em OCR, avatares ou outras abas.
 - Aguardando resultado da GitHub Actions para validar Analyze, testes e APK Release. Validação visual no aparelho ainda pendente.
+
+
+## GO 544 — Compactação reforçada dos cards da aba Análise (17/12/2026)
+- Feedback visual do usuário sobre GO 543: os cards ainda estavam excessivamente altos no aparelho; a compactação anterior não resolveu o problema.
+- Alteração restrita ao widget `_AnalysisMatchCard` em `lib/main.dart`: miniatura 72×82 logical px; padding e espaçamentos verticais reduzidos; título 12 px; linha mapa/modo/placar 9 px; métricas 9 px com ícones 11 px; botão EDITAR 54 px com ícone e texto menores.
+- Mantidas todas as informações (resultado, mapa, modo, placar, baixas, mortes, assistências, KD com ponto, precisão, data e Impacto), miniatura/visualização, cores vitória/derrota e edição. Nenhuma alteração em OCR, avatares ou outras abas.
+- Commit de código: `e17faae23f4eb58add5b8d59ba1f742b80596544`.
+- Aguardando GitHub Actions: Analyze, testes, NDK, Build release APK e Upload APK. A redução precisa ser conferida visualmente pelo usuário no aparelho; não declarar aprovada antes dessa confirmação.
