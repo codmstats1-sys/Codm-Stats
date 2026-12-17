@@ -1467,7 +1467,7 @@ class _CompetitivePanel extends StatelessWidget {
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF101A31),
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(14),
                                     border: Border.all(color: const Color(0xFF65569C), width: 1.2),
                                   ),
                                   child: Text(strings('premiumInfoNote').toUpperCase(),
@@ -3583,11 +3583,11 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _stat(IconData icon, String value) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 13, color: const Color(0xFF58DFF8)),
-      const SizedBox(width: 5),
+      Icon(icon, size: 11, color: const Color(0xFF58DFF8)),
+      const SizedBox(width: 3),
       Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: Color(0xFFB8CAD5), fontSize: 10.5,
-          height: 1.25))),
+        style: const TextStyle(color: Color(0xFFB8CAD5), fontSize: 9,
+          height: 1.1))),
     ],
   );
 
@@ -3607,7 +3607,7 @@ class _AnalysisMatchCard extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(2),
             child: SizedBox(
-              width: 96, height: 108,
+              width: 72, height: 82,
               child: hasPrint
                 ? Image.file(File(printPath), fit: BoxFit.cover)
                 : FutureBuilder<Uint8List?>(
@@ -3622,10 +3622,10 @@ class _AnalysisMatchCard extends StatelessWidget {
       },
     );
     return _HudIntro(child: Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 7),
       child: Container(
         key: Key('analysis-match-card-${record.id}'),
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
           borderRadius: BorderRadius.circular(16),
@@ -3635,48 +3635,48 @@ class _AnalysisMatchCard extends StatelessWidget {
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           thumb,
-          const SizedBox(width: 10),
+          const SizedBox(width: 7),
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(won ? strings('win').toUpperCase() : strings('loss').toUpperCase(),
-                style: TextStyle(color: accent, fontSize: 14,
+                style: TextStyle(color: accent, fontSize: 12,
                   fontWeight: FontWeight.w900)),
-              const SizedBox(height: 6),
-              Text('${record.map.toUpperCase()}  ·  ${record.mode}  ·  ${record.score}',
+              const SizedBox(height: 3),
+              Text('${record.map.toUpperCase()  ·  ${record.mode}  ·  ${record.score}',
                 maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Color(0xFFE5F4FB),
-                  fontSize: 10.5, height: 1.3, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 9),
-              Wrap(spacing: 11, runSpacing: 8, children: [
+                  fontSize: 9, height: 1.15, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 5),
+              Wrap(spacing: 6, runSpacing: 3, children: [
                 _stat(Icons.bar_chart, '${record.kills} ${strings('kills').toUpperCase()}'),
                 _stat(Icons.sports_kabaddi, '${record.deaths} ${strings('deaths').toUpperCase()}'),
                 _stat(Icons.groups_2_outlined, '${record.assists} ${strings('assists').toUpperCase()}'),
                 _stat(Icons.analytics_outlined, 'K/D $kd'),
                 _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
               ]),
-              const SizedBox(height: 9),
-              Wrap(spacing: 11, runSpacing: 7, children: [
+              const SizedBox(height: 4),
+              Wrap(spacing: 6, runSpacing: 3, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
                 _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
               ]),
             ],
           )),
-          const SizedBox(width: 5),
-          SizedBox(width: 68, child: OutlinedButton(
+          const SizedBox(width: 3),
+          SizedBox(width: 54, child: OutlinedButton(
             key: Key('analysis-edit-${record.id}'),
             onPressed: onEdit,
             style: OutlinedButton.styleFrom(
               foregroundColor: const Color(0xFF55DFFF),
               side: const BorderSide(color: Color(0xFF00CFFF), width: 1.2),
-              padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 5),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
             ),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.edit_outlined, size: 15),
-              const SizedBox(height: 4),
+              const Icon(Icons.edit_outlined, size: 12),
+              const SizedBox(height: 2),
               Text(strings('edit').toUpperCase(),
-                style: const TextStyle(fontSize: 8.5, fontWeight: FontWeight.w900)),
+                style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.w900)),
             ]),
           )),
         ]),
