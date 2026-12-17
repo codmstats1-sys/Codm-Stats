@@ -3643,7 +3643,7 @@ class _AnalysisMatchCard extends StatelessWidget {
                 style: TextStyle(color: accent, fontSize: 12,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
-              Text('${record.map.toUpperCase()  ·  ${record.mode}  ·  ${record.score}',
+              Text('${record.map.toUpperCase()}  ·  ${record.mode}  ·  ${record.score}',
                 maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Color(0xFFE5F4FB),
                   fontSize: 9, height: 1.15, fontWeight: FontWeight.w700)),
