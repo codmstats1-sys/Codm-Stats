@@ -298,3 +298,9 @@ Nunca depender apenas do histórico da conversa.
 
 
 - GO 543: compactar somente os cards de partidas da aba Análise, preservando métricas, miniaturas, cores, edição e identidade. Commit de código `6aa3d2890e15691329e411d573d5cab4c07714f1`; dimensões e espaçamentos estão documentados em `docs/PROJECT_MASTER.md`. OCR, avatares e outras abas permanecem fora do escopo.
+
+
+## GO 544 — Regra de continuidade
+- Feedback do usuário: compactação GO 543 ainda deixou os cards de partidas da Análise gigantes no aparelho.
+- A GO 544 reduz novamente miniatura, tipografia, espaçamentos e botão EDITAR exclusivamente em `_AnalysisMatchCard`; manter todas as métricas, preview, edição, cores e conteúdo. Não alterar OCR, avatares ou outras abas.
+- Commit de código: `e17faae23f4eb58add5b8d59ba1f742b80596544`. Validar CI e aguardar confirmação visual no aparelho antes de aprovar a compactação.
