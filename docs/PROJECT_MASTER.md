@@ -941,3 +941,16 @@ Começar com:
 - APK extraído e conferido: app-release.apk, 92.170.409 bytes; SHA-256 fb73cb0a8d4a4edec914462241a5a6d407cf58f8069b5c3b473afb84deb39658.
 - A falha do Action #735 foi causada por chave duplicada na tabela de traduções; a correção foi consolidada antes do commit final #736. #736 validou o estado final.
 - CI confirma análise estática, testes automatizados, preparação do NDK, compilação Release e upload do APK. Não substitui a validação visual/funcional no aparelho. Aguardar instalação e conferência pelo usuário de modos, miniaturas de mapas e ampliação do print no editor.
+
+
+## GO 546 — Idade de inclusão dos mapas e internacionalização (18/12/2026)
+- Adicionado ao modelo `MatchRecord` o campo persistente `mapAddedAt`, separado da data da partida. O campo é serializado nos formatos interno e legado de backup.
+- O repositório define um único instante de primeira inclusão para cada mapa: registros novos do mesmo mapa reutilizam o timestamp já existente; inclusão em lote compartilha o mesmo instante; edição preserva o valor.
+- Para históricos anteriores sem esse metadado, a migração registra a primeira observação local do mapa na primeira leitura após esta atualização. Esse valor não é apresentado como data real de criação anterior à migração, pois o HTML legado não armazenava esse dado.
+- Cards de mapas nas abas Perfil e Análise exibem o tempo decorrido desde essa inclusão, em segundos, minutos, horas, dias, meses ou anos, com singular/plural localizado em PT/EN/ES.
+- Internacionalizados também os rótulos de quantidade de partidas e partidas incompletas nos cards de mapas da Análise. Português permanece em português; inglês e espanhol usam seus próprios textos.
+- O editor preserva `mapAddedAt` ao atualizar uma partida. Backup/exportação e restauração mantêm o metadado.
+- Testes adicionados para localização e pluralização do tempo decorrido, persistência do timestamp entre partidas do mesmo mapa e leitura após recriação do repositório.
+- Alterações restritas a modelo, persistência, strings, cards de mapas, editor e testes. OCR, avatares, cabeçalho/banner, miniaturas, fórmulas e demais áreas protegidas não foram modificados.
+- Commits de implementação: `804c9020516c321f803873a771e6a35f16576639`, `6761171332cd443782b6956190d7df22932cc6f9`, `7b0d9f6b4e65d85e155129f67750324237229d41`, `e8f4b12006e52933ac2d46df3e45bc02507d72a4`, `857dfb625c04f15381e1880a08b28ef83780a8cb`.
+- Status: implementação enviada à branch `flutter-migration`; validar Analyze, testes, NDK, APK Release e Upload na GitHub Actions antes de declarar compilação aprovada. A validação visual no RedMagic 7 continua pendente.
