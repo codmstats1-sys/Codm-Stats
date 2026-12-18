@@ -14,6 +14,7 @@ class MatchRecord {
     this.missingFields = const [],
     this.printPartida,
     this.printIncompleto,
+    this.mapAddedAt,
   });
 
   final String id;
@@ -30,6 +31,16 @@ class MatchRecord {
   final List<String> missingFields;
   final Object? printPartida;
   final Object? printIncompleto;
+  /// Timestamp when this map first entered the local match history.
+  final DateTime? mapAddedAt;
+
+  MatchRecord copyWith({DateTime? mapAddedAt}) => MatchRecord(
+    id: id, date: date, mode: mode, map: map, score: score,
+    kills: kills, deaths: deaths, assists: assists, impact: impact,
+    accuracy: accuracy, outcome: outcome, missingFields: missingFields,
+    printPartida: printPartida, printIncompleto: printIncompleto,
+    mapAddedAt: mapAddedAt ?? this.mapAddedAt,
+  );
 
   bool get isComplete =>
       missingFields.isEmpty &&
@@ -128,6 +139,7 @@ class MatchRecord {
           const [],
       printPartida: json['printPartida'],
       printIncompleto: json['printIncompleto'],
+      mapAddedAt: _parseDate(json['mapAddedAt']),
     );
   }
 
@@ -160,6 +172,7 @@ class MatchRecord {
         'missingFields': missingFields,
         'printPartida': printPartida,
         'printIncompleto': printIncompleto,
+        'mapAddedAt': mapAddedAt?.toIso8601String(),
       };
 
   Map<String, Object?> toLegacyJson() {
@@ -190,6 +203,7 @@ class MatchRecord {
       'camposEmBranco': missingFields,
       if (printPartida != null) 'printPartida': printPartida,
       if (printIncompleto != null) 'printIncompleto': printIncompleto,
+      if (mapAddedAt != null) 'mapAddedAt': mapAddedAt!.toIso8601String(),
     };
   }
 }
