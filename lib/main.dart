@@ -1272,7 +1272,7 @@ class ProfileScreen extends StatelessWidget {
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: CodmStatsCalculator.formatKd(impactKd), color: impactColor),
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
               _ProfileRing(animationVersion: animationVersion,
                   circleKey: const Key('profile-ring-win-rate'),
                   value: (roundedRate / 100).clamp(0.0, 1.0),
@@ -3692,11 +3692,11 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _stat(IconData icon, String value, {bool compact = false}) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: compact ? 15 : 22, color: const Color(0xFF58DFF8)),
+      Icon(icon, size: compact ? 13 : 17, color: const Color(0xFF58DFF8)),
       SizedBox(width: compact ? 4 : 7),
       Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
         style: TextStyle(color: const Color(0xFFB8CAD5),
-          fontSize: compact ? 12 : 18, height: 1.12))),
+          fontSize: compact ? 10 : 13, height: 1.12))),
     ],
   );
 
@@ -3704,10 +3704,10 @@ class _AnalysisMatchCard extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       const Text('☠', style: TextStyle(color: Color(0xFF58DFF8),
-        fontSize: 25, height: 1)),
+        fontSize: 19, height: 1)),
       const SizedBox(width: 7),
       Text('${record.deaths} DEATHS', style: const TextStyle(
-        color: Color(0xFFB8CAD5), fontSize: 18, height: 1.12)),
+        color: Color(0xFFB8CAD5), fontSize: 13, height: 1.12)),
     ],
   );
 
@@ -3719,7 +3719,7 @@ class _AnalysisMatchCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
-          fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
+          fontSize: 25, fontWeight: FontWeight.w900, height: 1.05)),
         const SizedBox(width: 12),
         Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
           fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
@@ -3745,7 +3745,7 @@ class _AnalysisMatchCard extends StatelessWidget {
     return _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 7),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
           borderRadius: BorderRadius.circular(16),
@@ -3760,29 +3760,29 @@ class _AnalysisMatchCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(resultLabel,
-                style: TextStyle(color: accent, fontSize: 29,
+                style: TextStyle(color: accent, fontSize: 22,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
               Text('${record.map.toUpperCase()}  ·  ${strings.modeName(record.mode)}  ·  ${record.score}',
                 maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Color(0xFFE5F4FB),
-                  fontSize: 17, height: 1.15, fontWeight: FontWeight.w700)),
+                  fontSize: 13, height: 1.15, fontWeight: FontWeight.w700)),
               const SizedBox(height: 5),
-              Wrap(spacing: 13, runSpacing: 9, children: [
+              Wrap(spacing: 9, runSpacing: 5, children: [
                 _stat(Icons.bar_chart_rounded, '${record.kills} KILLS'),
                 _deathStat(),
                 _stat(Icons.groups_rounded, '${record.assists} ASSISTS'),
               ]),
-              const SizedBox(height: 7),
+              const SizedBox(height: 4),
               _kdHighlight(kd),
-              const SizedBox(height: 7),
+              const SizedBox(height: 4),
               _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
               const SizedBox(height: 7),
-              Wrap(spacing: 13, runSpacing: 8, children: [
+              Wrap(spacing: 9, runSpacing: 5, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
                 _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
               ]),
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date), compact: true),
             ],
           )),
