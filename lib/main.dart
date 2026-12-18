@@ -3842,7 +3842,7 @@ class _AnalysisMatchCard extends StatelessWidget {
       Icon(icon, size: compact ? (readable ? 12 : 10) : 12, color: const Color(0xFF58DFF8)),
       SizedBox(width: compact ? (readable ? 4 : 3) : 5),
       Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: const Color(0xFFB8CAD5),
+        style: TextStyle(color: const Color(0xFF58DFF8),
           fontSize: compact ? (readable ? 10 : 8) : 10, height: 1.02))),
     ],
   );
@@ -3854,7 +3854,7 @@ class _AnalysisMatchCard extends StatelessWidget {
         fontSize: 10, height: 1)),
       const SizedBox(width: 5),
       Text('${record.deaths} DEATHS', style: const TextStyle(
-        color: Color(0xFFB8CAD5), fontSize: 10, height: 1.02)),
+        color: Color(0xFF58DFF8), fontSize: 10, height: 1.02)),
     ],
   );
 
@@ -3865,7 +3865,7 @@ class _AnalysisMatchCard extends StatelessWidget {
       const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
         fontSize: 10, fontWeight: FontWeight.w900, height: 1.0)),
       const SizedBox(width: 3),
-      Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
+      Text(kd, style: const TextStyle(color: Color(0xFF58DFF8),
         fontSize: 11, fontWeight: FontWeight.w900, height: 1.0)),
     ],
   );
@@ -3877,7 +3877,7 @@ class _AnalysisMatchCard extends StatelessWidget {
       const SizedBox(width: 3),
       Flexible(child: Text('${strings('impact').toUpperCase()} ${record.impact ?? 0}',
         maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: Color(0xFFB8CAD5), fontSize: 10, height: 1.02))),
+        style: const TextStyle(color: Color(0xFF58DFF8), fontSize: 10, height: 1.02))),
     ],
   );
 
