@@ -362,8 +362,8 @@ void main() {
     final records = [{
       'id': 'history-card-1',
       'dateISO': '2026-12-10',
-      'mode': 'CONTROLE',
-      'map': 'RAID',
+      'mode': 'ZONA DE CONFLITO',
+      'map': 'SUMMIT',
       'score': '250-213',
       'k': 22, 'd': 14, 'a': 6,
       'acc': 23.5, 'impact': 180,
