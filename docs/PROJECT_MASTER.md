@@ -932,3 +932,12 @@ Começar com:
 - Não foram alterados dados salvos, fórmulas, OCR, avatares, identidade visual, miniaturas dos mapas ou funcionalidades de edição. A referência do print continua preservada no registro.
 - Commits de código, strings e testes: a042304f99b9d4581e8d658cd5a192b2022e2516, 919399489042a622c3a3ab0a3910a0c35d370459, 573e11de61d438a481f6972673d7509790efecab.
 - GitHub Actions para os commits de código/strings estão sendo executadas; aguardar validação completa da revisão final após a atualização documental. A conferência visual e funcional no RedMagic 7 depende da instalação do APK e da confirmação do usuário.
+
+
+### GO545 — validação final e APK (18/12/2026)
+- Correção final das chaves de tradução do rótulo de ampliação do print: uma chave por idioma, com PT preservado, EN e ES traduzidos corretamente. Commit final de strings: b8cc7824e051d0f4722561596739d3f094eb8c85.
+- GitHub Actions #736 / run ID 50238192983: SUCCESS integral no commit b8cc7824e051d0f4722561596739d3f094eb8c85. Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK concluídos com sucesso.
+- Artefato codm-stats-android-release, ID 17199854305, ZIP 47.093.609 bytes; SHA-256 ZIP d6a9aa96ea097b55d61253e758b58399e3514a7045add7ac8264aae5a59d4ca3; expira em 01/01/2027.
+- APK extraído e conferido: app-release.apk, 92.170.409 bytes; SHA-256 fb73cb0a8d4a4edec914462241a5a6d407cf58f8069b5c3b473afb84deb39658.
+- A falha do Action #735 foi causada por chave duplicada na tabela de traduções; a correção foi consolidada antes do commit final #736. #736 validou o estado final.
+- CI confirma análise estática, testes automatizados, preparação do NDK, compilação Release e upload do APK. Não substitui a validação visual/funcional no aparelho. Aguardar instalação e conferência pelo usuário de modos, miniaturas de mapas e ampliação do print no editor.
