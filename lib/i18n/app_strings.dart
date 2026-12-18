@@ -76,6 +76,8 @@ class AppStrings {
       'goalGap':'FALTAM',
       'goalReachedSuffix':'DE KD PARA ATINGIR A META.',
       'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS',
+      'originalMatchPrint':'CAPTURA ORIGINAL DE LA PARTIDA · TOCA PARA AMPLIAR',
+      'originalMatchPrint':'PRINT ORIGINAL DA PARTIDA · TOQUE PARA AMPLIAR',
     },
     'en': {
       'chooseLanguage':'CHOOSE LANGUAGE',
@@ -147,6 +149,7 @@ class AppStrings {
       'goalGap':'YOU NEED',
       'goalReachedSuffix':'MORE K/D TO REACH YOUR GOAL.',
       'lastFive':'LAST 5 MATCHES','viewAllMatches':'VIEW ALL',
+      'originalMatchPrint':'ORIGINAL MATCH SCREENSHOT · TAP TO ENLARGE',
     },
     'es': {
       'chooseLanguage':'ELEGIR IDIOMA',
@@ -220,6 +223,38 @@ class AppStrings {
       'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS',
     },
   };
+
+  String modeName(String value) {
+    final normalized = value.trim().toUpperCase();
+    const names = <String, Map<String, String>>{
+      'ZONA DE CONFLITO': {
+        'en': 'HARDPOINT',
+        'es': 'PUNTO CALIENTE',
+      },
+      'LOCALIZAR E DESTRUIR': {
+        'en': 'SEARCH & DESTROY',
+        'es': 'BUSCAR Y DESTRUIR',
+      },
+      'CONTROLE': {
+        'en': 'CONTROL',
+        'es': 'CONTROL',
+      },
+      'DOMINAÇÃO': {
+        'en': 'DOMINATION',
+        'es': 'DOMINIO',
+      },
+      'PRIMEIRA LINHA': {
+        'en': 'FRONTLINE',
+        'es': 'PRIMERA LÍNEA',
+      },
+      'BAIXA CONFIRMADA': {
+        'en': 'KILL CONFIRMED',
+        'es': 'BAJA CONFIRMADA',
+      },
+    };
+    if (language == 'pt') return value.toUpperCase();
+    return names[normalized]?[language] ?? value.toUpperCase();
+  }
 
   String call(String key) =>
       (_values[language]?[key] ?? _values['pt']![key] ?? key).toUpperCase();
