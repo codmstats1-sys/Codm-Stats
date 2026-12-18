@@ -998,3 +998,12 @@ Começar com:
 - Teste de repositório adicionado para confirmar que deleteAll() remove todos os registros.
 - OCR, avatares, identidade visual geral, Sobre e Backups não foram alterados.
 - Validação de aparelho permanece pendente; compilação/CI será registrada após execução do workflow.
+
+
+### GO549 — validação final e APK (18/12/2026)
+- Commit validado: `1af0a15271b561056fa03baf256aaafc73498ce7`.
+- GitHub Actions #779 / run ID `50286044730`: SUCCESS integral. Analyze, Run tests, Preinstall Android NDK with retry, Build release APK e Upload APK concluídos com sucesso.
+- A execução #775 falhou no Analyze porque o teste em `test/widget_test.dart` não fornecia o parâmetro obrigatório `onDeleteAll`; o teste foi corrigido no commit validado.
+- Artefato `codm-stats-android-release`, ID `17222071578`, ZIP 47.113.322 bytes; SHA-256 ZIP `c1af29d3e9585afb938a5645ab697e07fedbd7921d869c3347d2d987af8956e1`; expira em 01/01/2027.
+- APK extraído e conferido: `app-release.apk`, 92.202.861 bytes; SHA-256 `ddd5215bc34b21b504c61d35674731e8b91c3cd8ecda1fde41aabbcc02d572fc`.
+- OCR, avatares, identidade visual global, Sobre e Backups permaneceram protegidos. A validação visual/funcional no RedMagic 7 depende da instalação e conferência pelo usuário.
