@@ -2647,19 +2647,19 @@ class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
 class _ProfileRing extends StatelessWidget {
   const _ProfileRing({this.circleKey, required this.animationVersion, required this.value,
     required this.label, required this.display, required this.color,
-    this.trackColor = CodmColors.ringTrack});
+    });
   final Key? circleKey;
   final int animationVersion;
   final double value;
   final String label;
   final String display;
   final Color color;
-  final Color trackColor;
-
   @override
   Widget build(BuildContext context) {
     final diameter = MediaQuery.sizeOf(context).width <= 380 ? 68.0 : 72.0;
-    final ringId = circleKey is ValueKey<String> ? (circleKey.value ?? label) : label;
+    final ringId = circleKey is ValueKey<String>
+        ? ((circleKey as ValueKey<String>).value ?? label)
+        : label;
     final icon = label.toLowerCase().contains('impact')
         ? Icons.bar_chart_rounded
         : label.toLowerCase().contains('win') || label.toLowerCase().contains('vit') ||
@@ -2689,12 +2689,12 @@ class _ProfileRing extends StatelessWidget {
               Positioned.fill(child: IgnorePointer(child: CustomPaint(
                 key: Key('profile-ring-glow-$ringId'),
                 painter: _ProfileRingGlowPainter(
-                  progress: progress, color: color, trackColor: trackColor),
+                  progress: progress, color: color, trackColor: CodmColors.ringTrack),
               ))),
               SizedBox.expand(child: CircularProgressIndicator(
                 value: 1, strokeWidth: 5,
                 backgroundColor: Colors.transparent,
-                valueColor: AlwaysStoppedAnimation(trackColor))),
+                valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
               SizedBox.expand(child: CircularProgressIndicator(
                 value: progress, strokeWidth: 5, strokeCap: StrokeCap.round,
                 backgroundColor: Colors.transparent,
