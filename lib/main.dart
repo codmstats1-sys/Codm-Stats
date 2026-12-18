@@ -1272,7 +1272,7 @@ class ProfileScreen extends StatelessWidget {
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: CodmStatsCalculator.formatKd(impactKd), color: impactColor),
-              const SizedBox(width: 8),
+              const SizedBox(width: 12),
               _ProfileRing(animationVersion: animationVersion,
                   circleKey: const Key('profile-ring-win-rate'),
                   value: (roundedRate / 100).clamp(0.0, 1.0),
@@ -3720,9 +3720,9 @@ class _AnalysisMatchCard extends StatelessWidget {
       children: [
         const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
           fontSize: 25, fontWeight: FontWeight.w900, height: 1.05)),
-        const SizedBox(width: 12),
+        const SizedBox(width: 8),
         Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
-          fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
+          fontSize: 25, fontWeight: FontWeight.w900, height: 1.05)),
       ],
     ),
   );
