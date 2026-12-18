@@ -358,3 +358,11 @@ Nunca depender apenas do histórico da conversa.
 - Commit final: `fb5712b28274857364fabaf7814206c2ab4e2fc2`; CI #767 / run ID `50264064926`: Analyze, testes, NDK, Build Release APK e Upload SUCCESS.
 - APK extraído: `/mnt/data/codm_stats_release_767/app-release.apk`, 92.186.389 bytes. SHA-256 ZIP: `ed5923a7ecc5b82f968d789bab072c7bcb32498b083c70778a878014225c3782`; artefato ID `17211558046`.
 - A validação no aparelho ainda depende de instalação e confirmação do usuário. Não confundir CI com aprovação visual/funcional.
+
+
+## GO549 — regras específicas de Histórico e Últimas Partidas
+- Últimas Partidas são somente leitura: não exibir botões de editar nem excluir.
+- Histórico mantém ações individuais de editar e excluir em cada registro.
+- A exclusão de todos os registros do Histórico deve exigir confirmação explícita e limpar somente os registros de partidas, preservando dados do perfil e preferências.
+- O Histórico deve manter o card compacto aprovado; não substituir por card expandido sem autorização.
+- O modal de edição deve manter rótulos e valores dentro dos limites dos campos, sem sobreposição ou corte.
