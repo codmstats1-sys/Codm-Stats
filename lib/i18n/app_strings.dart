@@ -150,6 +150,7 @@ class AppStrings {
       'goalReachedSuffix':'MORE K/D TO REACH YOUR GOAL.',
       'lastFive':'LAST 5 MATCHES','viewAllMatches':'VIEW ALL',
       'originalMatchPrint':'ORIGINAL MATCH SCREENSHOT · TAP TO ENLARGE',
+      'originalMatchPrint':'ORIGINAL MATCH SCREENSHOT · TAP TO ENLARGE',
     },
     'es': {
       'chooseLanguage':'ELEGIR IDIOMA',
