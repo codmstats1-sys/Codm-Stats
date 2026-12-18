@@ -110,14 +110,14 @@ void main() {
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
-    final restoredCard = find.byKey(const Key('history-card-backup-incomplete'));
+    final restoredCard = find.byKey(const Key('history-map-backup-incomplete'));
     await tester.scrollUntilVisible(restoredCard, 220,
       scrollable: find.byType(Scrollable).first);
     expect(restoredCard, findsOneWidget);
-    expect(find.descendant(of: restoredCard, matching: find.text('INCOMPLETA')), findsOneWidget);
-    expect(find.descendant(of: restoredCard, matching: find.text('B 15')), findsOneWidget);
-    expect(find.descendant(of: restoredCard, matching: find.text('M 7')), findsOneWidget);
-    expect(find.descendant(of: restoredCard, matching: find.text('A 3')), findsOneWidget);
+    expect(find.text('INCOMPLETA'), findsOneWidget);
+    expect(find.text('9-6  ·  15/7/3'), findsOneWidget);
+    expect(find.byKey(const Key('history-edit-backup-incomplete')), findsOneWidget);
+    expect(find.byKey(const Key('history-delete-backup-incomplete')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
