@@ -76,7 +76,7 @@ class AppStrings {
       'goalGap':'FALTAM',
       'goalReachedSuffix':'DE KD PARA ATINGIR A META.',
       'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS',
-      'originalMatchPrint':'CAPTURA ORIGINAL DE LA PARTIDA · TOCA PARA AMPLIAR',
+      'originalMatchPrint':'CAPTURA ORIGINAL DEL PARTIDO · TOCA PARA AMPLIAR',
       'originalMatchPrint':'PRINT ORIGINAL DA PARTIDA · TOQUE PARA AMPLIAR',
     },
     'en': {
@@ -149,7 +149,6 @@ class AppStrings {
       'goalGap':'YOU NEED',
       'goalReachedSuffix':'MORE K/D TO REACH YOUR GOAL.',
       'lastFive':'LAST 5 MATCHES','viewAllMatches':'VIEW ALL',
-      'originalMatchPrint':'ORIGINAL MATCH SCREENSHOT · TAP TO ENLARGE',
       'originalMatchPrint':'ORIGINAL MATCH SCREENSHOT · TAP TO ENLARGE',
     },
     'es': {
