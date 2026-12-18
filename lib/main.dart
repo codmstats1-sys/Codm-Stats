@@ -1479,7 +1479,7 @@ class _CompetitivePanel extends StatelessWidget {
                                       const SizedBox(width: 10),
                                       Expanded(child: Text(strings(key).toUpperCase(),
                                         style: const TextStyle(color: Color(0xFFE6F1F8),
-                                          fontSize: 10, height: 1.55))),
+                                          fontSize: 14, height: 1.55))),
                                     ]),
                                   ),
                                 const SizedBox(height: 6),
@@ -3737,7 +3737,7 @@ class _AnalysisMatchCard extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       const Text('☠', style: TextStyle(color: Color(0xFF58DFF8),
-        fontSize: 14, height: 1)),
+        fontSize: 10, height: 1)),
       const SizedBox(width: 5),
       Text('${record.deaths} DEATHS', style: const TextStyle(
         color: Color(0xFFB8CAD5), fontSize: 10, height: 1.02)),
