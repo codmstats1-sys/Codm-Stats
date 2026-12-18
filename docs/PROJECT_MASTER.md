@@ -962,3 +962,14 @@ Começar com:
 - Artefato `codm-stats-android-release`, ID `17204480433`, ZIP 47.109.979 bytes; SHA-256 ZIP `a67ca641f04c3f411d60c59c5b2b6c48f60cf006f97b45870edfeda625f3d2b2`; expira em 01/01/2027.
 - APK extraído e conferido: `app-release.apk`, 92.203.177 bytes; SHA-256 `0bbdc9f4a146c0d30593b0ffa6ae64a165f5c6a168e6f29a195885c62c0b25a8`.
 - O build validou análise, testes automatizados, preparação do NDK, compilação Release e upload. A validação visual/funcional no RedMagic 7 continua pendente da instalação e conferência pelo usuário.
+
+
+## GO 547 — Ajustes nos cards e editores de partidas (18/12/2026)
+- Removida a idade de inclusão dos cards de desempenho por mapa nas abas Perfil e Análise; o tempo permanece associado aos registros de partidas, exibido nos cards de partidas recentes e no histórico de partidas da Análise.
+- Removidos os indicadores K, D e A da apresentação compacta das partidas recentes do Perfil e dos cards de partidas recentes da Análise. Os dados originais continuam preservados no registro e disponíveis no editor.
+- O rótulo de KD acumulado na expansão de desempenho por mapa passou a usar a chave localizada accumulatedKd em PT/EN/ES.
+- O campo de mapa na revisão manual do lote de prints voltou a ser um seletor com os mapas reconhecidos, em vez de campo de texto livre. Campo de mapa e seletor de resultado foram compactados nos editores de partidas.
+- Alterações de código: 7e7b935c9b6e27cf46f6c0defeea996fe1b597c5, d9a2a2df0e731662ca20f9bd0672eaddf285f911, 9f8d6c93565f31082f886d798397474504c96020, b08c0b64bf7feec6a12e9dea5cb171485bb54a29, c0da1cad29829ebf6e74ae7b03a2ff56602182ec.
+- GitHub Actions #753 / run ID 50248094375, commit final c0da1cad29829ebf6e74ae7b03a2ff56602182ec: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK concluídos com sucesso.
+- Artefato codm-stats-android-release, ID 17204699076, ZIP 47.105.948 bytes. APK extraído e conferido: app-release.apk, 92.202.541 bytes.
+- OCR e avatares permaneceram protegidos. A validação visual/funcional no RedMagic 7 continua dependendo da instalação e confirmação do usuário.
