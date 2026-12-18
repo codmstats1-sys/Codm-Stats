@@ -417,8 +417,12 @@ void main() {
       of: historyCard, matching: find.text('VITÓRIA')));
     expect(resultLabel.style?.fontSize, 15);
     expect(find.byKey(const Key('history-delete-all')), findsOneWidget);
-    expect(find.byKey(const Key('history-edit-history-card-1')), findsOneWidget);
-    expect(find.byKey(const Key('history-delete-history-card-1')), findsOneWidget);
+    final editAction = find.byKey(const Key('history-edit-history-card-1'));
+    final deleteAction = find.byKey(const Key('history-delete-history-card-1'));
+    expect(editAction, findsOneWidget);
+    expect(deleteAction, findsOneWidget);
+    expect(tester.getSize(editAction), const Size(29, 33));
+    expect(tester.getSize(deleteAction), const Size(29, 33));
 
     final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
     await tester.ensureVisible(unknownCard);
@@ -433,7 +437,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('campos de mapa e placar têm altura confortável', (tester) async {
+  testWidgets('seletores de mapa e resultado usam altura compacta', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.resetPhysicalSize);
@@ -446,8 +450,14 @@ void main() {
     await tester.pumpAndSettle();
     final mapField = tester.widget<DropdownButtonFormField<String>>(
       find.byKey(const Key('manual-entry-map')));
+    expect(mapField.decoration.isDense, isTrue);
     expect(mapField.decoration.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 12, vertical: 17));
+      const EdgeInsets.symmetric(horizontal: 12, vertical: 8));
+    final resultField = tester.widget<DropdownButtonFormField<String>>(
+      find.byKey(const Key('manual-entry-result')));
+    expect(resultField.decoration.isDense, isTrue);
+    expect(resultField.decoration.contentPadding,
+      const EdgeInsets.symmetric(horizontal: 12, vertical: 8));
     final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
       (w) => w is TextField && w.decoration?.hintText == '250-200'));
     expect(scoreField.decoration?.contentPadding,
