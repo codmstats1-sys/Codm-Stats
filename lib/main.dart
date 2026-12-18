@@ -2736,6 +2736,9 @@ class _ProfileMapSectionState extends State<ProfileMapSection> {
           _ProfileMapCard(key: ValueKey('profile-map-' + map.map),
             strings: widget.strings, performance: map,
             records: complete.where((r) => r.map == map.map).toList(),
+            addedAt: widget.records.where((r) => r.map == map.map &&
+              r.mapAddedAt != null).map((r) => r.mapAddedAt!).fold<DateTime?>(
+                null, (a, b) => a == null || b.isBefore(a) ? b : a) ?? DateTime.now(),
             expanded: _expandedMap == map.map,
             onTap: () => setState(() => _expandedMap =
               _expandedMap == map.map ? null : map.map)),
@@ -2746,11 +2749,12 @@ class _ProfileMapSectionState extends State<ProfileMapSection> {
 
 class _ProfileMapCard extends StatelessWidget {
   const _ProfileMapCard({super.key, required this.strings,
-    required this.performance, required this.records,
+    required this.performance, required this.records, required this.addedAt,
     required this.expanded, required this.onTap});
   final AppStrings strings;
   final MapPerformance performance;
   final List<MatchRecord> records;
+  final DateTime addedAt;
   final bool expanded;
   final VoidCallback onTap;
   bool _won(MatchRecord r) => RegExp(
@@ -2801,6 +2805,10 @@ class _ProfileMapCard extends StatelessWidget {
                   Text('KD ' + CodmStatsCalculator.formatKd(kd),
                     style: TextStyle(color: kdColor, fontSize: 12,
                       fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 3),
+                  Text(strings.mapAddedLabel(addedAt), maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: CodmColors.muted, fontSize: 8)),
                 ])),
               Padding(padding: const EdgeInsets.symmetric(horizontal: 9),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center,
@@ -3178,7 +3186,8 @@ Future<MatchRecord?> _showProfileMatchEditor(
               mode: MatchRecord.modeForMap(map), map: map,
               score: score.text.trim(), kills: k, deaths: d, assists: a,
               impact: imp, accuracy: acc, outcome: outcome, missingFields: const [],
-              printPartida: record.printPartida, printIncompleto: record.printIncompleto);
+              printPartida: record.printPartida, printIncompleto: record.printIncompleto,
+              mapAddedAt: record.mapAddedAt);
             Navigator.pop(dialogContext);
           }, child: Text(strings('save'))),
         ],
@@ -3478,7 +3487,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                   margin:const EdgeInsets.symmetric(horizontal:6),
                                   color:const Color(0xFFB9D8E8).withValues(alpha:.75)),
                                 Expanded(child:Text(
-                                  '${m.matches} PARTIDAS${incompleteCount>0?' · $incompleteCount INCOMPLETA(S)':''}',
+                                  '${m.matches} ${strings('matches')}${incompleteCount>0?' · $incompleteCount ${strings('incompleteMatches')}':''}',
                                   maxLines:1,overflow:TextOverflow.ellipsis,
                                   style:const TextStyle(color:Color(0xFFEAF8FF),
                                     fontSize:9,fontWeight:FontWeight.w800,
@@ -3495,9 +3504,17 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                         ))),
                       ),
                     ),
+                    Padding(
+                      padding:const EdgeInsets.only(top:3,left:3),
+                      child:Text(strings.mapAddedLabel(records.where((r)=>r.map==m.map&&r.mapAddedAt!=null)
+                        .map((r)=>r.mapAddedAt!).fold<DateTime?>(null,
+                          (a,b)=>a==null||b.isBefore(a)?b:a) ?? DateTime.now()),
+                        key:Key('analysis-map-added-${m.map}'),
+                        style:const TextStyle(color:CodmColors.muted,fontSize:8)),
+                    ),
                     if(incompleteCount>0)Padding(
                       padding:const EdgeInsets.only(top:3),
-                      child:Text('$incompleteCount INCOMPLETA(S)',
+                      child:Text('$incompleteCount ${strings('incompleteMatches')}',
                         key:Key('analysis-map-incomplete-${m.map}'),
                         style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8)),
                     ),
