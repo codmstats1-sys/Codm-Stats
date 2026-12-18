@@ -1137,3 +1137,12 @@ Começar com:
 - Validação GO563: GitHub Actions #852/#853 falhou na etapa Analyze por acesso nullable a `ValueKey.value` em `_ProfileRing` e aviso de parâmetro opcional `trackColor` não utilizado. Corrigido em `lib/main.dart`: leitura de chave com cast explícito e fallback para o rótulo; removido parâmetro opcional não utilizado e mantida a cor do trilho `CodmColors.ringTrack`. Commit corretivo: `5d4fef33cd1cb650b69c7f905c5b5b2deae99036`. Aguardar nova execução integral do CI.
 
 - Segundo ajuste do Analyze GO563: no commit `5d4fef3`, a análise identificou que `ValueKey<String>.value` não é nullable, tornando desnecessário o fallback `?? label`. Removido o fallback em `lib/main.dart`, mantendo o cast explícito e a identificação dos anéis. Commit: `5e6150beaf7a319b094bb7876065662c66b56b19`. Aguardar nova execução completa.
+
+
+## GO564 — Refinamento do placar manual e cards do Histórico (18/12/2026)
+- Campo Placar do Registro Manual compactado verticalmente: padding interno passou de 17 para 9 px, mantendo largura, fonte, validação, placeholder e comportamento de entrada.
+- Informações estatísticas dos cards compartilhados de Histórico e Últimas Partidas agora usam ciano nos valores e textos de métricas (incluindo KILLS, DEATHS, ASSISTS, precisão, Impacto, data e tempo desde o registro). Ícones e destaque K/D mantêm a identidade ciano já aprovada. Resultado e identificação de mapa/modo/placar preservam suas cores próprias.
+- Ações Editar/Excluir do Histórico receberam superfície mais definida, borda e brilho discretos, ícones ligeiramente maiores e alinhamento na parte inferior do card. Permanecem compactas e com os mesmos callbacks. Últimas Partidas continua somente leitura com o botão de visualizar.
+- Testes de widget atualizados para verificar o padding do placar, dimensões/posicionamento dos botões e cor ciano das métricas.
+- Escopo restrito a `lib/main.dart`, `test/widget_test.dart` e esta documentação. OCR, avatares, cálculos, miniaturas (incluindo mapa desconhecido), Perfil, cabeçalho/banner, navegação, Backups e Sobre não foram alterados.
+- Aguardando GitHub Actions integral (Analyze, testes, NDK, Build Release APK e Upload APK). Validação visual no RedMagic 7 permanece pendente da instalação e conferência do usuário.
