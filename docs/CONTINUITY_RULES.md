@@ -366,3 +366,12 @@ Nunca depender apenas do histórico da conversa.
 - A exclusão de todos os registros do Histórico deve exigir confirmação explícita e limpar somente os registros de partidas, preservando dados do perfil e preferências.
 - O Histórico deve manter o card compacto aprovado; não substituir por card expandido sem autorização.
 - O modal de edição deve manter rótulos e valores dentro dos limites dos campos, sem sobreposição ou corte.
+
+
+### GO549 — encerramento da etapa (18/12/2026)
+- Estado final de código validado no commit `1af0a15271b561056fa03baf256aaafc73498ce7`; execução GitHub Actions #779 / run ID `50286044730` aprovada integralmente.
+- Analyze, Run tests, Android NDK, Build release APK e Upload APK: SUCCESS.
+- APK Release: artefato `17222071578`, arquivo `app-release.apk`, 92.202.861 bytes, SHA-256 `ddd5215bc34b21b504c61d35674731e8b91c3cd8ecda1fde41aabbcc02d572fc`.
+- A falha anterior da execução #775 foi corrigida no teste de widget, adicionando o callback obrigatório `onDeleteAll`; não foi necessário alterar a implementação do app para resolver essa falha.
+- Histórico compacto restaurado, Últimas Partidas sem edição, exclusão total do histórico com confirmação e ajuste de dimensões do editor permanecem como escopo GO549.
+- Não alterar OCR, avatares, Sobre, Backups ou identidade visual sem autorização. A aprovação de CI não substitui teste visual/funcional no aparelho; aguardar feedback do usuário.
