@@ -1044,3 +1044,12 @@ Começar com:
 - KD permanece como elemento de destaque ciano/negrito, mas foi reduzido e equalizado: rótulo K/D e valor 25 px.
 - Preservados o ícone de caveira, rótulos completos, miniatura, bordas, cores, tempo desde registro do mapa e ações existentes (editar/excluir no Histórico; somente visualizar em Últimas Partidas). Perfil não deve sofrer alterações.
 - Commit da correção visual: fa88335c62537621d05097e068b076262ec20b20. Aguardando Analyze, testes, compilação Release e upload do APK.
+
+
+## GO558 — Restauração das animações HUD nos cards (18/12/2026)
+- Referência oficial: animação `codmHudEnter` do HTML, com entrada rápida, opacidade progressiva, deslocamento vertical discreto e escala sutil.
+- O widget Flutter `_HudIntro` foi refinado para reproduzir o comportamento de entrada do HTML: 440 ms, curva `easeOutCubic`, opacidade de 0,62 a 1, deslocamento vertical de 9 px a 0 e escala de 0,992 a 1.
+- Aplicada a animação aos cards de Desempenho por Mapas no Perfil (`_ProfileMapCard`) e às Últimas Partidas (`ProfileRecentMatches`). Os cards de mapa da aba Análise e os cards do Histórico já utilizavam `_HudIntro` e passam a receber a escala/curva atualizada.
+- Nenhuma dimensão, dado, ícone, controle, regra de cálculo, miniatura, avatar ou contrato OCR foi alterado nesta etapa.
+- Commit de implementação: `2a2512c6a3de0fc6dbf87d6c9e01f2f688d9577b`. Aguardando execução completa da GitHub Actions (Analyze, testes, NDK, Build Release e Upload APK).
+- Validação visual no RedMagic 7 continua pendente; a animação não deve ser considerada aprovada em aparelho até conferência do usuário.
