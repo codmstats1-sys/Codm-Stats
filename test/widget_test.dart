@@ -341,7 +341,7 @@ void main() {
     await tester.tap(find.byKey(const Key('analysis-view-analysis-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-match-view-close')), findsOneWidget);
-    expect(find.textContaining('Map registered'), findsOneWidget);
+    expect(find.textContaining('MAP REGISTERED'), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
     await tester.tap(find.byKey(const Key('analysis-match-view-close')));
     await tester.pumpAndSettle();
