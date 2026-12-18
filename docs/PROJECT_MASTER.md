@@ -1053,3 +1053,14 @@ Começar com:
 - Nenhuma dimensão, dado, ícone, controle, regra de cálculo, miniatura, avatar ou contrato OCR foi alterado nesta etapa.
 - Commit de implementação: `2a2512c6a3de0fc6dbf87d6c9e01f2f688d9577b`. Aguardando execução completa da GitHub Actions (Analyze, testes, NDK, Build Release e Upload APK).
 - Validação visual no RedMagic 7 continua pendente; a animação não deve ser considerada aprovada em aparelho até conferência do usuário.
+
+
+## GO 559 — Compactação dos cards de partidas e ajuste de miniatura (18/12/2026)
+- Feedback visual no RedMagic 7 após GO558: miniaturas pequenas, cards altos, KD excessivamente destacado e glifo de caveira grande.
+- No componente compartilhado `_AnalysisMatchCard` (Histórico e Análise > Últimas Partidas), miniatura aumentada de 60×68 para 68×76 dp.
+- Altura compactada por meio da redução dos espaçamentos verticais, padding interno, título do resultado e tipografia das métricas; informações, linhas, ações, bordas e cores foram preservadas.
+- Destaque K/D reduzido para 13 px no rótulo e 14 px no valor, mantendo negrito e cores ciano. Caveira reduzida para 10 px, mantendo glifo e cor ciano.
+- Escala dos dados secundários reduzida moderadamente para liberar espaço, sem remover KILLS, DEATHS, ASSISTS, precisão, data, Impacto ou tempo desde o registro do mapa.
+- A alteração está restrita ao card compartilhado do Histórico e Últimas Partidas; nenhuma mudança em Perfil, cabeçalho/banner, navegação, OCR, avatares, cálculos, Sobre ou Backups.
+- Commit de código: `305d22fd3ce4e0b79c870a23a6d12d069576c7d3` (com o ajuste principal em `446a4083ea4cd4fe22dfda185a91746a32bacfef`). Aguardando GitHub Actions para Analyze, testes, compilação Release e upload do APK.
+- Validação visual no RedMagic 7 depende da instalação do APK desta etapa e confirmação do usuário.
