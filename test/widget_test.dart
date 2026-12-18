@@ -385,7 +385,7 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('PARTIDAS'));
+    await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
     final mapField = tester.widget<DropdownButtonFormField<String>>(
       find.byKey(const Key('manual-entry-map')));
