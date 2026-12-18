@@ -114,7 +114,7 @@ void main() {
     await tester.scrollUntilVisible(restoredCard, 220,
       scrollable: find.byType(Scrollable).first);
     expect(restoredCard, findsOneWidget);
-    expect(find.descendant(of: restoredCard, matching: find.text('DESCONHECIDO')), findsOneWidget);
+    expect(find.descendant(of: restoredCard, matching: find.text('INCOMPLETA')), findsOneWidget);
     expect(find.descendant(of: restoredCard, matching: find.text('B 15')), findsOneWidget);
     expect(find.descendant(of: restoredCard, matching: find.text('M 7')), findsOneWidget);
     expect(find.descendant(of: restoredCard, matching: find.text('A 3')), findsOneWidget);
