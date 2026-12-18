@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:codm_stats/services/codm_ocr_service.dart';
 import 'package:codm_stats/main.dart';
 import 'package:codm_stats/models/match_record.dart';
+import 'package:codm_stats/repositories/match_repository.dart';
 
 void main() {
   test('todos os textos traduzidos são exibidos em letras maiúsculas', () {
@@ -17,13 +18,48 @@ void main() {
       for (final key in [
         'matches', 'profile', 'analysis', 'backups', 'about',
         'save', 'history', 'maps', 'backupDescription', 'backupHint', 'backupExport', 'backupRestore', 'legalTitle', 'privacyTitle', 'connectionTitle',
-        'batchSubtitle', 'deleteWarning', 'independence',
+        'batchSubtitle', 'deleteWarning', 'independence', 'incompleteMatches',
       ]) {
         final value = strings.call(key);
         expect(value, value.toUpperCase(),
           reason: 'A chave $key deve estar em maiúsculas no idioma $language.');
       }
     }
+  });
+
+  test('tempo desde a inclusão do mapa é localizado e respeita singular/plural', () {
+    final now = DateTime(2026, 12, 18, 12);
+    final oneHourAgo = DateTime(2026, 12, 18, 11);
+    final twoDaysAgo = DateTime(2026, 12, 16, 12);
+    expect(AppStrings('pt').mapAddedLabel(oneHourAgo, now), 'ADICIONADO HÁ 1 HORA');
+    expect(AppStrings('en').mapAddedLabel(oneHourAgo, now), 'ADDED 1 HOUR AGO');
+    expect(AppStrings('es').mapAddedLabel(twoDaysAgo, now), 'AÑADIDO HACE 2 DÍAS');
+  });
+
+  test('timestamp inicial do mapa é preservado em novos registros e persistência', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final repository = MatchRepository(preferences);
+    final first = MatchRecord(
+      id: 'first', date: DateTime(2026, 12, 10), mode: 'CONTROLE',
+      map: 'RAID', score: '3-1', kills: 20, deaths: 10, assists: 5,
+      impact: 180, accuracy: 30, outcome: 'VITÓRIA',
+    );
+    expect(await repository.save(first), isTrue);
+    final firstStamp = repository.getAll().single.mapAddedAt;
+    expect(firstStamp, isNotNull);
+
+    final second = MatchRecord(
+      id: 'second', date: DateTime(2026, 12, 18), mode: 'CONTROLE',
+      map: 'RAID', score: '3-1', kills: 22, deaths: 11, assists: 6,
+      impact: 185, accuracy: 32, outcome: 'VITÓRIA',
+    );
+    expect(await repository.save(second), isTrue);
+    final records = MatchRepository(preferences).getAll();
+    expect(records, hasLength(2));
+    expect(records.every((record) => record.mapAddedAt == firstStamp), isTrue);
+    expect(records.firstWhere((record) => record.id == 'first').mapAddedAt,
+      firstStamp);
   });
 
   testWidgets('abre a estrutura nativa e exibe as cinco abas', (tester) async {
