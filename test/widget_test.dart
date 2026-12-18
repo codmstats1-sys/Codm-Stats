@@ -332,9 +332,10 @@ void main() {
     expect(find.byKey(const Key('analysis-recent-matches')), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('analysis-card-analysis-0')));
     await tester.pumpAndSettle();
-    expect(find.text('B 18'), findsOneWidget);
-    expect(find.text('M 7'), findsOneWidget);
-    expect(find.text('A 4'), findsOneWidget);
+    final analysisCard = find.byKey(const Key('analysis-card-analysis-0'));
+    expect(find.descendant(of: analysisCard, matching: find.text('B 18')), findsOneWidget);
+    expect(find.descendant(of: analysisCard, matching: find.text('M 7')), findsOneWidget);
+    expect(find.descendant(of: analysisCard, matching: find.text('A 4')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -359,7 +360,7 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('PARTIDAS'));
+    await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('HISTÓRICO'), 220,
       scrollable: find.byType(Scrollable).first);
