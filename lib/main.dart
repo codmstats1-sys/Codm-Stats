@@ -1270,6 +1270,13 @@ class ProfileScreen extends StatelessWidget {
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
+    final winRateColor = valid.isEmpty
+        ? CodmColors.noData
+        : roundedRate < 50
+            ? CodmColors.indicatorBad
+            : roundedRate < 60
+                ? CodmColors.indicatorMedium
+                : CodmColors.indicatorGood;
     return LayoutBuilder(
       builder: (context, constraints) {
         // Nunca reduzir a escala do Perfil para fazê-lo caber.
@@ -1302,8 +1309,7 @@ class ProfileScreen extends StatelessWidget {
                   circleKey: const Key('profile-ring-win-rate'),
                   value: (roundedRate / 100).clamp(0.0, 1.0),
                   label: strings('winRate'),
-                  display: '$roundedRate%', color: CodmColors.indicatorGood,
-                  trackColor: CodmColors.indicatorBad),
+                  display: '$roundedRate%', color: winRateColor),
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
