@@ -393,6 +393,13 @@ class _CodmHomePageState extends State<CodmHomePage>
     );
   }
 
+  Future<bool> _deleteAllMatches() async {
+    final ok = await widget.repository.deleteAll();
+    if (!mounted) return false;
+    if (ok) await _refresh();
+    return ok;
+  }
+
   Future<void> _deleteMatch(String id) async {
     final ok = await widget.repository.delete(id);
     if (!mounted) return;
@@ -442,6 +449,7 @@ class _CodmHomePageState extends State<CodmHomePage>
         strings: s, records: _records, onSave: _saveMatch,
         onSaveBatch: _saveMatchesBatch,
         onEdit: _updateMatch, onDelete: _deleteMatch,
+        onDeleteAll: _deleteAllMatches,
       ),
       ProfileScreen(strings: s, name: _playerName, records: _records,
           animationVersion: _profileIntroVersion,
@@ -955,6 +963,7 @@ class MatchEntryScreen extends StatefulWidget {
     required this.onSaveBatch,
     required this.onEdit,
     required this.onDelete,
+    required this.onDeleteAll,
   });
   final AppStrings strings;
   final List<MatchRecord> records;
@@ -962,6 +971,7 @@ class MatchEntryScreen extends StatefulWidget {
   final Future<bool> Function(List<MatchRecord>) onSaveBatch;
   final Future<void> Function(MatchRecord) onEdit;
   final Future<void> Function(String) onDelete;
+  final Future<bool> Function() onDeleteAll;
 
   @override
   State<MatchEntryScreen> createState() => _MatchEntryScreenState();
@@ -1021,6 +1031,34 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       ),
     );
     if (confirmed == true) await widget.onDelete(record.id);
+  }
+
+  Future<void> _deleteAllHistory() async {
+    if (widget.records.isEmpty) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(widget.strings('confirmDelete')),
+        content: const Text('Isso excluirá permanentemente todas as partidas do histórico. Essa ação não pode ser desfeita.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(widget.strings('cancel'))),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('EXCLUIR TUDO'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      final ok = await widget.onDeleteAll();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(ok ? 'Todos os registros foram excluídos.' : widget.strings('saveError')),
+      ));
+    }
   }
 
   void _save() {
@@ -1140,22 +1178,64 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         ],
       ))),
       const SizedBox(height: 18),
-      _SectionTitle(s('history')),
+      Row(children: [
+        Expanded(child: _SectionTitle(s('history'))),
+        if (widget.records.isNotEmpty)
+          TextButton.icon(
+            key: const Key('history-delete-all'),
+            onPressed: _deleteAllHistory,
+            style: TextButton.styleFrom(foregroundColor: CodmColors.loss,
+              visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 7)),
+            icon: const Icon(Icons.delete_sweep_outlined, size: 17),
+            label: const Text('EXCLUIR TUDO', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
+          ),
+      ]),
       const SizedBox(height: 8),
       if (widget.records.isEmpty)
         _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
       else
-        ...widget.records.map((m) => _AnalysisMatchCard(
-          key: Key('history-card-' + m.id),
-          record: m,
-          strings: s,
-          won: RegExp(r'^(VIT[ÓO]RIA|VICTORIA|VICTORY)$',
-            caseSensitive: false).hasMatch(m.outcome.trim()),
-          onEdit: () => _editHistoryMatch(m),
-          onDelete: () => _deleteHistoryMatch(m),
-          keyPrefix: 'history',
-        )),
-    ]);
+        ...widget.records.map((m) => Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: _Panel(child: Row(children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: _MapThumbnail(
+                key: Key('history-map-' + m.id), map: m.map, width: 58, height: 58,
+              ),
+            ),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(m.map.isEmpty ? s('unknownMap') : m.map.toUpperCase(),
+                maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
+              Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
+                style: const TextStyle(color: CodmColors.muted, fontSize: 12)),
+              Text(m.missingFields.contains('date') ? '—' : _dateText(m.date),
+                style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
+            ])),
+            const SizedBox(width: 6),
+            Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(m.isComplete ? s('complete') : s('incomplete'),
+                style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold,
+                  color: m.isComplete ? CodmColors.good : CodmColors.medium)),
+              IconButton(
+                key: Key('history-edit-' + m.id), tooltip: s('edit'),
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                padding: EdgeInsets.zero,
+                icon: const Icon(Icons.edit_outlined, color: CodmColors.accent, size: 18),
+                onPressed: () => _editHistoryMatch(m),
+              ),
+              IconButton(
+                key: Key('history-delete-' + m.id), tooltip: s('delete'),
+                visualDensity: VisualDensity.compact,
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                padding: EdgeInsets.zero,
+                icon: const Icon(Icons.delete_outline, color: CodmColors.loss, size: 18),
+                onPressed: () => _deleteHistoryMatch(m),
+              ),
+            ]),
+          ])),
+        )),    ]);
   }
 }
 
@@ -3535,14 +3615,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
       _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_AnalysisMatchCard(
         key:Key('analysis-card-${r.id}'),
         record:r, strings:strings, won:_win(r.outcome), keyPrefix:'analysis',
-        onEdit:()=>_editAnalysisMatch(context,r),
+        onEdit:null,
       )).toList())),
     ]);
-  }
-
-  Future<void> _editAnalysisMatch(BuildContext context, MatchRecord record) async {
-    final edited = await _showProfileMatchEditor(context, strings, record);
-    if (edited != null) await widget.onEditMatch(edited);
   }
 
   Widget _group(Key key,String title,String desc,Widget child,{bool initiallyExpanded=true})=>_Panel(padding:EdgeInsets.zero,child:Material(color:Colors.transparent,child:ExpansionTile(key:key,initiallyExpanded:initiallyExpanded,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:CodmColors.muted,iconColor:CodmColors.accent,title:Text(title,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:CodmColors.muted,fontSize:10)),children:[child])));
@@ -3552,11 +3627,11 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
 
 class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
-    required this.won, required this.onEdit, this.onDelete, this.keyPrefix = 'analysis'});
+    required this.won, this.onEdit, this.onDelete, this.keyPrefix = 'analysis'});
   final MatchRecord record;
   final AppStrings strings;
   final bool won;
-  final VoidCallback onEdit;
+  final VoidCallback? onEdit;
   final VoidCallback? onDelete;
   final String keyPrefix;
 
@@ -3634,7 +3709,7 @@ class _AnalysisMatchCard extends StatelessWidget {
           SizedBox(width: 54, child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              OutlinedButton(
+              if (onEdit != null) OutlinedButton(
                 key: Key('${keyPrefix}-edit-${record.id}'),
                 onPressed: onEdit,
                 style: OutlinedButton.styleFrom(
