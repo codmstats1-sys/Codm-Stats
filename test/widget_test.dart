@@ -582,6 +582,14 @@ void main() {
   });
 
 
+  test('nomes dos modos são traduzidos sem alterar português', () {
+    expect(AppStrings('pt').modeName('ZONA DE CONFLITO'), 'ZONA DE CONFLITO');
+    expect(AppStrings('en').modeName('ZONA DE CONFLITO'), 'HARDPOINT');
+    expect(AppStrings('es').modeName('ZONA DE CONFLITO'), 'PUNTO CALIENTE');
+    expect(AppStrings('en').modeName('LOCALIZAR E DESTRUIR'), 'SEARCH & DESTROY');
+    expect(AppStrings('es').modeName('LOCALIZAR E DESTRUIR'), 'BUSCAR Y DESTRUIR');
+  });
+
   testWidgets('BACKUPS e SOBRE reproduzem a estrutura e o conteúdo do HTML', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
