@@ -3711,7 +3711,7 @@ class _AnalysisMatchCard extends StatelessWidget {
     ],
   );
 
-  Widget _kdHighlight() => Row(
+  Widget _kdHighlight(String kd) => Row(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
@@ -3770,7 +3770,7 @@ class _AnalysisMatchCard extends StatelessWidget {
                 _stat(Icons.groups_rounded, '${record.assists} ASSISTS'),
               ]),
               const SizedBox(height: 7),
-              _kdHighlight(),
+              _kdHighlight(kd),
               const SizedBox(height: 7),
               _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
               const SizedBox(height: 7),
