@@ -141,6 +141,8 @@ class MatchRepository {
     return _preferences.setString(storageKey, jsonEncode(payload));
   }
 
+  Future<bool> deleteAll() async => _preferences.setString(storageKey, '[]');
+
   Future<bool> delete(String id) async {
     final records = getAll().where((item) => item.id != id);
     return _preferences.setString(
