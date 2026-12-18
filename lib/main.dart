@@ -633,15 +633,6 @@ class _HudIntro extends StatelessWidget {
   );
 }
 
-class _RingGlow extends StatelessWidget {
-  const _RingGlow({required this.child, required this.duration});
-  final Widget child;
-  final Duration duration;
-
-  @override
-  Widget build(BuildContext context) => child;
-}
-
 class _InstagramGlyph extends StatelessWidget {
   const _InstagramGlyph({required this.size, required this.color});
 
@@ -1279,12 +1270,6 @@ class ProfileScreen extends StatelessWidget {
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
-    final winRateColor = roundedRate < 50
-        ? CodmColors.indicatorBad
-        : roundedRate < 60
-            ? CodmColors.indicatorMedium
-            : CodmColors.indicatorGood;
-
     return LayoutBuilder(
       builder: (context, constraints) {
         // Nunca reduzir a escala do Perfil para fazê-lo caber.
