@@ -1317,7 +1317,8 @@ class ProfileScreen extends StatelessWidget {
                   circleKey: const Key('profile-ring-win-rate'),
                   value: (roundedRate / 100).clamp(0.0, 1.0),
                   label: strings('winRate'),
-                  display: '$roundedRate%', color: winRateColor),
+                  display: '$roundedRate%', color: CodmColors.indicatorGood,
+                  trackColor: CodmColors.indicatorBad),
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
@@ -2655,13 +2656,15 @@ class _InfoOrbitPulseState extends State<_InfoOrbitPulse>
 
 class _ProfileRing extends StatelessWidget {
   const _ProfileRing({this.circleKey, required this.animationVersion, required this.value,
-    required this.label, required this.display, required this.color});
+    required this.label, required this.display, required this.color,
+    this.trackColor = CodmColors.ringTrack});
   final Key? circleKey;
   final int animationVersion;
   final double value;
   final String label;
   final String display;
   final Color color;
+  final Color trackColor;
 
   @override
   Widget build(BuildContext context) {
@@ -2691,39 +2694,76 @@ class _ProfileRing extends StatelessWidget {
             tween: Tween(begin: 0, end: value.clamp(0.0, 1.0)),
             duration: const Duration(milliseconds: 1100),
             curve: Curves.easeOutCubic,
-            builder: (context, progress, _) => _RingGlow(
-              duration: const Duration(milliseconds: 1250),
-              child: Stack(alignment: Alignment.center, children: [
-                SizedBox.expand(child: CircularProgressIndicator(
-                  value: 1, strokeWidth: 5,
-                  backgroundColor: Colors.transparent,
-                  valueColor: AlwaysStoppedAnimation(
-                    CodmColors.ringTrack))),
-                SizedBox.expand(child: CircularProgressIndicator(
-                  value: progress, strokeWidth: 5, strokeCap: StrokeCap.round,
-                  backgroundColor: Colors.transparent,
-                  valueColor: AlwaysStoppedAnimation(color))),
-                Padding(padding: const EdgeInsets.all(7), child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    FittedBox(fit: BoxFit.scaleDown, child: Text(display,
-                      style: const TextStyle(color: CodmColors.text, fontSize: 15,
-                        height: 1, fontWeight: FontWeight.w900))),
-                    Container(height: 2, width: 34, margin: const EdgeInsets.symmetric(vertical: 4),
-                      decoration: BoxDecoration(color: CodmColors.accent,
-                        borderRadius: BorderRadius.circular(4),
-                        boxShadow: [BoxShadow(color: CodmColors.accent.withValues(alpha: .55),
-                          blurRadius: 5)])),
-                    Icon(icon, size: 13, color: CodmColors.text),
-                  ],
-                )),
-              ]),
-            ),
+            builder: (context, progress, _) => Stack(alignment: Alignment.center, children: [
+              Positioned.fill(child: IgnorePointer(child: CustomPaint(
+                key: Key('profile-ring-glow-${circleKey ?? label}'),
+                painter: _ProfileRingGlowPainter(
+                  progress: progress, color: color, trackColor: trackColor),
+              ))),
+              SizedBox.expand(child: CircularProgressIndicator(
+                value: 1, strokeWidth: 5,
+                backgroundColor: Colors.transparent,
+                valueColor: AlwaysStoppedAnimation(trackColor))),
+              SizedBox.expand(child: CircularProgressIndicator(
+                value: progress, strokeWidth: 5, strokeCap: StrokeCap.round,
+                backgroundColor: Colors.transparent,
+                valueColor: AlwaysStoppedAnimation(color))),
+              Padding(padding: const EdgeInsets.all(7), child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FittedBox(fit: BoxFit.scaleDown, child: Text(display,
+                    style: const TextStyle(color: CodmColors.text, fontSize: 15,
+                      height: 1, fontWeight: FontWeight.w900))),
+                  Container(height: 2, width: 34, margin: const EdgeInsets.symmetric(vertical: 4),
+                    decoration: BoxDecoration(color: CodmColors.accent,
+                      borderRadius: BorderRadius.circular(4),
+                      boxShadow: [BoxShadow(color: CodmColors.accent.withValues(alpha: .55),
+                        blurRadius: 5)])),
+                  Icon(icon, size: 13, color: CodmColors.text),
+                ],
+              )),
+            ]),
           ),
         ),
       ]),
     );
   }
+}
+
+class _ProfileRingGlowPainter extends CustomPainter {
+  const _ProfileRingGlowPainter({
+    required this.progress, required this.color, required this.trackColor,
+  });
+  final double progress;
+  final Color color;
+  final Color trackColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final ringRect = rect.deflate(3.5);
+    final start = -1.57079632679;
+    void drawGlow(Color tone, double sweep, double blur, double opacity) {
+      if (sweep <= 0) return;
+      final paint = Paint()
+        ..color = tone.withValues(alpha: opacity)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5.5
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur);
+      canvas.drawArc(ringRect, start, sweep, false, paint);
+    }
+    drawGlow(trackColor, 6.28318530718, 5.5, .72);
+    drawGlow(trackColor, 6.28318530718, 2.2, .38);
+    final sweep = 6.28318530718 * progress.clamp(0.0, 1.0);
+    drawGlow(color, sweep, 7.0, .82);
+    drawGlow(color, sweep, 3.0, .58);
+  }
+
+  @override
+  bool shouldRepaint(covariant _ProfileRingGlowPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.color != color ||
+      oldDelegate.trackColor != trackColor;
 }
 class _ProfileNumber extends StatelessWidget {
   const _ProfileNumber({required this.value, required this.label, this.color, this.led = false});
