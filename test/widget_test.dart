@@ -425,8 +425,17 @@ void main() {
     final deleteAction = find.byKey(const Key('history-delete-history-card-1'));
     expect(editAction, findsOneWidget);
     expect(deleteAction, findsOneWidget);
-    expect(tester.getSize(editAction), const Size(29, 33));
-    expect(tester.getSize(deleteAction), const Size(29, 33));
+    expect(tester.getSize(editAction), const Size(31, 37));
+    expect(tester.getSize(deleteAction), const Size(31, 37));
+    expect(tester.getTopLeft(editAction).dy,
+      greaterThan(tester.getTopLeft(historyCard).dy + 20),
+      reason: 'Os controles devem ficar alinhados na região inferior do card.');
+    final killsStat = tester.widget<Text>(find.descendant(
+      of: historyCard, matching: find.text('22 KILLS')));
+    expect(killsStat.style?.color, const Color(0xFF58DFF8));
+    final deathsStat = tester.widget<Text>(find.descendant(
+      of: historyCard, matching: find.text('14 DEATHS')));
+    expect(deathsStat.style?.color, const Color(0xFF58DFF8));
 
     final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
     await tester.ensureVisible(unknownCard);
@@ -465,7 +474,7 @@ void main() {
     final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
       (w) => w is TextField && w.decoration?.hintText == '250-200'));
     expect(scoreField.decoration?.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 10, vertical: 17));
+      const EdgeInsets.symmetric(horizontal: 10, vertical: 9));
     expect(tester.takeException(), isNull);
   });
 
