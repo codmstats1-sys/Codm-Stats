@@ -1170,14 +1170,12 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             initialValue: _map.isEmpty ? null : _map,
             dropdownColor: CodmColors.panel2,
             decoration: const InputDecoration(
-              isDense: false,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 17),
+              isDense: true,
+              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             ),
             items: _maps.map((m) => DropdownMenuItem(value: m,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m),
-              ))).toList(),
+              child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m),
+            )).toList(),
             onChanged: (v) { if (v != null) setState(() => _map = v); },
           ),
           const SizedBox(height: 13),
@@ -1197,7 +1195,14 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           ]),
           _FieldLabel(s('result')),
           DropdownButtonFormField<String>(
-            initialValue: _outcome.isEmpty ? null : _outcome, dropdownColor: CodmColors.panel2,
+            key: const Key('manual-entry-result'),
+            initialValue: _outcome.isEmpty ? null : _outcome,
+            isExpanded: true,
+            dropdownColor: CodmColors.panel2,
+            decoration: const InputDecoration(
+              isDense: true,
+              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            ),
             items: [DropdownMenuItem(value: 'VITÓRIA', child: Text(s('win'))),
               DropdownMenuItem(value: 'DERROTA', child: Text(s('loss')))],
             onChanged: (v) { if (v != null) setState(() => _outcome = v); },
@@ -3739,6 +3744,52 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${r.outcome}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
 }
 
+class _MatchActionButton extends StatelessWidget {
+  const _MatchActionButton({
+    super.key,
+    required this.tooltip,
+    required this.onPressed,
+    required this.icon,
+    required this.color,
+  });
+
+  final String tooltip;
+  final VoidCallback onPressed;
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Tooltip(
+      message: tooltip,
+      child: Material(
+        color: color.withValues(alpha: .10),
+        borderRadius: BorderRadius.circular(9),
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(9),
+          child: Container(
+            width: 29,
+            height: 29,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(9),
+              border: Border.all(color: color.withValues(alpha: .58), width: 1),
+              boxShadow: [BoxShadow(
+                color: color.withValues(alpha: .10),
+                blurRadius: 6,
+                spreadRadius: .2,
+              )],
+            ),
+            alignment: Alignment.center,
+            child: Icon(icon, color: color, size: 16),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
     required this.won, this.onEdit, this.onDelete, this.onView,
@@ -3863,23 +3914,19 @@ class _AnalysisMatchCard extends StatelessWidget {
           SizedBox(width: 32, child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (onEdit != null) IconButton(
+              if (onEdit != null) _MatchActionButton(
                 key: Key('${keyPrefix}-edit-${record.id}'),
                 tooltip: strings('edit'),
-                onPressed: onEdit,
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints.tightFor(width: 30, height: 30),
-                padding: EdgeInsets.zero,
-                icon: const Icon(Icons.edit_outlined, color: Color(0xFF55DFFF), size: 18),
+                onPressed: onEdit!,
+                icon: Icons.edit_rounded,
+                color: const Color(0xFF55DFFF),
               ),
-              if (onDelete != null) IconButton(
+              if (onDelete != null) _MatchActionButton(
                 key: Key('${keyPrefix}-delete-${record.id}'),
                 tooltip: strings('delete'),
-                onPressed: onDelete,
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints.tightFor(width: 30, height: 30),
-                padding: EdgeInsets.zero,
-                icon: const Icon(Icons.delete_outline, color: Color(0xFFFF3157), size: 18),
+                onPressed: onDelete!,
+                icon: Icons.delete_rounded,
+                color: const Color(0xFFFF3157),
               ),
               if (onView != null) IconButton(
                 key: Key('${keyPrefix}-view-${record.id}'),
