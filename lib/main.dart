@@ -3711,16 +3711,20 @@ class _AnalysisMatchCard extends StatelessWidget {
     ],
   );
 
-  Widget _kdHighlight(String kd) => Row(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.center,
-    children: [
-      const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
-        fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
-      const SizedBox(width: 12),
-      Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
-        fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
-    ],
+  Widget _kdHighlight(String kd) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
+          fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
+        const SizedBox(width: 12),
+        Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
+          fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
+      ],
+    ),
   );
 
   @override
