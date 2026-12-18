@@ -369,6 +369,16 @@ void main() {
       'acc': 23.5, 'impact': 180,
       'o': 'VITÓRIA',
       'camposEmBranco': <String>[],
+    }, {
+      'id': 'history-unknown-map',
+      'dateISO': '2026-12-18',
+      'mode': 'LOCALIZAR E DESTRUIR',
+      'map': 'DESCONHECIDO',
+      'score': '5-3',
+      'k': 18, 'd': 9, 'a': 4,
+      'acc': 21.5, 'impact': 175,
+      'o': 'DERROTA',
+      'camposEmBranco': <String>[],
     }];
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
@@ -390,6 +400,13 @@ void main() {
     expect(find.byKey(const Key('history-delete-all')), findsOneWidget);
     expect(find.byKey(const Key('history-edit-history-card-1')), findsOneWidget);
     expect(find.byKey(const Key('history-delete-history-card-1')), findsOneWidget);
+
+    final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
+    await tester.ensureVisible(unknownCard);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('history-map-history-unknown-map')), findsOneWidget);
+    expect(find.byKey(const Key('map-thumbnail-image-DESCONHECIDO')), findsOneWidget,
+      reason: 'Mapa desconhecido deve usar a arte oficial MAPA NÃO IDENTIFICADO do HTML.');
     expect(tester.takeException(), isNull);
   });
 
