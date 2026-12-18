@@ -590,10 +590,15 @@ class _HudIntro extends StatelessWidget {
     tween: Tween<double>(begin: 0, end: 1),
     duration: const Duration(milliseconds: 440),
     curve: Curves.easeOutCubic,
-    builder: (context, value, child) => Opacity(
-      opacity: value,
-      child: Transform.translate(offset: Offset(0, 8 * (1 - value)), child: child),
-    ),
+    builder: (context, value, child) {
+      return Opacity(
+        opacity: .62 + (.38 * value),
+        child: Transform.translate(
+          offset: Offset(0, 9 * (1 - value)),
+          child: Transform.scale(scale: .992 + (.008 * value), child: child),
+        ),
+      );
+    },
     child: child,
   );
 }
@@ -2821,7 +2826,7 @@ class _ProfileMapCard extends StatelessWidget {
       records.fold<int>(0, (sum, r) => sum + get(r)) / records.length;
     final lastFive = records.take(5).toList().reversed.toList();
     return Padding(padding: const EdgeInsets.only(top: 7),
-      child: Container(decoration: BoxDecoration(color: CodmColors.panel2,
+      child: _HudIntro(child: Container(decoration: BoxDecoration(color: CodmColors.panel2,
         border: Border.all(color: color.withValues(alpha: .7)),
         borderRadius: BorderRadius.circular(11),
         boxShadow: [BoxShadow(color: color.withValues(alpha: .08), blurRadius: 8)]),
@@ -2924,7 +2929,7 @@ class _ProfileMapCard extends StatelessWidget {
                     strings('totalDeaths'),
                     style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
                 ])),
-        ])));
+        ]))));
   }
 }
 
@@ -2999,7 +3004,7 @@ class ProfileRecentMatches extends StatelessWidget {
               style: const TextStyle(color: CodmColors.muted, fontSize: 11))),
         for (final record in visibleLatest)
           Padding(padding: const EdgeInsets.only(top: 8),
-            child: Container(decoration: BoxDecoration(
+            child: _HudIntro(child: Container(decoration: BoxDecoration(
               color: CodmColors.panel2,
               border: Border.all(color: _won(record)
                 ? CodmColors.good.withValues(alpha: .8)
@@ -3076,7 +3081,7 @@ class ProfileRecentMatches extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 7),
                         textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)))),
                   ])),
-              ]))),
+              ])))),
       ],
     ));
   }
