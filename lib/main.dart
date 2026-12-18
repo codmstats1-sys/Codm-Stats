@@ -581,6 +581,36 @@ class _TrophyPulseState extends State<_TrophyPulse>
   );
 }
 
+class _CardPressFeedback extends StatefulWidget {
+  const _CardPressFeedback({required this.child});
+  final Widget child;
+
+  @override
+  State<_CardPressFeedback> createState() => _CardPressFeedbackState();
+}
+
+class _CardPressFeedbackState extends State<_CardPressFeedback> {
+  bool _pressed = false;
+
+  void _setPressed(bool value) {
+    if (_pressed != value && mounted) setState(() => _pressed = value);
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    behavior: HitTestBehavior.translucent,
+    onPointerDown: (_) => _setPressed(true),
+    onPointerUp: (_) => _setPressed(false),
+    onPointerCancel: (_) => _setPressed(false),
+    child: AnimatedScale(
+      scale: _pressed ? .99 : 1,
+      duration: const Duration(milliseconds: 120),
+      curve: Curves.easeOut,
+      child: widget.child,
+    ),
+  );
+}
+
 class _HudIntro extends StatelessWidget {
   const _HudIntro({required this.child});
   final Widget child;
@@ -2099,11 +2129,13 @@ class _MapThumbnail extends StatelessWidget {
     required this.map,
     required this.width,
     required this.height,
+    this.fillHeight = false,
   });
 
   final String map;
   final double width;
   final double height;
+  final bool fillHeight;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -2111,7 +2143,7 @@ class _MapThumbnail extends StatelessWidget {
     child: SizedBox(
       key: Key('map-thumbnail-${map.trim().toUpperCase()}'),
       width: width,
-      height: height,
+      height: fillHeight ? double.infinity : height,
       child: FutureBuilder<Uint8List?>(
         future: _MapArtwork.imageFor(map),
         builder: (context, snapshot) => snapshot.data == null
@@ -3749,10 +3781,21 @@ class _AnalysisMatchCard extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
-        fontSize: 11, fontWeight: FontWeight.w900, height: 1.0)),
-      const SizedBox(width: 4),
+        fontSize: 10, fontWeight: FontWeight.w900, height: 1.0)),
+      const SizedBox(width: 3),
       Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
-        fontSize: 12, fontWeight: FontWeight.w900, height: 1.0)),
+        fontSize: 11, fontWeight: FontWeight.w900, height: 1.0)),
+    ],
+  );
+
+  Widget _impactStat() => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Icon(Icons.adjust, size: 10, color: Color(0xFF58DFF8)),
+      const SizedBox(width: 3),
+      Flexible(child: Text('${strings('impact').toUpperCase()} ${record.impact ?? 0}',
+        maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: Color(0xFFB8CAD5), fontSize: 10, height: 1.02))),
     ],
   );
 
@@ -3770,8 +3813,9 @@ class _AnalysisMatchCard extends StatelessWidget {
       map: record.map,
       width: 64,
       height: 92,
+      fillHeight: true,
     );
-    return _HudIntro(child: Padding(
+    return _CardPressFeedback(child: _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
@@ -3782,8 +3826,8 @@ class _AnalysisMatchCard extends StatelessWidget {
           boxShadow: [BoxShadow(color: accent.withValues(alpha: .22),
             blurRadius: 9, spreadRadius: .4)],
         ),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: thumb),
+        child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          thumb,
           const SizedBox(width: 7),
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -3809,7 +3853,7 @@ class _AnalysisMatchCard extends StatelessWidget {
               const SizedBox(height: 3),
               Wrap(spacing: 6, runSpacing: 2, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
-                _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
+                _impactStat(),
               ]),
               const SizedBox(height: 1),
               _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date), compact: true, readable: true),
@@ -3849,7 +3893,7 @@ class _AnalysisMatchCard extends StatelessWidget {
           )),
         ]),
       ),
-    ));
+    )));
   }
 }
 
