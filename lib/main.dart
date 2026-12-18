@@ -1139,22 +1139,15 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         ...widget.records.map((m) => Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: _Panel(child: Row(children: [
-            if (((m.printPartida ?? m.printIncompleto)?.toString() ?? '').isNotEmpty &&
-                File((m.printPartida ?? m.printIncompleto).toString()).existsSync())
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: InkWell(
-                  key: Key('history-print-' + m.id),
-                  onTap: () => _showStoredMatchPrint(context, m),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: Image.file(
-                      File((m.printPartida ?? m.printIncompleto).toString()),
-                      width: 58, height: 58, fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: _MapThumbnail(
+                key: Key('history-map-' + m.id),
+                map: m.map,
+                width: 58,
+                height: 58,
               ),
+            ),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(m.map.isEmpty ? s('unknownMap') : m.map.toUpperCase(), style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
               Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
@@ -2069,6 +2062,37 @@ class _MapBarNeonGlowState extends State<_MapBarNeonGlow>
         ),
       );
     },
+  );
+}
+
+class _MapThumbnail extends StatelessWidget {
+  const _MapThumbnail({
+    super.key,
+    required this.map,
+    required this.width,
+    required this.height,
+  });
+
+  final String map;
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(6),
+    child: SizedBox(
+      width: width,
+      height: height,
+      child: FutureBuilder<Uint8List?>(
+        future: _MapArtwork.imageFor(map),
+        builder: (context, snapshot) => snapshot.data == null
+          ? const ColoredBox(
+              color: Color(0xFF071521),
+              child: Icon(Icons.map_outlined, color: CodmColors.muted),
+            )
+          : Image.memory(snapshot.data!, fit: BoxFit.cover),
+      ),
+    ),
   );
 }
 
@@ -3069,7 +3093,7 @@ Future<MatchRecord?> _showProfileMatchEditor(
               Padding(
                 padding: const EdgeInsets.only(bottom: 9),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('PRINT ORIGINAL DA PARTIDA · TOQUE PARA AMPLIAR',
+                  Text(strings('originalMatchPrint'),
                     style: TextStyle(color: CodmColors.muted, fontSize: 9,
                       fontWeight: FontWeight.w800)),
                   const SizedBox(height: 5),
@@ -3596,30 +3620,11 @@ class _AnalysisMatchCard extends StatelessWidget {
     final accent = won ? const Color(0xFF00E96B) : const Color(0xFFFF3157);
     final kd = CodmStatsCalculator.formatKd(
       (record.kills + record.assists) / (record.deaths > 0 ? record.deaths : 1));
-    final printPath = (record.printPartida ?? record.printIncompleto)?.toString() ?? '';
-    final thumb = FutureBuilder<bool>(
-      future: printPath.isEmpty ? Future<bool>.value(false) : File(printPath).exists(),
-      builder: (context, snapshot) {
-        final hasPrint = snapshot.data == true;
-        return GestureDetector(
-          key: Key('analysis-print-${record.id}'),
-          onTap: hasPrint ? () => _showPrint(context, printPath) : null,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: SizedBox(
-              width: 72, height: 82,
-              child: hasPrint
-                ? Image.file(File(printPath), fit: BoxFit.cover)
-                : FutureBuilder<Uint8List?>(
-                    future: _MapArtwork.imageFor(record.map),
-                    builder: (context, map) => map.data == null
-                      ? const ColoredBox(color: Color(0xFF071521),
-                          child: Icon(Icons.map_outlined, color: CodmColors.muted))
-                      : Image.memory(map.data!, fit: BoxFit.cover)),
-            ),
-          ),
-        );
-      },
+    final thumb = _MapThumbnail(
+      key: Key('analysis-map-${record.id}'),
+      map: record.map,
+      width: 72,
+      height: 82,
     );
     return _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 7),
@@ -3643,7 +3648,7 @@ class _AnalysisMatchCard extends StatelessWidget {
                 style: TextStyle(color: accent, fontSize: 12,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
-              Text('${record.map.toUpperCase()}  ·  ${record.mode}  ·  ${record.score}',
+              Text('${record.map.toUpperCase()}  ·  ${strings.modeName(record.mode)}  ·  ${record.score}',
                 maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Color(0xFFE5F4FB),
                   fontSize: 9, height: 1.15, fontWeight: FontWeight.w700)),
