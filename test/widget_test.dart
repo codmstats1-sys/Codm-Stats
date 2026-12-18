@@ -336,11 +336,11 @@ void main() {
     expect(find.descendant(of: analysisCard, matching: find.text('B 18')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('M 7')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('A 4')), findsOneWidget);
-    expect(find.byKey(const Key('analysis-edit-analysis-0')), findsOneWidget);
+    expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('histórico usa os cards completos e mantém editar/excluir', (tester) async {
+  testWidgets('histórico mantém cards compactos e ações de editar/excluir', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.resetPhysicalSize);
@@ -366,11 +366,9 @@ void main() {
       scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('history-card-history-card-1')), findsOneWidget);
     expect(find.byKey(const Key('history-map-history-card-1')), findsOneWidget);
-    expect(find.text('B 22'), findsOneWidget);
-    expect(find.text('M 14'), findsOneWidget);
-    expect(find.text('A 6'), findsOneWidget);
+    expect(find.text('250-213  ·  22/14/6'), findsOneWidget);
+    expect(find.byKey(const Key('history-delete-all')), findsOneWidget);
     expect(find.byKey(const Key('history-edit-history-card-1')), findsOneWidget);
     expect(find.byKey(const Key('history-delete-history-card-1')), findsOneWidget);
     expect(tester.takeException(), isNull);
