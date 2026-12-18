@@ -333,9 +333,9 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('analysis-card-analysis-0')));
     await tester.pumpAndSettle();
     final analysisCard = find.byKey(const Key('analysis-card-analysis-0'));
-    expect(find.descendant(of: analysisCard, matching: find.text('B 18')), findsOneWidget);
-    expect(find.descendant(of: analysisCard, matching: find.text('M 7')), findsOneWidget);
-    expect(find.descendant(of: analysisCard, matching: find.text('A 4')), findsOneWidget);
+    expect(find.descendant(of: analysisCard, matching: find.text('18 KILLS')), findsOneWidget);
+    expect(find.descendant(of: analysisCard, matching: find.text('7 DEATHS')), findsOneWidget);
+    expect(find.descendant(of: analysisCard, matching: find.text('4 ASSISTS')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
     expect(find.byKey(const Key('analysis-view-analysis-0')), findsOneWidget);
     await tester.tap(find.byKey(const Key('analysis-view-analysis-0')));
@@ -381,9 +381,9 @@ void main() {
     expect(historyCard, findsOneWidget);
     expect(find.byKey(const Key('history-map-history-card-1')), findsOneWidget);
     expect(find.textContaining('250-213'), findsOneWidget);
-    expect(find.text('B 22'), findsOneWidget);
-    expect(find.text('M 14'), findsOneWidget);
-    expect(find.text('A 6'), findsOneWidget);
+    expect(find.text('22 KILLS'), findsOneWidget);
+    expect(find.text('14 DEATHS'), findsOneWidget);
+    expect(find.text('6 ASSISTS'), findsOneWidget);
     expect(find.byKey(const Key('history-delete-all')), findsOneWidget);
     expect(find.byKey(const Key('history-edit-history-card-1')), findsOneWidget);
     expect(find.byKey(const Key('history-delete-history-card-1')), findsOneWidget);
