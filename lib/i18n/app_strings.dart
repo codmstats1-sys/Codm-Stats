@@ -297,9 +297,9 @@ class AppStrings {
           : language == 'es' ? (value == 1 ? 'año' : 'años')
           : (value == 1 ? 'ano' : 'anos');
     }
-    if (language == 'en') return 'ADDED $value $unit AGO';
-    if (language == 'es') return 'AÑADIDO HACE $value $unit';
-    return 'ADICIONADO HÁ $value $unit';
+    if (language == 'en') return 'ADDED $value $unit AGO'.toUpperCase();
+    if (language == 'es') return 'AÑADIDO HACE $value $unit'.toUpperCase();
+    return 'ADICIONADO HÁ $value $unit'.toUpperCase();
   }
 
   String call(String key) =>
