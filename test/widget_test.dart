@@ -407,8 +407,8 @@ void main() {
     expect(find.text('6 ASSISTS'), findsOneWidget);
     final kdLabel = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('K/D')));
-    expect(kdLabel.style?.fontSize, 11,
-      reason: 'O destaque K/D deve permanecer compacto conforme GO560.');
+    expect(kdLabel.style?.fontSize, 10,
+      reason: 'O rótulo K/D deve seguir o refinamento compacto GO561.');
     final deathIcon = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('☠')));
     expect(deathIcon.style?.fontSize, 10,
