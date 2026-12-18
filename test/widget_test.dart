@@ -415,7 +415,10 @@ void main() {
     final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
     await tester.ensureVisible(unknownCard);
     await tester.pumpAndSettle();
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    });
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('history-map-history-unknown-map')), findsOneWidget);
     expect(find.byKey(const Key('map-thumbnail-image-DESCONHECIDO')), findsOneWidget,
       reason: 'Mapa desconhecido deve usar a arte oficial MAPA NÃO IDENTIFICADO do HTML.');
