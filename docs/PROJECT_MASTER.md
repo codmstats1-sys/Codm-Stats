@@ -954,3 +954,11 @@ Começar com:
 - Alterações restritas a modelo, persistência, strings, cards de mapas, editor e testes. OCR, avatares, cabeçalho/banner, miniaturas, fórmulas e demais áreas protegidas não foram modificados.
 - Commits de implementação: `804c9020516c321f803873a771e6a35f16576639`, `6761171332cd443782b6956190d7df22932cc6f9`, `7b0d9f6b4e65d85e155129f67750324237229d41`, `e8f4b12006e52933ac2d46df3e45bc02507d72a4`, `857dfb625c04f15381e1880a08b28ef83780a8cb`.
 - Status: implementação enviada à branch `flutter-migration`; validar Analyze, testes, NDK, APK Release e Upload na GitHub Actions antes de declarar compilação aprovada. A validação visual no RedMagic 7 continua pendente.
+
+
+## GO 546 — Validação final e APK (18/12/2026)
+- Commit final de código: `c42d5b1fb54d0f4b36ebebcf646086285e1d0db8`.
+- GitHub Actions #746 / run ID `50245340583`: SUCCESS integral nesse commit. Analyze, Run tests, Preinstall Android NDK with retry, Build release APK e Upload APK concluídos com sucesso.
+- Artefato `codm-stats-android-release`, ID `17204480433`, ZIP 47.109.979 bytes; SHA-256 ZIP `a67ca641f04c3f411d60c59c5b2b6c48f60cf006f97b45870edfeda625f3d2b2`; expira em 01/01/2027.
+- APK extraído e conferido: `app-release.apk`, 92.203.177 bytes; SHA-256 `0bbdc9f4a146c0d30593b0ffa6ae64a165f5c6a168e6f29a195885c62c0b25a8`.
+- O build validou análise, testes automatizados, preparação do NDK, compilação Release e upload. A validação visual/funcional no RedMagic 7 continua pendente da instalação e conferência pelo usuário.
