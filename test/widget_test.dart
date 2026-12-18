@@ -521,6 +521,7 @@ void main() {
           onSaveBatch: (_) async => true,
           onEdit: (_) async {},
           onDelete: (_) async {},
+          onDeleteAll: () async => true,
         ),
       ),
     ));
