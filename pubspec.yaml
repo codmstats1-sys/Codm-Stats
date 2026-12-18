@@ -28,6 +28,7 @@ flutter:
   assets:
     - assets/avatars/
     - assets/profile_avatars/
+    - assets/maps/unknown-map.jpg.b64
     - assets/header-banner.webp
     - index.html
 
