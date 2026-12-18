@@ -330,6 +330,70 @@ void main() {
     await tester.scrollUntilVisible(find.byKey(const Key('analysis-recent-matches')), 220,
       scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('analysis-recent-matches')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('analysis-card-analysis-0')));
+    await tester.pumpAndSettle();
+    expect(find.text('B 18'), findsOneWidget);
+    expect(find.text('M 7'), findsOneWidget);
+    expect(find.text('A 4'), findsOneWidget);
+    expect(find.byKey(const Key('analysis-edit-analysis-0')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('histórico usa os cards completos e mantém editar/excluir', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final records = [{
+      'id': 'history-card-1',
+      'dateISO': '2026-12-10',
+      'mode': 'CONTROLE',
+      'map': 'RAID',
+      'score': '250-213',
+      'k': 22, 'd': 14, 'a': 6,
+      'acc': 23.5, 'impact': 180,
+      'o': 'VITÓRIA',
+      'camposEmBranco': <String>[],
+    }];
+    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PARTIDAS'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('HISTÓRICO'), 220,
+      scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('history-card-history-card-1')), findsOneWidget);
+    expect(find.byKey(const Key('history-map-history-card-1')), findsOneWidget);
+    expect(find.text('B 22'), findsOneWidget);
+    expect(find.text('M 14'), findsOneWidget);
+    expect(find.text('A 6'), findsOneWidget);
+    expect(find.byKey(const Key('history-edit-history-card-1')), findsOneWidget);
+    expect(find.byKey(const Key('history-delete-history-card-1')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('campos de mapa e placar têm altura confortável', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PARTIDAS'));
+    await tester.pumpAndSettle();
+    final mapField = tester.widget<DropdownButtonFormField<String>>(
+      find.byKey(const Key('manual-entry-map')));
+    expect(mapField.decoration?.contentPadding,
+      const EdgeInsets.symmetric(horizontal: 12, vertical: 17));
+    final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
+      (w) => w is TextField && w.decoration?.hintText == '250-200'));
+    expect(scoreField.decoration?.contentPadding,
+      const EdgeInsets.symmetric(horizontal: 10, vertical: 17));
     expect(tester.takeException(), isNull);
   });
 
