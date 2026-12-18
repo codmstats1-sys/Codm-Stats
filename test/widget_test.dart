@@ -407,15 +407,15 @@ void main() {
     expect(find.text('6 ASSISTS'), findsOneWidget);
     final kdLabel = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('K/D')));
-    expect(kdLabel.style?.fontSize, 16,
+    expect(kdLabel.style?.fontSize, 13,
       reason: 'O destaque K/D dos cards deve permanecer compacto.');
     final deathIcon = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('☠')));
-    expect(deathIcon.style?.fontSize, 14,
+    expect(deathIcon.style?.fontSize, 10,
       reason: 'O ícone de mortes não deve dominar o card.');
     final resultLabel = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('VITÓRIA')));
-    expect(resultLabel.style?.fontSize, 17);
+    expect(resultLabel.style?.fontSize, 15);
     expect(find.byKey(const Key('history-delete-all')), findsOneWidget);
     expect(find.byKey(const Key('history-edit-history-card-1')), findsOneWidget);
     expect(find.byKey(const Key('history-delete-history-card-1')), findsOneWidget);
