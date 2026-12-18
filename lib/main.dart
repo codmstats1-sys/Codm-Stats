@@ -2736,9 +2736,6 @@ class _ProfileMapSectionState extends State<ProfileMapSection> {
           _ProfileMapCard(key: ValueKey('profile-map-' + map.map),
             strings: widget.strings, performance: map,
             records: complete.where((r) => r.map == map.map).toList(),
-            addedAt: widget.records.where((r) => r.map == map.map &&
-              r.mapAddedAt != null).map((r) => r.mapAddedAt!).fold<DateTime?>(
-                null, (a, b) => a == null || b.isBefore(a) ? b : a) ?? DateTime.now(),
             expanded: _expandedMap == map.map,
             onTap: () => setState(() => _expandedMap =
               _expandedMap == map.map ? null : map.map)),
@@ -2749,12 +2746,11 @@ class _ProfileMapSectionState extends State<ProfileMapSection> {
 
 class _ProfileMapCard extends StatelessWidget {
   const _ProfileMapCard({super.key, required this.strings,
-    required this.performance, required this.records, required this.addedAt,
+    required this.performance, required this.records,
     required this.expanded, required this.onTap});
   final AppStrings strings;
   final MapPerformance performance;
   final List<MatchRecord> records;
-  final DateTime addedAt;
   final bool expanded;
   final VoidCallback onTap;
   bool _won(MatchRecord r) => RegExp(
