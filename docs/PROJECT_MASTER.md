@@ -1036,3 +1036,11 @@ Começar com:
 - Teste de Últimas Partidas atualizado para verificar o glifo e o KD calculado exibido. Histórico herda a mesma aparência pelo componente compartilhado; controles editar/excluir e visualização somente leitura preservados.
 - Commits: produção 32cb66905057cba4b835bc86e69282fed10d16ff; testes b2979607f1fb067d7539cb5390144d27bad1b4e1 e 06eb88e7d4554581be1f08547677f2f2a20a9a7d.
 - Aguardando GitHub Actions da revisão mais recente. Não considerar o APK #793 como entrega desta revisão; validação visual no aparelho permanece pendente.
+
+
+## GO554 — Ajuste de escala dos cards após validação visual (18/12/2026)
+- Feedback do usuário após instalar GO553: elementos gerais do card ficaram excessivamente grandes.
+- Ajustada a escala do card compartilhado: título de resultado 22 px; identificação mapa/modo/placar 13 px; métricas KILLS/DEATHS/ASSISTS, precisão, data e impacto 13 px com ícones 17 px; caveira 19 px; linha de tempo do mapa 10 px com ícone 13 px.
+- KD permanece como elemento de destaque ciano/negrito, mas foi reduzido e equalizado: rótulo K/D e valor 25 px.
+- Preservados o ícone de caveira, rótulos completos, miniatura, bordas, cores, tempo desde registro do mapa e ações existentes (editar/excluir no Histórico; somente visualizar em Últimas Partidas). Perfil não deve sofrer alterações.
+- Commit da correção visual: fa88335c62537621d05097e068b076262ec20b20. Aguardando Analyze, testes, compilação Release e upload do APK.
