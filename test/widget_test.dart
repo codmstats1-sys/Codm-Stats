@@ -432,10 +432,14 @@ void main() {
       reason: 'Os controles devem ficar alinhados na região inferior do card.');
     final killsStat = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('22 KILLS')));
-    expect(killsStat.style?.color, const Color(0xFF58DFF8));
+    expect(killsStat.style?.color, Colors.white);
     final deathsStat = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('14 DEATHS')));
-    expect(deathsStat.style?.color, const Color(0xFF58DFF8));
+    expect(deathsStat.style?.color, Colors.white);
+    final kdValue = tester.widget<Text>(find.descendant(
+      of: historyCard, matching: find.text('2.14')));
+    expect(kdValue.style?.color, const Color(0xFF58DFF8));
+    expect(resultLabel.style?.color, Colors.white);
 
     final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
     await tester.ensureVisible(unknownCard);
