@@ -2113,7 +2113,11 @@ class _MapThumbnail extends StatelessWidget {
               color: Color(0xFF071521),
               child: Icon(Icons.map_outlined, color: CodmColors.muted),
             )
-          : Image.memory(snapshot.data!, fit: BoxFit.cover),
+          : Image.memory(
+              snapshot.data!,
+              key: Key('map-thumbnail-image-${map.trim().toUpperCase()}'),
+              fit: BoxFit.cover,
+            ),
       ),
     ),
   );
@@ -2145,6 +2149,30 @@ class _MapArtwork {
         images[name.toUpperCase()] = base64Decode(encoded);
       } on FormatException {
         // Ignora somente uma imagem inválida; as demais continuam disponíveis.
+      }
+    }
+
+    // A arte de mapa desconhecido é declarada depois do objeto FOTOS_MAPAS
+    // no HTML oficial, portanto precisa ser lida separadamente.
+    final unknownArtwork = RegExp(
+      r"FOTOS_MAPAS\['MAPA NÃO IDENTIFICADO'\]\s*=\s*'data:image/[^;]+;base64,([^']+)'",
+    ).firstMatch(html);
+    final unknownEncoded = unknownArtwork?.group(1);
+    if (unknownEncoded != null) {
+      try {
+        final unknownImage = base64Decode(unknownEncoded);
+        for (final alias in [
+          'MAPA NÃO IDENTIFICADO',
+          'DESCONHECIDO',
+          'UNKNOWN',
+          'MAP NOT IDENTIFIED',
+          'MAPA NO IDENTIFICADO',
+          'DESCONOCIDO',
+        ]) {
+          images[alias] = unknownImage;
+        }
+      } on FormatException {
+        // Mantém o fallback visual caso a arte esteja inválida.
       }
     }
     return images;
