@@ -51,16 +51,68 @@ class MatchRepository {
           continue;
         }
       }
-      return records;
+      return _ensureMapAddedAt(records);
     } catch (_) {
       // JSON inválido ou incompatível: não propagar erro para a inicialização.
       return const [];
     }
   }
 
+  /// Backfills the first-observed timestamp for legacy maps once, then
+  /// keeps that timestamp shared by every record for the same map.
+  List<MatchRecord> _ensureMapAddedAt(List<MatchRecord> records) {
+    final timestamps = <String, DateTime>{};
+    for (final record in records) {
+      final key = record.map.trim().toLowerCase();
+      if (key.isEmpty) continue;
+      final stamp = record.mapAddedAt;
+      if (stamp != null) {
+        final prior = timestamps[key];
+        if (prior == null || stamp.isBefore(prior)) timestamps[key] = stamp;
+      }
+    }
+    var changed = false;
+    final now = DateTime.now();
+    final normalized = <MatchRecord>[];
+    for (final record in records) {
+      final key = record.map.trim().toLowerCase();
+      if (key.isEmpty) {
+        normalized.add(record);
+        continue;
+      }
+      final stamp = timestamps.putIfAbsent(key, () => now);
+      if (record.mapAddedAt == null || record.mapAddedAt != stamp) {
+        normalized.add(record.copyWith(mapAddedAt: stamp));
+        changed = true;
+      } else {
+        normalized.add(record);
+      }
+    }
+    if (changed) {
+      _preferences.setString(storageKey,
+        jsonEncode(normalized.map((item) => item.toLegacyJson()).toList()));
+    }
+    return normalized;
+  }
+
+  DateTime _mapTimestampFor(List<MatchRecord> records, String map,
+      Map<String, DateTime> batchTimestamps) {
+    final key = map.trim().toLowerCase();
+    return batchTimestamps.putIfAbsent(key, () {
+      for (final record in records) {
+        if (record.map.trim().toLowerCase() == key &&
+            record.mapAddedAt != null) return record.mapAddedAt!;
+      }
+      return DateTime.now();
+    });
+  }
+
   Future<bool> save(MatchRecord record) async {
-    final records = getAll().where((item) => item.id != record.id).toList();
-    records.insert(0, record);
+    final existing = getAll();
+    final records = existing.where((item) => item.id != record.id).toList();
+    final stamped = record.copyWith(mapAddedAt: _mapTimestampFor(
+      existing, record.map, <String, DateTime>{}));
+    records.insert(0, stamped);
     // O HTML oficial limita o histórico principal às 20 partidas mais recentes.
     final payload = records.take(20).map((item) => item.toLegacyJson()).toList();
     return _preferences.setString(storageKey, jsonEncode(payload));
@@ -76,9 +128,14 @@ class MatchRepository {
       if (seenIds.add(record.id)) uniqueIncoming.add(record);
     }
     final incomingIds = uniqueIncoming.map((record) => record.id).toSet();
+    final existing = getAll();
+    final timestamps = <String, DateTime>{};
+    final stampedIncoming = uniqueIncoming.map((record) => record.copyWith(
+      mapAddedAt: _mapTimestampFor(existing, record.map, timestamps),
+    )).toList();
     final merged = <MatchRecord>[
-      ...uniqueIncoming,
-      ...getAll().where((record) => !incomingIds.contains(record.id)),
+      ...stampedIncoming,
+      ...existing.where((record) => !incomingIds.contains(record.id)),
     ];
     final payload = merged.take(20).map((record) => record.toLegacyJson()).toList();
     return _preferences.setString(storageKey, jsonEncode(payload));
@@ -206,7 +263,7 @@ class MatchRepository {
   Future<bool> replaceAll(List<MatchRecord> records) {
     return _preferences.setString(
       storageKey,
-      jsonEncode(records.take(20).map((item) => item.toLegacyJson()).toList()),
+      jsonEncode(_ensureMapAddedAt(records).take(20).map((item) => item.toLegacyJson()).toList()),
     );
   }
 
