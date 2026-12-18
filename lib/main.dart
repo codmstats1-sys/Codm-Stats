@@ -3893,7 +3893,7 @@ class _AnalysisMatchCard extends StatelessWidget {
           )),
         ]),
       ),
-    )));
+    ))));
   }
 }
 
