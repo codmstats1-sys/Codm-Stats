@@ -1027,3 +1027,12 @@ Começar com:
 - Testes atualizados para exigir os rótulos completos nas telas Histórico e Últimas Partidas.
 - Commits: produção ee4fd9197e57caadd5ece0dd5d5bd9ad38802ac7; testes 654993e7569d8019d6f6ae19d8d66ddb4a58320c e 3af7b916e4d48cbe61f4f8b59c217b17eda0e08f.
 - Aguardando GitHub Actions completa (Analyze, testes, NDK, Build Release e Upload APK). Validação visual no aparelho permanece pendente.
+
+
+## GO553 — Ícone de mortes e destaque visual de K/D (18/12/2026)
+- Referência visual enviada pelo usuário: ícone ciano de caveira/crânio ao lado de DEATHS; K/D e valor em tipografia grande, negrito e ciano-claro, com alto destaque.
+- No card compartilhado _AnalysisMatchCard, o indicador de mortes passou a usar o glifo ☠ em ciano; o KD foi separado em um destaque próprio com K/D e valor em 30 px, peso w900 e cores ciano/ciano-claro.
+- Corrigida também a altura da miniatura do mapa para 82 px, preservando a dimensão original do card; a alteração anterior de altura ampliada foi revertida.
+- Teste de Últimas Partidas atualizado para verificar o glifo e o KD calculado exibido. Histórico herda a mesma aparência pelo componente compartilhado; controles editar/excluir e visualização somente leitura preservados.
+- Commits: produção 32cb66905057cba4b835bc86e69282fed10d16ff; testes b2979607f1fb067d7539cb5390144d27bad1b4e1 e 06eb88e7d4554581be1f08547677f2f2a20a9a7d.
+- Aguardando GitHub Actions da revisão mais recente. Não considerar o APK #793 como entrega desta revisão; validação visual no aparelho permanece pendente.
