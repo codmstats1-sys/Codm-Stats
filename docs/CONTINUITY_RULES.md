@@ -322,3 +322,12 @@ Nunca depender apenas do histórico da conversa.
 - APK extraído e conferido: app-release.apk, 92.170.409 bytes; SHA-256 fb73cb0a8d4a4edec914462241a5a6d407cf58f8069b5c3b473afb84deb39658.
 - A falha do Action #735 foi causada por chave duplicada na tabela de traduções; a correção foi consolidada antes do commit final #736. #736 validou o estado final.
 - CI confirma análise estática, testes automatizados, preparação do NDK, compilação Release e upload do APK. Não substitui a validação visual/funcional no aparelho. Aguardar instalação e conferência pelo usuário de modos, miniaturas de mapas e ampliação do print no editor.
+
+
+## GO 546 — Regras de timestamp e tradução de mapas
+- `mapAddedAt` representa a primeira inclusão local do mapa no histórico; não confundir com a data da partida.
+- Todos os registros do mesmo mapa devem compartilhar o timestamp mais antigo disponível. Partidas novas, lotes e edição não podem redefinir a idade do mapa.
+- Históricos antigos sem `mapAddedAt` recebem um timestamp de primeira observação na migração. Não inferir o momento real de cadastro a partir da data da partida.
+- Preservar o timestamp nos formatos de persistência e backup.
+- Mostrar a idade do mapa nos cards de Perfil e Análise em PT/EN/ES, com unidades de segundos, minutos, horas, dias, meses e anos e pluralização correta.
+- Traduzir todos os rótulos de quantidade de partidas/incompletas nos cards de mapas. Português deve permanecer inalterado.
