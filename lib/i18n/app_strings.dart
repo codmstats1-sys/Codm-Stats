@@ -77,6 +77,7 @@ class AppStrings {
       'goalReachedSuffix':'DE KD PARA ATINGIR A META.',
       'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS',
       'originalMatchPrint':'PRINT ORIGINAL DA PARTIDA · TOQUE PARA AMPLIAR',
+      'incompleteMatches':'INCOMPLETA(S)',
     },
     'en': {
       'chooseLanguage':'CHOOSE LANGUAGE',
@@ -149,6 +150,7 @@ class AppStrings {
       'goalReachedSuffix':'MORE K/D TO REACH YOUR GOAL.',
       'lastFive':'LAST 5 MATCHES','viewAllMatches':'VIEW ALL',
       'originalMatchPrint':'ORIGINAL MATCH SCREENSHOT · TAP TO ENLARGE',
+      'incompleteMatches':'INCOMPLETE',
     },
     'es': {
       'chooseLanguage':'ELEGIR IDIOMA',
@@ -221,6 +223,7 @@ class AppStrings {
       'goalReachedSuffix':'DE K/D PARA ALCANZAR TU META.',
       'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS',
       'originalMatchPrint':'CAPTURA ORIGINAL DEL PARTIDO · TOCA PARA AMPLIAR',
+      'incompleteMatches':'INCOMPLETA(S)',
     },
   };
 
@@ -254,6 +257,49 @@ class AppStrings {
     };
     if (language == 'pt') return value.toUpperCase();
     return names[normalized]?[language] ?? value.toUpperCase();
+  }
+
+  /// Localized elapsed time since a map first appeared in the history.
+  String mapAddedLabel(DateTime addedAt, [DateTime? reference]) {
+    final now = reference ?? DateTime.now();
+    final elapsed = now.difference(addedAt);
+    final seconds = elapsed.inSeconds < 0 ? 0 : elapsed.inSeconds;
+    late final int value;
+    late final String unit;
+    if (seconds < 60) {
+      value = seconds;
+      unit = language == 'en' ? (value == 1 ? 'second' : 'seconds')
+          : language == 'es' ? (value == 1 ? 'segundo' : 'segundos')
+          : (value == 1 ? 'segundo' : 'segundos');
+    } else if (seconds < 3600) {
+      value = elapsed.inMinutes;
+      unit = language == 'en' ? (value == 1 ? 'minute' : 'minutes')
+          : language == 'es' ? (value == 1 ? 'minuto' : 'minutos')
+          : (value == 1 ? 'minuto' : 'minutos');
+    } else if (seconds < 86400) {
+      value = elapsed.inHours;
+      unit = language == 'en' ? (value == 1 ? 'hour' : 'hours')
+          : language == 'es' ? (value == 1 ? 'hora' : 'horas')
+          : (value == 1 ? 'hora' : 'horas');
+    } else if (seconds < 2592000) {
+      value = elapsed.inDays;
+      unit = language == 'en' ? (value == 1 ? 'day' : 'days')
+          : language == 'es' ? (value == 1 ? 'día' : 'días')
+          : (value == 1 ? 'dia' : 'dias');
+    } else if (seconds < 31536000) {
+      value = (elapsed.inDays / 30).floor();
+      unit = language == 'en' ? (value == 1 ? 'month' : 'months')
+          : language == 'es' ? (value == 1 ? 'mes' : 'meses')
+          : (value == 1 ? 'mês' : 'meses');
+    } else {
+      value = (elapsed.inDays / 365).floor();
+      unit = language == 'en' ? (value == 1 ? 'year' : 'years')
+          : language == 'es' ? (value == 1 ? 'año' : 'años')
+          : (value == 1 ? 'ano' : 'anos');
+    }
+    if (language == 'en') return 'ADDED $value $unit AGO';
+    if (language == 'es') return 'AÑADIDO HACE $value $unit';
+    return 'ADICIONADO HÁ $value $unit';
   }
 
   String call(String key) =>
