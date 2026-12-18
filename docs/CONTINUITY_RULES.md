@@ -400,3 +400,13 @@ Nunca depender apenas do histórico da conversa.
 
 
 - GO561 validada por GitHub Actions #827 (run ID `50371811307`): Analyze, testes, NDK, Build Release e Upload APK aprovados. APK verificado (92.254.940 bytes; SHA-256 `83a291e46e6977bd39efa6f566da12a2fd5a30e9ce2927e0c9f3c252218a3d8a`). A validação visual no RedMagic 7 ainda depende da instalação e confirmação do usuário.
+
+
+## GO562 — Compactação do Registro Manual e ações do Histórico (18/12/2026)
+- No Registro Manual, os seletores Mapa e Resultado passam a usar decoração densa e padding vertical de 8 px; a lista de mapas, valores, validação e comportamento permanecem inalterados. O seletor de Resultado recebe chave estável para teste.
+- No Histórico, as ações individuais Editar e Excluir foram refinadas como botões compactos com superfície escura translúcida, borda e brilho discretos, cantos arredondados e ícones ciano/vermelho. A área de ações mantém dimensões compactas e callbacks existentes.
+- Últimas Partidas na aba Análise continua somente leitura, sem botão de edição ou exclusão; a ação de visualizar permanece preservada.
+- Testes atualizados para exigir os dois seletores densos com padding de 8 px e dimensões dos novos controles do Histórico.
+- Alterações restritas a `lib/main.dart` e `test/widget_test.dart`. OCR, avatares, cálculos, Perfil, cabeçalho/banner, navegação, Backups e Sobre não foram alterados.
+- Commit de implementação: `89712c8a8361de28b53da841556e97fdb1164961`; commit de testes: `d81cb2214dd42dad4c559e2833c156cfd3013a8f`.
+- GitHub Actions, APK e validação visual no RedMagic 7: pendentes. Não considerar a etapa concluída até Analyze, testes, NDK, Build Release e Upload APK aprovados na mesma execução; depois, aguardar conferência do usuário no aparelho.
