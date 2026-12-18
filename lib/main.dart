@@ -1171,7 +1171,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           ),
           const SizedBox(height: 13),
           _Input(controller: _score, label: s('score'), hint: '250-200',
-            fieldVerticalPadding: 17),
+            fieldVerticalPadding: 9),
           Row(children: [
             Expanded(child: _Input(controller: _kills, label: s('kills'), numeric: true)),
             const SizedBox(width: 8),
@@ -3791,7 +3791,7 @@ class _MatchActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 2),
+    padding: const EdgeInsets.symmetric(vertical: 3),
     child: Tooltip(
       message: tooltip,
       child: Material(
@@ -3801,8 +3801,8 @@ class _MatchActionButton extends StatelessWidget {
           onTap: onPressed,
           borderRadius: BorderRadius.circular(9),
           child: Container(
-            width: 29,
-            height: 29,
+            width: 31,
+            height: 31,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: color.withValues(alpha: .72), width: 1),
@@ -3942,8 +3942,9 @@ class _AnalysisMatchCard extends StatelessWidget {
             ],
           )),
           const SizedBox(width: 3),
-          SizedBox(width: 32, child: Column(
-            mainAxisSize: MainAxisSize.min,
+          SizedBox(width: 34, child: Column(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
               if (onEdit != null) _MatchActionButton(
                 key: Key('${keyPrefix}-edit-${record.id}'),
