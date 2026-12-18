@@ -1017,3 +1017,13 @@ Começar com:
 - O tempo desde o registro do mapa permanece visível no card e na visualização detalhada.
 - Avatares, OCR, cálculos, cabeçalho/banner, Sobre, Backups e identidade visual global não fazem parte desta alteração.
 - Validações automatizadas e APK Release serão registrados após execução do GitHub Actions. Validação visual/funcional no RedMagic 7 permanece pendente da instalação e confirmação do usuário.
+
+
+## GO552 — Restauração dos ícones e rótulos dos cards de partidas (18/12/2026)
+- Referência visual enviada pelo usuário: card com ícones ciano maiores e rótulos completos, em linhas separadas: KILLS/DEATHS/ASSISTS; K/D e precisão; data e IMPACT.
+- _AnalysisMatchCard, compartilhado entre Histórico e Análise > Últimas Partidas, foi ajustado para restaurar a hierarquia visual da referência: resultado e identificação de mapa/modo/placar maiores; ícones métricos ampliados; rótulos completos sem abreviações B/M/A; linhas dedicadas para K/D/precisão e data/Impact.
+- A idade desde o registro do mapa permanece visível em linha compacta própria, preservando a regra GO546.
+- Preservados o cartão compartilhado, miniatura do mapa, cores de vitória/derrota, edição/exclusão do Histórico e ação de visualização somente leitura em Últimas Partidas. Nenhuma alteração em OCR, avatares, cálculos, dados, Perfil, banner, Backups ou Sobre.
+- Testes atualizados para exigir os rótulos completos nas telas Histórico e Últimas Partidas.
+- Commits: produção ee4fd9197e57caadd5ece0dd5d5bd9ad38802ac7; testes 654993e7569d8019d6f6ae19d8d66ddb4a58320c e 3af7b916e4d48cbe61f4f8b59c217b17eda0e08f.
+- Aguardando GitHub Actions completa (Analyze, testes, NDK, Build Release e Upload APK). Validação visual no aparelho permanece pendente.
