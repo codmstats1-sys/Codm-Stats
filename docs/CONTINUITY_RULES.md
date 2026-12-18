@@ -338,3 +338,12 @@ Nunca depender apenas do histórico da conversa.
 - GitHub Actions #746 / run ID `50245340583`: sucesso integral; Analyze, testes, NDK, Build Release e Upload APK aprovados.
 - Artefato: `codm-stats-android-release`, ID `17204480433`; APK `app-release.apk`, 92.203.177 bytes; SHA-256 `0bbdc9f4a146c0d30593b0ffa6ae64a165f5c6a168e6f29a195885c62c0b25a8`.
 - CI não substitui teste no aparelho; aguardar confirmação visual/funcional do usuário no RedMagic 7.
+
+
+## GO 547 — Regras de apresentação de partidas e editores
+- Não exibir K/D/A (baixas, mortes e assistências) nos cards compactos de partidas recentes do Perfil e da Análise; preservar os dados no registro e no editor.
+- O texto de KD acumulado em detalhes de mapa deve usar a chave localizada accumulatedKd em PT/EN/ES.
+- A idade desde a inclusão do mapa deve aparecer nos cards de partidas recentes e no histórico da Análise, não nos cards de desempenho por mapa.
+- Na revisão manual de prints em lote, o mapa deve ser selecionado por dropdown com a lista reconhecida; não substituir por campo de texto livre. Manter campos de mapa e resultado compactos nos editores.
+- Validação final: GitHub Actions #753 / run ID 50248094375, commit c0da1cad29829ebf6e74ae7b03a2ff56602182ec, sucesso integral em Analyze, testes, NDK, Release APK e Upload.
+- Artefato codm-stats-android-release, ID 17204699076; APK app-release.apk, 92.202.541 bytes. A validação em aparelho permanece pendente.
