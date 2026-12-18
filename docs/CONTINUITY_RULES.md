@@ -384,3 +384,13 @@ Nunca depender apenas do histórico da conversa.
 - Últimas Partidas na aba Análise: card compartilhado somente leitura, ação única de olho para abrir detalhes completos, incluindo tempo desde o registro do mapa.
 - Não alterar Perfil recente, OCR, avatares, cálculos, banner/cabeçalho, Sobre, Backups ou demais áreas sem autorização.
 - Exigir Analyze, testes, Build Release e Upload APK aprovados na mesma execução. Separar CI aprovada de validação no aparelho.
+
+
+## GO561 — cards de partidas: animação e refinamento (18/12/2026)
+- Aplicar as mudanças somente ao componente compartilhado `_AnalysisMatchCard` (Histórico e Análise > Últimas Partidas).
+- Preservar entrada HUD do HTML via `_HudIntro`; feedback de toque escala suavemente para 0,99 e retorna ao estado normal, sem bloquear os botões de ação.
+- Miniatura deve preencher a altura total disponível no card com `IntrinsicHeight`/stretch; manter largura 64 dp, `BoxFit.cover`, recorte proporcional e fallback de mapa desconhecido.
+- K/D: rótulo 10 px, valor 11 px, negrito e ciano. Impacto: ícone 10 px, gap 3 px.
+- Histórico continua editável/excluível; Últimas Partidas permanece somente leitura, com ação de visualizar.
+- Não tocar em OCR, avatares, cálculos, Perfil, cabeçalho/banner, Sobre ou Backups.
+- Não declarar concluído sem Analyze, testes, NDK, Build Release e Upload APK aprovados no mesmo workflow. CI não substitui validação visual no RedMagic 7.
