@@ -2153,26 +2153,34 @@ class _MapArtwork {
     }
 
     // A arte de mapa desconhecido é declarada depois do objeto FOTOS_MAPAS
-    // no HTML oficial, portanto precisa ser lida separadamente.
-    final unknownArtwork = RegExp(
-      r"FOTOS_MAPAS\['MAPA NÃO IDENTIFICADO'\]\s*=\s*'data:image/[^;]+;base64,([^']+)'",
-    ).firstMatch(html);
-    final unknownEncoded = unknownArtwork?.group(1);
-    if (unknownEncoded != null) {
-      try {
-        final unknownImage = base64Decode(unknownEncoded);
-        for (final alias in [
-          'MAPA NÃO IDENTIFICADO',
-          'DESCONHECIDO',
-          'UNKNOWN',
-          'MAP NOT IDENTIFIED',
-          'MAPA NO IDENTIFICADO',
-          'DESCONOCIDO',
-        ]) {
-          images[alias] = unknownImage;
+    // no HTML oficial. Extrai o Base64 por delimitadores para não depender
+    // de variações de aspas ou espaços no JavaScript legado.
+    final unknownMarker = "FOTOS_MAPAS['MAPA NÃO IDENTIFICADO']";
+    final unknownPosition = html.indexOf(unknownMarker);
+    if (unknownPosition >= 0) {
+      final base64Marker = 'base64,';
+      final dataStart = html.indexOf(base64Marker, unknownPosition);
+      final dataEnd = dataStart < 0 ? -1 : html.indexOf("';", dataStart);
+      if (dataStart >= 0 && dataEnd > dataStart + base64Marker.length) {
+        final unknownEncoded = html.substring(
+          dataStart + base64Marker.length,
+          dataEnd,
+        );
+        try {
+          final unknownImage = base64Decode(unknownEncoded);
+          for (final alias in [
+            'MAPA NÃO IDENTIFICADO',
+            'DESCONHECIDO',
+            'UNKNOWN',
+            'MAP NOT IDENTIFIED',
+            'MAPA NO IDENTIFICADO',
+            'DESCONOCIDO',
+          ]) {
+            images[alias] = unknownImage;
+          }
+        } on FormatException {
+          // Mantém o fallback visual caso a arte esteja inválida.
         }
-      } on FormatException {
-        // Mantém o fallback visual caso a arte esteja inválida.
       }
     }
     return images;
@@ -3720,11 +3728,11 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _stat(IconData icon, String value, {bool compact = false}) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: compact ? 13 : 17, color: const Color(0xFF58DFF8)),
-      SizedBox(width: compact ? 4 : 7),
+      Icon(icon, size: compact ? 11 : 14, color: const Color(0xFF58DFF8)),
+      SizedBox(width: compact ? 3 : 5),
       Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
         style: TextStyle(color: const Color(0xFFB8CAD5),
-          fontSize: compact ? 10 : 13, height: 1.12))),
+          fontSize: compact ? 9 : 11, height: 1.08))),
     ],
   );
 
@@ -3732,27 +3740,23 @@ class _AnalysisMatchCard extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       const Text('☠', style: TextStyle(color: Color(0xFF58DFF8),
-        fontSize: 19, height: 1)),
-      const SizedBox(width: 7),
+        fontSize: 14, height: 1)),
+      const SizedBox(width: 5),
       Text('${record.deaths} DEATHS', style: const TextStyle(
-        color: Color(0xFFB8CAD5), fontSize: 13, height: 1.12)),
+        color: Color(0xFFB8CAD5), fontSize: 11, height: 1.08)),
     ],
   );
 
-  Widget _kdHighlight(String kd) => FittedBox(
-    fit: BoxFit.scaleDown,
-    alignment: Alignment.centerLeft,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
-          fontSize: 25, fontWeight: FontWeight.w900, height: 1.05)),
-        const SizedBox(width: 8),
-        Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
-          fontSize: 25, fontWeight: FontWeight.w900, height: 1.05)),
-      ],
-    ),
+  Widget _kdHighlight(String kd) => Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
+        fontSize: 16, fontWeight: FontWeight.w900, height: 1.05)),
+      const SizedBox(width: 5),
+      Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
+        fontSize: 17, fontWeight: FontWeight.w900, height: 1.05)),
+    ],
   );
 
   @override
@@ -3767,13 +3771,13 @@ class _AnalysisMatchCard extends StatelessWidget {
     final thumb = _MapThumbnail(
       key: Key('${keyPrefix}-map-${record.id}'),
       map: record.map,
-      width: 72,
-      height: 82,
+      width: 60,
+      height: 68,
     );
     return _HudIntro(child: Padding(
-      padding: const EdgeInsets.only(bottom: 7),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
           borderRadius: BorderRadius.circular(16),
@@ -3788,34 +3792,34 @@ class _AnalysisMatchCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(resultLabel,
-                style: TextStyle(color: accent, fontSize: 22,
+                style: TextStyle(color: accent, fontSize: 17,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
               Text('${record.map.toUpperCase()}  ·  ${strings.modeName(record.mode)}  ·  ${record.score}',
                 maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Color(0xFFE5F4FB),
-                  fontSize: 13, height: 1.15, fontWeight: FontWeight.w700)),
+                  fontSize: 11, height: 1.1, fontWeight: FontWeight.w700)),
               const SizedBox(height: 5),
-              Wrap(spacing: 9, runSpacing: 5, children: [
+              Wrap(spacing: 7, runSpacing: 3, children: [
                 _stat(Icons.bar_chart_rounded, '${record.kills} KILLS'),
                 _deathStat(),
                 _stat(Icons.groups_rounded, '${record.assists} ASSISTS'),
               ]),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               _kdHighlight(kd),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
-              const SizedBox(height: 7),
-              Wrap(spacing: 9, runSpacing: 5, children: [
+              const SizedBox(height: 5),
+              Wrap(spacing: 7, runSpacing: 3, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
                 _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
               ]),
-              const SizedBox(height: 2),
+              const SizedBox(height: 1),
               _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date), compact: true),
             ],
           )),
           const SizedBox(width: 3),
-          SizedBox(width: 38, child: Column(
+          SizedBox(width: 32, child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (onEdit != null) IconButton(
@@ -3823,7 +3827,7 @@ class _AnalysisMatchCard extends StatelessWidget {
                 tooltip: strings('edit'),
                 onPressed: onEdit,
                 visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+                constraints: const BoxConstraints.tightFor(width: 30, height: 30),
                 padding: EdgeInsets.zero,
                 icon: const Icon(Icons.edit_outlined, color: Color(0xFF55DFFF), size: 18),
               ),
@@ -3832,7 +3836,7 @@ class _AnalysisMatchCard extends StatelessWidget {
                 tooltip: strings('delete'),
                 onPressed: onDelete,
                 visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+                constraints: const BoxConstraints.tightFor(width: 30, height: 30),
                 padding: EdgeInsets.zero,
                 icon: const Icon(Icons.delete_outline, color: Color(0xFFFF3157), size: 18),
               ),
@@ -3840,9 +3844,9 @@ class _AnalysisMatchCard extends StatelessWidget {
                 key: Key('${keyPrefix}-view-${record.id}'),
                 onPressed: onView,
                 visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+                constraints: const BoxConstraints.tightFor(width: 30, height: 30),
                 padding: EdgeInsets.zero,
-                icon: const Icon(Icons.visibility_outlined, color: Color(0xFF55DFFF), size: 19),
+                icon: const Icon(Icons.visibility_outlined, color: Color(0xFF55DFFF), size: 17),
               ),
             ],
           )),
