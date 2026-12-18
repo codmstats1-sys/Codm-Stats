@@ -3591,7 +3591,6 @@ class _AnalysisMatchCard extends StatelessWidget {
     return _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 7),
       child: Container(
-        key: Key('${keyPrefix}-card-${record.id}'),
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
