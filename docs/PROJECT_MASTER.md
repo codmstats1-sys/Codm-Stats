@@ -1117,3 +1117,14 @@ Começar com:
 - APK extraído e conferido: `app-release.apk`, 92.255.052 bytes; SHA-256 `f6cce913e44d6806ca9ea5a4802ec322abe58d066c25c8b95954fd9bd5e1a172`. ZIP íntegro e contendo o APK esperado.
 - Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50383920692.
 - CI e integridade do APK estão aprovados. Validação visual/funcional no RedMagic 7 permanece pendente da instalação e confirmação do usuário.
+
+
+
+## GO563 — Intensificação das cores neon dos três anéis do Perfil (18/12/2026)
+- Solicitação visual: os três anéis do Perfil devem ter cores vivas e brilho neon como na referência enviada pelo usuário: KD normal e KD de Impacto com a cor de classificação intensa; Taxa de Vitórias com segmento verde para vitórias e segmento vermelho para derrotas.
+- Implementado brilho luminoso em duas camadas (halo externo e interno) atrás dos traços nítidos dos anéis, sem alterar diâmetro, espessura, tipografia, ícones, valores, animações de preenchimento ou cálculos.
+- O anel de Taxa de Vitórias usa verde no progresso (taxa de vitórias) e vermelho no restante (derrotas), reproduzindo a composição bicolor da referência. Os anéis de KD normal e KD de Impacto preservam as cores atuais por faixa de classificação.
+- Arquivos alterados: `lib/main.dart` e `test/widget_test.dart`. OCR, avatares, demais abas, cabeçalho/banner, navegação e dados permanecem fora do escopo.
+- Commits: implementação `203d373a3956200e8547a6fe92964b7c167d4ac5`; teste `6b34e926387cb97bf2ec3c661a6f8a1a9ba99809`.
+- GitHub Actions #837 / run ID `50386351129` está em andamento no momento do registro. Aguardar Analyze, testes, NDK, Build Release e Upload APK antes de declarar compilação aprovada.
+- Validação visual no RedMagic 7 depende da instalação do APK desta etapa e confirmação do usuário.
