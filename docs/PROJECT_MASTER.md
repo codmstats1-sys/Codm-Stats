@@ -973,3 +973,17 @@ Começar com:
 - GitHub Actions #753 / run ID 50248094375, commit final c0da1cad29829ebf6e74ae7b03a2ff56602182ec: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK concluídos com sucesso.
 - Artefato codm-stats-android-release, ID 17204699076, ZIP 47.105.948 bytes. APK extraído e conferido: app-release.apk, 92.202.541 bytes.
 - OCR e avatares permaneceram protegidos. A validação visual/funcional no RedMagic 7 continua dependendo da instalação e confirmação do usuário.
+
+
+## GO 548 — Correção dos cards de partidas e layout dos campos (18/12/2026)
+- Na aba Análise, os cards de partidas recentes voltam a exibir baixas, mortes e assistências (K/D/A).
+- O Histórico passa a usar o card completo compartilhado com a Análise, exibindo miniatura do mapa, placar, KD, precisão, baixas, mortes, assistências, resultado/estado de completude, data e ações de editar/excluir.
+- Os cards do Histórico mantêm ações de edição e exclusão; os cards da Análise mantêm edição e não exibem exclusão. Chaves de widget distintas e estáveis evitam colisões entre cards.
+- Campos de mapa e placar do registro manual receberam altura/padding mais confortáveis.
+- Nenhuma alteração em OCR, avatares, fórmulas, identidade visual global ou áreas protegidas.
+- Testes de widget adicionados/ajustados para K/D/A na Análise, card completo no Histórico com miniatura e ações, e dimensões dos campos. Teste de restauração atualizado para o rótulo real de registro incompleto: INCOMPLETA.
+- Commits finais de código/testes: `f590e897b6e0bc45c3bb1b4f01ace1314f4dc63e` e `fb5712b28274857364fabaf7814206c2ab4e2fc2`; commits intermediários de implementação e correções: `d0fa554512a5ee195ec871741c48ccfaad583e4b`, `81889aab40fa851496a208a414eac561bfca0d72`, `c25b6e17178789fabcfe71c28ee864ea989fd3c1`, `27dcfbba13ab6e7d37d5e1691b274d9d03f4d2e7`, `a96d9e33b77a33505a9ef5d09e0454e6f5bd50da`, `679f5ddff19482bf07fd57cdf72c10b73b25bc19`, `997cbce064eb4f460cc41a420b6e974f440a9e14`.
+- GitHub Actions #767 / run ID `50264064926`, commit final `fb5712b28274857364fabaf7814206c2ab4e2fc2`: SUCCESS integral. Analyze, Run tests, Preinstall Android NDK with retry, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`, ID `17211558046`, ZIP 47.110.101 bytes; APK extraído e verificado em `/mnt/data/codm_stats_release_767/app-release.apk`, 92.186.389 bytes. SHA-256 do ZIP: `ed5923a7ecc5b82f968d789bab072c7bcb32498b083c70778a878014225c3782`.
+- CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50264064926.
+- A compilação e os testes automatizados estão aprovados. Validação visual/funcional no aparelho permanece pendente de instalação e confirmação do usuário.
