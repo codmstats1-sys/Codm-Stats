@@ -1128,3 +1128,4 @@ Começar com:
 - Commits: implementação `203d373a3956200e8547a6fe92964b7c167d4ac5`; teste `6b34e926387cb97bf2ec3c661a6f8a1a9ba99809`.
 - GitHub Actions #837 / run ID `50386351129` está em andamento no momento do registro. Aguardar Analyze, testes, NDK, Build Release e Upload APK antes de declarar compilação aprovada.
 - Validação visual no RedMagic 7 depende da instalação do APK desta etapa e confirmação do usuário.
+- Correção de análise: o CI #837/#838 identificou dois avisos tratados como falha pelo pipeline (`_RingGlow` sem uso e variável `winRateColor` não utilizada). Ambos foram removidos sem alterar o visual. Commit corretivo: `89ff4498c9b82ab0a4406880c825658db9c2eecc`. Nova execução de validação necessária antes do APK.
