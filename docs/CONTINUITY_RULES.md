@@ -347,3 +347,14 @@ Nunca depender apenas do histórico da conversa.
 - Na revisão manual de prints em lote, o mapa deve ser selecionado por dropdown com a lista reconhecida; não substituir por campo de texto livre. Manter campos de mapa e resultado compactos nos editores.
 - Validação final: GitHub Actions #753 / run ID 50248094375, commit c0da1cad29829ebf6e74ae7b03a2ff56602182ec, sucesso integral em Analyze, testes, NDK, Release APK e Upload.
 - Artefato codm-stats-android-release, ID 17204699076; APK app-release.apk, 92.202.541 bytes. A validação em aparelho permanece pendente.
+
+
+## GO 548 — Cards de partidas e layout dos campos
+- Reexibir K/D/A nos cards recentes da aba Análise.
+- Histórico usa o card completo compartilhado: miniatura do mapa, placar, KD, precisão, K/D/A, resultado/estado de completude, data e ações de editar/excluir. Análise mantém edição sem exclusão; Histórico mantém edição e exclusão.
+- Campo de mapa e placar no registro manual com altura/padding mais confortáveis.
+- OCR, avatares, cálculos e identidade visual global permanecem protegidos e inalterados.
+- Testes automatizados cobrem K/D/A na Análise, card completo do Histórico e layout dos campos; registro incompleto é identificado como INCOMPLETA.
+- Commit final: `fb5712b28274857364fabaf7814206c2ab4e2fc2`; CI #767 / run ID `50264064926`: Analyze, testes, NDK, Build Release APK e Upload SUCCESS.
+- APK extraído: `/mnt/data/codm_stats_release_767/app-release.apk`, 92.186.389 bytes. SHA-256 ZIP: `ed5923a7ecc5b82f968d789bab072c7bcb32498b083c70778a878014225c3782`; artefato ID `17211558046`.
+- A validação no aparelho ainda depende de instalação e confirmação do usuário. Não confundir CI com aprovação visual/funcional.
