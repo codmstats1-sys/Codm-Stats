@@ -388,7 +388,7 @@ void main() {
     await tester.pumpAndSettle();
     final mapField = tester.widget<DropdownButtonFormField<String>>(
       find.byKey(const Key('manual-entry-map')));
-    expect(mapField.decoration?.contentPadding,
+    expect(mapField.decoration.contentPadding,
       const EdgeInsets.symmetric(horizontal: 12, vertical: 17));
     final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
       (w) => w is TextField && w.decoration?.hintText == '250-200'));
