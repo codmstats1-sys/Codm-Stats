@@ -342,7 +342,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-match-view-dialog')), findsOneWidget);
     expect(find.byKey(const Key('analysis-match-view-close')), findsOneWidget);
-    expect(find.textContaining('ADICIONADO HÁ'), findsOneWidget);
+    final detailsDialog = find.byKey(const Key('analysis-match-view-dialog'));
+    expect(find.descendant(of: detailsDialog,
+      matching: find.textContaining('ADICIONADO HÁ')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
     await tester.tap(find.byKey(const Key('analysis-match-view-close')));
     await tester.pumpAndSettle();
