@@ -1064,3 +1064,12 @@ Começar com:
 - A alteração está restrita ao card compartilhado do Histórico e Últimas Partidas; nenhuma mudança em Perfil, cabeçalho/banner, navegação, OCR, avatares, cálculos, Sobre ou Backups.
 - Commit de código: `305d22fd3ce4e0b79c870a23a6d12d069576c7d3` (com o ajuste principal em `446a4083ea4cd4fe22dfda185a91746a32bacfef`). Aguardando GitHub Actions para Analyze, testes, compilação Release e upload do APK.
 - Validação visual no RedMagic 7 depende da instalação do APK desta etapa e confirmação do usuário.
+
+
+## GO560 — Refinamento de KD, miniaturas e tempo de registro (18/12/2026)
+- Feedback do usuário após GO559: reduzir ainda mais o KD, integrar melhor as miniaturas ao card e aumentar a legibilidade do texto que indica há quanto tempo a partida foi adicionada.
+- No componente compartilhado `_AnalysisMatchCard`, o rótulo K/D foi reduzido de 13 para 11 px e o valor de 14 para 12 px, mantendo peso forte e destaque ciano.
+- Miniatura ajustada para 64×92 dp, com alinhamento pelo topo e cantos arredondados preservados; imagem continua usando `BoxFit.cover`, sem distorção, e mantém o recurso de miniatura para mapa desconhecido.
+- Linha de tempo desde o registro passou de 8 para 10 px, com ícone de 12 px; a mudança é isolada dessa linha e não amplia as demais métricas compactas.
+- Nenhuma alteração em dados, cálculos, caveira, OCR, avatares, Perfil, banner, Sobre, Backups ou regras de ações. Histórico mantém editar/excluir; Últimas Partidas permanece somente visualização.
+- Commit de implementação: `0d49e03bd71184cd46e3ced58f2ed456f0dddcf6`. Aguardar GitHub Actions para Analyze, testes, compilação Release e upload do APK. Validação visual no RedMagic 7 depende da conferência do usuário.
