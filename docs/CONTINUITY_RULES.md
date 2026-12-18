@@ -331,3 +331,10 @@ Nunca depender apenas do histórico da conversa.
 - Preservar o timestamp nos formatos de persistência e backup.
 - Mostrar a idade do mapa nos cards de Perfil e Análise em PT/EN/ES, com unidades de segundos, minutos, horas, dias, meses e anos e pluralização correta.
 - Traduzir todos os rótulos de quantidade de partidas/incompletas nos cards de mapas. Português deve permanecer inalterado.
+
+
+### GO 546 — resultado da validação e artefato
+- Código final validado no commit `c42d5b1fb54d0f4b36ebebcf646086285e1d0db8`.
+- GitHub Actions #746 / run ID `50245340583`: sucesso integral; Analyze, testes, NDK, Build Release e Upload APK aprovados.
+- Artefato: `codm-stats-android-release`, ID `17204480433`; APK `app-release.apk`, 92.203.177 bytes; SHA-256 `0bbdc9f4a146c0d30593b0ffa6ae64a165f5c6a168e6f29a195885c62c0b25a8`.
+- CI não substitui teste no aparelho; aguardar confirmação visual/funcional do usuário no RedMagic 7.
