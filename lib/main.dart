@@ -3645,12 +3645,11 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
 
 class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
-    required this.won, this.onEdit, this.onDelete, this.keyPrefix = 'analysis'});
+    required this.won, this.onEdit, this.keyPrefix = 'analysis'});
   final MatchRecord record;
   final AppStrings strings;
   final bool won;
   final VoidCallback? onEdit;
-  final VoidCallback? onDelete;
   final String keyPrefix;
 
   String _date(DateTime d) =>
@@ -3743,16 +3742,6 @@ class _AnalysisMatchCard extends StatelessWidget {
                     style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.w900)),
                 ]),
               ),
-              if (onDelete != null)
-                IconButton(
-                  key: Key('${keyPrefix}-delete-${record.id}'),
-                  tooltip: strings('delete'),
-                  visualDensity: VisualDensity.compact,
-                  constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                  padding: EdgeInsets.zero,
-                  icon: const Icon(Icons.delete_outline, color: Color(0xFFFF3157), size: 19),
-                  onPressed: onDelete,
-                ),
             ],
           )),
         ]),
