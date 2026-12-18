@@ -394,3 +394,6 @@ Nunca depender apenas do histórico da conversa.
 - Histórico continua editável/excluível; Últimas Partidas permanece somente leitura, com ação de visualizar.
 - Não tocar em OCR, avatares, cálculos, Perfil, cabeçalho/banner, Sobre ou Backups.
 - Não declarar concluído sem Analyze, testes, NDK, Build Release e Upload APK aprovados no mesmo workflow. CI não substitui validação visual no RedMagic 7.
+
+
+- GO561: a validação CI #825 falhou em Analyze por parêntese ausente no retorno de `_AnalysisMatchCard`; correção restrita publicada no commit `accbc5718d6ebfc70746eab26c388a2b59d6928a`. Exigir nova execução integral antes de fornecer APK; validação física continua pendente.
