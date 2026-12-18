@@ -18,7 +18,7 @@ void main() {
       for (final key in [
         'matches', 'profile', 'analysis', 'backups', 'about',
         'save', 'history', 'maps', 'backupDescription', 'backupHint', 'backupExport', 'backupRestore', 'legalTitle', 'privacyTitle', 'connectionTitle',
-        'batchSubtitle', 'deleteWarning', 'independence', 'incompleteMatches',
+        'batchSubtitle', 'deleteWarning', 'independence', 'incompleteMatches', 'accumulatedKd',
       ]) {
         final value = strings.call(key);
         expect(value, value.toUpperCase(),
