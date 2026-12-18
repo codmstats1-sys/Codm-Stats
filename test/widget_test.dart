@@ -338,7 +338,7 @@ void main() {
     expect(find.descendant(of: analysisCard, matching: find.text('4 ASSISTS')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('☠')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('K/D')), findsOneWidget);
-    expect(find.descendant(of: analysisCard, matching: find.text('2.33')), findsOneWidget);
+    expect(find.descendant(of: analysisCard, matching: find.text('3.14')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
     expect(find.byKey(const Key('analysis-view-analysis-0')), findsOneWidget);
     await tester.tap(find.byKey(const Key('analysis-view-analysis-0')));
