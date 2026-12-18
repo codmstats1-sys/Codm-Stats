@@ -256,6 +256,8 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
   Future<void> _editItem(_BatchImage item) async {
     final old = item.record;
     if (old == null || _processing || _saving) return;
+    const maps = ['DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS',
+      'MELTDOWN','HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL'];
     final map = TextEditingController(text: old.map);
     final score = TextEditingController(text: old.score);
     final kills = TextEditingController(text: old.kills.toString());
@@ -286,7 +288,20 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
                   icon: const Icon(Icons.calendar_today),
                   label: Text('${date.day.toString().padLeft(2,'0')}/${date.month.toString().padLeft(2,'0')}/${date.year}'),
                 ),
-                _editField(map, widget.strings('map')),
+                SizedBox(height: 54, child: DropdownButtonFormField<String>(
+                  initialValue: maps.contains(map.text) ? map.text : null,
+                  isExpanded: true,
+                  dropdownColor: const Color(0xFF102B3D),
+                  decoration: InputDecoration(labelText: widget.strings('map'),
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
+                  items: maps.map((value) => DropdownMenuItem(
+                    value: value,
+                    child: Text(value == 'DESCONHECIDO'
+                      ? widget.strings('unknownMap') : value),
+                  )).toList(),
+                  onChanged: (value) => setDialogState(() => map.text = value ?? ''),
+                )),
                 _editField(score, widget.strings('score')),
                 Row(children: [
                   Expanded(child: _editField(kills, widget.strings('kills'), numeric: true)),
@@ -297,16 +312,19 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
                 ]),
                 _editField(impact, widget.strings('impact'), numeric: true),
                 _editField(accuracy, widget.strings('accuracy'), numeric: true),
-                DropdownButtonFormField<String>(
+                SizedBox(height: 54, child: DropdownButtonFormField<String>(
                   initialValue: outcome.isEmpty ? null : outcome,
+                  isExpanded: true,
                   dropdownColor: const Color(0xFF102B3D),
-                  decoration: InputDecoration(labelText: widget.strings('result')),
+                  decoration: InputDecoration(labelText: widget.strings('result'),
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
                   items: [
                     DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'))),
                     DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'))),
                   ],
                   onChanged: (value) => setDialogState(() => outcome = value ?? ''),
-                ),
+                )),
               ],
             ),
           ),
