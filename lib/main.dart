@@ -1092,15 +1092,24 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           const SizedBox(height: 10),
           _FieldLabel(s('map')),
           DropdownButtonFormField<String>(
+            key: const Key('manual-entry-map'),
             isExpanded: true,
             initialValue: _map.isEmpty ? null : _map,
             dropdownColor: CodmColors.panel2,
+            decoration: const InputDecoration(
+              isDense: false,
+              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 17),
+            ),
             items: _maps.map((m) => DropdownMenuItem(value: m,
-              child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m))).toList(),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m),
+              ))).toList(),
             onChanged: (v) { if (v != null) setState(() => _map = v); },
           ),
-          const SizedBox(height: 10),
-          _Input(controller: _score, label: s('score'), hint: '250-200'),
+          const SizedBox(height: 13),
+          _Input(controller: _score, label: s('score'), hint: '250-200',
+            fieldVerticalPadding: 17),
           Row(children: [
             Expanded(child: _Input(controller: _kills, label: s('kills'), numeric: true)),
             const SizedBox(width: 8),
@@ -1136,50 +1145,15 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       if (widget.records.isEmpty)
         _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
       else
-        ...widget.records.map((m) => Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: _Panel(child: Row(children: [
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: _MapThumbnail(
-                key: Key('history-map-' + m.id),
-                map: m.map,
-                width: 58,
-                height: 58,
-              ),
-            ),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(m.map.isEmpty ? s('unknownMap') : m.map.toUpperCase(), style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800)),
-              Text('${m.score}  ·  ${m.kills}/${m.deaths}/${m.assists}',
-                style: const TextStyle(color: CodmColors.muted, fontSize: 12)),
-              Text(m.missingFields.contains('date') ? '—' : _dateText(m.date),
-                style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
-            ])),
-            Text(m.isComplete ? s('complete') : s('incomplete'),
-              style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold,
-                color: m.isComplete ? CodmColors.good : CodmColors.medium)),
-          const SizedBox(width: 8),
-          Column(mainAxisSize: MainAxisSize.min, children: [
-            IconButton(
-              key: Key('history-edit-' + m.id),
-              tooltip: s('edit'),
-              visualDensity: VisualDensity.compact,
-              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-              padding: EdgeInsets.zero,
-              icon: const Icon(Icons.edit_outlined, color: CodmColors.accent, size: 18),
-              onPressed: () => _editHistoryMatch(m),
-            ),
-            IconButton(
-              key: Key('history-delete-' + m.id),
-              tooltip: s('delete'),
-              visualDensity: VisualDensity.compact,
-              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-              padding: EdgeInsets.zero,
-              icon: const Icon(Icons.delete_outline, color: CodmColors.loss, size: 18),
-              onPressed: () => _deleteHistoryMatch(m),
-            ),
-          ]),
-          ])),
+        ...widget.records.map((m) => _AnalysisMatchCard(
+          key: Key('history-card-' + m.id),
+          record: m,
+          strings: s,
+          won: RegExp(r'^(VIT[ÓO]RIA|VICTORIA|VICTORY)$',
+            caseSensitive: false).hasMatch(m.outcome.trim()),
+          onEdit: () => _editHistoryMatch(m),
+          onDelete: () => _deleteHistoryMatch(m),
+          keyPrefix: 'history',
         )),
     ]);
   }
@@ -3576,12 +3550,14 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
 }
 
 class _AnalysisMatchCard extends StatelessWidget {
-  const _AnalysisMatchCard({required this.record, required this.strings,
-    required this.won, required this.onEdit});
+  const _AnalysisMatchCard({super.key, required this.record, required this.strings,
+    required this.won, required this.onEdit, this.onDelete, this.keyPrefix = 'analysis'});
   final MatchRecord record;
   final AppStrings strings;
   final bool won;
   final VoidCallback onEdit;
+  final VoidCallback? onDelete;
+  final String keyPrefix;
 
   String _date(DateTime d) =>
       '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
@@ -3599,11 +3575,15 @@ class _AnalysisMatchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = won ? const Color(0xFF00E96B) : const Color(0xFFFF3157);
+    final complete = record.isComplete;
+    final accent = !complete ? CodmColors.medium
+        : won ? const Color(0xFF00E96B) : const Color(0xFFFF3157);
+    final resultLabel = !complete ? strings('incomplete').toUpperCase()
+        : won ? strings('win').toUpperCase() : strings('loss').toUpperCase();
     final kd = CodmStatsCalculator.formatKd(
       (record.kills + record.assists) / (record.deaths > 0 ? record.deaths : 1));
     final thumb = _MapThumbnail(
-      key: Key('analysis-map-${record.id}'),
+      key: Key('${keyPrefix}-map-${record.id}'),
       map: record.map,
       width: 72,
       height: 82,
@@ -3611,7 +3591,7 @@ class _AnalysisMatchCard extends StatelessWidget {
     return _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 7),
       child: Container(
-        key: Key('analysis-match-card-${record.id}'),
+        key: Key('${keyPrefix}-card-${record.id}'),
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
@@ -3626,7 +3606,7 @@ class _AnalysisMatchCard extends StatelessWidget {
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(won ? strings('win').toUpperCase() : strings('loss').toUpperCase(),
+              Text(resultLabel,
                 style: TextStyle(color: accent, fontSize: 12,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
@@ -3635,9 +3615,12 @@ class _AnalysisMatchCard extends StatelessWidget {
                 style: const TextStyle(color: Color(0xFFE5F4FB),
                   fontSize: 9, height: 1.15, fontWeight: FontWeight.w700)),
               const SizedBox(height: 5),
-              Wrap(spacing: 6, runSpacing: 3, children: [
+              Wrap(spacing: 7, runSpacing: 4, children: [
                 _stat(Icons.analytics_outlined, 'K/D $kd'),
                 _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
+                _stat(Icons.sports_martial_arts, 'B ${record.kills}'),
+                _stat(Icons.close, 'M ${record.deaths}'),
+                _stat(Icons.group_outlined, 'A ${record.assists}'),
               ]),
               const SizedBox(height: 4),
               Wrap(spacing: 6, runSpacing: 3, children: [
@@ -3648,21 +3631,36 @@ class _AnalysisMatchCard extends StatelessWidget {
             ],
           )),
           const SizedBox(width: 3),
-          SizedBox(width: 54, child: OutlinedButton(
-            key: Key('analysis-edit-${record.id}'),
-            onPressed: onEdit,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF55DFFF),
-              side: const BorderSide(color: Color(0xFF00CFFF), width: 1.2),
-              padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 5),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
-            ),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.edit_outlined, size: 12),
-              const SizedBox(height: 2),
-              Text(strings('edit').toUpperCase(),
-                style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.w900)),
-            ]),
+          SizedBox(width: 54, child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              OutlinedButton(
+                key: Key('${keyPrefix}-edit-${record.id}'),
+                onPressed: onEdit,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF55DFFF),
+                  side: const BorderSide(color: Color(0xFF00CFFF), width: 1.2),
+                  padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 5),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+                ),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.edit_outlined, size: 12),
+                  const SizedBox(height: 2),
+                  Text(strings('edit').toUpperCase(),
+                    style: const TextStyle(fontSize: 7.5, fontWeight: FontWeight.w900)),
+                ]),
+              ),
+              if (onDelete != null)
+                IconButton(
+                  key: Key('${keyPrefix}-delete-${record.id}'),
+                  tooltip: strings('delete'),
+                  visualDensity: VisualDensity.compact,
+                  constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                  padding: EdgeInsets.zero,
+                  icon: const Icon(Icons.delete_outline, color: Color(0xFFFF3157), size: 19),
+                  onPressed: onDelete,
+                ),
+            ],
           )),
         ]),
       ),
@@ -3938,18 +3936,19 @@ class _FieldLabel extends StatelessWidget {
 
 class _Input extends StatelessWidget {
   const _Input({required this.controller, required this.label,
-    this.numeric = false, this.hint});
+    this.numeric = false, this.hint, this.fieldVerticalPadding = 12});
   final TextEditingController controller;
   final String label;
   final bool numeric;
   final String? hint;
+  final double fieldVerticalPadding;
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _FieldLabel(label),
       TextField(controller: controller,
         keyboardType: numeric ? const TextInputType.numberWithOptions(decimal:true) : TextInputType.text,
         decoration: InputDecoration(hintText: hint, isDense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12))),
+          contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: fieldVerticalPadding))),
     ]);
 }
 
