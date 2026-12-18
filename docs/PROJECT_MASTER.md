@@ -1092,3 +1092,13 @@ Começar com:
 - Commit corretivo: `accbc5718d6ebfc70746eab26c388a2b59d6928a`.
 - Nova validação completa obrigatória após atualização documental: Analyze, testes, NDK, Build Release e Upload APK.
 - A validação visual no RedMagic 7 permanece pendente; o CI #825 não gerou APK.
+
+
+### GO561 — validação final e APK (18/12/2026)
+- Correção final de sintaxe validada no commit `accbc5718d6ebfc70746eab26c388a2b59d6928a`.
+- GitHub Actions #827 / run ID `50371811307`: SUCCESS integral na branch `flutter-migration`. Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK concluídos com sucesso.
+- Artefato `codm-stats-android-release`, ID `17261250617`; ZIP 47.163.310 bytes; SHA-256 ZIP `62bb610132b3406a5946a6dd556bc5c80ea194ddfa84638b0a94586f2b658b4b`; expira em 01/01/2027.
+- APK extraído e validado: `app-release.apk`, 92.254.940 bytes; SHA-256 `83a291e46e6977bd39efa6f566da12a2fd5a30e9ce2927e0c9f3c252218a3d8a`. Integridade do ZIP confirmada sem erros; arquivo identificado como pacote Android APK.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50371811307.
+- APK gerado e disponível em `/mnt/data/codm_stats_go561_ga827/app-release.apk`.
+- CI e integridade do arquivo estão aprovados. Validação visual/funcional no RedMagic 7 permanece pendente de instalação e confirmação do usuário.
