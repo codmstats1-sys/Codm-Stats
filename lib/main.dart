@@ -1270,10 +1270,12 @@ class ProfileScreen extends StatelessWidget {
     final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
-    // Regra literal do HTML oficial: verde acima de 50%; amarelo em 50% ou menos.
-    final winRateColor = roundedRate > 50
-        ? CodmColors.indicatorGood
-        : CodmColors.indicatorMedium;
+    // Taxa de vitórias: abaixo de 50% = vermelho; exatamente 50% = amarelo; acima de 50% = verde.
+    final winRateColor = roundedRate < 50
+        ? CodmColors.indicatorBad
+        : roundedRate == 50
+            ? CodmColors.indicatorMedium
+            : CodmColors.indicatorGood;
     return LayoutBuilder(
       builder: (context, constraints) {
         // Nunca reduzir a escala do Perfil para fazê-lo caber.
