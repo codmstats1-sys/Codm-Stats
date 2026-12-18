@@ -987,3 +987,14 @@ Começar com:
 - Artefato `codm-stats-android-release`, ID `17211558046`, ZIP 47.110.101 bytes; APK extraído e verificado em `/mnt/data/codm_stats_release_767/app-release.apk`, 92.186.389 bytes. SHA-256 do ZIP: `ed5923a7ecc5b82f968d789bab072c7bcb32498b083c70778a878014225c3782`.
 - CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50264064926.
 - A compilação e os testes automatizados estão aprovados. Validação visual/funcional no aparelho permanece pendente de instalação e confirmação do usuário.
+
+
+## GO549 — ações do histórico e correção do editor (2026-12-18)
+- Últimas Partidas na aba Análise: removida a ação de editar; os cards ficam somente para consulta.
+- Histórico na aba Partidas: restaurado o card compacto aprovado anteriormente, com miniatura, mapa, placar, K/D/A, data e status, mantendo ações individuais de editar e excluir.
+- Incluída ação EXCLUIR TUDO no cabeçalho do Histórico, com confirmação explícita antes da exclusão permanente.
+- Repositório recebeu operação deleteAll() para apagar os registros de partidas sem alterar perfil, idioma, avatar ou demais preferências.
+- Modal Editar Partida: campos e seletores ajustados para usar alturas naturais, paddings controlados e rótulos menores nas métricas em linha, evitando sobreposição e corte.
+- Teste de repositório adicionado para confirmar que deleteAll() remove todos os registros.
+- OCR, avatares, identidade visual geral, Sobre e Backups não foram alterados.
+- Validação de aparelho permanece pendente; compilação/CI será registrada após execução do workflow.
