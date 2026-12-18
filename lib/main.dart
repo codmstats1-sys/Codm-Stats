@@ -3533,7 +3533,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
       ])), 
       const SizedBox(height:10),
       _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_AnalysisMatchCard(
-        record:r, strings:strings, won:_win(r.outcome),
+        key:Key('analysis-card-${r.id}'),
+        record:r, strings:strings, won:_win(r.outcome), keyPrefix:'analysis',
         onEdit:()=>_editAnalysisMatch(context,r),
       )).toList())),
     ]);
