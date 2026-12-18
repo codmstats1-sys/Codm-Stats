@@ -1111,4 +1111,9 @@ Começar com:
 - Testes atualizados para exigir os dois seletores densos com padding de 8 px e dimensões dos novos controles do Histórico.
 - Alterações restritas a `lib/main.dart` e `test/widget_test.dart`. OCR, avatares, cálculos, Perfil, cabeçalho/banner, navegação, Backups e Sobre não foram alterados.
 - Commit de implementação: `89712c8a8361de28b53da841556e97fdb1164961`; commit de testes: `d81cb2214dd42dad4c559e2833c156cfd3013a8f`.
-- GitHub Actions, APK e validação visual no RedMagic 7: pendentes. Não considerar a etapa concluída até Analyze, testes, NDK, Build Release e Upload APK aprovados na mesma execução; depois, aguardar conferência do usuário no aparelho.
+- GitHub Actions #833 / run ID `50383920692`, commit validado `d81cb2214dd42dad4c559e2833c156cfd3013a8f`: SUCCESS integral. Analyze, Run tests, Preinstall Android NDK with retry, Build release APK e Upload APK concluídos com sucesso.
+- A execução #832 falhou somente em Run tests; os testes foram atualizados no commit `d81cb2214dd42dad4c559e2833c156cfd3013a8f`, e a execução #833 aprovou toda a cadeia.
+- Artefato `codm-stats-android-release`, ID `17266190547`, ZIP 47.163.542 bytes; SHA-256 ZIP `862940840ea639fb8232fd2021493377ec2e9bf8f4f1e5cf45ea310d2625b025`; expira em 01/01/2027.
+- APK extraído e conferido: `app-release.apk`, 92.255.052 bytes; SHA-256 `f6cce913e44d6806ca9ea5a4802ec322abe58d066c25c8b95954fd9bd5e1a172`. ZIP íntegro e contendo o APK esperado.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50383920692.
+- CI e integridade do APK estão aprovados. Validação visual/funcional no RedMagic 7 permanece pendente da instalação e confirmação do usuário.
