@@ -135,8 +135,12 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(44, 44));
     expect(find.byKey(const Key('profile-ring-win-rate')), findsOneWidget);
     for (final ringKey in ['profile-ring-kd', 'profile-ring-impact', 'profile-ring-win-rate']) {
-      expect(find.byKey(Key('profile-ring-glow-$ringKey')), findsOneWidget,
-        reason: 'Os três anéis do Perfil devem ter brilho neon visível.');
+      final glowPainter = find.descendant(
+        of: find.byKey(Key(ringKey)),
+        matching: find.byType(CustomPaint),
+      );
+      expect(glowPainter, findsOneWidget,
+        reason: 'Os três anéis do Perfil devem ter pintura de brilho neon.');
     }
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(72, 72));
     expect(tester.getSize(find.byKey(const Key('profile-ring-impact'))), const Size(72, 72));
