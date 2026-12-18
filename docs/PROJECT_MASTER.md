@@ -1146,3 +1146,12 @@ Começar com:
 - Testes de widget atualizados para verificar o padding do placar, dimensões/posicionamento dos botões e cor ciano das métricas.
 - Escopo restrito a `lib/main.dart`, `test/widget_test.dart` e esta documentação. OCR, avatares, cálculos, miniaturas (incluindo mapa desconhecido), Perfil, cabeçalho/banner, navegação, Backups e Sobre não foram alterados.
 - Aguardando GitHub Actions integral (Analyze, testes, NDK, Build Release APK e Upload APK). Validação visual no RedMagic 7 permanece pendente da instalação e conferência do usuário.
+
+
+## GO565 — Texto branco nos cards com KD preservado (18/12/2026)
+- Ajuste solicitado: todas as letras e valores textuais dos cards compartilhados de Histórico e Últimas Partidas passam a ser brancos, mantendo o KD exatamente no estilo ciano destacado já aprovado.
+- Textos de estatísticas (baixas, mortes, assistências, precisão, Impacto, data e tempo desde o registro) e rótulo de resultado ficam brancos. A linha de mapa/modo/placar já estava em branco e permanece assim.
+- O valor e o rótulo K/D permanecem com as cores ciano atuais, sem alteração de fonte, peso, tamanho ou destaque. Ícones e miniaturas não foram modificados.
+- Não alterar dimensões, animações, layout, botões, ações, miniaturas, OCR, avatares ou demais áreas.
+- Arquivos alterados: `lib/main.dart` e `test/widget_test.dart`. Commits: implementação `c6c6af776ad68b8265b610f849b7db532fa186f0`; testes `8e46060be9b6b391b52e60d3777a8ef3954594cd`.
+- Aguardando GitHub Actions integral (Analyze, Run tests, Android NDK, Build release APK e Upload APK) antes de declarar a etapa aprovada.
