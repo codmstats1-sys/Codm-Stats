@@ -437,7 +437,7 @@ void main() {
       of: historyCard, matching: find.text('14 DEATHS')));
     expect(deathsStat.style?.color, Colors.white);
     final kdValue = tester.widget<Text>(find.descendant(
-      of: historyCard, matching: find.text('2.14')));
+      of: historyCard, matching: find.text('2.00')));
     expect(kdValue.style?.color, const Color(0xFF58DFF8));
     expect(resultLabel.style?.color, Colors.white);
 
