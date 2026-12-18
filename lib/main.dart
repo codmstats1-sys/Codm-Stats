@@ -2104,6 +2104,7 @@ class _MapThumbnail extends StatelessWidget {
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: BorderRadius.circular(6),
     child: SizedBox(
+      key: Key('map-thumbnail-${map.trim().toUpperCase()}'),
       width: width,
       height: height,
       child: FutureBuilder<Uint8List?>(
