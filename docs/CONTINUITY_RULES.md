@@ -397,3 +397,6 @@ Nunca depender apenas do histórico da conversa.
 
 
 - GO561: a validação CI #825 falhou em Analyze por parêntese ausente no retorno de `_AnalysisMatchCard`; correção restrita publicada no commit `accbc5718d6ebfc70746eab26c388a2b59d6928a`. Exigir nova execução integral antes de fornecer APK; validação física continua pendente.
+
+
+- GO561 validada por GitHub Actions #827 (run ID `50371811307`): Analyze, testes, NDK, Build Release e Upload APK aprovados. APK verificado (92.254.940 bytes; SHA-256 `83a291e46e6977bd39efa6f566da12a2fd5a30e9ce2927e0c9f3c252218a3d8a`). A validação visual no RedMagic 7 ainda depende da instalação e confirmação do usuário.
