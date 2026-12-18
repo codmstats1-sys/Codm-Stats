@@ -756,7 +756,7 @@ class _CodmHeader extends StatelessWidget {
       height: 50,
       child: Material(
         color: selected ? const Color(0xFF19384A) : const Color(0xFF0A1824),
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: BorderRadius.circular(10),
         child: InkWell(
           key: Key('language-option-$value'),
           borderRadius: BorderRadius.circular(9),
@@ -3795,8 +3795,8 @@ class _MatchActionButton extends StatelessWidget {
     child: Tooltip(
       message: tooltip,
       child: Material(
-        color: color.withValues(alpha: .10),
-        borderRadius: BorderRadius.circular(9),
+        color: color.withValues(alpha: .14),
+        borderRadius: BorderRadius.circular(10),
         child: InkWell(
           onTap: onPressed,
           borderRadius: BorderRadius.circular(9),
@@ -3804,16 +3804,16 @@ class _MatchActionButton extends StatelessWidget {
             width: 29,
             height: 29,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: color.withValues(alpha: .58), width: 1),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: color.withValues(alpha: .72), width: 1),
               boxShadow: [BoxShadow(
                 color: color.withValues(alpha: .10),
-                blurRadius: 6,
-                spreadRadius: .2,
+                blurRadius: 8,
+                spreadRadius: .4,
               )],
             ),
             alignment: Alignment.center,
-            child: Icon(icon, color: color, size: 16),
+            child: Icon(icon, color: color, size: 17),
           ),
         ),
       ),
