@@ -304,3 +304,12 @@ Nunca depender apenas do histórico da conversa.
 - Feedback do usuário: compactação GO 543 ainda deixou os cards de partidas da Análise gigantes no aparelho.
 - A GO 544 reduz novamente miniatura, tipografia, espaçamentos e botão EDITAR exclusivamente em `_AnalysisMatchCard`; manter todas as métricas, preview, edição, cores e conteúdo. Não alterar OCR, avatares ou outras abas.
 - Commit de código: `e17faae23f4eb58add5b8d59ba1f742b80596544`. Validar CI e aguardar confirmação visual no aparelho antes de aprovar a compactação.
+
+
+## GO 545 — Internacionalização dos modos e miniaturas de mapas (18/12/2026)
+- Corrigida a apresentação dos modos de jogo em inglês e espanhol, mantendo os rótulos portugueses sem alteração: ZONA DE CONFLITO → HARDPOINT / PUNTO CALIENTE; LOCALIZAR E DESTRUIR → SEARCH & DESTROY / BUSCAR Y DESTRUIR; CONTROLE → CONTROL. Também foram incluídos equivalentes para DOMINAÇÃO, PRIMEIRA LINHA e BAIXA CONFIRMADA.
+- Cards da aba Análise e Histórico agora usam sempre as miniaturas originais dos mapas extraídas do HTML oficial; prints originais não substituem mais as miniaturas.
+- Print original permanece disponível dentro do diálogo EDITAR PARTIDA, com ampliação ao tocar na imagem. O rótulo dessa área também foi internacionalizado.
+- Não foram alterados dados salvos, fórmulas, OCR, avatares, identidade visual, miniaturas dos mapas ou funcionalidades de edição. A referência do print continua preservada no registro.
+- Commits de código, strings e testes: a042304f99b9d4581e8d658cd5a192b2022e2516, 919399489042a622c3a3ab0a3910a0c35d370459, 573e11de61d438a481f6972673d7509790efecab.
+- GitHub Actions para os commits de código/strings estão sendo executadas; aguardar validação completa da revisão final após a atualização documental. A conferência visual e funcional no RedMagic 7 depende da instalação do APK e da confirmação do usuário.
