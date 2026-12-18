@@ -116,9 +116,9 @@ void main() {
     expect(restoredCard, findsOneWidget);
     expect(find.text('INCOMPLETA'), findsOneWidget);
     expect(find.textContaining('9-6'), findsOneWidget);
-    expect(find.text('B 15'), findsOneWidget);
-    expect(find.text('M 7'), findsOneWidget);
-    expect(find.text('A 3'), findsOneWidget);
+    expect(find.text('15 KILLS'), findsOneWidget);
+    expect(find.text('7 DEATHS'), findsOneWidget);
+    expect(find.text('3 ASSISTS'), findsOneWidget);
     expect(find.byKey(const Key('history-edit-backup-incomplete')), findsOneWidget);
     expect(find.byKey(const Key('history-delete-backup-incomplete')), findsOneWidget);
     expect(tester.takeException(), isNull);
