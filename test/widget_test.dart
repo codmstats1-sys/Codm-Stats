@@ -340,6 +340,7 @@ void main() {
     expect(find.byKey(const Key('analysis-view-analysis-0')), findsOneWidget);
     await tester.tap(find.byKey(const Key('analysis-view-analysis-0')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('analysis-match-view-dialog')), findsOneWidget);
     expect(find.byKey(const Key('analysis-match-view-close')), findsOneWidget);
     expect(find.textContaining('MAP REGISTERED'), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
@@ -348,7 +349,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('histórico usa card completo compartilhado e ações de editar/excluir', (tester) async {
+  testWidgets('histórico usa o card completo compartilhado e mantém editar/excluir', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.resetPhysicalSize);
@@ -374,7 +375,8 @@ void main() {
       scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('history-card-history-card-1')), findsOneWidget);
+    final historyCard = find.byKey(const Key('history-card-history-card-1'));
+    expect(historyCard, findsOneWidget);
     expect(find.byKey(const Key('history-map-history-card-1')), findsOneWidget);
     expect(find.textContaining('250-213'), findsOneWidget);
     expect(find.text('B 22'), findsOneWidget);

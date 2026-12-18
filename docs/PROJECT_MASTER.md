@@ -1007,3 +1007,13 @@ Começar com:
 - Artefato `codm-stats-android-release`, ID `17222071578`, ZIP 47.113.322 bytes; SHA-256 ZIP `c1af29d3e9585afb938a5645ab697e07fedbd7921d869c3347d2d987af8956e1`; expira em 01/01/2027.
 - APK extraído e conferido: `app-release.apk`, 92.202.861 bytes; SHA-256 `ddd5215bc34b21b504c61d35674731e8b91c3cd8ecda1fde41aabbcc02d572fc`.
 - OCR, avatares, identidade visual global, Sobre e Backups permaneceram protegidos. A validação visual/funcional no RedMagic 7 depende da instalação e conferência pelo usuário.
+
+
+## GO550 — Recuperação da compilação e cards compartilhados (18/12/2026)
+- Auditoria confirmou que lib/main.dart na ponta da branch estava estruturalmente corrompido: o bloco do Histórico foi truncado e havia uma cópia adicional de declarações de Perfil/Análise no final do arquivo. Isso causava erros duplicate_definition no Analyze.
+- A recuperação parte da revisão estável #781 (7709cd7fc7f9a62fdfdf05929c1c13b200ef3dfe), preservando as alterações validadas até GO549 e evitando reaproveitar o arquivo corrompido.
+- Histórico e Últimas Partidas passam a reutilizar _AnalysisMatchCard, com resultado, miniatura do mapa, modo, placar, KD, precisão, baixas, mortes, assistências, data, idade desde o registro do mapa e Impacto.
+- Histórico mantém ações de editar e excluir por partida, além de EXCLUIR TUDO com confirmação. Últimas Partidas na aba Análise mantém somente o ícone de olho; abre visualização somente leitura e não oferece edição/exclusão.
+- O tempo desde o registro do mapa permanece visível no card e na visualização detalhada.
+- Avatares, OCR, cálculos, cabeçalho/banner, Sobre, Backups e identidade visual global não fazem parte desta alteração.
+- Validações automatizadas e APK Release serão registrados após execução do GitHub Actions. Validação visual/funcional no RedMagic 7 permanece pendente da instalação e confirmação do usuário.

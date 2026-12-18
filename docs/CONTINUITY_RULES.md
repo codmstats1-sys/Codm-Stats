@@ -375,3 +375,12 @@ Nunca depender apenas do histórico da conversa.
 - A falha anterior da execução #775 foi corrigida no teste de widget, adicionando o callback obrigatório `onDeleteAll`; não foi necessário alterar a implementação do app para resolver essa falha.
 - Histórico compacto restaurado, Últimas Partidas sem edição, exclusão total do histórico com confirmação e ajuste de dimensões do editor permanecem como escopo GO549.
 - Não alterar OCR, avatares, Sobre, Backups ou identidade visual sem autorização. A aprovação de CI não substitui teste visual/funcional no aparelho; aguardar feedback do usuário.
+
+
+## GO550 — Correção dos cards e integridade do arquivo principal
+- A branch continha lib/main.dart com bloco do Histórico truncado e declarações duplicadas no final. Não corrigir por exclusões parciais no arquivo corrompido.
+- Recuperar a partir da base estável #781 e reaplicar apenas a implementação necessária, preservando GO549.
+- Histórico: card completo compartilhado com Últimas Partidas, com ações editar/excluir e exclusão total confirmada.
+- Últimas Partidas na aba Análise: card compartilhado somente leitura, ação única de olho para abrir detalhes completos, incluindo tempo desde o registro do mapa.
+- Não alterar Perfil recente, OCR, avatares, cálculos, banner/cabeçalho, Sobre, Backups ou demais áreas sem autorização.
+- Exigir Analyze, testes, Build Release e Upload APK aprovados na mesma execução. Separar CI aprovada de validação no aparelho.
