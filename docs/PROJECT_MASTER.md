@@ -1084,3 +1084,11 @@ Começar com:
 - Histórico mantém editar/excluir; Últimas Partidas permanece somente leitura com botão de visualizar. Dados, cálculos, OCR, avatares, Perfil, cabeçalho/banner, Sobre e Backups não foram alterados.
 - Teste do widget atualizado para a nova escala do rótulo K/D. Aguardar Analyze, testes, NDK, Build Release APK e Upload APK na mesma execução antes de declarar a etapa validada.
 - A entrada HUD já existente foi preservada; a nova interação de toque complementa o comportamento. A validação visual no RedMagic 7 continua dependendo da instalação e conferência do usuário.
+
+
+### GO561 — correção de sintaxe após CI #825 (18/12/2026)
+- A execução #825 / run ID `50370955468` falhou em `Analyze`, antes dos testes e da compilação, por um parêntese de fechamento ausente no retorno de `_AnalysisMatchCard` em `lib/main.dart` (linha reportada pelo analyzer: 3896).
+- Corrigido somente o fechamento do widget `_CardPressFeedback`/`_HudIntro`/`Padding`/`Container`; nenhuma propriedade visual, animação, cálculo, ação ou outra área foi alterada.
+- Commit corretivo: `accbc5718d6ebfc70746eab26c388a2b59d6928a`.
+- Nova validação completa obrigatória após atualização documental: Analyze, testes, NDK, Build Release e Upload APK.
+- A validação visual no RedMagic 7 permanece pendente; o CI #825 não gerou APK.
