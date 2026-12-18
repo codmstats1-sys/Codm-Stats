@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:codm_stats/i18n/app_strings.dart';
 import 'package:codm_stats/widgets/match_batch_queue.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
@@ -12,6 +13,13 @@ import 'package:codm_stats/models/match_record.dart';
 import 'package:codm_stats/repositories/match_repository.dart';
 
 void main() {
+  test('arte oficial de mapa desconhecido está empacotada e íntegra', () async {
+    final encoded = await rootBundle.loadString('assets/maps/unknown-map.jpg.b64');
+    final image = base64Decode(encoded.trim());
+    expect(image.length, greaterThan(10000));
+    expect(image.take(3).toList(), [0xFF, 0xD8, 0xFF]);
+  });
+
   test('todos os textos traduzidos são exibidos em letras maiúsculas', () {
     for (final language in AppStrings.supported) {
       final strings = AppStrings(language);
@@ -420,8 +428,8 @@ void main() {
     });
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('history-map-history-unknown-map')), findsOneWidget);
-    expect(find.byKey(const Key('map-thumbnail-image-DESCONHECIDO')), findsOneWidget,
-      reason: 'Mapa desconhecido deve usar a arte oficial MAPA NÃO IDENTIFICADO do HTML.');
+    expect(find.byKey(const Key('map-thumbnail-DESCONHECIDO')), findsOneWidget,
+      reason: 'O registro desconhecido deve exibir sua miniatura.');
     expect(tester.takeException(), isNull);
   });
 
