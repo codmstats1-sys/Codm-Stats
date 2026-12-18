@@ -82,4 +82,14 @@ void main() {
     expect(saved.where((item) => item.id == 'old-0'), hasLength(1));
     expect(saved.take(3).map((item) => item.id), ['old-0', 'new-0', 'new-1']);
   });
+  test('deleteAll removes every match record', () async {
+    final preferences = await SharedPreferences.getInstance();
+    final repository = MatchRepository(preferences);
+    await repository.save(record('delete-1', 'RAID'));
+    await repository.save(record('delete-2', 'SUMMIT'));
+
+    expect(repository.getAll(), hasLength(2));
+    expect(await repository.deleteAll(), isTrue);
+    expect(repository.getAll(), isEmpty);
+  });
 }
