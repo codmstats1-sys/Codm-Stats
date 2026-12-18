@@ -3689,14 +3689,14 @@ class _AnalysisMatchCard extends StatelessWidget {
   String _date(DateTime d) =>
       '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
 
-  Widget _stat(IconData icon, String value) => Row(
+  Widget _stat(IconData icon, String value, {bool compact = false}) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 11, color: const Color(0xFF58DFF8)),
-      const SizedBox(width: 3),
+      Icon(icon, size: compact ? 15 : 22, color: const Color(0xFF58DFF8)),
+      SizedBox(width: compact ? 4 : 7),
       Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: Color(0xFFB8CAD5), fontSize: 9,
-          height: 1.1))),
+        style: TextStyle(color: const Color(0xFFB8CAD5),
+          fontSize: compact ? 12 : 18, height: 1.12))),
     ],
   );
 
@@ -3713,12 +3713,12 @@ class _AnalysisMatchCard extends StatelessWidget {
       key: Key('${keyPrefix}-map-${record.id}'),
       map: record.map,
       width: 72,
-      height: 82,
+      height: 210,
     );
     return _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 7),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
           borderRadius: BorderRadius.circular(16),
@@ -3733,27 +3733,31 @@ class _AnalysisMatchCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(resultLabel,
-                style: TextStyle(color: accent, fontSize: 12,
+                style: TextStyle(color: accent, fontSize: 29,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
               Text('${record.map.toUpperCase()}  ·  ${strings.modeName(record.mode)}  ·  ${record.score}',
                 maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Color(0xFFE5F4FB),
-                  fontSize: 9, height: 1.15, fontWeight: FontWeight.w700)),
+                  fontSize: 17, height: 1.15, fontWeight: FontWeight.w700)),
               const SizedBox(height: 5),
-              Wrap(spacing: 7, runSpacing: 4, children: [
+              Wrap(spacing: 13, runSpacing: 9, children: [
+                _stat(Icons.bar_chart_rounded, '${record.kills} KILLS'),
+                _stat(Icons.directions_run_rounded, '${record.deaths} DEATHS'),
+                _stat(Icons.groups_rounded, '${record.assists} ASSISTS'),
+              ]),
+              const SizedBox(height: 7),
+              Wrap(spacing: 16, runSpacing: 8, children: [
                 _stat(Icons.analytics_outlined, 'K/D $kd'),
                 _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
-                _stat(Icons.sports_martial_arts, 'B ${record.kills}'),
-                _stat(Icons.close, 'M ${record.deaths}'),
-                _stat(Icons.group_outlined, 'A ${record.assists}'),
               ]),
-              const SizedBox(height: 4),
-              Wrap(spacing: 6, runSpacing: 3, children: [
+              const SizedBox(height: 7),
+              Wrap(spacing: 13, runSpacing: 8, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
-                _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date)),
                 _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
               ]),
+              const SizedBox(height: 4),
+              _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date), compact: true),
             ],
           )),
           const SizedBox(width: 3),
