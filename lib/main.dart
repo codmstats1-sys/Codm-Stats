@@ -3722,14 +3722,14 @@ class _AnalysisMatchCard extends StatelessWidget {
   String _date(DateTime d) =>
       '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
 
-  Widget _stat(IconData icon, String value, {bool compact = false}) => Row(
+  Widget _stat(IconData icon, String value, {bool compact = false, bool readable = false}) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: compact ? 10 : 12, color: const Color(0xFF58DFF8)),
-      SizedBox(width: compact ? 3 : 5),
+      Icon(icon, size: compact ? (readable ? 12 : 10) : 12, color: const Color(0xFF58DFF8)),
+      SizedBox(width: compact ? (readable ? 4 : 3) : 5),
       Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
         style: TextStyle(color: const Color(0xFFB8CAD5),
-          fontSize: compact ? 8 : 10, height: 1.02))),
+          fontSize: compact ? (readable ? 10 : 8) : 10, height: 1.02))),
     ],
   );
 
@@ -3749,10 +3749,10 @@ class _AnalysisMatchCard extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
-        fontSize: 13, fontWeight: FontWeight.w900, height: 1.0)),
-      const SizedBox(width: 5),
+        fontSize: 11, fontWeight: FontWeight.w900, height: 1.0)),
+      const SizedBox(width: 4),
       Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
-        fontSize: 14, fontWeight: FontWeight.w900, height: 1.0)),
+        fontSize: 12, fontWeight: FontWeight.w900, height: 1.0)),
     ],
   );
 
@@ -3768,8 +3768,8 @@ class _AnalysisMatchCard extends StatelessWidget {
     final thumb = _MapThumbnail(
       key: Key('${keyPrefix}-map-${record.id}'),
       map: record.map,
-      width: 68,
-      height: 76,
+      width: 64,
+      height: 92,
     );
     return _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 6),
@@ -3782,8 +3782,8 @@ class _AnalysisMatchCard extends StatelessWidget {
           boxShadow: [BoxShadow(color: accent.withValues(alpha: .22),
             blurRadius: 9, spreadRadius: .4)],
         ),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-          thumb,
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(padding: const EdgeInsets.only(top: 1), child: thumb),
           const SizedBox(width: 7),
           Expanded(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -3812,7 +3812,7 @@ class _AnalysisMatchCard extends StatelessWidget {
                 _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
               ]),
               const SizedBox(height: 1),
-              _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date), compact: true),
+              _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date), compact: true, readable: true),
             ],
           )),
           const SizedBox(width: 3),
