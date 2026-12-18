@@ -3581,29 +3581,6 @@ class _AnalysisMatchCard extends StatelessWidget {
   String _date(DateTime d) =>
       '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
 
-  Future<void> _showPrint(BuildContext context, String path) async {
-    if (path.isEmpty || !await File(path).exists()) return;
-    if (!context.mounted) return;
-    await showDialog<void>(
-      context: context,
-      barrierColor: Colors.black87,
-      builder: (dialogContext) => Dialog(
-        backgroundColor: const Color(0xFF061522),
-        insetPadding: const EdgeInsets.all(12),
-        child: Stack(children: [
-          InteractiveViewer(minScale: .8, maxScale: 5,
-            child: Image.file(File(path), fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const Center(
-                child: Icon(Icons.broken_image_outlined,
-                  color: Colors.white54, size: 48)))),
-          Positioned(top: 4, right: 4, child: IconButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            icon: const Icon(Icons.close, color: Colors.white))),
-        ]),
-      ),
-    );
-  }
-
   Widget _stat(IconData icon, String value) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
