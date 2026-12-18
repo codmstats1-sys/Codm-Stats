@@ -2152,36 +2152,27 @@ class _MapArtwork {
       }
     }
 
-    // A arte de mapa desconhecido é declarada depois do objeto FOTOS_MAPAS
-    // no HTML oficial. Extrai o Base64 por delimitadores para não depender
-    // de variações de aspas ou espaços no JavaScript legado.
-    final unknownMarker = "FOTOS_MAPAS['MAPA NÃO IDENTIFICADO']";
-    final unknownPosition = html.indexOf(unknownMarker);
-    if (unknownPosition >= 0) {
-      final base64Marker = 'base64,';
-      final dataStart = html.indexOf(base64Marker, unknownPosition);
-      final dataEnd = dataStart < 0 ? -1 : html.indexOf("';", dataStart);
-      if (dataStart >= 0 && dataEnd > dataStart + base64Marker.length) {
-        final unknownEncoded = html.substring(
-          dataStart + base64Marker.length,
-          dataEnd,
-        );
-        try {
-          final unknownImage = base64Decode(unknownEncoded);
-          for (final alias in [
-            'MAPA NÃO IDENTIFICADO',
-            'DESCONHECIDO',
-            'UNKNOWN',
-            'MAP NOT IDENTIFIED',
-            'MAPA NO IDENTIFICADO',
-            'DESCONOCIDO',
-          ]) {
-            images[alias] = unknownImage;
-          }
-        } on FormatException {
-          // Mantém o fallback visual caso a arte esteja inválida.
-        }
+    // Usa uma cópia Base64 versionada da arte oficial do HTML. Isso evita
+    // depender da declaração JavaScript externa durante o carregamento nativo.
+    try {
+      final unknownEncoded = await rootBundle.loadString(
+        'assets/maps/unknown-map.jpg.b64',
+      );
+      final unknownImage = base64Decode(unknownEncoded.trim());
+      for (final alias in [
+        'MAPA NÃO IDENTIFICADO',
+        'DESCONHECIDO',
+        'UNKNOWN',
+        'MAP NOT IDENTIFIED',
+        'MAPA NO IDENTIFICADO',
+        'DESCONOCIDO',
+      ]) {
+        images[alias] = unknownImage;
       }
+    } on FormatException {
+      // Mantém o fallback visual caso a arte esteja inválida.
+    } on FlutterError {
+      // Mantém o fallback visual se o asset não estiver disponível.
     }
     return images;
   }
