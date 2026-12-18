@@ -3700,6 +3700,29 @@ class _AnalysisMatchCard extends StatelessWidget {
     ],
   );
 
+  Widget _deathStat() => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Text('☠', style: TextStyle(color: Color(0xFF58DFF8),
+        fontSize: 25, height: 1)),
+      const SizedBox(width: 7),
+      Text('${record.deaths} DEATHS', style: const TextStyle(
+        color: Color(0xFFB8CAD5), fontSize: 18, height: 1.12)),
+    ],
+  );
+
+  Widget _kdHighlight() => Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
+        fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
+      const SizedBox(width: 12),
+      Text(kd, style: const TextStyle(color: Color(0xFFB9F5FF),
+        fontSize: 30, fontWeight: FontWeight.w900, height: 1.05)),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final complete = record.isComplete;
@@ -3713,7 +3736,7 @@ class _AnalysisMatchCard extends StatelessWidget {
       key: Key('${keyPrefix}-map-${record.id}'),
       map: record.map,
       width: 72,
-      height: 210,
+      height: 82,
     );
     return _HudIntro(child: Padding(
       padding: const EdgeInsets.only(bottom: 7),
@@ -3743,14 +3766,13 @@ class _AnalysisMatchCard extends StatelessWidget {
               const SizedBox(height: 5),
               Wrap(spacing: 13, runSpacing: 9, children: [
                 _stat(Icons.bar_chart_rounded, '${record.kills} KILLS'),
-                _stat(Icons.directions_run_rounded, '${record.deaths} DEATHS'),
+                _deathStat(),
                 _stat(Icons.groups_rounded, '${record.assists} ASSISTS'),
               ]),
               const SizedBox(height: 7),
-              Wrap(spacing: 16, runSpacing: 8, children: [
-                _stat(Icons.analytics_outlined, 'K/D $kd'),
-                _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
-              ]),
+              _kdHighlight(),
+              const SizedBox(height: 7),
+              _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
               const SizedBox(height: 7),
               Wrap(spacing: 13, runSpacing: 8, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
