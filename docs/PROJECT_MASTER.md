@@ -1073,3 +1073,14 @@ Começar com:
 - Linha de tempo desde o registro passou de 8 para 10 px, com ícone de 12 px; a mudança é isolada dessa linha e não amplia as demais métricas compactas.
 - Nenhuma alteração em dados, cálculos, caveira, OCR, avatares, Perfil, banner, Sobre, Backups ou regras de ações. Histórico mantém editar/excluir; Últimas Partidas permanece somente visualização.
 - Commit de implementação: `0d49e03bd71184cd46e3ced58f2ed456f0dddcf6`. Aguardar GitHub Actions para Analyze, testes, compilação Release e upload do APK. Validação visual no RedMagic 7 depende da conferência do usuário.
+
+
+## GO561 — Animações e refinamento dos cards de partidas (18/12/2026)
+- Escopo aplicado somente ao card compartilhado `_AnalysisMatchCard`, usado no Histórico e em Análise > Últimas Partidas.
+- Mantida a entrada HUD oficial do HTML (`codmHudEnter`): opacidade progressiva, deslocamento vertical discreto e escala sutil via `_HudIntro`; acrescentado feedback de pressão ao toque, com redução suave para escala 0,99 e retorno ao soltar/cancelar, sem interceptar os botões internos.
+- Miniatura agora acompanha a altura intrínseca completa do card por `IntrinsicHeight` + alinhamento stretch; mantém 64 dp de largura, `BoxFit.cover`, cantos arredondados e fallback/arte de mapa desconhecido.
+- K/D refinado de 11/12 px para 10/11 px (rótulo/valor), preservando negrito e destaque ciano.
+- Ícone de Impacto reduzido para 10 px e espaçamento do texto reduzido para 3 px; valor e conteúdo permanecem iguais.
+- Histórico mantém editar/excluir; Últimas Partidas permanece somente leitura com botão de visualizar. Dados, cálculos, OCR, avatares, Perfil, cabeçalho/banner, Sobre e Backups não foram alterados.
+- Teste do widget atualizado para a nova escala do rótulo K/D. Aguardar Analyze, testes, NDK, Build Release APK e Upload APK na mesma execução antes de declarar a etapa validada.
+- A entrada HUD já existente foi preservada; a nova interação de toque complementa o comportamento. A validação visual no RedMagic 7 continua dependendo da instalação e conferência do usuário.
