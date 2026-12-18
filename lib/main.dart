@@ -2806,9 +2806,6 @@ class _ProfileMapCard extends StatelessWidget {
                     style: TextStyle(color: kdColor, fontSize: 12,
                       fontWeight: FontWeight.w900)),
                   const SizedBox(height: 3),
-                  Text(strings.mapAddedLabel(addedAt), maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: CodmColors.muted, fontSize: 8)),
                 ])),
               Padding(padding: const EdgeInsets.symmetric(horizontal: 9),
                 child: Column(mainAxisAlignment: MainAxisAlignment.center,
@@ -2990,9 +2987,6 @@ class ProfileRecentMatches extends StatelessWidget {
                               fontSize: 10, fontWeight: FontWeight.w800)),
                           const SizedBox(height: 6),
                           Wrap(spacing: 9, runSpacing: 4, children: [
-                            _RecentStat(label: 'K', value: record.kills.toString()),
-                            _RecentStat(label: 'D', value: record.deaths.toString()),
-                            _RecentStat(label: 'A', value: record.assists.toString()),
                             _RecentStat(label: 'KD', value:
                               CodmStatsCalculator.formatKd(CodmStatsCalculator.normalKd(kills: record.kills,
                                 assists: record.assists, deaths: record.deaths) ?? 0)),
@@ -3003,6 +2997,9 @@ class ProfileRecentMatches extends StatelessWidget {
                           Wrap(spacing: 10, runSpacing: 3, children: [
                             Text(_profileDate(record.date),
                               style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                            Text(strings.mapAddedLabel(record.mapAddedAt ?? record.date),
+                              key: Key('recent-map-added-${record.id}'),
+                              style: const TextStyle(color: CodmColors.muted, fontSize: 8)),
                             Text(strings('impact') + ': ' + (record.impact ?? 0).toString(),
                               style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
                           ]),
@@ -3119,12 +3116,13 @@ Future<MatchRecord?> _showProfileMatchEditor(
                   ),
                 ]),
               ),
-            DropdownButtonFormField<String>(
+            SizedBox(height: 54, child: DropdownButtonFormField<String>(
               initialValue: map, isExpanded: true,
-              decoration: InputDecoration(labelText: strings('map')),
+              decoration: InputDecoration(labelText: strings('map'), isDense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
               dropdownColor: CodmColors.panel2,
               items: maps.map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(),
-              onChanged: (v) { if (v != null) setDialogState(() => map = v); }),
+              onChanged: (v) { if (v != null) setDialogState(() => map = v); })),
             const SizedBox(height: 8),
             TextField(controller: score, decoration: InputDecoration(labelText: strings('score'))),
             Row(children: [
@@ -3145,14 +3143,16 @@ Future<MatchRecord?> _showProfileMatchEditor(
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 decoration: InputDecoration(labelText: strings('accuracy')))),
             ]),
-            DropdownButtonFormField<String>(
+            SizedBox(height: 54, child: DropdownButtonFormField<String>(
               initialValue: outcome,
-              decoration: InputDecoration(labelText: strings('result')),
+              isExpanded: true,
+              decoration: InputDecoration(labelText: strings('result'), isDense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
               dropdownColor: CodmColors.panel2,
               items: [
                 DropdownMenuItem(value: 'VITÓRIA', child: Text(strings('win'))),
                 DropdownMenuItem(value: 'DERROTA', child: Text(strings('loss')))],
-              onChanged: (v) { if (v != null) setDialogState(() => outcome = v); }),
+              onChanged: (v) { if (v != null) setDialogState(() => outcome = v); })),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () async {
@@ -3504,14 +3504,6 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                         ))),
                       ),
                     ),
-                    Padding(
-                      padding:const EdgeInsets.only(top:3,left:3),
-                      child:Text(strings.mapAddedLabel(records.where((r)=>r.map==m.map&&r.mapAddedAt!=null)
-                        .map((r)=>r.mapAddedAt!).fold<DateTime?>(null,
-                          (a,b)=>a==null||b.isBefore(a)?b:a) ?? DateTime.now()),
-                        key:Key('analysis-map-added-${m.map}'),
-                        style:const TextStyle(color:CodmColors.muted,fontSize:8)),
-                    ),
                     if(incompleteCount>0)Padding(
                       padding:const EdgeInsets.only(top:3),
                       child:Text('$incompleteCount ${strings('incompleteMatches')}',
@@ -3535,7 +3527,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                           _MapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1)),
                         ]),
                         const SizedBox(height: 8),
-                        Text('KD ACUMULADO: ${CodmStatsCalculator.formatKd(m.mapKd)}',
+                        Text('${strings('accumulatedKd')}: ${CodmStatsCalculator.formatKd(m.mapKd)}',
                           style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
                         if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
                       ]),
@@ -3648,15 +3640,13 @@ class _AnalysisMatchCard extends StatelessWidget {
                   fontSize: 9, height: 1.15, fontWeight: FontWeight.w700)),
               const SizedBox(height: 5),
               Wrap(spacing: 6, runSpacing: 3, children: [
-                _stat(Icons.bar_chart, '${record.kills} ${strings('kills').toUpperCase()}'),
-                _stat(Icons.sports_kabaddi, '${record.deaths} ${strings('deaths').toUpperCase()}'),
-                _stat(Icons.groups_2_outlined, '${record.assists} ${strings('assists').toUpperCase()}'),
                 _stat(Icons.analytics_outlined, 'K/D $kd'),
                 _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
               ]),
               const SizedBox(height: 4),
               Wrap(spacing: 6, runSpacing: 3, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
+                _stat(Icons.schedule, strings.mapAddedLabel(record.mapAddedAt ?? record.date)),
                 _stat(Icons.adjust, '${strings('impact').toUpperCase()} ${record.impact ?? 0}'),
               ]),
             ],
