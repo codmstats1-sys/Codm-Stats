@@ -397,6 +397,17 @@ void main() {
     expect(find.text('22 KILLS'), findsOneWidget);
     expect(find.text('14 DEATHS'), findsOneWidget);
     expect(find.text('6 ASSISTS'), findsOneWidget);
+    final kdLabel = tester.widget<Text>(find.descendant(
+      of: historyCard, matching: find.text('K/D')));
+    expect(kdLabel.style?.fontSize, 16,
+      reason: 'O destaque K/D dos cards deve permanecer compacto.');
+    final deathIcon = tester.widget<Text>(find.descendant(
+      of: historyCard, matching: find.text('☠')));
+    expect(deathIcon.style?.fontSize, 14,
+      reason: 'O ícone de mortes não deve dominar o card.');
+    final resultLabel = tester.widget<Text>(find.descendant(
+      of: historyCard, matching: find.text('VITÓRIA')));
+    expect(resultLabel.style?.fontSize, 17);
     expect(find.byKey(const Key('history-delete-all')), findsOneWidget);
     expect(find.byKey(const Key('history-edit-history-card-1')), findsOneWidget);
     expect(find.byKey(const Key('history-delete-history-card-1')), findsOneWidget);
@@ -404,6 +415,7 @@ void main() {
     final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
     await tester.ensureVisible(unknownCard);
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const Key('history-map-history-unknown-map')), findsOneWidget);
     expect(find.byKey(const Key('map-thumbnail-image-DESCONHECIDO')), findsOneWidget,
       reason: 'Mapa desconhecido deve usar a arte oficial MAPA NÃO IDENTIFICADO do HTML.');
