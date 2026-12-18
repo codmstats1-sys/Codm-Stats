@@ -2654,7 +2654,7 @@ class _ProfileRing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final diameter = MediaQuery.sizeOf(context).width <= 380 ? 68.0 : 72.0;
-    final ringId = circleKey is ValueKey<String> ? circleKey.value : label;
+    final ringId = circleKey is ValueKey<String> ? (circleKey.value ?? label) : label;
     final icon = label.toLowerCase().contains('impact')
         ? Icons.bar_chart_rounded
         : label.toLowerCase().contains('win') || label.toLowerCase().contains('vit') ||
