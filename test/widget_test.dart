@@ -479,6 +479,13 @@ void main() {
       of: historyCard, matching: find.text('VITÓRIA')));
     expect(resultLabel.style?.fontSize, 15);
     expect(find.byKey(const Key('history-delete-all')), findsOneWidget);
+    final monthDelete = find.byKey(const Key('history-month-delete-2026-12'));
+    expect(monthDelete, findsOneWidget);
+    expect(tester.getSize(monthDelete), const Size(34, 40));
+    expect(find.descendant(
+      of: monthDelete, matching: find.byIcon(Icons.delete_rounded)),
+      findsOneWidget);
+    expect(find.byTooltip('EXCLUIR MÊS'), findsOneWidget);
     final editAction = find.byKey(const Key('history-edit-history-card-1'));
     final deleteAction = find.byKey(const Key('history-delete-history-card-1'));
     expect(editAction, findsOneWidget);
@@ -522,6 +529,67 @@ void main() {
     expect(find.byKey(const Key('history-map-history-unknown-map')), findsOneWidget);
     expect(find.byKey(const Key('map-thumbnail-DESCONHECIDO')), findsOneWidget,
       reason: 'O registro desconhecido deve exibir sua miniatura.');
+    expect(tester.takeException(), isNull);
+  });
+
+
+  testWidgets('excluir mês remove somente as partidas daquele mês', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final records = [{
+      'id': 'delete-december-1',
+      'dateISO': '2026-12-10',
+      'mode': 'ZONA DE CONFLITO',
+      'map': 'SUMMIT',
+      'score': '250-213',
+      'k': 22, 'd': 14, 'a': 6,
+      'acc': 23.5, 'impact': 180, 'o': 'VITÓRIA',
+      'camposEmBranco': <String>[],
+    }, {
+      'id': 'delete-december-2',
+      'dateISO': '2026-12-11',
+      'mode': 'ZONA DE CONFLITO',
+      'map': 'RAID',
+      'score': '250-200',
+      'k': 20, 'd': 12, 'a': 5,
+      'acc': 22.5, 'impact': 175, 'o': 'VITÓRIA',
+      'camposEmBranco': <String>[],
+    }, {
+      'id': 'keep-november-1',
+      'dateISO': '2026-11-10',
+      'mode': 'ZONA DE CONFLITO',
+      'map': 'TAKEOFF',
+      'score': '250-210',
+      'k': 18, 'd': 13, 'a': 4,
+      'acc': 20.5, 'impact': 170, 'o': 'DERROTA',
+      'camposEmBranco': <String>[],
+    }];
+    SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('HISTÓRICO'), 220,
+      scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+
+    final decemberDelete = find.byKey(
+      const Key('history-month-delete-2026-12'));
+    expect(decemberDelete, findsOneWidget);
+    await tester.tap(decemberDelete);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Excluir as 2 partidas'), findsOneWidget);
+    await tester.tap(find.byKey(
+      const Key('history-month-delete-confirm')));
+    await tester.pumpAndSettle();
+
+    final remaining = MatchRepository(preferences).getAll();
+    expect(remaining.map((record) => record.id), ['keep-november-1']);
+    expect(find.byKey(const Key('history-month-delete-2026-12')), findsNothing);
+    expect(find.byKey(const Key('history-month-delete-2026-11')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -800,6 +868,17 @@ void main() {
     expect(find.byTooltip('EDITAR'), findsOneWidget);
     expect(find.byTooltip('EXCLUIR'), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-save-selected')), findsOneWidget);
+    final mapScoreLine = tester.widget<Text>(
+      find.byKey(const Key('matches-batch-map-score-0')));
+    expect(mapScoreLine.style?.color, Colors.white);
+    expect(mapScoreLine.style?.fontWeight, FontWeight.w900);
+    final batchSaveButton = tester.widget<FilledButton>(
+      find.byKey(const Key('matches-batch-save-selected')));
+    expect(batchSaveButton.style?.backgroundColor?.resolve({}),
+      const Color(0xFF0B1D35));
+    expect(batchSaveButton.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(batchSaveButton.style?.textStyle?.resolve({})?.fontWeight,
+      FontWeight.w900);
 
     await tester.tap(find.byTooltip('EDITAR'));
     await tester.pumpAndSettle();
