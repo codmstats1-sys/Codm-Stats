@@ -1155,3 +1155,12 @@ Começar com:
 - Não alterar dimensões, animações, layout, botões, ações, miniaturas, OCR, avatares ou demais áreas.
 - Arquivos alterados: `lib/main.dart` e `test/widget_test.dart`. Commits: implementação `c6c6af776ad68b8265b610f849b7db532fa186f0`; testes `8e46060be9b6b391b52e60d3777a8ef3954594cd`.
 - Aguardando GitHub Actions integral (Analyze, Run tests, Android NDK, Build release APK e Upload APK) antes de declarar a etapa aprovada.
+
+
+## GO566 — Ícones brancos, miniaturas compactas e animações dos cards (18/12/2026)
+- Ícones de estatísticas nos cards compartilhados de Histórico e Últimas Partidas passam a ser brancos: baixas, mortes, assistências, precisão, calendário, Impacto e tempo. O glifo de caveira também fica branco. O destaque K/D permanece exatamente em ciano.
+- Miniaturas das cinco partidas recentes na seção Últimas Partidas da Análise ficam um pouco menores (58×84 dp), sem alterar as miniaturas do Histórico (64 dp de largura), a arte dos mapas, o recorte ou o fallback de mapa desconhecido.
+- A entrada HUD foi convertida para controlador animado com atraso opcional. As cinco partidas recentes entram em sequência, mantendo opacidade, deslocamento vertical e escala discretos.
+- Cards de Desempenho por Mapas recebem entrada HUD escalonada por posição e feedback de pressão ao toque; a moldura neon pulsante e as barras KD existentes permanecem.
+- Testes verificam os ícones brancos e preservam a cor ciano do K/D. OCR, avatares, cálculos, estrutura dos cards, dados, ações Editar/Excluir/Visualizar, Perfil, banner e navegação não foram alterados.
+- Commits: implementação `8996fc687db1e901ab4da54975aa435e75f35ace`; testes `5fd32ab8d06b87696cdc5072f4a526c4328371bb`. Aguardando GitHub Actions integral: Analyze, Run tests, Android NDK, Build release APK e Upload APK. A validação visual no aparelho permanece pendente.
