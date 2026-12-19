@@ -418,3 +418,13 @@ Nunca depender apenas do histórico da conversa.
 - GitHub Actions #882 / run ID 50420912913: SUCCESS em Analyze, Run tests, Android NDK, Build release APK e Upload APK.
 - APK verificado: 92.271.436 bytes; SHA-256 c978798f7a5e0f600a8b3558b769000d3bba5c01c4a4a3770c71a3d4d11edb1b. Artefato ID 17282310287; SHA-256 ZIP 8146020d38b91f751f6a990792595a390b48ba972ab5b38278d9bd039af91a8a.
 - Documento Mestre contém relatório completo GO568. Validação visual/funcional no RedMagic 7 continua pendente da instalação e confirmação do usuário.
+
+
+
+## GO569 — Continuidade (19/12/2026)
+- Animação: Últimas Partidas 420 ms com stagger 65 ms; Histórico 400 ms com stagger 45 ms nos primeiros oito cards, mantendo todos os registros; Desempenho por Mapas usa animação de painel em 480 ms.
+- _HudIntro cancela o Timer de atraso no reinício e no dispose. A correção remove a falha de teste causada por timer pendente após descarte de widget.
+- Corrigido workflow para redirecionar o Gradle wrapper ao host oficial downloads.gradle.org, preservando o nome/versão da distribuição. Commit final e02786f084b266836035a5b11787db611dc1b86f.
+- GitHub Actions #889 / run ID 50442136421: SUCCESS em Analyze, Run tests, Android NDK, Build release APK e Upload APK.
+- APK validado: 92.271.436 bytes; SHA-256 e7d8e4c3fa65537d21d6c8ffe40e90f95f5d3aa9863391492cf4aeee363412cb. Artefato ID 17291042758; ZIP SHA-256 1ef5f23e13cce9b41c541621643caba8cfc11f695ae2a48c31408c888b668be7.
+- Próxima ação: instalar GO569 no RedMagic 7 e comparar visualmente as animações com o HTML final. Não modificar OCR, avatares, Perfil, banner ou outras áreas protegidas.
