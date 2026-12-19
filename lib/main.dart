@@ -2218,41 +2218,96 @@ class _MapKdBars extends StatefulWidget {
   State<_MapKdBars> createState() => _MapKdBarsState();
 }
 class _MapKdBarsState extends State<_MapKdBars>
+    with TickerProviderStateMixin {
+  late final List<AnimationController> _pulses = List.generate(5, (_) =>
+    AnimationController(vsync: this, duration: const Duration(milliseconds: 1800)));
+
+  @override
+  void initState() {
+    super.initState();
+    if (!kDebugMode) {
+      for (var index = 0; index < _pulses.length; index++) {
+        Future<void>.delayed(Duration(milliseconds: index * 150), () {
+          if (mounted) _pulses[index].repeat(reverse: true);
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final pulse in _pulses) { pulse.dispose(); }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final border = Color.lerp(widget.color, Colors.white, .48)!;
+    return Transform(
+      key: Key('analysis-map-kd-bars-${widget.map}'),
+      transform: Matrix4.skewX(-.466),
+      child: Row(mainAxisSize: MainAxisSize.min, children: List.generate(5, (index) =>
+        AnimatedBuilder(
+          animation: _pulses[index],
+          builder: (context, child) {
+            final phase = Curves.easeInOut.transform(_pulses[index].value);
+            return Padding(
+              padding: EdgeInsets.only(right: index == 4 ? 0 : 4),
+              child: Container(
+                key: Key('analysis-map-kd-bar-${widget.map}-$index'),
+                width: 8, height: 22,
+                decoration: BoxDecoration(
+                  color: Color.lerp(widget.color, Colors.white, phase * .30)!
+                    .withValues(alpha: .82 + phase * .18),
+                  border: Border.all(color: border),
+                  boxShadow: [BoxShadow(
+                    color: widget.color.withValues(alpha: .55 + phase * .40),
+                    blurRadius: 5 + phase * 7,
+                    spreadRadius: phase * .35,
+                  )],
+                ),
+              ),
+            );
+          },
+        ),
+      )),
+    );
+  }
+}
+
+class _MapArrowContinuousRight extends StatefulWidget {
+  const _MapArrowContinuousRight({super.key});
+
+  @override
+  State<_MapArrowContinuousRight> createState() => _MapArrowContinuousRightState();
+}
+
+class _MapArrowContinuousRightState extends State<_MapArrowContinuousRight>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(
-    vsync: this, duration: const Duration(milliseconds: 1800));
+  late final AnimationController _motion = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 1050));
+
   @override
-  void initState() { super.initState(); if (!kDebugMode) _pulse.repeat(reverse: true); }
+  void initState() {
+    super.initState();
+    if (!kDebugMode) _motion.repeat();
+  }
+
   @override
-  void dispose() { _pulse.dispose(); super.dispose(); }
+  void dispose() { _motion.dispose(); super.dispose(); }
+
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _pulse,
-    builder: (context, child) {
-      final phase = Curves.easeInOut.transform(_pulse.value);
-      final border = Color.lerp(widget.color, Colors.white, .48)!;
-      return Transform(
-        key: Key('analysis-map-kd-bars-${widget.map}'),
-        transform: Matrix4.skewX(-.466),
-        child: Row(mainAxisSize: MainAxisSize.min, children: List.generate(5, (index) =>
-          Padding(
-            padding: EdgeInsets.only(right: index == 4 ? 0 : 4),
-            child: Container(
-              key: Key('analysis-map-kd-bar-${widget.map}-$index'),
-              width: 8, height: 22,
-              decoration: BoxDecoration(
-                color: widget.color.withValues(alpha: .86 + phase * .14),
-                border: Border.all(color: border),
-                boxShadow: [BoxShadow(
-                  color: widget.color.withValues(alpha: .42 + phase * .36),
-                  blurRadius: 5 + phase * 5,
-                )],
-              ),
-            ),
-          )),
-        ),
-      );
-    },
+    animation: _motion,
+    builder: (context, child) => Transform.translate(
+      offset: Offset(-2 + (_motion.value * 8), 0),
+      child: const Text('»', style: TextStyle(
+        color: Color(0xFFF0FBFF), fontSize: 29, height: 1,
+        fontWeight: FontWeight.w400,
+        shadows: [Shadow(color: Color(0xFF00DFFF), blurRadius: 8),
+          Shadow(color: Color(0xAA00DFFF), blurRadius: 16)],
+      )),
+    ),
   );
 }
 
@@ -3901,9 +3956,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                             Positioned(right:57,top:0,bottom:0,
                               child:Center(child:_MapKdBars(map:m.map,color:kdColor))),
                             const Positioned(right:3,top:0,bottom:0,
-                              child:SizedBox(width:30,child:Center(child:Text('»',
-                                style:TextStyle(color:Color(0xFFF0FBFF),
-                                  fontSize:29,height:1,fontWeight:FontWeight.w400))))),
+                              child:SizedBox(width:30,child:Center(
+                                child:_MapArrowContinuousRight()))),
                           ],
                         ))),
                       ),
