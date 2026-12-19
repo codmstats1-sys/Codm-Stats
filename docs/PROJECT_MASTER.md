@@ -1418,3 +1418,10 @@ Começar com:
 - A primeira execução GitHub Actions #955 passou Analyze, mas o teste widget novo falhou porque a seção HISTÓRICO fica abaixo da área inicialmente visível da lista e ainda não havia sido construída pelo Flutter.
 - Corrigido somente o teste para rolar até a chave section-title-bar-history antes de verificar sua presença. Nenhum código de produção foi alterado nesta correção; o widget e a implementação visual permanecem iguais.
 - Nova execução CI integral necessária para confirmar Analyze, testes, Build Release APK e Upload APK.
+
+
+### GO581 — Correção do alvo de rolagem no teste widget (19/12/2026)
+- A execução #957 / run ID `50506367137` passou Analyze, mas o teste widget falhou em `scrollUntilVisible` com `Bad state: Too many elements` (`Iterable.single`).
+- Causa confirmada no log: o teste não especificava o `Scrollable`; a árvore contém mais de um, então o helper não conseguia selecionar um único alvo de rolagem.
+- Corrigido somente `test/widget_test.dart`, passando explicitamente `scrollable: find.byType(Scrollable).first`, padrão já utilizado em outros testes do mesmo arquivo. A chave de destino da barra HISTÓRICO permanece a mesma.
+- Nenhum arquivo de produção foi alterado nesta correção. A próxima CI precisa confirmar Analyze, testes, Build Release APK e Upload APK.
