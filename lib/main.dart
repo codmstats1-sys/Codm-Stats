@@ -4682,10 +4682,11 @@ class _BackupScreenState extends State<BackupScreen> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          backgroundColor: CodmColors.panel,
-          title: Text(widget.strings('backupRestore')),
+          backgroundColor: const Color(0xFF0B1D35),
+          title: Text(widget.strings('backupRestore'),
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
           content: Text(widget.strings('backupConfirm'),
-            style: const TextStyle(color: CodmColors.muted)),
+            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
           actions: [
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
