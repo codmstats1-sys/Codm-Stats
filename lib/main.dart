@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -651,6 +652,7 @@ class _HudIntroState extends State<_HudIntro>
     vsync: this, duration: widget.duration);
   int _scopeVersion = 0;
   bool _started = false;
+  Timer? _entryDelayTimer;
 
   @override
   void initState() {
@@ -659,6 +661,8 @@ class _HudIntroState extends State<_HudIntro>
   }
 
   void _startEntry() {
+    _entryDelayTimer?.cancel();
+    _entryDelayTimer = null;
     _entry.stop();
     _entry.value = 0;
     if (!widget.enabled) {
@@ -668,7 +672,8 @@ class _HudIntroState extends State<_HudIntro>
     if (widget.delay == Duration.zero) {
       _entry.forward();
     } else {
-      Future<void>.delayed(widget.delay, () {
+      _entryDelayTimer = Timer(widget.delay, () {
+        _entryDelayTimer = null;
         if (mounted) _entry.forward();
       });
     }
@@ -698,6 +703,7 @@ class _HudIntroState extends State<_HudIntro>
 
   @override
   void dispose() {
+    _entryDelayTimer?.cancel();
     _entry.dispose();
     super.dispose();
   }
