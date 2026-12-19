@@ -1641,3 +1641,13 @@ Começar com:
 - Testes de widget verificam espaçamento de 14 px e os quatro valores de cor. Não alterar anéis do Perfil, miniaturas, dimensões, ações, cálculos, OCR, avatares, cabeçalho/banner ou outras telas.
 - Arquivos: lib/main.dart, test/widget_test.dart, docs/PROJECT_MASTER.md, docs/CONTINUITY_RULES.md.
 - Aguardar uma única execução CI com Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK aprovados. Validação visual no RedMagic 7 permanece separada.
+
+
+## GO599 — verde esmeralda e animação restrita ao contorno (19/12/2026)
+- Feedback do usuário: o verde anterior parecia amarelo; as animações entravam no interior do card em vez de percorrer a borda.
+- Vitória alterada para verde-esmeralda #00B85A com pico #39F28B; derrota mantém vermelho-sangue #8A0303 / #C1121F.
+- Removido integralmente o feixe horizontal que atravessava o card. O efeito animado agora percorre um segmento do caminho arredondado da borda, com trilha discreta e brilho limitado ao traçado. Nenhuma animação é desenhada no interior do card.
+- Mantido movimento contínuo em volta do perímetro, dimensões, espaçamento de 14 px, conteúdo, miniaturas e ações. Histórico e Últimas Partidas da Análise continuam compartilhando o componente.
+- Reduzido o glow externo para não invadir visualmente o conteúdo interno. Nenhuma alteração nos anéis do Perfil, OCR, avatares, cabeçalho/banner ou demais telas.
+- Testes de widget atualizados para a nova paleta. Arquivos: lib/main.dart, test/widget_test.dart, docs/PROJECT_MASTER.md, docs/CONTINUITY_RULES.md.
+- Validar Analyze, testes, NDK, Build release APK e Upload APK na mesma execução CI; inspeção visual no RedMagic 7 continua necessária.
