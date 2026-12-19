@@ -1381,7 +1381,6 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         return [
           for (var groupIndex = 0; groupIndex < monthKeys.length; groupIndex++)
             _Panel(
-              key: Key('history-month-${monthKeys[groupIndex]}'),
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
               child: Theme(
                 data: Theme.of(context).copyWith(dividerColor: Colors.transparent),

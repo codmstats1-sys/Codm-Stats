@@ -1322,3 +1322,11 @@ Começar com:
 - Fila de análise em lote usa AutomaticKeepAliveClientMixin para preservar resultados OCR, seleção e estado de revisão quando a aba sai temporariamente da área visível.
 - Arquivos alterados: lib/main.dart; lib/widgets/match_batch_queue.dart.
 - Analyze, testes, compilação release e artefato ainda precisam ser executados e verificados. Validação visual no aparelho real permanece pendente.
+
+
+### GO578 — Correção de compilação após análise CI (19/12/2026)
+- A análise das execuções #937 e #938 identificou erro de compilação estática em `lib/main.dart:1384`: o widget auxiliar `_Panel` não aceita o parâmetro nomeado `key`.
+- Correção mínima: removido somente o parâmetro `key` do `_Panel` externo que envolve cada mês do Histórico. A identidade persistente do `ExpansionTile` interno (`PageStorageKey`) e as chaves dos cards individuais foram mantidas.
+- A execução #936, referente ao commit anterior à alteração do Histórico, passou Analyze e testes e seguia no Build release APK quando consultada. #937 e #938 falharam em Analyze pelo mesmo parâmetro inválido.
+- A correção e este registro foram preparados para publicação em um único commit, evitando novas execuções redundantes.
+- Próxima validação: uma única GitHub Actions deve aprovar Analyze, testes, Build release APK e Upload APK. A validação visual/funcional no aparelho continua separada.
