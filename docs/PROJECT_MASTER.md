@@ -1489,3 +1489,13 @@ Começar com:
 - APK extraído em `/mnt/data/codm_stats_go585_release/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `b292947b2e9723c74357ff77d7a9762e98df37d00d21ea9dfd43481a0ca11c49`. ZIP validado sem erros.
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50515358288.
 - Validação visual no RedMagic 7 permanece pendente até instalação da GO585.
+
+## GO586 — Ajuste sutil de altura dos campos no Registro Manual (19/12/2026)
+- Solicitação: deixar ligeiramente mais encorpados os campos MAPA, PLACAR e RESULTADO, sem retornar à espessura exagerada anteriormente reportada.
+- Ajuste restrito aos três campos do Registro Manual: seletores MAPA e RESULTADO aumentados de padding vertical 8 para 10; campo PLACAR de 9 para 11. A alteração corresponde a um incremento pequeno de 2 px em cada lado vertical.
+- Preservados largura, tipografia, rótulos, cores, bordas, demais campos, modal de edição, identidade visual e componentes protegidos.
+- Teste widget responsivo atualizado para verificar os novos valores exatos de padding.
+- Arquivos: `lib/main.dart`, `test/widget_test.dart`.
+- Commit de código/teste: `ae9b6191c9af57699137ffe8d9c09308d6e7ec2b` (GO586).
+- Aguardando GitHub Actions para validar Analyze, testes, compilação release e APK.
+- A validação visual final depende da conferência da nova compilação no RedMagic 7.
