@@ -1435,3 +1435,11 @@ Começar com:
 - SHA-256 APK: `8f5fbd980326cc54cb9b7faf0feac8a46c1f47db618b8b6fd5c3562dea96151e`.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50506856968.
 - APK aprovado pela CI e verificado localmente. A validação visual/funcional no RedMagic 7 ainda depende da instalação e conferência do usuário.
+
+
+## GO582 — Ajustes de Backups, Versão do Aplicativo e janela de informações (19/12/2026)
+- Escopo autorizado: botões EXPORTAR BACKUP e RESTAURAR BACKUP com fundo azul-marinho (#0B1D35) e texto branco em negrito; remover o número da compilação da interface da seção Versão do Aplicativo, mantendo somente nome CODM STATS e versão 1.0.0; na janela CODM STATS INFORMAÇÕES, remover o traço do título e o chip RECURSOS DO APLICATIVO.
+- Alterações de produção restritas a lib/main.dart e lib/i18n/app_strings.dart. Ações de exportar/restaurar e conteúdo restante da janela preservados.
+- Testes de widget atualizados para verificar cores/estilo dos dois botões, ausência do número da compilação e estrutura/conteúdo da janela.
+- Perfil, cabeçalho/banner, avatares, OCR, cálculos e navegação permanecem fora do escopo.
+- GitHub Actions e APK: pendentes. Não declarar a etapa concluída antes de Analyze, testes, Build Release e Upload APK aprovados na mesma execução; validação no RedMagic 7 continua separada.
