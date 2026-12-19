@@ -1198,3 +1198,16 @@ Começar com:
 - APK extraído e verificado: app-release.apk, 92.271.436 bytes, SHA-256 c978798f7a5e0f600a8b3558b769000d3bba5c01c4a4a3770c71a3d4d11edb1b. ZIP íntegro e contém o APK esperado.
 - Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50420912913.
 - Status: CI e APK aprovados; validação visual/funcional no RedMagic 7 ainda depende da instalação e confirmação do usuário. Não confundir aprovação de CI com aprovação visual.
+
+
+
+## GO569 — Animação escalonada dos cards e validação (19/12/2026)
+- Reproduzir entrada escalonada do HTML nos cards de Últimas Partidas e Histórico; Desempenho por Mapas recebe animação única de painel, sem entrada individual por card.
+- _HudIntro aceita duração e habilitação customizáveis. Últimas Partidas: 420 ms, intervalo de 65 ms. Histórico: 400 ms, intervalo de 45 ms nos oito primeiros cards; demais registros continuam presentes e sem animação de entrada. Desempenho por Mapas: painel em 480 ms.
+- Corrigido temporizador de atraso: _entryDelayTimer é cancelado ao reiniciar e no dispose, evitando timer pendente após descarte do widget. A lista completa do Histórico é mantida; nenhuma partida é ocultada ou limitada.
+- Execuções #886 e #887 falharam por causas diferentes: #886 detectou timer pendente nos testes; #887 teve HTTP 403 ao baixar Gradle 9.5.0 do host GitHub. #888 falhou na validação intermediária do script de URL, antes de Analyze/testes.
+- Correção final do workflow: reescrever distributionUrl do wrapper Android para https://downloads.gradle.org/distributions/<arquivo-gradle-original>, preservando a versão/nome do ZIP. Commit de workflow e02786f084b266836035a5b11787db611dc1b86f.
+- GitHub Actions #889 / run ID 50442136421, branch flutter-migration, commit e02786f084b266836035a5b11787db611dc1b86f: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK aprovados.
+- Artefato codm-stats-android-release, ID 17291042758, ZIP 47.185.851 bytes, SHA-256 1ef5f23e13cce9b41c541621643caba8cfc11f695ae2a48c31408c888b668be7, expira em 02/01/2027.
+- APK extraído e validado: app-release.apk, 92.271.436 bytes; SHA-256 e7d8e4c3fa65537d21d6c8ffe40e90f95f5d3aa9863391492cf4aeee363412cb. ZIP do artefato e conteúdo APK íntegros.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50442136421. Validação visual/funcional no RedMagic 7 permanece pendente; CI aprovada não significa confirmação visual.
