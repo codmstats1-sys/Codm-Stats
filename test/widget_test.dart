@@ -790,7 +790,7 @@ void main() {
     expect(find.text('RAID  ·  3-1'), findsOneWidget);
     final readyStatus = tester.widget<Text>(
       find.byKey(const Key('matches-batch-status-0')));
-    expect(readyStatus.data, 'PRONTO PARA CONFERIR');
+    expect(readyStatus.data, 'PRONTO PARA CONFERÊNCIA');
     expect(readyStatus.maxLines, 2);
     expect(readyStatus.overflow, TextOverflow.visible);
     expect(find.textContaining('BAIXAS: 25'), findsOneWidget);
