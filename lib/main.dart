@@ -705,7 +705,12 @@ class _HudIntroState extends State<_HudIntro>
       return Opacity(
         opacity: .62 + (.38 * eased),
         child: Transform.translate(
-          offset: Offset(0, 9 * (1 - eased) - (t > .65 ? (1 - Curves.easeOutCubic.transform((t - .65) / .35)) : 0)),
+          offset: Offset(
+            0,
+            t < .65
+                ? 9 - (10 * Curves.easeOutCubic.transform(t / .65))
+                : -(1 - Curves.easeOutCubic.transform((t - .65) / .35)),
+          ),
           child: Transform.scale(
             scale: t < .65
                 ? .992 + (.010 * Curves.easeOutCubic.transform(t / .65))
