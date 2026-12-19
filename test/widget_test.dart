@@ -1121,3 +1121,4 @@ test('GO601 uses animated outcome colors for match result labels', () {
   expect(source, contains('won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor'));
   expect(source, contains('style: TextStyle(color: resultColor'));
 });
+}
