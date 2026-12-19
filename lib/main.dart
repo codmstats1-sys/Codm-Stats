@@ -1334,7 +1334,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             dropdownColor: CodmColors.panel2,
             decoration: const InputDecoration(
               isDense: true,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             ),
             items: _maps.map((m) => DropdownMenuItem(value: m,
               child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m),
@@ -1343,7 +1343,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           ),
           const SizedBox(height: 13),
           _Input(controller: _score, label: s('score'), hint: '250-200',
-            fieldVerticalPadding: 9),
+            fieldVerticalPadding: 11),
           Row(children: [
             Expanded(child: _Input(controller: _kills, label: s('kills'), numeric: true)),
             const SizedBox(width: 8),
