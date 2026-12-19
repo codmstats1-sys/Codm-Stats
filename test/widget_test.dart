@@ -413,8 +413,8 @@ void main() {
     final analysisCardSpacing = tester.widget<Padding>(
       find.byKey(const Key('match-card-spacing-analysis-analysis-0')));
     expect(analysisCardSpacing.padding, const EdgeInsets.only(bottom: 14));
-    expect(matchCardVictoryBaseColor, const Color(0xFF6B8E23));
-    expect(matchCardVictoryPeakColor, const Color(0xFFA4C639));
+    expect(matchCardVictoryBaseColor, const Color(0xFF00B85A));
+    expect(matchCardVictoryPeakColor, const Color(0xFF39F28B));
     expect(matchCardDefeatBaseColor, const Color(0xFF8A0303));
     expect(matchCardDefeatPeakColor, const Color(0xFFC1121F));
     expect(find.descendant(of: analysisCard, matching: find.text('18 KILLS')), findsOneWidget);
