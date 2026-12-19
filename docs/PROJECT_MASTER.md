@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-19 — GO584 (controles de registro manual e edição padronizados; CI e APK aprovados).
+> Última atualização: 2026-12-19 — GO585 (padronização global de ações, rótulo SALVAR META e confirmação de backup; CI e APK aprovados).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -1476,3 +1476,16 @@ Começar com:
 - APK extraído em `/mnt/data/codm_stats_go584/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `8891a895f49287531ee19168961ec397c14707e701ba841a25971db3aaea6b26`. Identificado como pacote Android; verificação de integridade do ZIP concluída sem erros.
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50513343136.
 - Validação visual no RedMagic 7 depende da instalação e conferência pelo usuário.
+
+## GO585 — Padronização global de ações Salvar/Cancelar e restauração (19/12/2026)
+- Correção solicitada após validação visual da GO584: o diálogo EDITAR META DE KD estava exibindo incorretamente SALVAR PARTIDA. Criada chave localizada `saveGoal`: PT `SALVAR META`, EN `SAVE GOAL`, ES `GUARDAR META`. A ação de edição do nome do jogador usa `saveName` (SALVAR/SAVE/GUARDAR), evitando reutilizar o rótulo de partida.
+- Padronizados com fundo `#0B1D35`, texto branco e negrito os botões CANCELAR e SALVAR META no diálogo de meta KD; ações de cancelar/salvar em edição de nome e partida; ações de cancelar nos diálogos de exclusão e visualização; e CANCELAR/RESTAURAR BACKUP na confirmação de restauração.
+- Os dois seletores de data (registro manual e edição de partida) agora também aplicam o mesmo estilo às ações de confirmação/cancelamento do seletor nativo via `TextButtonTheme`.
+- Adicionado teste widget de regressão para confirmar o texto SALVAR META, a ausência de SALVAR PARTIDA nesse diálogo e as cores dos botões.
+- Arquivos alterados: `lib/main.dart`, `lib/i18n/app_strings.dart`, `test/widget_test.dart`. Sem alterações nos avatares, OCR, cálculos, cabeçalho/banner, animações ou demais decisões visuais.
+- Commit de código/testes: `220cd858f8e0561a3c1b1c031621859b8a2f866c`.
+- GitHub Actions #978 / run ID `50515358288`, branch `flutter-migration`, commit `220cd858f8e0561a3c1b1c031621859b8a2f866c`: Analyze, Run tests, Build release APK e Upload APK = SUCCESS.
+- Artefato `codm-stats-android-release`, ID `17320238993`, ZIP `CODM_STATS_GO585.zip`, tamanho 47.274.675 bytes; SHA-256 ZIP `f24bfe707f64132d4d82597d43fc0ce7adf0ff56b10095da2cc634e76513d3b4`; expira em 02/01/2027.
+- APK extraído em `/mnt/data/codm_stats_go585_release/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `b292947b2e9723c74357ff77d7a9762e98df37d00d21ea9dfd43481a0ca11c49`. ZIP validado sem erros.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50515358288.
+- Validação visual no RedMagic 7 permanece pendente até instalação da GO585.
