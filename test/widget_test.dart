@@ -410,6 +410,13 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('analysis-card-analysis-0')));
     await tester.pumpAndSettle();
     final analysisCard = find.byKey(const Key('analysis-card-analysis-0'));
+    final analysisCardSpacing = tester.widget<Padding>(
+      find.byKey(const Key('match-card-spacing-analysis-analysis-0')));
+    expect(analysisCardSpacing.padding, const EdgeInsets.only(bottom: 14));
+    expect(matchCardVictoryBaseColor, const Color(0xFF6B8E23));
+    expect(matchCardVictoryPeakColor, const Color(0xFFA4C639));
+    expect(matchCardDefeatBaseColor, const Color(0xFF8A0303));
+    expect(matchCardDefeatPeakColor, const Color(0xFFC1121F));
     expect(find.descendant(of: analysisCard, matching: find.text('18 KILLS')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('7 DEATHS')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('4 ASSISTS')), findsOneWidget);
