@@ -1365,3 +1365,12 @@ Começar com:
 - Agrupamento mensal/ano, cards e ações existentes preservados. Últimas Partidas, OCR, avatares, Perfil e cabeçalho/banner não foram intencionalmente alterados.
 - Teste de repositório atualizado para validar retenção acima de 20 partidas.
 - Pendente: Analyze, testes, Build Release APK e Upload APK; validação visual no aparelho permanece separada.
+
+
+### GO579 — Diagnóstico CI #945 e correção da expectativa de teste (19/12/2026)
+- Execução #945 / run ID `50500088531`, commit `a8717df92bbe86126f02cecda5a363a6dc6c409e`: Analyze aprovado; Run tests falhou; Build Release APK e Upload APK foram ignorados.
+- Falha isolada em `test/match_repository_test.dart`: expectativa de 27 registros, resultado real 28.
+- Contagem correta: 25 registros originais; um deles (`old-0`) é substituído sem duplicação; três novos IDs são adicionados. Total final = 25 + 3 = 28.
+- Ajustado somente o teste para esperar 28 e documentar a contagem. A implementação de produção de persistência não foi alterada nesta correção.
+- Commit da correção do teste: `85b9ad913c1d8300b2cf18bf1caa58b2adb815ee`.
+- Próxima validação: nova execução CI integral, incluindo Analyze, testes, Build Release APK e Upload APK. Nenhum APK GO579 está aprovado até a confirmação do workflow.
