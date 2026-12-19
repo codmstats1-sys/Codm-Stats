@@ -1526,3 +1526,14 @@ Começar com:
 - Commits: 0264fc4d8da1e8c135d3cbb005f5bfa68b326fcb (código), 286231dea0eb3b4674aa715de7e7b2792a7e1273 e be9436edde5984e330532fe2b2e7bfe1b328d457 (testes).
 - GitHub Actions #1004 / run ID 50521090034, commit final de teste be9436edde5984e330532fe2b2e7bfe1b328d457: aguardando validação; não declarar APK pronto até Build e Upload concluírem com sucesso.
 - Próximo passo: validar CI e disponibilizar APK GO588; depois aguardar conferência visual no RedMagic 7.
+
+
+## GO589 — ações em lote e exclusão por mês no Histórico (19/12/2026)
+- Escopo autorizado: (1) linha MAPA · PLACAR dos cards de revisão de partidas em lote em branco e negrito; (2) botão SALVAR PARTIDAS SELECIONADAS no padrão atual azul-marinho `#0B1D35`, texto e ícone brancos em negrito; (3) incluir ação de excluir o mês inteiro em cada card mensal do Histórico.
+- A ação EXCLUIR MÊS fica visível no cabeçalho de cada card mensal, usa exatamente o botão circular vermelho com ícone de lixeira já usado nos cards individuais (mesmas dimensões, cor, estilo e interação), com tooltip localizado.
+- Ao tocar, pede confirmação e informa quantidade e mês. Exclui somente partidas do mês selecionado, em uma única persistência; preserva os demais meses. A exclusão considera todos os registros do mês mesmo quando a busca do Histórico está filtrando os cards visíveis.
+- Arquivos funcionais: `lib/main.dart`, `lib/widgets/match_batch_queue.dart`. Testes: `test/widget_test.dart`.
+- Testes acrescentados: estilo branco/negrito do mapa e placar, botão de salvar lote em azul-marinho/branco, dimensão/tooltip do botão mensal e teste funcional garantindo que a exclusão de dezembro não remove partidas de novembro.
+- Commits da etapa: `96897ca945715df883ee424a5e8d8ae4f9dbf12a`, `9c181e20c199e2a3be996c15ba8866f49b876b87`, `787c9a114dcbcb12ccd99681cb897feb7214d9fe`, `b7e97a9882a43cf604db139aaf346bf704e502f4`, `44fa675dff24ff5ad40fca4a78651c427825d607`.
+- Preservados OCR, avatares, cálculos, cabeçalho/banner, dimensões de outros cards, demais telas e identidade visual fora do escopo.
+- Validação GitHub Actions e APK GO589 pendentes. Não declarar compilação aprovada nem disponibilizar APK até Analyze, testes, Build release APK e Upload APK concluírem com sucesso.
