@@ -428,3 +428,15 @@ Nunca depender apenas do histórico da conversa.
 - GitHub Actions #889 / run ID 50442136421: SUCCESS em Analyze, Run tests, Android NDK, Build release APK e Upload APK.
 - APK validado: 92.271.436 bytes; SHA-256 e7d8e4c3fa65537d21d6c8ffe40e90f95f5d3aa9863391492cf4aeee363412cb. Artefato ID 17291042758; ZIP SHA-256 1ef5f23e13cce9b41c541621643caba8cfc11f695ae2a48c31408c888b668be7.
 - Próxima ação: instalar GO569 no RedMagic 7 e comparar visualmente as animações com o HTML final. Não modificar OCR, avatares, Perfil, banner ou outras áreas protegidas.
+
+
+## GO570 — Continuidade (19/12/2026)
+- `_HudIntro` alinhado aos estágios de `codmHudEnter` do HTML (.62→1 opacity; translateY 9→-1→0; scale .992→1.002→1; brightness .88→1.06→1; sequência 65%/35%).
+- Replay controla timers/controllers e observa mudança de versão; pulso neon dos cards de mapa anima borda #087DA5↔#27EAFF e glow em ciclo de 3200 ms.
+- Workflow inclui `mavenCentral()` em `pluginManagement.repositories` no Android settings gerado pelo Flutter.
+- Commit final: `66e1ba55346bb5d4f264dcdb845aef970583dbb5`.
+- GitHub Actions #894 / run ID `50472241707`: SUCCESS integral, incluindo Analyze, testes, NDK, Build release e Upload APK.
+- APK GO570 validado: 92.271.436 bytes; SHA-256 `c1811c9a6d9b02e9979051520b8afe651eaf9cf654e6c30d2f1fcfcc43d3fd28`; artefato ID `17303393084`, ZIP SHA-256 `8f27e92014036c83f8469bc921f30eb1349befdf47745369c91d8b52d7faa3a6`.
+- Link: `sandbox:/mnt/data/codm_stats_go570_894/app-release.apk`.
+- Validação visual no RedMagic 7 continua pendente. GO569 havia sido reprovado visualmente pelo usuário; não presumir que GO570 corrigiu sem nova conferência.
+- Preservar OCR, avatares, Perfil, banner e demais áreas protegidas.
