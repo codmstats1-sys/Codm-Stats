@@ -360,9 +360,6 @@ class MatchRepository {
           final record = MatchRecord.fromJson(Map<String, Object?>.from(item));
           if (record.id.isEmpty) return false;
         }
-        updates['matches'] = await _restorePrintsToLocalFiles(
-          updates['matches']!, createdPrintFiles,
-        );
       }
       if (updates.containsKey('notas') && jsonDecode(updates['notas']!) is! List) {
         return false;
@@ -370,6 +367,12 @@ class MatchRepository {
       if (updates.containsKey('idioma') &&
           !const ['pt', 'es', 'en'].contains(updates['idioma'])) {
         return false;
+      }
+
+      if (updates.containsKey('matches')) {
+        updates['matches'] = await _restorePrintsToLocalFiles(
+          updates['matches']!, createdPrintFiles,
+        );
       }
 
       const preferenceKeys = {
