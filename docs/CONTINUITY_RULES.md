@@ -1614,3 +1614,11 @@ Começar com:
 - Usar tons mais claros e discretos; manter o movimento contínuo, reduzindo glow, espessura/contraste da borda e intensidade do feixe.
 - Não alterar estrutura, dimensões, textos, ícones, miniaturas, ações ou qualquer área protegida.
 - Não entregar APK até Analyze, testes, Build release APK e Upload APK passarem na mesma execução.
+
+
+## GO596 — paleta mais visível nos cards e anéis do Perfil
+- Cards do Histórico e Últimas Partidas: verde #52D68A/#A0F0B9 e vermelho #F07885/#FFB0B8, com reforço moderado do glow, contorno e feixe móvel.
+- Três anéis do Perfil: vermelho #EF5350, amarelo #FFE066 e verde #39D98A. Tons exclusivos dos anéis; paleta geral dos demais indicadores não alterada.
+- Preservar animação contínua, dimensões, cálculos, faixas, OCR, avatares, cabeçalho/banner e demais áreas.
+- Commits: `5c13b9fb4589485a155ddfe44ae09cb84e651de0`, `179ada775ba2019fdec1091c7190a0c45650c504`, `99d3b6fd406268fb1ea399a2e6c5e721b34959eb`.
+- Não entregar APK até Analyze, testes, NDK, Build release APK e Upload APK passarem na mesma execução.
