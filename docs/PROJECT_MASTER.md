@@ -1250,3 +1250,12 @@ Começar com:
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50485903939
 - APK local: `/mnt/data/codm_stats_907/app-release.apk`.
 - Validação visual no RedMagic 7 ainda pendente de instalação/feedback do usuário. CI aprovada não equivale à aprovação visual. Nenhuma alteração intencional em OCR, avatares, Perfil, cabeçalho/banner ou outras áreas fora do escopo.
+
+
+## GO574 — Setas suaves e animação visível nas barras coloridas (19/12/2026)
+- Feedback após GO573: movimento da seta ainda pouco suave e animação das barras coloridas não perceptível.
+- `lib/main.dart`: setas agora usam interpolação `Curves.easeInOut` no percurso de 0 a 6 px, com opacidade sincronizada de 0,82 a 1, mantendo ciclo de 1,05 s e deslocamento exclusivamente para a direita.
+- `lib/main.dart`: cinco barras mantêm a cor de classificação e dimensões originais, mas recebem faixa luminosa animada que atravessa continuamente cada barra, com pulso de brilho/glow mais evidente e defasagem escalonada.
+- Commit de código: `a9a2fcfe65ba491bf1c6be7068acfdbf95eedc5b`.
+- GitHub Actions: validação pendente; a etapa só será considerada compilada após Analyze, testes, Build Release e Upload APK aprovados.
+- Validação visual no RedMagic 7 permanece pendente. OCR, avatares, Perfil, cabeçalho/banner, dados e demais áreas não relacionadas não foram intencionalmente alterados.
