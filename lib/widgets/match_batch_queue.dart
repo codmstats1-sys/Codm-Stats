@@ -278,19 +278,41 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextButton.icon(
+                FilledButton.icon(
+                  key: const Key('batch-edit-date'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF0B1D35),
+                    foregroundColor: Colors.white,
+                    textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                  ),
                   onPressed: () async {
                     final picked = await showDatePicker(
                       context: context, initialDate: date,
-                      firstDate: DateTime(2018), lastDate: DateTime.now());
+                      firstDate: DateTime(2018), lastDate: DateTime.now(),
+                      builder: (pickerContext, child) => Theme(
+                        data: Theme.of(pickerContext).copyWith(
+                          textButtonTheme: TextButtonThemeData(
+                            style: TextButton.styleFrom(
+                              backgroundColor: const Color(0xFF0B1D35),
+                              foregroundColor: Colors.white,
+                              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                            ),
+                          ),
+                        ),
+                        child: child!,
+                      ),
+                    );
                     if (picked != null) setDialogState(() => date = picked);
                   },
-                  icon: const Icon(Icons.calendar_today),
+                  icon: const Icon(Icons.calendar_today, color: Colors.white),
                   label: Text('${date.day.toString().padLeft(2,'0')}/${date.month.toString().padLeft(2,'0')}/${date.year}'),
                 ),
                 SizedBox(height: 54, child: DropdownButtonFormField<String>(
+                  key: const Key('batch-edit-map'),
                   initialValue: maps.contains(map.text) ? map.text : null,
                   isExpanded: true,
+                  style: const TextStyle(color: Color(0xFFE5F8FF), fontSize: 13,
+                    fontWeight: FontWeight.w800),
                   dropdownColor: const Color(0xFF102B3D),
                   decoration: InputDecoration(labelText: widget.strings('map'),
                     isDense: true,
@@ -303,6 +325,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                   onChanged: (value) => setDialogState(() => map.text = value ?? ''),
                 )),
                 _editField(score, widget.strings('score')),
+                const SizedBox(height: 10),
                 Row(children: [
                   Expanded(child: _editField(kills, widget.strings('kills'), numeric: true)),
                   const SizedBox(width: 6),
@@ -313,8 +336,11 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                 _editField(impact, widget.strings('impact'), numeric: true),
                 _editField(accuracy, widget.strings('accuracy'), numeric: true),
                 SizedBox(height: 54, child: DropdownButtonFormField<String>(
+                  key: const Key('batch-edit-result'),
                   initialValue: outcome.isEmpty ? null : outcome,
                   isExpanded: true,
+                  style: const TextStyle(color: Color(0xFFE5F8FF), fontSize: 13,
+                    fontWeight: FontWeight.w800),
                   dropdownColor: const Color(0xFF102B3D),
                   decoration: InputDecoration(labelText: widget.strings('result'),
                     isDense: true,
@@ -329,9 +355,23 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext),
-              child: Text(widget.strings('cancel'))),
             FilledButton(
+              key: const Key('batch-edit-cancel'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF0B1D35),
+                foregroundColor: Colors.white,
+                textStyle: const TextStyle(fontWeight: FontWeight.w900),
+              ),
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(widget.strings('cancel')),
+            ),
+            FilledButton(
+              key: const Key('batch-edit-apply'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF0B1D35),
+                foregroundColor: Colors.white,
+                textStyle: const TextStyle(fontWeight: FontWeight.w900),
+              ),
               onPressed: () {
                 final normalizedMap = map.text.trim().toUpperCase();
                 final mode = MatchRecord.modeForMap(normalizedMap);
