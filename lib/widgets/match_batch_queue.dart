@@ -703,7 +703,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
             _metric(s('deaths'), record.deaths.toString()),
             _metric(s('assists'), record.assists.toString()),
             _metric(s('impact'), record.impact?.toString() ?? '—'),
-            _metric(s('accuracy'), record.accuracy == null ? '—' : '${record.accuracy}%'),
+            _metric(s('accuracy'), record.accuracy == null ? '—' : '${record.accuracy}%', key: const Key('matches-batch-accuracy')),
             _metric(s('result'), record.outcome.isEmpty ? '—' : record.outcome),
           ]),
           if (record.missingFields.isNotEmpty)
@@ -713,21 +713,68 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
         ] else if (item.error != null)
           Text(item.error!.toUpperCase(), style: const TextStyle(color: Color(0xFFFF626C), fontSize: 10)),
         const SizedBox(height: 6),
-        Wrap(spacing: 6, children: [
-          TextButton.icon(onPressed: () => _showImage(item),
-            icon: const Icon(Icons.zoom_in, size: 15), label: Text(s('batchViewPrint'))),
-          if (record != null)
-            TextButton.icon(onPressed: item.saved || _saving ? null : () => _editItem(item),
-              icon: const Icon(Icons.edit_outlined, size: 15), label: Text(s('edit'))),
-          TextButton.icon(onPressed: _saving || _processing ? null : () => _deleteItem(item),
-            icon: const Icon(Icons.delete_outline, size: 15), label: Text(s('delete'))),
-        ]),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            _BatchRoundAction(
+              key: Key('matches-batch-view-print-${item.record?.id ?? index}'),
+              tooltip: s('batchViewPrint'), icon: Icons.zoom_in_rounded,
+              color: const Color(0xFF20DFFF), onPressed: () => _showImage(item),
+            ),
+            const SizedBox(width: 8),
+            if (record != null) _BatchRoundAction(
+              key: Key('matches-batch-edit-${record.id}'),
+              tooltip: s('edit'), icon: Icons.edit_rounded,
+              color: const Color(0xFF20DFFF),
+              onPressed: item.saved || _saving ? null : () => _editItem(item),
+            ),
+            if (record != null) const SizedBox(width: 8),
+            _BatchRoundAction(
+              key: Key('matches-batch-delete-${record?.id ?? index}'),
+              tooltip: s('delete'), icon: Icons.delete_rounded,
+              color: const Color(0xFFFF4965),
+              onPressed: _saving || _processing ? null : () => _deleteItem(item),
+            ),
+          ],
+        ),
       ]),
     );
   }
 
-  Widget _metric(String label, String value) => Text('$label: $value',
+  Widget _metric(String label, String value, {Key? key}) => Text('$label: $value',
+    key: key,
     style: const TextStyle(color: Color(0xFFB8CEDA), fontSize: 10));
+}
+
+class _BatchRoundAction extends StatelessWidget {
+  const _BatchRoundAction({super.key, required this.tooltip, required this.icon,
+    required this.color, required this.onPressed});
+  final String tooltip;
+  final IconData icon;
+  final Color color;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: SizedBox(width: 34, height: 34, child: Material(
+      color: const Color(0xFF071B29),
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onPressed,
+        child: Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: color.withValues(alpha: .62), width: 1),
+            boxShadow: [BoxShadow(color: color.withValues(alpha: .12), blurRadius: 7)],
+          ),
+          alignment: Alignment.center,
+          child: Icon(icon, size: 17, color: onPressed == null ? color.withValues(alpha: .35) : color),
+        ),
+      ),
+    )),
+  );
 }
 
 
