@@ -320,7 +320,9 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                   items: maps.map((value) => DropdownMenuItem(
                     value: value,
                     child: Text(value == 'DESCONHECIDO'
-                      ? widget.strings('unknownMap') : value),
+                      ? widget.strings('unknownMap') : value,
+                      key: Key('batch-edit-map-item-$value'),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
                   )).toList(),
                   onChanged: (value) => setDialogState(() => map.text = value ?? ''),
                 )),
@@ -346,8 +348,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
                   items: [
-                    DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'))),
-                    DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'))),
+                    DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'),
+                      key: const Key('batch-edit-result-item-win'),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800))),
+                    DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'),
+                      key: const Key('batch-edit-result-item-loss'),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800))),
                   ],
                   onChanged: (value) => setDialogState(() => outcome = value ?? ''),
                 )),
