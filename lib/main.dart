@@ -630,9 +630,14 @@ class _HudReplayScope extends InheritedWidget {
 }
 
 class _HudIntro extends StatefulWidget {
-  const _HudIntro({required this.child, this.delay = Duration.zero});
+  const _HudIntro({
+    required this.child,
+    this.delay = Duration.zero,
+    this.duration = const Duration(milliseconds: 480),
+  });
   final Widget child;
   final Duration delay;
+  final Duration duration;
 
   @override
   State<_HudIntro> createState() => _HudIntroState();
@@ -641,7 +646,7 @@ class _HudIntro extends StatefulWidget {
 class _HudIntroState extends State<_HudIntro>
     with SingleTickerProviderStateMixin {
   late final AnimationController _entry = AnimationController(
-    vsync: this, duration: const Duration(milliseconds: 480));
+    vsync: this, duration: widget.duration);
   int _scopeVersion = 0;
   bool _started = false;
 
@@ -677,7 +682,10 @@ class _HudIntroState extends State<_HudIntro>
   @override
   void didUpdateWidget(covariant _HudIntro oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.delay != widget.delay) _startEntry();
+    if (oldWidget.delay != widget.delay || oldWidget.duration != widget.duration) {
+      _entry.duration = widget.duration;
+      _startEntry();
+    }
   }
 
   @override
@@ -1318,16 +1326,21 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       if (widget.records.isEmpty)
         _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
       else
-        ...widget.records.map((m) => _AnalysisMatchCard(
-          key: Key('history-card-${m.id}'),
-          record: m,
-          strings: s,
-          won: RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY', caseSensitive: false)
-              .hasMatch(m.outcome),
-          keyPrefix: 'history',
-          onEdit: () => _editHistoryMatch(m),
-          onDelete: () => _deleteHistoryMatch(m),
-        )),
+        ...widget.records.take(8).toList().asMap().entries.map((entry) {
+          final m = entry.value;
+          return _AnalysisMatchCard(
+            key: Key('history-card-${m.id}'),
+            record: m,
+            strings: s,
+            won: RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY', caseSensitive: false)
+                .hasMatch(m.outcome),
+            keyPrefix: 'history',
+            entryDelay: Duration(milliseconds: entry.key * 45),
+            entryDuration: const Duration(milliseconds: 400),
+            onEdit: () => _editHistoryMatch(m),
+            onDelete: () => _deleteHistoryMatch(m),
+          );
+        }),
     ]);
   }
 }
@@ -3656,7 +3669,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         Text(_t('Empates podem resultar em mais de uma partida com o mesmo valor; a tela destaca uma delas. Menor KD ou Impacto não significa necessariamente pior atuação: considere mapa, modo, função e contexto.','Ties may produce multiple matches with the same value; one is highlighted. Lower K/D or Impact does not necessarily mean worse performance: consider map, mode, role and context.','Los empates pueden producir varias partidas con el mismo valor; se destaca una. Un K/D o Impacto menor no significa necesariamente peor rendimiento: considera mapa, modo, función y contexto.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
       ]),initiallyExpanded:false),
       const SizedBox(height:10),
-      _group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),allMapPerformance.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:[
+      _HudIntro(
+        duration:const Duration(milliseconds:480),
+        child:_group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),allMapPerformance.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:[
         if(allMapPerformance.length>3)Align(alignment:Alignment.centerRight,child:TextButton(
           key:const Key('analysis-maps-toggle'),
           onPressed:()=>setState(() {_showAllMaps=!_showAllMaps;_mapPage=0;_mapQuery='';_mapSort='recent';}),
@@ -3732,9 +3747,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                       child:InkWell(
                         key:Key('analysis-map-card-${m.map}'),
                         onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),
-                        child:_CardPressFeedback(child:_HudIntro(
-                          delay:Duration(milliseconds:index*85),
-                          child:_MapCardNeonFrame(child:Stack(
+                        child:_CardPressFeedback(child:_MapCardNeonFrame(child:Stack(
                           fit:StackFit.expand,
                           children:[
                             FutureBuilder<Uint8List?>(
@@ -3795,7 +3808,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                 style:TextStyle(color:Color(0xFFF0FBFF),
                                   fontSize:29,height:1,fontWeight:FontWeight.w400))))),
                           ],
-                        )))),
+                        ))),
                       ),
                     ),
                     if(incompleteCount>0)Padding(
@@ -3854,7 +3867,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         if(_showAllMaps&&searchedMaps.isEmpty)Padding(
           padding:const EdgeInsets.all(12),
           child:Text(_t('Nenhum mapa encontrado.','No maps found.','No se encontraron mapas.'),style:const TextStyle(color:CodmColors.muted))),
-      ])), 
+      ])),
+      ),
       const SizedBox(height:10),
       _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).toList().asMap().entries.map((entry){
         final r=entry.value;
@@ -3862,6 +3876,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           key:Key('analysis-card-${r.id}'),
           record:r, strings:strings, won:_win(r.outcome), keyPrefix:'analysis',
           entryDelay:Duration(milliseconds:entry.key*65),
+          entryDuration:const Duration(milliseconds:420),
           onEdit:null,
           onView: () => _showMatchDetails(context, strings, r),
         );
@@ -3923,7 +3938,8 @@ class _MatchActionButton extends StatelessWidget {
 class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
     required this.won, this.onEdit, this.onDelete, this.onView,
-    this.keyPrefix = 'analysis', this.entryDelay = Duration.zero});
+    this.keyPrefix = 'analysis', this.entryDelay = Duration.zero,
+    this.entryDuration = const Duration(milliseconds: 480)});
   final MatchRecord record;
   final AppStrings strings;
   final bool won;
@@ -3932,6 +3948,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   final VoidCallback? onView;
   final String keyPrefix;
   final Duration entryDelay;
+  final Duration entryDuration;
 
   String _date(DateTime d) =>
       '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
@@ -3999,7 +4016,8 @@ class _AnalysisMatchCard extends StatelessWidget {
       height: keyPrefix == 'analysis' ? 84 : 92,
       fillHeight: keyPrefix != 'analysis',
     );
-    return _CardPressFeedback(child: _HudIntro(delay: entryDelay, child: Padding(
+    return _CardPressFeedback(child: _HudIntro(
+      delay: entryDelay, duration: entryDuration, child: Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
