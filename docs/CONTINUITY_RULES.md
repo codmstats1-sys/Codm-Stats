@@ -525,3 +525,12 @@ Nunca depender apenas do histórico da conversa.
 - Testes atualizados para a nova cor e para o ícone branco preenchido do botão de visualização.
 - OCR, avatares, cálculos, cabeçalho/banner, outras ações e identidade visual fora do escopo permanecem inalterados.
 - Validação CI/APK: pendente; não declarar a etapa concluída até Analyze, testes, Build release APK e Upload APK passarem.
+
+
+### GO590 — correção da falha CI identificada (19/12/2026)
+- Execução #1021 (run ID `50526082265`), commit `9bbb528b262e423d1876ade1427f1235eca98894`: Analyze SUCCESS; Run tests FAILURE; Build release APK e Upload APK foram ignorados.
+- Falha específica: teste `fila apresenta resultado editável e salva somente os prints selecionados`, em `test/widget_test.dart:882`, esperava `#163A63`, mas o botão `matches-batch-save-selected` ainda estava implementado com `#0B1D35` em `lib/widgets/match_batch_queue.dart`.
+- Causa raiz: a implementação do botão de salvar lote não havia recebido a cor nova, embora o teste já exigisse `#163A63` e o GO590 estivesse documentado como concluído.
+- Correção aplicada: `matches-batch-save-selected` agora usa `#163A63`, preservando texto e ícone brancos em negrito. Nenhuma outra cor de botão, inclusive os controles do diálogo de edição, foi alterada.
+- Commit corretivo: `74e63fee745e039d3eb672843d78a56c0774231c` na branch `flutter-migration`. O push inicia nova execução CI; aguardar Analyze, Run tests, Build release APK e Upload APK na mesma execução antes de declarar GO590 aprovado.
+- OCR, avatares, cálculos, cabeçalho/banner e demais áreas permanecem intocados.
