@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-19 — GO583 (CI integral aprovada e APK release verificado).
+> Última atualização: 2026-12-19 — GO584 (controles de registro manual e edição padronizados; CI e APK aprovados).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -1462,3 +1462,17 @@ Começar com:
 - APK extraído em `/mnt/data/codm_stats_go583/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `512d7de1515c793dde009824ce0eb43dc2977bc6adc81663600b302d1cbbe15c`. Identificado como pacote Android; verificação `unzip -t` concluída sem erros.
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50511659468.
 - GO582 validada por CI e APK. A validação visual/funcional no RedMagic 7 continua pendente até instalação e conferência pelo usuário.
+
+## GO584 — Botões e seleção de data em azul-marinho (19/12/2026)
+- Escopo aplicado conforme as capturas: padronizar os controles SALVAR PARTIDA, CANCELAR e DATA com fundo azul-marinho `#0B1D35`, texto/ícones brancos e texto em negrito.
+- Aplicado no formulário de Registro Manual: seletor de data e botão SALVAR PARTIDA.
+- Aplicado na janela de edição de partida: seletor de data, CANCELAR e SALVAR.
+- Aplicado também nos botões CANCELAR/SALVAR da janela de edição do nome do jogador, que usa os mesmos rótulos de ação nas capturas. Não foram alterados o campo de texto, o avatar, o cabeçalho ou qualquer outra parte do Perfil.
+- Teste widget atualizado para verificar o fundo e primeiro plano dos botões de data e salvar no Registro Manual.
+- Arquivos de produção/teste: `lib/main.dart`, `test/widget_test.dart`. Nenhuma alteração em OCR, avatares, cálculos, navegação, identidade do cabeçalho/banner ou demais componentes.
+- Commit final de produção/testes: `aa2661ddb7fa639ab028a688681d6d030a9c1ad9`.
+- GitHub Actions #973 / run ID `50513343136`, branch `flutter-migration`, commit `aa2661ddb7fa639ab028a688681d6d030a9c1ad9`: Analyze, Run tests, Build release APK e Upload APK = SUCCESS.
+- Artefato `codm-stats-android-release`, ID `17320515319`, ZIP `CODM_STATS_GO584.zip`, tamanho 47.274.498 bytes; SHA-256 ZIP `6c942a912f912d3e37e3a8144ef442a8a90f4908b14c4e785d219401c9cc08ae`; expira em 02/01/2027.
+- APK extraído em `/mnt/data/codm_stats_go584/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `8891a895f49287531ee19168961ec397c14707e701ba841a25971db3aaea6b26`. Identificado como pacote Android; verificação de integridade do ZIP concluída sem erros.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50513343136.
+- Validação visual no RedMagic 7 depende da instalação e conferência pelo usuário.
