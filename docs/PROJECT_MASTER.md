@@ -1170,3 +1170,11 @@ Começar com:
 - Artefato `codm-stats-android-release`, ID `17280292818`, ZIP 47.174.135 bytes; SHA-256 ZIP `206fac9571f706bef22dfe75f25fe050b15abf9f3f66e355e0d9d6c9deb2ee2e`; expira em 02/01/2027.
 - APK extraído e validado: `app-release.apk`, 92.271.436 bytes; SHA-256 `2af07424a0e4630e02fbb5f16ccec660aee22e0edce89d5b588833a7e023d6dd`. ZIP íntegro e contendo o APK esperado.
 - Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50417591113. Validação visual no RedMagic 7 continua pendente de instalação e conferência do usuário.
+
+
+## GO567 — Destaque branco do KD nos cards (18/12/2026)
+- Nos cards compartilhados do Histórico e das Últimas Partidas, o rótulo `K/D` e o valor numérico deixam o ciano e passam para branco puro.
+- Mantidos tamanho, posição, espaçamento e peso tipográfico existentes. Adicionado brilho branco discreto ao rótulo e brilho branco mais evidente ao valor para manter destaque visual sem usar ciano.
+- Nenhum outro ícone, cor, miniatura, animação, dimensão, cálculo, dado ou estrutura foi alterado. Perfil, OCR e avatares permanecem protegidos.
+- Testes atualizados para confirmar branco, peso w900 e brilho no valor de KD.
+- Commits: implementação `dc277a3bb611a9c2000a40e4d53fcc5af2f34337`; teste `540a18de21e3eaa656dfc673ffd430e54d02f72e`. Aguardando CI integral.
