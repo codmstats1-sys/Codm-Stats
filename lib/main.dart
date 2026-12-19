@@ -2767,8 +2767,24 @@ class _ProfileHero extends StatelessWidget {
       backgroundColor: CodmColors.panel, title: Text(strings('editName')),
       content: TextField(controller: controller, maxLength: 24, autofocus: true),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(strings('cancel'))),
-        FilledButton(onPressed: () => Navigator.pop(dialogContext, controller.text.trim()), child: Text(strings('save'))),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFF0B1D35),
+            foregroundColor: Colors.white,
+            textStyle: const TextStyle(fontWeight: FontWeight.w900),
+          ),
+          onPressed: () => Navigator.pop(dialogContext),
+          child: Text(strings('cancel')),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFF0B1D35),
+            foregroundColor: Colors.white,
+            textStyle: const TextStyle(fontWeight: FontWeight.w900),
+          ),
+          onPressed: () => Navigator.pop(dialogContext, controller.text.trim()),
+          child: Text(strings('save')),
+        ),
       ],
     ));
     controller.dispose();
