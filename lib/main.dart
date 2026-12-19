@@ -1537,23 +1537,24 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                   style: const TextStyle(color: CodmColors.text, fontSize: 11, fontWeight: FontWeight.w900)),
                 subtitle: Text('${groups[monthKeys[groupIndex]]!.length} ${s('matches').toLowerCase()}',
                   style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
-                children: [
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 5, top: 3),
-                      child: _MatchActionButton(
-                        key: Key('history-month-delete-${monthKeys[groupIndex]}'),
-                        tooltip: s.language == 'en' ? 'DELETE MONTH'
-                            : s.language == 'es' ? 'ELIMINAR MES' : 'EXCLUIR MÊS',
-                        onPressed: () {
-                          _deleteHistoryMonth(monthKeys[groupIndex]);
-                        },
-                        icon: Icons.delete_rounded,
-                        color: CodmColors.loss,
-                      ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _MatchActionButton(
+                      key: Key('history-month-delete-${monthKeys[groupIndex]}'),
+                      tooltip: s.language == 'en' ? 'DELETE MONTH'
+                          : s.language == 'es' ? 'ELIMINAR MES' : 'EXCLUIR MÊS',
+                      onPressed: () {
+                        _deleteHistoryMonth(monthKeys[groupIndex]);
+                      },
+                      icon: Icons.delete_rounded,
+                      color: CodmColors.loss,
                     ),
-                  ),
+                    const SizedBox(width: 5),
+                    const Icon(Icons.expand_more, color: CodmColors.muted, size: 20),
+                  ],
+                ),
+                children: [
                   for (var index = 0; index < (groups[monthKeys[groupIndex]]!.length < (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30) ? groups[monthKeys[groupIndex]]!.length : (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30)); index++)
                     _AnalysisMatchCard(
                       key: Key('history-card-${groups[monthKeys[groupIndex]]![index].id}'),
