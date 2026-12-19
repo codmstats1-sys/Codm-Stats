@@ -1278,3 +1278,17 @@ Começar com:
 - APK extraído e conferido: `app-release.apk`, 92.435.276 bytes, SHA-256 `7963a832f25b20117c6a755c127567c052150002e18c3db9de4b2fb577a6b152`, caminho local `/mnt/data/codm_stats_go574_911/app-release.apk`.
 - Execução aprovada: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50487315882
 - Validação de compilação/testes aprovada; avaliação visual das animações no RedMagic 7 ainda depende do usuário. Nenhuma alteração intencional em OCR, avatares, Perfil, cabeçalho/banner ou áreas fora de Desempenho por Mapas.
+
+
+## GO575 — Setas mais suaves e backup com restauração dos prints (19/12/2026)
+- Pedido: suavizar o movimento das setas de Desempenho por Mapas e fazer backup/restauração recuperar também os prints associados às partidas.
+- `lib/main.dart`: seta mantém deslocamento exclusivamente para a direita, agora de 0 a 3,5 px em ciclo de 1.650 ms com velocidade linear e fade nas extremidades para ocultar o reinício do ciclo. O glow ciano foi preservado. Exportação agora aguarda o backup assíncrono.
+- `lib/repositories/match_repository.dart`: `createLegacyBackup()` tornou-se assíncrono e incorpora bytes dos prints locais como data URI Base64 dentro dos registros `printPartida` e `printIncompleto`. Data URIs já existentes são preservadas. Se um caminho de print não existe, a exportação falha explicitamente em vez de criar backup silenciosamente sem a imagem.
+- Restauração: valida primeiro o pacote e os metadados; depois materializa os bytes em `match_prints` no armazenamento interno, substitui as referências por caminhos locais válidos e mantém a associação de cada print à partida. Evita duplicar arquivo quando os dois campos apontam para a mesma imagem. Em falha de gravação, reverte preferências e remove os arquivos criados.
+- Limitação de compatibilidade: backups antigos que contêm somente caminho absoluto e não incluem bytes só conseguem recuperar a imagem se esse arquivo ainda existir no dispositivo de restauração. Novos backups passam a transportar os bytes e são portáteis.
+- Testes adicionados/atualizados: exportação verifica os bytes Base64; restauração unitária verifica arquivos e bytes restaurados; teste de widget permanece focado na renderização do histórico após restauração. O teste com I/O de arquivos é mantido fora da zona fake-async do widget.
+- Commits de implementação: `dc69d487c6572b34f03051584ade392699b5bdf4` (setas/exportação assíncrona), `9dcb15804bba2089c14f3210695ee2f161134f60` (implementação completa e transacional do backup), `6925116164804d79ed9c428fee96aea5a42c4ba5` (ordena validação antes de materializar imagens).
+- Commits de testes: `b35038532fd1905544bccbce1dd9eef6a5b81a32`, `038696a879cd3b23a70fbbbcb0dd3cd488a8a86b`, `1414c50103a7a33469cb8d4c36ab825b003efffa`, `c48b77ee22992b3ced0ee3daf1afe70b6b06d4c5`.
+- GitHub Actions #922 / run ID `50489143553`: Analyze, Run tests e NDK aprovados; Build release APK ainda em andamento no último estado consultado.
+- GitHub Actions #923 / run ID `50489248772`, commit `c48b77ee22992b3ced0ee3daf1afe70b6b06d4c5`: Analyze, Run tests e NDK aprovados; Build release APK em andamento. Ainda não há artefato APK publicado; não entregar APK até Build e Upload concluírem com sucesso e o arquivo ser verificado.
+- OCR, avatares, Perfil, cabeçalho/banner, dados, cálculos e outras áreas fora do escopo não foram intencionalmente modificados.
