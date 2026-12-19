@@ -2256,7 +2256,10 @@ class _MapKdBarsState extends State<_MapKdBars>
               child: ClipRRect(
                 key: Key('analysis-map-kd-bar-${widget.map}-$index'),
                 borderRadius: BorderRadius.circular(2),
-                child: Stack(fit: StackFit.expand, children: [
+                child: SizedBox(
+                  width: 8,
+                  height: 22,
+                  child: Stack(fit: StackFit.expand, children: [
                   DecoratedBox(
                     decoration: BoxDecoration(
                       color: Color.lerp(widget.color, Colors.white, phase * .42)!
@@ -2283,7 +2286,8 @@ class _MapKdBarsState extends State<_MapKdBars>
                       ),
                     ),
                   ),
-                ]),
+                  ]),
+                ),
               ),
             );
           },
