@@ -23,9 +23,9 @@ void main() {
     if (await documentsDirectory.exists()) await documentsDirectory.delete(recursive: true);
   });
 
-  Map<String, Object?> matchForBackup(int index) {
+  Map<String, Object?> matchForBackup(int index, {bool includePrints = true}) {
     if (index == 0) {
-      return {
+      final record = <String, Object?>{
         'id': 'backup-incomplete',
         'dateISO': '2026-11-29',
         'date': '29/11/2026',
@@ -43,6 +43,11 @@ void main() {
         'printPartida': 'data:image/webp;base64,AAECAw==',
         'printIncompleto': 'data:image/webp;base64,BAUGBw==',
       };
+      if (!includePrints) {
+        record.remove('printPartida');
+        record.remove('printIncompleto');
+      }
+      return record;
     }
     return {
       'id': 'backup-$index',
@@ -62,8 +67,9 @@ void main() {
     };
   }
 
-  String backupJson({bool includeAll = true}) {
-    final matches = List.generate(includeAll ? 19 : 2, matchForBackup);
+  String backupJson({bool includeAll = true, bool includePrints = true}) {
+    final matches = List.generate(includeAll ? 19 : 2,
+        (index) => matchForBackup(index, includePrints: includePrints));
     return jsonEncode({
       'format': 'codm-stats-backup',
       'schemaVersion': 1,
@@ -128,8 +134,8 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     final repository = MatchRepository(preferences);
 
-    expect(await tester.runAsync<bool>(
-      () => repository.restoreLegacyBackup(backupJson()),
+    expect(await repository.restoreLegacyBackup(
+      backupJson(includePrints: false),
     ), isTrue);
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
