@@ -1374,3 +1374,13 @@ Começar com:
 - Ajustado somente o teste para esperar 28 e documentar a contagem. A implementação de produção de persistência não foi alterada nesta correção.
 - Commit da correção do teste: `85b9ad913c1d8300b2cf18bf1caa58b2adb815ee`.
 - Próxima validação: nova execução CI integral, incluindo Analyze, testes, Build Release APK e Upload APK. Nenhum APK GO579 está aprovado até a confirmação do workflow.
+
+
+### GO579 — CI aprovada e APK release verificado (#946)
+- Workflow #946 / run ID `50500719454`, commit de código `85b9ad913c1d8300b2cf18bf1caa58b2adb815ee`, concluído com sucesso em 19/12/2026.
+- Etapas confirmadas como `success`: Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK.
+- Artefato `codm-stats-android-release`, ID `17315305596`, ZIP de 47,273,828 bytes; digest SHA-256 do ZIP informado pelo GitHub: `b1509a727881df3d6c42b6df4bc386b9538176a2b4ae81a376e00e552c088927`.
+- APK extraído: `app-release.apk`, 92,615,532 bytes; identificado como pacote Android e verificação de integridade ZIP interna concluída sem erros.
+- SHA-256 do APK: `942e96b9d6229f01b91002c9c40fd431162fd0b19148e5989aa4170b4a6f251f`.
+- Correção de teste: total esperado 28 registros (25 existentes, substituição de um ID sem duplicação e três novos registros).
+- APK aprovado pela CI e verificado localmente. A validação visual/funcional no RedMagic 7 ainda depende da instalação e conferência do usuário.
