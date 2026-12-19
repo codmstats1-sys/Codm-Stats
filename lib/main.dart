@@ -1192,7 +1192,9 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         title: Text(widget.strings('confirmDelete')),
         content: Text(widget.strings('deleteWarning')),
         actions: [
-          TextButton(
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
             onPressed: () => Navigator.pop(dialogContext, false),
             child: Text(widget.strings('cancel')),
           ),
@@ -1216,8 +1218,12 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         title: Text(widget.strings('confirmDelete')),
         content: const Text('Isso excluirá permanentemente todas as partidas do histórico. Essa ação não pode ser desfeita.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(widget.strings('cancel'))),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(widget.strings('cancel')),
+          ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
             onPressed: () => Navigator.pop(dialogContext, true),
@@ -1300,8 +1306,20 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
             onPressed: () async {
-              final value = await showDatePicker(context: context, initialDate: _date ?? DateTime.now(),
-                firstDate: DateTime(2018), lastDate: DateTime.now());
+              final value = await showDatePicker(
+                context: context, initialDate: _date ?? DateTime.now(),
+                firstDate: DateTime(2018), lastDate: DateTime.now(),
+                builder: (pickerContext, child) => Theme(
+                  data: Theme.of(pickerContext).copyWith(
+                    textButtonTheme: TextButtonThemeData(
+                      style: TextButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+                        foregroundColor: Colors.white,
+                        textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+                    ),
+                  ),
+                  child: child!,
+                ),
+              );
               if (value != null) setState(() => _date = value);
             },
             icon: const Icon(Icons.calendar_today, size: 16),
@@ -1804,8 +1822,16 @@ class _CompetitivePanel extends StatelessWidget {
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         decoration: const InputDecoration(hintText: '1.50')),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(strings('cancel'))),
-        FilledButton(onPressed: () => Navigator.pop(ctx, controller.text), child: Text(strings('save'))),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+            foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+          onPressed: () => Navigator.pop(ctx), child: Text(strings('cancel')),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+            foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+          onPressed: () => Navigator.pop(ctx, controller.text), child: Text(strings('saveGoal')),
+        ),
       ],
     ));
     controller.dispose();
@@ -2783,7 +2809,7 @@ class _ProfileHero extends StatelessWidget {
             textStyle: const TextStyle(fontWeight: FontWeight.w900),
           ),
           onPressed: () => Navigator.pop(dialogContext, controller.text.trim()),
-          child: Text(strings('save')),
+          child: Text(strings('saveName')),
         ),
       ],
     ));
@@ -3637,8 +3663,10 @@ Future<void> _showMatchDetails(
         ],
       )),
       actions: [
-        TextButton(
+        FilledButton(
           key: const Key('analysis-match-view-close'),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+            foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
           onPressed: () => Navigator.pop(dialogContext),
           child: Text(strings('cancel')),
         ),
@@ -3757,8 +3785,20 @@ Future<MatchRecord?> _showProfileMatchEditor(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               ),
               onPressed: () async {
-                final picked = await showDatePicker(context: dialogContext,
-                  initialDate: date, firstDate: DateTime(2018), lastDate: DateTime.now());
+                final picked = await showDatePicker(
+                  context: dialogContext, initialDate: date,
+                  firstDate: DateTime(2018), lastDate: DateTime.now(),
+                  builder: (pickerContext, child) => Theme(
+                    data: Theme.of(pickerContext).copyWith(
+                      textButtonTheme: TextButtonThemeData(
+                        style: TextButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+                          foregroundColor: Colors.white,
+                          textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+                      ),
+                    ),
+                    child: child!,
+                  ),
+                );
                 if (picked != null) setDialogState(() => date = picked);
               },
               icon: const Icon(Icons.calendar_today, size: 15),
@@ -4642,11 +4682,15 @@ class _BackupScreenState extends State<BackupScreen> {
           content: Text(widget.strings('backupConfirm'),
             style: const TextStyle(color: CodmColors.muted)),
           actions: [
-            TextButton(
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+                foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
               onPressed: () => Navigator.pop(dialogContext, false),
               child: Text(widget.strings('backupCancel')),
             ),
             FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+                foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
               onPressed: () => Navigator.pop(dialogContext, true),
               child: Text(widget.strings('backupRestore')),
             ),
