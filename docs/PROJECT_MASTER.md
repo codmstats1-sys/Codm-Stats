@@ -1425,3 +1425,13 @@ Começar com:
 - Causa confirmada no log: o teste não especificava o `Scrollable`; a árvore contém mais de um, então o helper não conseguia selecionar um único alvo de rolagem.
 - Corrigido somente `test/widget_test.dart`, passando explicitamente `scrollable: find.byType(Scrollable).first`, padrão já utilizado em outros testes do mesmo arquivo. A chave de destino da barra HISTÓRICO permanece a mesma.
 - Nenhum arquivo de produção foi alterado nesta correção. A próxima CI precisa confirmar Analyze, testes, Build Release APK e Upload APK.
+
+
+### GO581 — CI aprovada e APK release verificado (#959)
+- GitHub Actions #959 / run ID `50506856968`, branch `flutter-migration`, commit `9d44284168b67405354dfe172ac929635806066e`: conclusão `success`.
+- Analyze, Run tests, Build release APK e Upload APK: todos `success` na mesma execução.
+- Artefato `codm-stats-android-release`, ID `17317597239`, ZIP 47.273.977 bytes; SHA-256 ZIP `a8defebca8743f3d7b105a834402af430c4120ed96b4013eddfab83c8a93671c`.
+- APK extraído: `app-release.apk`, 92.615.532 bytes; identificado como pacote Android; `unzip -t` aprovado sem erros.
+- SHA-256 APK: `8f5fbd980326cc54cb9b7faf0feac8a46c1f47db618b8b6fd5c3562dea96151e`.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50506856968.
+- APK aprovado pela CI e verificado localmente. A validação visual/funcional no RedMagic 7 ainda depende da instalação e conferência do usuário.
