@@ -808,8 +808,6 @@ void main() {
     expect(batchCancel.style?.foregroundColor?.resolve({}), Colors.white);
     expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
     expect(batchApply.style?.foregroundColor?.resolve({}), Colors.white);
-    final batchMap = tester.widget<DropdownButtonFormField<String>>(find.byKey(const Key('batch-edit-map')));
-    final batchResult = tester.widget<DropdownButtonFormField<String>>(find.byKey(const Key('batch-edit-result')));
     expect(find.descendant(
       of: find.byKey(const Key('batch-edit-map')),
       matching: find.byWidgetPredicate((widget) =>
