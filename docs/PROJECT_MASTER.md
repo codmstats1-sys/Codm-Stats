@@ -1443,3 +1443,12 @@ Começar com:
 - Testes de widget atualizados para verificar cores/estilo dos dois botões, ausência do número da compilação e estrutura/conteúdo da janela.
 - Perfil, cabeçalho/banner, avatares, OCR, cálculos e navegação permanecem fora do escopo.
 - GitHub Actions e APK: pendentes. Não declarar a etapa concluída antes de Analyze, testes, Build Release e Upload APK aprovados na mesma execução; validação no RedMagic 7 continua separada.
+
+
+### GO582 — implementação publicada na branch (19/12/2026)
+- Commits publicados em `flutter-migration`: `f34b6eb546292f6de31ffe147172f3b14a77e9e1` (lib/main.dart), `82874986ee0fdd159dcab73274b389dbaa00bf45` (traduções), `423fe3a8279db9da9482a0343b1ff076bff63779` (testes) e `7c98b0ed609569467f2ac088f92b6b94baa3368b` (ajuste final dos testes).
+- GO582 está implementada: os dois botões de backup usam fundo #0B1D35 e texto branco em negrito; a seção Versão do Aplicativo apresenta apenas CODM STATS e 1.0.0; o título da janela não contém travessão e o chip RECURSOS DO APLICATIVO foi removido.
+- Testes atualizados para verificar o estilo dos botões e a ausência do número da compilação. Verificação estática dos arquivos na revisão final confirmou os seletores/estilos, a ausência das chaves de número da compilação e do chip, e o título sem travessão.
+- Revisão final de código/testes: `7c98b0ed609569467f2ac088f92b6b94baa3368b`.
+- GitHub Actions para a revisão final e APK release ainda não foram confirmados por esta consulta; não considerar a etapa compilada nem entregar APK até confirmar Analyze, Run tests, Build release APK e Upload APK.
+- Validação visual no RedMagic 7 permanece pendente.
