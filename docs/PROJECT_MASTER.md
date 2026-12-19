@@ -604,3 +604,13 @@ Nunca depender apenas do histórico da conversa.
 - Não alterar cálculos, faixas de KD/Impacto, OCR, avatares, cabeçalho/banner, navegação ou demais telas.
 - Arquivos: lib/main.dart, lib/theme/codm_theme.dart e test/widget_test.dart.
 - CI/APK pendentes; consolidar em uma única execução final com Analyze, Run tests, NDK, Build release APK e Upload APK aprovados na mesma execução. Validação visual no aparelho permanece separada.
+
+
+## GO598 — espaçamento e cores sólidas das animações dos cards (19/12/2026)
+- Solicitação: aumentar a distância vertical entre cards de partida e substituir o verde esbranquiçado e o vermelho rosado por verde abacate e vermelho-sangue.
+- Escopo compartilhado de Histórico e Últimas Partidas da Análise, usando o componente _AnalysisMatchCard: espaçamento inferior aumentado de 6 px para 14 px, sem alterar altura, largura ou conteúdo dos cards.
+- Paleta de vitória: base verde-abacate #6B8E23 e pico #A4C639. Paleta de derrota: base vermelho-sangue #8A0303 e pico #C1121F.
+- Removidas as misturas com branco do feixe e do gradiente do contorno, que produziam aparência quase branca/rosa; o movimento contínuo, pulso, rotação, duração e glow permanecem.
+- Testes de widget verificam espaçamento de 14 px e os quatro valores de cor. Não alterar anéis do Perfil, miniaturas, dimensões, ações, cálculos, OCR, avatares, cabeçalho/banner ou outras telas.
+- Arquivos: lib/main.dart, test/widget_test.dart, docs/PROJECT_MASTER.md, docs/CONTINUITY_RULES.md.
+- Aguardar uma única execução CI com Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK aprovados. Validação visual no RedMagic 7 permanece separada.
