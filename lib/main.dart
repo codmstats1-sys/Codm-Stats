@@ -1036,7 +1036,7 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
   @override
   void initState() {
     super.initState();
-    _pulse.repeat(reverse: true);
+    if (!kDebugMode) _pulse.repeat(reverse: true);
   }
 
   @override
