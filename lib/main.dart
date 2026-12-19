@@ -2276,7 +2276,7 @@ class _MapKdBarsState extends State<_MapKdBars>
 }
 
 class _MapArrowContinuousRight extends StatefulWidget {
-  const _MapArrowContinuousRight({super.key});
+  const _MapArrowContinuousRight();
 
   @override
   State<_MapArrowContinuousRight> createState() => _MapArrowContinuousRightState();
