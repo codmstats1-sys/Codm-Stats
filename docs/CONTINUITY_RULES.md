@@ -496,3 +496,13 @@ Nunca depender apenas do histórico da conversa.
 - ZIP validado sem erros; APK extraído em `/mnt/data/codm_stats_go588/app-release.apk`, 92.615.532 bytes; SHA-256 `f860f4cb22873d9fe5dd05bb486a8d29d730a70f851ba810c9cb754fa3b0713e`.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50521090034.
 - APK GO588 entregue. Validação visual no RedMagic 7 permanece pendente de instalação e retorno do usuário.
+
+
+## GO589 — estado da etapa (19/12/2026)
+- Implementado na branch `flutter-migration`: mapa/placar dos cards de revisão em lote brancos e em negrito; botão SALVAR PARTIDAS SELECIONADAS em azul-marinho `#0B1D35`, branco e negrito.
+- Cada card mensal do Histórico agora mostra no cabeçalho o botão EXCLUIR MÊS com o mesmo botão circular vermelho de lixeira usado nos cards de partidas. Ação pede confirmação e remove todos e somente os registros daquele mês, mesmo com filtro de busca ativo.
+- Persistência mensal em operação única; demais meses são preservados.
+- Arquivos: `lib/main.dart`, `lib/widgets/match_batch_queue.dart`, `test/widget_test.dart`.
+- Commits de código/testes: `96897ca945715df883ee424a5e8d8ae4f9dbf12a`, `9c181e20c199e2a3be996c15ba8866f49b876b87`, `787c9a114dcbcb12ccd99681cb897feb7214d9fe`, `b7e97a9882a43cf604db139aaf346bf704e502f4`, `44fa675dff24ff5ad40fca4a78651c427825d607`.
+- CI/ APK pendentes. Confirmar Analyze, testes, Build release APK e Upload APK antes de entregar.
+- Não alterar OCR, avatares, cálculos, banner ou áreas protegidas.
