@@ -337,7 +337,8 @@ void main() {
     expect(find.textContaining('1 partida(s) incompleta(s)'), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-kd-bar-RAID-0')), findsOneWidget);
     expect(find.byKey(const Key('analysis-map-kd-bar-STANDOFF-0')), findsOneWidget);
-    expect(find.byType(TweenAnimationBuilder<double>), findsWidgets);
+    expect(find.byType(AnimatedBuilder), findsWidgets,
+      reason: 'Os cards de mapa devem manter animações HUD e neon ativas.');
 
     await tester.scrollUntilVisible(find.byKey(const Key('analysis-recent-matches')), 220,
       scrollable: find.byType(Scrollable).first);
