@@ -2132,21 +2132,27 @@ class _MapCardNeonFrame extends StatefulWidget {
   State<_MapCardNeonFrame> createState() => _MapCardNeonFrameState();
 }
 class _MapCardNeonFrameState extends State<_MapCardNeonFrame>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(
     vsync: this, duration: const Duration(milliseconds: 3200));
+  late final AnimationController _edge = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 2400));
   @override
   void initState() {
     super.initState();
-    if (!kDebugMode) _pulse.repeat(reverse: true);
+    if (!kDebugMode) {
+      _pulse.repeat(reverse: true);
+      _edge.repeat(reverse: true);
+    }
   }
   @override
-  void dispose() { _pulse.dispose(); super.dispose(); }
+  void dispose() { _pulse.dispose(); _edge.dispose(); super.dispose(); }
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _pulse,
+    animation: Listenable.merge([_pulse, _edge]),
     builder: (context, child) {
       final phase = Curves.easeInOut.transform(_pulse.value);
+      final edgePhase = Curves.easeInOut.transform(_edge.value);
       final border = Color.lerp(
         const Color(0xFF087DA5), const Color(0xFF27EAFF), phase)!;
       final glow = .30 + phase * .42;
@@ -2156,31 +2162,53 @@ class _MapCardNeonFrameState extends State<_MapCardNeonFrame>
           borderRadius: BorderRadius.circular(22),
           border: Border.all(color: border, width: 2),
           boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF00BEFF).withValues(alpha: glow),
-              blurRadius: 6 + phase * 4,
-              spreadRadius: 0,
-            ),
-            BoxShadow(
-              color: const Color(0xFF00BEFF).withValues(alpha: .08 + phase * .09),
-              blurRadius: 23,
-              spreadRadius: 0,
-            ),
-            const BoxShadow(
-              color: Color(0x59000000),
-              blurRadius: 15,
-              offset: Offset(0, 7),
-            ),
+            BoxShadow(color: const Color(0xFF00BEFF).withValues(alpha: glow),
+              blurRadius: 6 + phase * 4),
+            BoxShadow(color: const Color(0xFF00BEFF).withValues(alpha: .08 + phase * .09),
+              blurRadius: 23),
+            const BoxShadow(color: Color(0x59000000), blurRadius: 15,
+              offset: Offset(0, 7)),
           ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(20),
-          child: child,
+          child: Stack(
+            fit: StackFit.passthrough,
+            children: [
+              child!,
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(painter: _MapCardEdgePainter(phase: edgePhase)),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     },
     child: widget.child,
   );
+}
+
+class _MapCardEdgePainter extends CustomPainter {
+  const _MapCardEdgePainter({required this.phase});
+  final double phase;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final opacity = .72 + phase * .28;
+    final rect = Rect.fromLTWH(5, 1, size.width - 10, 2);
+    final paint = Paint()
+      ..color = const Color(0xFF00E8FF).withValues(alpha: opacity)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, 2 + phase * 3);
+    canvas.drawRRect(RRect.fromRectAndRadius(rect, const Radius.circular(2)), paint);
+    final bright = Paint()
+      ..color = Colors.white.withValues(alpha: .20 + phase * .55)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5);
+    canvas.drawRRect(RRect.fromRectAndRadius(
+      Rect.fromLTWH(8, 1, size.width - 16, 1), const Radius.circular(1)), bright);
+  }
+  @override
+  bool shouldRepaint(covariant _MapCardEdgePainter old) => old.phase != phase;
 }
 class _MapKdBars extends StatefulWidget {
   const _MapKdBars({required this.map, required this.color});
