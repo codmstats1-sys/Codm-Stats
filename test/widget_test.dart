@@ -500,6 +500,9 @@ void main() {
     expect(tester.getTopLeft(editAction).dy,
       greaterThan(tester.getTopLeft(historyCard).dy + 20),
       reason: 'Os controles devem ficar alinhados na região inferior do card.');
+    expect(tester.getTopLeft(editAction).dy,
+      lessThan(tester.getBottomLeft(historyCard).dy - 35),
+      reason: 'Os controles devem ficar ligeiramente acima da borda inferior do card.');
     final killsStat = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('22 KILLS')));
     expect(killsStat.style?.color, Colors.white);

@@ -4662,7 +4662,9 @@ class _AnalysisMatchCard extends StatelessWidget {
             ],
           )),
           const SizedBox(width: 3),
-          SizedBox(width: 34, child: Column(
+          Transform.translate(
+            offset: Offset(0, onView == null && (onEdit != null || onDelete != null) ? -4 : 0),
+            child: SizedBox(width: 34, child: Column(
             mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: onView != null ? MainAxisAlignment.center : MainAxisAlignment.end,
             children: [
@@ -4693,6 +4695,7 @@ class _AnalysisMatchCard extends StatelessWidget {
               ),
             ],
           )),
+          ),
         ]),
       ),
       ),

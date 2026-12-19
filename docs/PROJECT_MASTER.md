@@ -550,3 +550,11 @@ Nunca depender apenas do histórico da conversa.
 - A ação fecha/remove todos os itens já analisados (concluídos ou com falha), limpa o progresso concluído e mantém intactos os prints que ainda aguardam análise. O botão fica desabilitado durante processamento/salvamento.
 - Teste automatizado cobre o fechamento dos resultados após salvar. Nenhuma mudança em OCR, avatares, cálculos, cabeçalho/banner, identidade visual ou outros fluxos.
 - Alterações de código e documentação consolidadas para uma única execução final de CI/APK; não gerar artefatos intermediários.
+
+
+## GO592 — ajuste fino da posição dos botões do Histórico (19/12/2026)
+- Solicitação: subir apenas um pouco os botões de editar e excluir nos cards dos registros da aba PARTIDAS/HISTÓRICO.
+- Implementação: deslocamento vertical de 4 px para cima somente na coluna de ações dos cards com editar/excluir (sem botão de visualização). Dimensões, ícones, cores, espaçamento entre ações e conteúdo dos cards permanecem inalterados.
+- O alinhamento do olho na aba Análise não é afetado.
+- Teste de widget atualizado para verificar que os controles continuam na região inferior, com margem acima da borda do card.
+- Consolidar tudo em uma única execução final CI/APK; não gerar artefatos intermediários.
