@@ -698,6 +698,15 @@ void main() {
     expect(find.byKey(const Key('matches-batch-result-0')), findsOneWidget);
     expect(find.text('RAID  ·  3-1'), findsOneWidget);
     expect(find.textContaining('BAIXAS: 25'), findsOneWidget);
+    expect(find.text('PRECISÃO: 30.0%'), findsOneWidget,
+      reason: 'O percentual deve vir imediatamente após o rótulo PRECISÃO, sem marcador redundante.');
+    for (final action in [
+      'matches-batch-view-print-batch-',
+      'matches-batch-edit-batch-',
+      'matches-batch-delete-batch-',
+    ]) {
+      expect(find.byKey(Key(action + saved.length.toString())), findsNothing);
+    }
     expect(find.byKey(const Key('matches-batch-save-selected')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
