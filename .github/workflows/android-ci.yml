@@ -38,23 +38,20 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          candidates = [
-              Path("android/gradle/wrapper/gradle-wrapper.properties"),
-              Path("gradle/wrapper/gradle-wrapper.properties"),
-          ]
-          wrapper = next((path for path in candidates if path.exists()), None)
-          if wrapper is None:
+          wrapper = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          if not wrapper.exists():
               raise SystemExit("Gradle wrapper properties not found")
           source = wrapper.read_text()
-          updated = re.sub(
-              r"https://github\\.com/gradle/gradle-distributions/releases/download/([^/]+)/(gradle-[^/]+\\.zip)",
-              r"https://downloads.gradle.org/distributions/\\2",
-              source,
-          )
-          if updated == source and "https://downloads.gradle.org/distributions/" not in source:
-              raise SystemExit("Unexpected Gradle distribution URL; refusing blind modification")
+          match = re.search(r"(?m)^distributionUrl=(.+)$", source)
+          if not match:
+              raise SystemExit("distributionUrl not found in Gradle wrapper")
+          filename = match.group(1).rsplit("/", 1)[-1]
+          if not filename.startswith("gradle-") or not filename.endswith(".zip"):
+              raise SystemExit("Unexpected Gradle distribution filename: " + filename)
+          updated_url = "https://downloads.gradle.org/distributions/" + filename
+          updated = source[:match.start(1)] + updated_url + source[match.end(1):]
           wrapper.write_text(updated)
-          print("Gradle distribution:", re.search(r"distributionUrl=(.*)", updated).group(1))
+          print("Gradle distribution:", updated_url)
           PY
 
       - name: Set exact Android app display name
