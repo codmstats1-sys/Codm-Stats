@@ -440,3 +440,12 @@ Nunca depender apenas do histórico da conversa.
 - Link: `sandbox:/mnt/data/codm_stats_go570_894/app-release.apk`.
 - Validação visual no RedMagic 7 continua pendente. GO569 havia sido reprovado visualmente pelo usuário; não presumir que GO570 corrigiu sem nova conferência.
 - Preservar OCR, avatares, Perfil, banner e demais áreas protegidas.
+
+
+## GO572 — Estado de continuidade (19/12/2026)
+- Commit de código: `7e581213d7b9d599b81d0e7755398c3b4bcb8b8a`.
+- GitHub Actions #899 / run ID `50476610741`: SUCCESS integral; Analyze, testes, Android NDK, Build release APK e Upload APK aprovados.
+- APK: `/mnt/data/codm_stats_go572_899/app-release.apk`; SHA-256 `d17cf9f981e1f3d9ad1b6576431630d522bdf8350fb068b2714412bda63a0e34`.
+- Animações reforçadas em Últimas Partidas, Histórico (primeiros oito cards) e cards individuais de Desempenho por Mapas. A validação visual no RedMagic 7 ainda está pendente.
+- Próximo passo: usuário instalar GO572 e avaliar se a entrada HUD agora está claramente perceptível; ajustar somente se houver feedback visual concreto.
+- Não alterar OCR, avatares, Perfil, cabeçalho/banner ou áreas protegidas.
