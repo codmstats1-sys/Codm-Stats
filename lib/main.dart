@@ -623,7 +623,7 @@ class _HudReplayScope extends InheritedWidget {
   final int version;
 
   static int versionOf(BuildContext context) =>
-      context.de dependOnInheritedWidgetOfExactType<_HudReplayScope>()?.version ?? 0;
+      context.dependOnInheritedWidgetOfExactType<_HudReplayScope>()?.version ?? 0;
 
   @override
   bool updateShouldNotify(_HudReplayScope oldWidget) => version != oldWidget.version;
