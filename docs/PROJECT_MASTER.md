@@ -1346,3 +1346,13 @@ Começar com:
 - Diagnóstico 2: os botões de ação do Histórico renderizam 34×40 px devido ao tamanho do controle; o teste esperava 31×37 px. Atualizada somente a expectativa de teste para refletir o componente efetivamente implementado, sem alterar dimensões/identidade visual do botão.
 - Alterações limitadas aos testes e a este registro documental; nenhum código de produção, OCR, avatares ou áreas protegidas foi modificado.
 - Próxima validação: Analyze, todos os testes, Build release APK e Upload APK na mesma execução. Sem APK GO578 aprovado até confirmação do workflow.
+
+
+### GO578 — Validação e APK aprovado (#941)
+- Workflow: execução #941, run ID `50497501070`, concluída em 19/12/2026 com sucesso.
+- Commit validado: `fb86d6dba529940cbf96fbdee125aa5d7c571f37`.
+- Jobs/etapas confirmados como `success`: Analyze, Run tests, Build release APK e Upload APK.
+- Artefato: `codm-stats-android-release`, artifact ID `17313698044`, ZIP de 47,265,802 bytes.
+- APK extraído: `app-release.apk`, 92,599,148 bytes.
+- SHA-256 do APK: `0a8fe0c5cff73077c6c2055b9481b9f67a302a03ea0d4a0e0fa272116f0455a3`.
+- O ZIP foi extraído e o APK verificado localmente. A validação visual e funcional final ainda depende de instalação no dispositivo Android de referência.
