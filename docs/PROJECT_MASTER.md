@@ -1305,3 +1305,12 @@ Começar com:
 - Escopo restrito a `lib/widgets/match_batch_queue.dart`, `lib/i18n/app_strings.dart` e `test/widget_test.dart`. Não alterar OCR, leitura dos dados, fluxo de edição/exclusão, seleção, salvamento, Perfil, banner, avatares ou demais áreas.
 - Commits: `67772c1ba21ae77f2169e28962d224eeedac94a7` (controles circulares e métrica), `b9ee040a8719eba75cb6747f4b02d85420ff3e62` (rótulos localizados), `6494096aeee5acd7176e3e2d5b91e82aa860f571` (testes de tooltips e formato).
 - GitHub Actions: aguardando execução integral para Analyze, testes, NDK, Build Release APK e Upload APK. A validação visual no RedMagic 7 permanece dependente da instalação e do retorno do usuário.
+
+## GO577 — Tradução dos resultados e conclusão da revisão de prints (19/12/2026)
+- Corrigida a localização dos resultados de partidas em todos os pontos de exibição identificados: cards do histórico, detalhes da partida, destaques de maior/menor KD ou Impacto e cards de revisão em lote.
+- Resultados preservam os valores originais armazenados; somente o rótulo visual é traduzido: PT VITÓRIA/DERROTA, EN WIN/LOSS, ES VICTORIA/DERROTA.
+- A mensagem final da análise em lote agora usa a chave localizada `batchCompleteHint`: PT “Análise concluída · 100%. Confira cada partida antes de salvar.”; EN “Analysis complete · 100%. Review each match before saving.”; ES “Análisis completado · 100%. Revisa cada partida antes de guardar.”
+- A conversão de resultado é centralizada em `AppStrings.outcomeName`, reconhecendo as formas portuguesas, inglesas e espanholas sem modificar os dados persistidos nem a lógica de cálculo.
+- Arquivos alterados: `lib/i18n/app_strings.dart`, `lib/main.dart`, `lib/widgets/match_batch_queue.dart`, `test/widget_test.dart`.
+- OCR, avatares, Perfil, cabeçalho/banner, regras de cálculo, imagens, layout e comportamento dos componentes permanecem fora do escopo.
+- CI e APK: pendentes de validação integral na GitHub Actions. Não declarar a etapa concluída até Analyze, testes, Build Release APK e Upload APK passarem.
