@@ -796,6 +796,25 @@ void main() {
     expect(find.byTooltip('EXCLUIR'), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-save-selected')), findsOneWidget);
 
+    await tester.tap(find.byTooltip('EDITAR'));
+    await tester.pumpAndSettle();
+    expect(find.text('CONFERIR E EDITAR PARTIDA'), findsOneWidget);
+    final batchDate = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-date')));
+    final batchCancel = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-cancel')));
+    final batchApply = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-apply')));
+    expect(batchDate.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(batchDate.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(batchCancel.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(batchCancel.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(batchApply.style?.foregroundColor?.resolve({}), Colors.white);
+    final batchMap = tester.widget<DropdownButtonFormField<String>>(find.byKey(const Key('batch-edit-map')));
+    final batchResult = tester.widget<DropdownButtonFormField<String>>(find.byKey(const Key('batch-edit-result')));
+    expect(batchMap.style?.fontSize, 13);
+    expect(batchResult.style?.fontSize, 13);
+    await tester.tap(find.byKey(const Key('batch-edit-cancel')));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
