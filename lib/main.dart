@@ -1277,7 +1277,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   Widget build(BuildContext context) {
     final s = widget.strings;
     return ListView(padding: const EdgeInsets.all(14), children: [
-      _SectionTitle(s('matches')),
+      _SectionTitle(s('matches'), sectionKey: 'matches'),
       const SizedBox(height: 10),
 
       MatchBatchQueue(
@@ -1285,7 +1285,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         onSave: widget.onSave,
         onSaveBatch: widget.onSaveBatch,
       ),
-      _SectionTitle(s('manualEntryTitle')),
+      _SectionTitle(s('manualEntryTitle'), sectionKey: 'manual-entry'),
       const SizedBox(height: 10),
       _Panel(child: Form(key: _formKey, child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1358,7 +1358,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       ))),
       const SizedBox(height: 18),
       Row(children: [
-        Expanded(child: _SectionTitle(s('history'))),
+        Expanded(child: _SectionTitle(s('history'), sectionKey: 'history')),
         if (widget.records.isNotEmpty)
           TextButton.icon(
             key: const Key('history-delete-all'),
@@ -3870,7 +3870,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         :_t('A maior parte das suas ações ofensivas vem de baixas diretas. Compare esse dado com o KD e o resultado das partidas para avaliar o impacto real.','Most offensive actions come from direct kills. Compare this with K/D and match results to assess the real impact.','La mayoría de tus acciones ofensivas proviene de bajas directas. Compara este dato con el K/D y los resultados para evaluar el impacto real.');
 
     return ListView(padding:const EdgeInsets.all(14),children:[
-      _SectionTitle(strings('analysis')),const SizedBox(height:12),
+      _SectionTitle(strings('analysis'), sectionKey: 'analysis'),const SizedBox(height:12),
       _group(const Key('analysis-overview'),_t('1. VISÃO GERAL','1. OVERVIEW','1. VISIÓN GENERAL'),_t('Resumo do desempenho e índice competitivo.','Performance summary and competitive index.','Resumen del rendimiento e índice competitivo.'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(_t('ÍNDICE DE DESEMPENHO COMPETITIVO','COMPETITIVE PERFORMANCE INDEX','ÍNDICE DE RENDIMIENTO COMPETITIVO'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
         const SizedBox(height:5),
@@ -4642,7 +4642,7 @@ class _BackupScreenState extends State<BackupScreen> {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.all(14),
     children: [
-      _SectionTitle(widget.strings('backups')),
+      _SectionTitle(widget.strings('backups'), sectionKey: 'backups'),
       const SizedBox(height: 12),
       _Panel(child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -4691,9 +4691,9 @@ class AboutScreen extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 12, 12),
           title: Text(strings(titleKey), style: const TextStyle(
-            color: CodmColors.accent, fontSize: 13, fontWeight: FontWeight.w900)),
-          iconColor: CodmColors.accent,
-          collapsedIconColor: CodmColors.accent,
+            color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900)),
+          iconColor: Colors.white,
+          collapsedIconColor: Colors.white,
           children: [
             SizedBox(
               height: maxHeight.clamp(145.0, 280.0),
@@ -4740,7 +4740,7 @@ class AboutScreen extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.all(14),
     children: [
-      _SectionTitle(strings('about')),
+      _SectionTitle(strings('about'), sectionKey: 'about'),
       const SizedBox(height: 12),
       _notice(context, 'legalTitle', ['legalP1', 'legalP2', 'legalP3', 'legalP4']),
       _notice(context, 'privacyTitle', ['privacyP1', 'privacyP2']),
@@ -4751,11 +4751,38 @@ class AboutScreen extends StatelessWidget {
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.value);
+  const _SectionTitle(this.value, {required this.sectionKey});
   final String value;
+  final String sectionKey;
+
   @override
-  Widget build(BuildContext context) => Text(value, style: const TextStyle(
-    color: CodmColors.text, fontSize: 16, fontWeight: FontWeight.w900, letterSpacing: .8));
+  Widget build(BuildContext context) => Row(
+    key: Key('section-title-$sectionKey'),
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Container(
+        key: Key('section-title-bar-$sectionKey'),
+        width: 5,
+        height: 30,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7),
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF7BEAFF), Color(0xFF00BCE9), Color(0xFF078DBB)],
+          ),
+          boxShadow: [
+            BoxShadow(color: Color(0x8800CFFF), blurRadius: 12, spreadRadius: 1),
+          ],
+        ),
+      ),
+      const SizedBox(width: 12),
+      Expanded(child: Text(value, style: const TextStyle(
+        color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900,
+        letterSpacing: .8,
+      ))),
+    ],
+  );
 }
 
 class _Panel extends StatelessWidget {
