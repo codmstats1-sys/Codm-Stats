@@ -1238,3 +1238,15 @@ Começar com:
 - APK: `/mnt/data/codm_stats_go572_899/app-release.apk`.
 - Estado de validação: compilação e testes automatizados aprovados; efeito visual ainda depende de instalação e conferência pelo usuário no RedMagic 7. Não declarar animações visualmente aprovadas antes desse retorno.
 - Escopo protegido: OCR, avatares, Perfil, cabeçalho/banner e demais áreas não relacionadas não foram intencionalmente alterados.
+
+
+## GO573 — Animação contínua das barras e setas em Desempenho por Mapas (19/12/2026)
+- Implementação na branch `flutter-migration`: cinco barras do indicador KD agora usam controllers independentes, pulso de brilho escalonado em 150 ms, intensidade reforçada e glow dinâmico. Mantidas dimensões, inclinação, cores de categoria e dados.
+- Setas `»` substituídas por widget animado próprio: deslocamento horizontal cíclico de -2 a +6 px em 1050 ms, com glow ciano; não move o card nem os demais elementos.
+- Commit principal: `3c0cf8a62725e8de1194c034c821a426ec154b35`. A primeira execução #906 falhou apenas por aviso do analyzer sobre parâmetro `key` não utilizado no widget da seta. Correção aplicada no commit `890071a345f32423aa723b838cd38b9658048bb1`.
+- GitHub Actions #907 / run ID `50485903939`, branch `flutter-migration`: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`, ID `17308139909`, ZIP 47.223.841 bytes, SHA-256 `e1f66e7425d3726e6348c004b74622e164ac50730ac4cc17169d3e473e33c52c`, expira em 02/01/2027.
+- APK extraído e verificado: `app-release.apk`, 92.435.276 bytes, SHA-256 `9311206ab0848a3205df361c91500f5ca7a8ea56f4f6ab6b326b7c11344ff69e`. Artefato contém o APK esperado.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50485903939
+- APK local: `/mnt/data/codm_stats_907/app-release.apk`.
+- Validação visual no RedMagic 7 ainda pendente de instalação/feedback do usuário. CI aprovada não equivale à aprovação visual. Nenhuma alteração intencional em OCR, avatares, Perfil, cabeçalho/banner ou outras áreas fora do escopo.
