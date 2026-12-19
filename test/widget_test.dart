@@ -1116,3 +1116,11 @@ test('GO600 documents border-only clipping for match-card animation', () {
   expect(source, contains('canvas.restore()'));
   expect(source, isNot(contains('MaskFilter.blur(BlurStyle.normal, 2.2)')));
 });
+
+
+test('GO601 uses animated outcome colors for match result labels', () {
+  final source = File('lib/main.dart').readAsStringSync();
+  expect(source, contains('final resultColor = !complete ? Colors.white'));
+  expect(source, contains('won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor'));
+  expect(source, contains('style: TextStyle(color: resultColor'));
+});

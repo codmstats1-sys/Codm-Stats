@@ -4637,6 +4637,8 @@ class _AnalysisMatchCard extends StatelessWidget {
     final complete = record.isComplete;
     final resultLabel = !complete ? strings('incomplete').toUpperCase()
         : won ? strings('win').toUpperCase() : strings('loss').toUpperCase();
+    final resultColor = !complete ? Colors.white
+        : won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor;
     final kd = CodmStatsCalculator.formatKd(
       (record.kills + record.assists) / (record.deaths > 0 ? record.deaths : 1));
     final thumb = _MapThumbnail(
@@ -4667,7 +4669,7 @@ class _AnalysisMatchCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(resultLabel,
-                style: const TextStyle(color: Colors.white, fontSize: 15,
+                style: TextStyle(color: resultColor, fontSize: 15,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
               Text('${record.map.toUpperCase()}  ·  ${strings.modeName(record.mode)}  ·  ${record.score}',

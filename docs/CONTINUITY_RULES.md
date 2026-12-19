@@ -1660,3 +1660,10 @@ Começar com:
 - Mantidas paleta esmeralda/vermelha, velocidade, comprimento do segmento, conteúdo, dimensões e espaçamento dos cards.
 - Aplicação compartilhada por Histórico e Últimas Partidas da Análise.
 - Exigir Analyze, testes, NDK, build release e upload do APK aprovados; validação visual final no RedMagic 7.
+
+
+## GO601 — cor do rótulo de resultado nos cards
+- O texto VITÓRIA usa o mesmo verde esmeralda do segmento luminoso da animação dos cards.
+- O texto DERROTA usa o mesmo vermelho do segmento luminoso da animação dos cards.
+- Registros incompletos continuam com texto branco.
+- Alteração restrita ao rótulo de resultado dos cards compartilhados entre Histórico e Últimas Partidas da Análise; sem mudanças de layout.
