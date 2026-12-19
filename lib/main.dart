@@ -630,7 +630,7 @@ class _HudReplayScope extends InheritedWidget {
 }
 
 class _HudIntro extends StatefulWidget {
-  const _HudIntro({super.key, required this.child, this.delay = Duration.zero});
+  const _HudIntro({required this.child, this.delay = Duration.zero});
   final Widget child;
   final Duration delay;
 
