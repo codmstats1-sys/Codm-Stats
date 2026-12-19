@@ -1537,3 +1537,12 @@ Começar com:
 - Commits da etapa: `96897ca945715df883ee424a5e8d8ae4f9dbf12a`, `9c181e20c199e2a3be996c15ba8866f49b876b87`, `787c9a114dcbcb12ccd99681cb897feb7214d9fe`, `b7e97a9882a43cf604db139aaf346bf704e502f4`, `44fa675dff24ff5ad40fca4a78651c427825d607`.
 - Preservados OCR, avatares, cálculos, cabeçalho/banner, dimensões de outros cards, demais telas e identidade visual fora do escopo.
 - Validação GitHub Actions e APK GO589 pendentes. Não declarar compilação aprovada nem disponibilizar APK até Analyze, testes, Build release APK e Upload APK concluírem com sucesso.
+
+
+### GO589 — validação e APK aprovados (19/12/2026)
+- GitHub Actions #1014: SUCCESS completo em todos os estágios — Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK.
+- Código validado: commit `207ffd552b1339fb96f1c9bdde89b0d44a3073ab`, branch `flutter-migration`.
+- Artefato: `codm-stats-android-release`, Artifact ID `17324217524`, 47,296,753 bytes, disponível até 02/01/2027.
+- APK extraído e verificado: `CODM-STATS-GO589.apk`, 92,615,532 bytes; SHA-256 `bf4c02073d91852a9c623fb221a7007d4e66043490d4109335d387fa1b11dffd`.
+- Execução de validação: `https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50524031486`.
+- Nota: commit de código validado permanece `207ffd...`; atualização deste documento é somente documental, sem alteração do APK ou código funcional.
