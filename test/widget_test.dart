@@ -831,6 +831,11 @@ void main() {
     expect(find.text('AVISO DE INDEPENDÊNCIA'), findsOneWidget);
     expect(find.text('PRIVACIDADE E USO DE DADOS'), findsOneWidget);
     expect(find.text('CONEXÃO COM A INTERNET'), findsOneWidget);
+    expect(find.text('VERSÃO DO APLICATIVO'), findsOneWidget);
+    expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
+    expect(AppStrings('pt').call('buildNumberInfo'), contains('1'));
+    expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
+    expect(AppStrings('es').call('appVersionTitle'), 'VERSIÓN DE LA APLICACIÓN');
 
     final legalTitle = find.text('AVISO DE INDEPENDÊNCIA');
     await tester.ensureVisible(legalTitle);
