@@ -162,7 +162,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
     if (!mounted) return;
     setState(() {
       _processing = false;
-      _notice = 'Análise concluída · 100%. Confira cada partida antes de salvar.';
+      _notice = widget.strings('batchCompleteHint');
     });
   }
 
@@ -704,7 +704,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
             _metric(s('assists'), record.assists.toString()),
             _metric(s('impact'), record.impact?.toString() ?? '—'),
             _metric(s('accuracy'), record.accuracy == null ? '—' : '${record.accuracy}%', key: const Key('matches-batch-accuracy')),
-            _metric(s('result'), record.outcome.isEmpty ? '—' : record.outcome),
+            _metric(s('result'), record.outcome.isEmpty ? '—' : widget.strings.outcomeName(record.outcome)),
           ]),
           if (record.missingFields.isNotEmpty)
             Padding(padding: const EdgeInsets.only(top: 6),
