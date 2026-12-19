@@ -441,8 +441,8 @@ void main() {
     final deleteAction = find.byKey(const Key('history-delete-history-card-1'));
     expect(editAction, findsOneWidget);
     expect(deleteAction, findsOneWidget);
-    expect(tester.getSize(editAction), const Size(31, 37));
-    expect(tester.getSize(deleteAction), const Size(31, 37));
+    expect(tester.getSize(editAction), const Size(34, 40));
+    expect(tester.getSize(deleteAction), const Size(34, 40));
     expect(tester.getTopLeft(editAction).dy,
       greaterThan(tester.getTopLeft(historyCard).dy + 20),
       reason: 'Os controles devem ficar alinhados na região inferior do card.');

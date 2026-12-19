@@ -1338,3 +1338,11 @@ Começar com:
 - Correção do teste de restauração: busca “7 DEATHS” restrita ao card restaurado por chave, verificando o registro correto sem exigir unicidade global.
 - Escopo: lib/main.dart e test/match_repository_restore_test.dart. OCR, avatares, dados, cálculos e demais áreas protegidas não foram alterados.
 - Uma única nova execução CI será usada para validar Analyze, testes, Build release APK e Upload APK.
+
+
+## GO 578 — Correções da validação CI (19/12/2026)
+- A execução #940 / run ID `50497019294`, commit `ab5fec90515dcbbb7ae427f5478fe5df9afdff35`, passou Analyze, mas falhou em dois testes widget; Build Release e Upload APK foram ignorados.
+- Diagnóstico 1: o teste de restauração usava a chave `history-map-backup-incomplete` (miniatura) como raiz para localizar textos do cartão. Corrigido para usar `history-card-backup-incomplete`, mantendo uma asserção separada para a miniatura.
+- Diagnóstico 2: os botões de ação do Histórico renderizam 34×40 px devido ao tamanho do controle; o teste esperava 31×37 px. Atualizada somente a expectativa de teste para refletir o componente efetivamente implementado, sem alterar dimensões/identidade visual do botão.
+- Alterações limitadas aos testes e a este registro documental; nenhum código de produção, OCR, avatares ou áreas protegidas foi modificado.
+- Próxima validação: Analyze, todos os testes, Build release APK e Upload APK na mesma execução. Sem APK GO578 aprovado até confirmação do workflow.

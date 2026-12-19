@@ -140,10 +140,11 @@ void main() {
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
-    final restoredCard = find.byKey(const Key('history-map-backup-incomplete'));
+    final restoredCard = find.byKey(const Key('history-card-backup-incomplete'));
     await tester.scrollUntilVisible(restoredCard, 220,
       scrollable: find.byType(Scrollable).first);
     expect(restoredCard, findsOneWidget);
+    expect(find.byKey(const Key('history-map-backup-incomplete')), findsOneWidget);
     expect(find.text('INCOMPLETA'), findsOneWidget);
     expect(find.textContaining('9-6'), findsOneWidget);
     expect(find.text('15 KILLS'), findsOneWidget);
