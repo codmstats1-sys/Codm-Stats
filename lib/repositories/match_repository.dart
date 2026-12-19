@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
-
 import 'package:path_provider/path_provider.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/match_record.dart';
@@ -199,10 +198,18 @@ class MatchRepository {
       for (final value in decoded) {
         if (value is! Map) continue;
         final record = Map<String, Object?>.from(value);
-        record['printPartida'] = await _printForBackup(record['printPartida']);
-        record['printIncompleto'] = await _printForBackup(record['printIncompleto']);
-        if (record['printPartida'] == null) record.remove('printPartida');
-        if (record['printIncompleto'] == null) record.remove('printIncompleto');
+        final partida = await _printForBackup(record['printPartida']);
+        final incompleto = await _printForBackup(record['printIncompleto']);
+        if (partida == null) {
+          record.remove('printPartida');
+        } else {
+          record['printPartida'] = partida;
+        }
+        if (incompleto == null) {
+          record.remove('printIncompleto');
+        } else {
+          record['printIncompleto'] = incompleto;
+        }
         portableMatches.add(record);
       }
       data['matches'] = jsonEncode(portableMatches);
@@ -222,9 +229,13 @@ class MatchRepository {
     };
   }
 
-  Future<String> _restorePrintsToLocalFiles(String matchesJson) async {
+  Future<String> _restorePrintsToLocalFiles(
+    String matchesJson,
+    List<File> createdFiles,
+  ) async {
     final decoded = jsonDecode(matchesJson);
     if (decoded is! List) throw const FormatException('Histórico inválido');
+
     var hasRecoverablePrint = false;
     for (final value in decoded) {
       if (value is! Map) continue;
@@ -237,25 +248,24 @@ class MatchRepository {
         }
       }
     }
+
     if (!hasRecoverablePrint) {
       final normalized = decoded.map((value) {
         final record = Map<String, Object?>.from(value as Map);
         for (final field in ['printPartida', 'printIncompleto']) {
           final raw = record[field];
-          if (raw is String && raw.isNotEmpty &&
-              !RegExp(r'^data:image/[^;]+;base64,').hasMatch(raw)) {
-            record.remove(field);
-          }
+          if (raw is String && raw.isNotEmpty) record.remove(field);
         }
         return record;
       }).toList();
       return jsonEncode(normalized);
     }
+
     final directory = await getApplicationDocumentsDirectory();
     final printsDirectory = Directory('${directory.path}/match_prints');
     await printsDirectory.create(recursive: true);
-    final createdFiles = <File>[];
     final restoredBySource = <String, String>{};
+
     try {
       final records = <Map<String, Object?>>[];
       var index = 0;
@@ -265,165 +275,15 @@ class MatchRepository {
         for (final field in ['printPartida', 'printIncompleto']) {
           final raw = record[field];
           if (raw is! String || raw.isEmpty) continue;
-          if (restoredBySource.containsKey(raw)) {
-            record[field] = restoredBySource[raw];
+          final cachedPath = restoredBySource[raw];
+          if (cachedPath != null) {
+            record[field] = cachedPath;
             continue;
           }
-          Uint8List? bytes;
+
+          List<int>? bytes;
           var extension = _imageExtension(raw);
-          final dataUri = RegExp(r'^data:(image/[^;]+);base64,(.*)
-
-  /// Valida o pacote inteiro antes de gravar, seguindo as regras do HTML.
-  Future<bool> restoreLegacyBackup(String source) async {
-    final createdPrintFiles = <File>[];
-    final allowedKeys = ['matches', 'notas', 'perfilNome', 'perfilAvatar', 'perfilRegiao', 'idioma'];
-    try {
-      final decoded = jsonDecode(source);
-      if (decoded is! Map || decoded['format'] != 'codm-stats-backup' ||
-          decoded['schemaVersion'] != 1 || decoded['data'] is! Map) {
-        return false;
-      }
-      final data = Map<String, dynamic>.from(decoded['data'] as Map);
-      final updates = <String, String>{};
-
-      for (final key in allowedKeys) {
-        if (!data.containsKey(key)) continue;
-        final value = data[key];
-        if (value is! String) return false;
-        updates[key] = value;
-      }
-
-      if (updates.containsKey('matches')) {
-        final matches = jsonDecode(updates['matches']!);
-        if (matches is! List || matches.length > 1000) return false;
-        for (final item in matches) {
-          if (item is! Map) return false;
-          for (final field in ['k', 'd', 'a']) {
-            final number = num.tryParse('${item[field] ?? ''}');
-            if (number == null || !number.isFinite || number < 0 || number > 200) {
-              return false;
-            }
-          }
-          // Validar a conversão de cada registro antes de qualquer gravação.
-          // Campos opcionais de imagem permanecem como strings Base64 originais.
-          final record = MatchRecord.fromJson(Map<String, Object?>.from(item));
-          if (record.id.isEmpty) return false;
-        }
-      }
-      if (updates.containsKey('notas') && jsonDecode(updates['notas']!) is! List) {
-        return false;
-      }
-      if (updates.containsKey('idioma') &&
-          !const ['pt', 'es', 'en'].contains(updates['idioma'])) {
-        return false;
-      }
-
-      if (updates.containsKey('matches')) {
-        updates['matches'] = await _restorePrintsToLocalFiles(updates['matches']!);
-        final restored = jsonDecode(updates['matches']!) as List;
-        for (final item in restored) {
-          if (item is Map) {
-            for (final field in ['printPartida', 'printIncompleto']) {
-              final path = item[field];
-              if (path is String && path.contains('/match_prints/')) {
-                createdPrintFiles.add(File(path));
-              }
-            }
-          }
-        }
-      }
-
-      const preferenceKeys = {
-        'matches': storageKey,
-        'perfilNome': profileNameKey,
-        'perfilAvatar': avatarKey,
-        'perfilRegiao': 'perfilRegiao',
-        'idioma': languageKey,
-        'notas': 'notas',
-      };
-      final before = <String, Object?>{};
-      for (final entry in updates.entries) {
-        final storage = preferenceKeys[entry.key]!;
-        before[storage] = _preferences.get(storage);
-      }
-      try {
-        for (final entry in updates.entries) {
-          final storage = preferenceKeys[entry.key]!;
-          final saved = await _preferences.setString(storage, entry.value);
-          if (!saved) throw StateError('Could not persist backup field');
-        }
-      } catch (_) {
-        for (final entry in before.entries) {
-          final old = entry.value;
-          if (old == null) {
-            await _preferences.remove(entry.key);
-          } else if (old is String) {
-            await _preferences.setString(entry.key, old);
-          } else if (old is int) {
-            await _preferences.setInt(entry.key, old);
-          } else if (old is double) {
-            await _preferences.setDouble(entry.key, old);
-          } else if (old is bool) {
-            await _preferences.setBool(entry.key, old);
-          } else if (old is List<String>) {
-            await _preferences.setStringList(entry.key, old);
-          }
-        }
-        for (final file in createdPrintFiles.toSet()) {
-          try { if (await file.exists()) await file.delete(); } catch (_) {}
-        }
-        return false;
-      }
-      return true;
-    } on FormatException {
-      for (final file in createdPrintFiles.toSet()) {
-        try { if (await file.exists()) await file.delete(); } catch (_) {}
-      }
-      return false;
-    } on TypeError {
-      for (final file in createdPrintFiles.toSet()) {
-        try { if (await file.exists()) await file.delete(); } catch (_) {}
-      }
-      return false;
-    } on StateError {
-      for (final file in createdPrintFiles.toSet()) {
-        try { if (await file.exists()) await file.delete(); } catch (_) {}
-      }
-      return false;
-    } catch (_) {
-      for (final file in createdPrintFiles.toSet()) {
-        try { if (await file.exists()) await file.delete(); } catch (_) {}
-      }
-      return false;
-    }
-  }
-
-  Future<bool> replaceAll(List<MatchRecord> records) {
-    return _preferences.setString(
-      storageKey,
-      jsonEncode(_ensureMapAddedAt(records).take(20).map((item) => item.toLegacyJson()).toList()),
-    );
-  }
-
-  String get profileName => _preferences.getString(profileNameKey) ?? '';
-  Future<bool> saveProfileName(String value) =>
-      _preferences.setString(profileNameKey, value);
-
-  int get avatarId =>
-      int.tryParse(_stringValue(avatarKey) ?? '') ?? _intValue(avatarKey) ?? 1;
-  Future<bool> saveAvatarId(int value) =>
-      _preferences.setString(avatarKey, value.toString());
-
-  String get language => _preferences.getString(languageKey) ?? 'pt';
-  Future<bool> saveLanguage(String value) =>
-      _preferences.setString(languageKey, value);
-
-  double get kdGoal =>
-      double.tryParse(_preferences.getString(kdGoalKey) ?? '') ?? 1.5;
-  Future<bool> saveKdGoal(double value) =>
-      _preferences.setString(kdGoalKey, value.toStringAsFixed(2));
-}
-, dotAll: true)
+          final dataUri = RegExp(r'^data:(image/[^;]+);base64,(.*)$', dotAll: true)
               .firstMatch(raw);
           if (dataUri != null) {
             extension = _imageExtension(dataUri.group(1)!);
@@ -435,15 +295,17 @@ class MatchRepository {
               extension = _imageExtension(raw);
             }
           }
-          // Backups antigos que continham apenas um caminho sem arquivo não
-          // carregam os bytes necessários; remove a referência quebrada.
+
           if (bytes == null || bytes.isEmpty) {
             record.remove(field);
             continue;
           }
+
           final safeId = (record['id']?.toString() ?? 'match')
               .replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
-          final target = File('${printsDirectory.path}/restore_${DateTime.now().microsecondsSinceEpoch}_${index++}_${safeId}$extension');
+          final target = File(
+            '${printsDirectory.path}/restore_${DateTime.now().microsecondsSinceEpoch}_${index++}_$safeId$extension',
+          );
           await target.writeAsBytes(bytes, flush: true);
           createdFiles.add(target);
           restoredBySource[raw] = target.path;
@@ -454,15 +316,17 @@ class MatchRepository {
       return jsonEncode(records);
     } catch (_) {
       for (final file in createdFiles) {
-        try { if (await file.exists()) await file.delete(); } catch (_) {}
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {}
       }
+      createdFiles.clear();
       rethrow;
     }
   }
 
-  /// Valida o pacote inteiro antes de gravar, seguindo as regras do HTML.
   Future<bool> restoreLegacyBackup(String source) async {
-    final allowedKeys = ['matches', 'notas', 'perfilNome', 'perfilAvatar', 'perfilRegiao', 'idioma'];
+    final createdPrintFiles = <File>[];
     try {
       final decoded = jsonDecode(source);
       if (decoded is! Map || decoded['format'] != 'codm-stats-backup' ||
@@ -470,6 +334,9 @@ class MatchRepository {
         return false;
       }
       final data = Map<String, dynamic>.from(decoded['data'] as Map);
+      final allowedKeys = [
+        'matches', 'notas', 'perfilNome', 'perfilAvatar', 'perfilRegiao', 'idioma',
+      ];
       final updates = <String, String>{};
 
       for (final key in allowedKeys) {
@@ -490,11 +357,12 @@ class MatchRepository {
               return false;
             }
           }
-          // Validar a conversão de cada registro antes de qualquer gravação.
-          // Campos opcionais de imagem permanecem como strings Base64 originais.
           final record = MatchRecord.fromJson(Map<String, Object?>.from(item));
           if (record.id.isEmpty) return false;
         }
+        updates['matches'] = await _restorePrintsToLocalFiles(
+          updates['matches']!, createdPrintFiles,
+        );
       }
       if (updates.containsKey('notas') && jsonDecode(updates['notas']!) is! List) {
         return false;
@@ -540,14 +408,15 @@ class MatchRepository {
             await _preferences.setStringList(entry.key, old);
           }
         }
-        return false;
+        rethrow;
       }
       return true;
-    } on FormatException {
-      return false;
-    } on TypeError {
-      return false;
-    } on StateError {
+    } catch (_) {
+      for (final file in createdPrintFiles) {
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {}
+      }
       return false;
     }
   }
