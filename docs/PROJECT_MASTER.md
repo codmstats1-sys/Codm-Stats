@@ -1314,3 +1314,11 @@ Começar com:
 - Arquivos alterados: `lib/i18n/app_strings.dart`, `lib/main.dart`, `lib/widgets/match_batch_queue.dart`, `test/widget_test.dart`.
 - OCR, avatares, Perfil, cabeçalho/banner, regras de cálculo, imagens, layout e comportamento dos componentes permanecem fora do escopo.
 - CI e APK: pendentes de validação integral na GitHub Actions. Não declarar a etapa concluída até Analyze, testes, Build Release APK e Upload APK passarem.
+
+
+## GO578 — Histórico organizado e fila de análise persistente (19/12/2026)
+- Histórico da área Partidas agrupado por mês/ano em ordem decrescente. O mês mais recente abre inicialmente; os anteriores podem ser expandidos. Todos os registros permanecem armazenados e acessíveis, sem limite ou exclusão automática.
+- Controles de editar/excluir dos cards usam o padrão circular de 34×34 px, com cores ciano/vermelho, contorno e glow discreto, mantendo tooltips e callbacks.
+- Fila de análise em lote usa AutomaticKeepAliveClientMixin para preservar resultados OCR, seleção e estado de revisão quando a aba sai temporariamente da área visível.
+- Arquivos alterados: lib/main.dart; lib/widgets/match_batch_queue.dart.
+- Analyze, testes, compilação release e artefato ainda precisam ser executados e verificados. Validação visual no aparelho real permanece pendente.
