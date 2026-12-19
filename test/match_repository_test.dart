@@ -78,11 +78,13 @@ void main() {
     expect(await repository.saveAll([replacement, ...newest]), isTrue);
 
     final saved = repository.getAll();
-    expect(saved, hasLength(27));
+    // 25 originals, with old-0 replaced in place at the front, plus 3 new IDs.
+    expect(saved, hasLength(28));
     expect(saved.where((item) => item.id == 'old-0'), hasLength(1));
     expect(saved.take(3).map((item) => item.id), ['old-0', 'new-0', 'new-1']);
     expect(saved.any((item) => item.id == 'old-24'), isTrue);
   });
+
   test('deleteAll removes every match record', () async {
     final preferences = await SharedPreferences.getInstance();
     final repository = MatchRepository(preferences);
