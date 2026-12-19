@@ -654,6 +654,47 @@ class _HudIntroState extends State<_HudIntro>
   bool _started = false;
   Timer? _entryDelayTimer;
 
+  late final Animation<double> _opacity = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween(begin: .62, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      weight: 65,
+    ),
+    TweenSequenceItem(
+      tween: Tween(begin: 1.0, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      weight: 35,
+    ),
+  ]).animate(_entry);
+  late final Animation<double> _verticalOffset = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween(begin: 9.0, end: -1.0).chain(CurveTween(curve: Curves.ease)),
+      weight: 65,
+    ),
+    TweenSequenceItem(
+      tween: Tween(begin: -1.0, end: 0.0).chain(CurveTween(curve: Curves.ease)),
+      weight: 35,
+    ),
+  ]).animate(_entry);
+  late final Animation<double> _scale = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween(begin: .992, end: 1.002).chain(CurveTween(curve: Curves.ease)),
+      weight: 65,
+    ),
+    TweenSequenceItem(
+      tween: Tween(begin: 1.002, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      weight: 35,
+    ),
+  ]).animate(_entry);
+  late final Animation<double> _brightness = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween(begin: .88, end: 1.06).chain(CurveTween(curve: Curves.ease)),
+      weight: 65,
+    ),
+    TweenSequenceItem(
+      tween: Tween(begin: 1.06, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      weight: 35,
+    ),
+  ]).animate(_entry);
+
   @override
   void initState() {
     super.initState();
@@ -670,11 +711,11 @@ class _HudIntroState extends State<_HudIntro>
       return;
     }
     if (widget.delay == Duration.zero) {
-      _entry.forward();
+      _entry.forward(from: 0);
     } else {
       _entryDelayTimer = Timer(widget.delay, () {
         _entryDelayTimer = null;
-        if (mounted) _entry.forward();
+        if (mounted && TickerMode.of(context)) _entry.forward(from: 0);
       });
     }
   }
@@ -713,11 +754,7 @@ class _HudIntroState extends State<_HudIntro>
     animation: _entry,
     child: widget.child,
     builder: (context, child) {
-      final t = _entry.value;
-      final eased = Curves.easeOutCubic.transform(t);
-      final brightness = t < .65
-          ? .88 + (.18 * Curves.easeOutCubic.transform(t / .65))
-          : 1.06 - (.06 * Curves.easeOutCubic.transform((t - .65) / .35));
+      final brightness = _brightness.value;
       final matrix = <double>[
         brightness, 0, 0, 0, 0,
         0, brightness, 0, 0, 0,
@@ -725,18 +762,11 @@ class _HudIntroState extends State<_HudIntro>
         0, 0, 0, 1, 0,
       ];
       return Opacity(
-        opacity: .62 + (.38 * eased),
+        opacity: _opacity.value,
         child: Transform.translate(
-          offset: Offset(
-            0,
-            t < .65
-                ? 9 - (10 * Curves.easeOutCubic.transform(t / .65))
-                : -(1 - Curves.easeOutCubic.transform((t - .65) / .35)),
-          ),
+          offset: Offset(0, _verticalOffset.value),
           child: Transform.scale(
-            scale: t < .65
-                ? .992 + (.010 * Curves.easeOutCubic.transform(t / .65))
-                : 1.002 - (.002 * Curves.easeOutCubic.transform((t - .65) / .35)),
+            scale: _scale.value,
             child: ColorFiltered(
               colorFilter: ColorFilter.matrix(matrix),
               child: child,
@@ -2106,7 +2136,10 @@ class _MapCardNeonFrameState extends State<_MapCardNeonFrame>
   late final AnimationController _pulse = AnimationController(
     vsync: this, duration: const Duration(milliseconds: 3200));
   @override
-  void initState() { super.initState(); if (!kDebugMode) _pulse.repeat(reverse: true); }
+  void initState() {
+    super.initState();
+    if (!kDebugMode) _pulse.repeat(reverse: true);
+  }
   @override
   void dispose() { _pulse.dispose(); super.dispose(); }
   @override
@@ -2114,18 +2147,36 @@ class _MapCardNeonFrameState extends State<_MapCardNeonFrame>
     animation: _pulse,
     builder: (context, child) {
       final phase = Curves.easeInOut.transform(_pulse.value);
-      final cyan = Color.lerp(const Color(0xFF087DA5), const Color(0xFF27EAFF), phase)!;
+      final border = Color.lerp(
+        const Color(0xFF087DA5), const Color(0xFF27EAFF), phase)!;
+      final glow = .30 + phase * .42;
       return Container(
         decoration: BoxDecoration(
           color: const Color(0xFF071521),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: cyan, width: 2),
-          boxShadow: [BoxShadow(
-            color: const Color(0xFF00CFFF).withValues(alpha: .18 + phase * .34),
-            blurRadius: 6 + phase * 5, spreadRadius: .2,
-          )],
+          border: Border.all(color: border, width: 2),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF00BEFF).withValues(alpha: glow),
+              blurRadius: 6 + phase * 4,
+              spreadRadius: 0,
+            ),
+            BoxShadow(
+              color: const Color(0xFF00BEFF).withValues(alpha: .08 + phase * .09),
+              blurRadius: 23,
+              spreadRadius: 0,
+            ),
+            const BoxShadow(
+              color: Color(0x59000000),
+              blurRadius: 15,
+              offset: Offset(0, 7),
+            ),
+          ],
         ),
-        child: ClipRRect(borderRadius: BorderRadius.circular(20), child: child),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: child,
+        ),
       );
     },
     child: widget.child,
