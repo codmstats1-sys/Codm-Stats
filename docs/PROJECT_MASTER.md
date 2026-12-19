@@ -1565,3 +1565,11 @@ Começar com:
 - Correção aplicada: `matches-batch-save-selected` agora usa `#163A63`, preservando texto e ícone brancos em negrito. Nenhuma outra cor de botão, inclusive os controles do diálogo de edição, foi alterada.
 - Commit corretivo: `74e63fee745e039d3eb672843d78a56c0774231c` na branch `flutter-migration`. O push inicia nova execução CI; aguardar Analyze, Run tests, Build release APK e Upload APK na mesma execução antes de declarar GO590 aprovado.
 - OCR, avatares, cálculos, cabeçalho/banner e demais áreas permanecem intocados.
+
+
+### GO590 — isolamento do botão alterado e correção de teste (19/12/2026)
+- A execução #1024 (run ID `50526711516`) confirmou Analyze SUCCESS e falha em Run tests; Build release APK e Upload APK foram ignorados.
+- A falha ocorreu no teste `fila apresenta resultado editável e salva somente os prints selecionados`, linha 894: o botão de data do modal de edição estava azul `#163A63`, mas deve permanecer no azul-marinho original `#0B1D35`.
+- O usuário autorizou que todas as correções sejam reunidas em uma única compilação final. Para respeitar isso, não gerar APK intermediário: corrigir somente o botão de data, mantendo `#163A63` exclusivamente no botão SALVAR PARTIDAS SELECIONADAS (`matches-batch-save-selected`).
+- O teste existente já verifica a cor original dos botões de data/cancelar/aplicar; nenhuma expectativa de teste foi afrouxada. OCR, avatares, cálculos, banner e demais áreas permanecem intocados.
+- A validação final deverá ser uma única execução sobre a HEAD consolidada, com Analyze, Run tests, Preinstall NDK, Build release APK e Upload APK aprovados na mesma execução.

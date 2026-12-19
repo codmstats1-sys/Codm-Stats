@@ -281,7 +281,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                 FilledButton.icon(
                   key: const Key('batch-edit-date'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF163A63),
+                    backgroundColor: const Color(0xFF0B1D35),
                     foregroundColor: Colors.white,
                     textStyle: const TextStyle(fontWeight: FontWeight.w900),
                   ),
