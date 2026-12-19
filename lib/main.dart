@@ -3896,11 +3896,14 @@ class _AnalysisMatchCard extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
-      const Text('K/D', style: TextStyle(color: Color(0xFF42D8F5),
-        fontSize: 10, fontWeight: FontWeight.w900, height: 1.0)),
+      const Text('K/D', style: TextStyle(color: Colors.white,
+        fontSize: 10, fontWeight: FontWeight.w900, height: 1.0,
+        shadows: [Shadow(color: Color(0xCCFFFFFF), blurRadius: 4)])),
       const SizedBox(width: 3),
-      Text(kd, style: const TextStyle(color: Color(0xFF58DFF8),
-        fontSize: 11, fontWeight: FontWeight.w900, height: 1.0)),
+      Text(kd, style: const TextStyle(color: Colors.white,
+        fontSize: 11, fontWeight: FontWeight.w900, height: 1.0,
+        shadows: [Shadow(color: Color(0xFFFFFFFF), blurRadius: 6),
+          Shadow(color: Color(0x99FFFFFF), blurRadius: 10)])),
     ],
   );
 
