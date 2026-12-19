@@ -4087,7 +4087,8 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
 
   @override
   Widget build(BuildContext context) {
-    final base = widget.won ? const Color(0xFF00C96B) : const Color(0xFFD91E49);
+    final base = !widget.enabled ? CodmColors.medium
+        : widget.won ? const Color(0xFF00C96B) : const Color(0xFFD91E49);
     final peak = widget.won ? const Color(0xFF00FF8A) : const Color(0xFFFF315F);
     return AnimatedBuilder(
       animation: Listenable.merge([_pulse, _rotation, _beam]),
