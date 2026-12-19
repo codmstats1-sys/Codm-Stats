@@ -33,6 +33,24 @@ jobs:
             flutter create --platforms=android .
           fi
 
+      - name: Ensure Maven Central is available for Gradle plugins
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("android/settings.gradle.kts")
+          source = path.read_text()
+          match = re.search(r"(?s)(pluginManagement\\s*\\{.*?repositories\\s*\\{)(.*?)(\\})", source)
+          if not match:
+              raise SystemExit("Could not locate pluginManagement.repositories in settings.gradle.kts")
+          repositories = match.group(2)
+          if not re.search(r"(?m)^\\s*mavenCentral\\(\\)\\s*$", repositories):
+              repositories = "            mavenCentral()\\n" + repositories
+              source = source[:match.start(2)] + repositories + source[match.end(2):]
+              path.write_text(source)
+          print("Gradle plugin repositories include Maven Central.")
+          PY
+
       - name: Use official Gradle distribution host
         run: |
           python3 - <<'PY'
