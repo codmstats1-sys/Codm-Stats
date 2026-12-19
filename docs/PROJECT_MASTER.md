@@ -1259,3 +1259,11 @@ Começar com:
 - Commit de código: `a9a2fcfe65ba491bf1c6be7068acfdbf95eedc5b`.
 - GitHub Actions: validação pendente; a etapa só será considerada compilada após Analyze, testes, Build Release e Upload APK aprovados.
 - Validação visual no RedMagic 7 permanece pendente. OCR, avatares, Perfil, cabeçalho/banner, dados e demais áreas não relacionadas não foram intencionalmente alterados.
+
+- A execução #909 / run ID `50487122001` passou em Analyze, mas falhou em testes por `BoxConstraints forces an infinite width` na nova composição interna das barras; nenhum APK foi produzido. A correção de layout adicionou `SizedBox(width: 8, height: 22)` ao Stack interno.
+- Commit corretivo final: `052f92d490056cc75bb3566c4e4343007c6d90e7`.
+- GitHub Actions #911 / run ID `50487315882`, commit `052f92d490056cc75bb3566c4e4343007c6d90e7`: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`, ID `17309418180`, ZIP 47.226.693 bytes, SHA-256 `ab16294d01446cf64a74d5969984a0dca1b30c985d24860937fbd64ce533d576`, expira em 02/01/2027.
+- APK extraído e verificado: `app-release.apk`, 92.435.276 bytes, SHA-256 `7963a832f25b20117c6a755c127567c052150002e18c3db9de4b2fb577a6b152`; ZIP contém o APK esperado.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50487315882. APK local: `/mnt/data/codm_stats_go574_911/app-release.apk`.
+- Status: CI, testes e APK aprovados; ainda depende de validação visual no RedMagic 7. Não marcar como visualmente aprovado sem retorno do usuário.
