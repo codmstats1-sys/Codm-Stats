@@ -1164,3 +1164,9 @@ Começar com:
 - Cards de Desempenho por Mapas recebem entrada HUD escalonada por posição e feedback de pressão ao toque; a moldura neon pulsante e as barras KD existentes permanecem.
 - Testes verificam os ícones brancos e preservam a cor ciano do K/D. OCR, avatares, cálculos, estrutura dos cards, dados, ações Editar/Excluir/Visualizar, Perfil, banner e navegação não foram alterados.
 - Commits: implementação `8996fc687db1e901ab4da54975aa435e75f35ace`; testes `5fd32ab8d06b87696cdc5072f4a526c4328371bb`. Aguardando GitHub Actions integral: Analyze, Run tests, Android NDK, Build release APK e Upload APK. A validação visual no aparelho permanece pendente.
+
+- Validação final GO566: a primeira expectativa de teste ainda procurava `TweenAnimationBuilder` depois da conversão de `_HudIntro` para `AnimationController`; o teste foi corrigido para verificar `AnimatedBuilder`, sem alterar o comportamento visual. Commit corretivo dos testes: `02647c0dfe3161df23a06f3395132b8bade0efd2`.
+- GitHub Actions #872 / run ID `50417591113`, commit `02647c0dfe3161df23a06f3395132b8bade0efd2`: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK concluídos com sucesso.
+- Artefato `codm-stats-android-release`, ID `17280292818`, ZIP 47.174.135 bytes; SHA-256 ZIP `206fac9571f706bef22dfe75f25fe050b15abf9f3f66e355e0d9d6c9deb2ee2e`; expira em 02/01/2027.
+- APK extraído e validado: `app-release.apk`, 92.271.436 bytes; SHA-256 `2af07424a0e4630e02fbb5f16ccec660aee22e0edce89d5b588833a7e023d6dd`. ZIP íntegro e contendo o APK esperado.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50417591113. Validação visual no RedMagic 7 continua pendente de instalação e conferência do usuário.
