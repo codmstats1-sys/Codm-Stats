@@ -689,6 +689,12 @@ void main() {
     final now = DateTime.now();
     final expectedDate = '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     expect(find.text(expectedDate), findsOneWidget);
+    final dateWidget = tester.widget<FilledButton>(dateButton);
+    final saveButton = tester.widget<FilledButton>(find.byKey(const Key('manual-entry-save')));
+    expect(dateWidget.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(dateWidget.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(saveButton.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(saveButton.style?.foregroundColor?.resolve({}), Colors.white);
     expect(tester.takeException(), isNull);
   });
 
