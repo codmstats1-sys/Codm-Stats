@@ -1,12 +1,28 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:codm_stats/main.dart';
 import 'package:codm_stats/repositories/match_repository.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  late Directory documentsDirectory;
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    documentsDirectory = await Directory.systemTemp.createTemp('codm-restore-test-');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'),
+            (call) async => documentsDirectory.path);
+  });
+  tearDown(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'), null);
+    if (await documentsDirectory.exists()) await documentsDirectory.delete(recursive: true);
+  });
+
   Map<String, Object?> matchForBackup(int index) {
     if (index == 0) {
       return {
@@ -77,8 +93,14 @@ void main() {
     expect(restored.first.id, 'backup-incomplete');
     expect(restored.first.isComplete, isFalse);
     expect(restored.first.missingFields, contains('map'));
-    expect(restored.first.printPartida, 'data:image/webp;base64,AAECAw==');
-    expect(restored.first.printIncompleto, 'data:image/webp;base64,BAUGBw==');
+    expect(restored.first.printPartida, isA<String>());
+    expect(restored.first.printIncompleto, isA<String>());
+    final completePrint = File(restored.first.printPartida! as String);
+    final incompletePrint = File(restored.first.printIncompleto! as String);
+    expect(await completePrint.exists(), isTrue);
+    expect(await incompletePrint.exists(), isTrue);
+    expect(await completePrint.readAsBytes(), [0, 1, 2, 3]);
+    expect(await incompletePrint.readAsBytes(), [4, 5, 6, 7]);
     expect(restored.skip(1).every((record) => record.isComplete), isTrue);
   });
 
