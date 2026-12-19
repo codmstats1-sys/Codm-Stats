@@ -2253,19 +2253,37 @@ class _MapKdBarsState extends State<_MapKdBars>
             final phase = Curves.easeInOut.transform(_pulses[index].value);
             return Padding(
               padding: EdgeInsets.only(right: index == 4 ? 0 : 4),
-              child: Container(
+              child: ClipRRect(
                 key: Key('analysis-map-kd-bar-${widget.map}-$index'),
-                width: 8, height: 22,
-                decoration: BoxDecoration(
-                  color: Color.lerp(widget.color, Colors.white, phase * .30)!
-                    .withValues(alpha: .82 + phase * .18),
-                  border: Border.all(color: border),
-                  boxShadow: [BoxShadow(
-                    color: widget.color.withValues(alpha: .55 + phase * .40),
-                    blurRadius: 5 + phase * 7,
-                    spreadRadius: phase * .35,
-                  )],
-                ),
+                borderRadius: BorderRadius.circular(2),
+                child: Stack(fit: StackFit.expand, children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Color.lerp(widget.color, Colors.white, phase * .42)!
+                        .withValues(alpha: .84 + phase * .16),
+                      border: Border.all(color: border),
+                      boxShadow: [BoxShadow(
+                        color: widget.color.withValues(alpha: .62 + phase * .38),
+                        blurRadius: 6 + phase * 8,
+                        spreadRadius: phase * .45,
+                      )],
+                    ),
+                  ),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment(-1, -1.2 + phase * 2.4),
+                        end: Alignment(1, -.2 + phase * 2.4),
+                        colors: [
+                          Colors.transparent,
+                          Colors.white.withValues(alpha: .10 + phase * .34),
+                          Colors.transparent,
+                        ],
+                        stops: const [0, .5, 1],
+                      ),
+                    ),
+                  ),
+                ]),
               ),
             );
           },
@@ -2286,6 +2304,10 @@ class _MapArrowContinuousRightState extends State<_MapArrowContinuousRight>
     with SingleTickerProviderStateMixin {
   late final AnimationController _motion = AnimationController(
     vsync: this, duration: const Duration(milliseconds: 1050));
+  late final Animation<double> _slide = Tween<double>(begin: 0, end: 6).animate(
+    CurvedAnimation(parent: _motion, curve: Curves.easeInOut));
+  late final Animation<double> _opacity = Tween<double>(begin: .82, end: 1).animate(
+    CurvedAnimation(parent: _motion, curve: Curves.easeInOut));
 
   @override
   void initState() {
@@ -2299,14 +2321,17 @@ class _MapArrowContinuousRightState extends State<_MapArrowContinuousRight>
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _motion,
-    builder: (context, child) => Transform.translate(
-      offset: Offset(-2 + (_motion.value * 8), 0),
-      child: const Text('»', style: TextStyle(
-        color: Color(0xFFF0FBFF), fontSize: 29, height: 1,
-        fontWeight: FontWeight.w400,
-        shadows: [Shadow(color: Color(0xFF00DFFF), blurRadius: 8),
-          Shadow(color: Color(0xAA00DFFF), blurRadius: 16)],
-      )),
+    builder: (context, child) => Opacity(
+      opacity: _opacity.value,
+      child: Transform.translate(
+        offset: Offset(_slide.value, 0),
+        child: const Text('»', style: TextStyle(
+          color: Color(0xFFF0FBFF), fontSize: 29, height: 1,
+          fontWeight: FontWeight.w400,
+          shadows: [Shadow(color: Color(0xFF00DFFF), blurRadius: 8),
+            Shadow(color: Color(0xAA00DFFF), blurRadius: 16)],
+        )),
+      ),
     ),
   );
 }
