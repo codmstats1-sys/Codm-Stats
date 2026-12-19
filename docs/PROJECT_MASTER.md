@@ -576,3 +576,12 @@ Nunca depender apenas do histórico da conversa.
 - Testes de widget ampliados para verificar largura 64 px e alinhamento da miniatura da Análise na borda esquerda; comparação de largura entre Análise e Histórico.
 - Arquivos alterados: lib/main.dart, test/widget_test.dart, docs/PROJECT_MASTER.md e docs/CONTINUITY_RULES.md.
 - A validação de Analyze, testes, NDK, Build Release e Upload APK deve ocorrer em uma única execução final; não gerar APK intermediário. A validação visual no aparelho permanece separada da CI.
+
+
+## GO595 — suavização das animações dos cards de partidas (19/12/2026)
+- Escopo autorizado: suavizar o efeito contínuo verde/vermelho dos cards do Histórico e de Últimas Partidas da aba Análise, mantendo o mesmo tipo de animação.
+- Paleta alterada para verde claro suave (#75CFA2 / #9BE2BC) e vermelho claro suave (#E59AA8 / #F0B2BC).
+- Reduzida a intensidade do brilho externo, a espessura/contraste do contorno animado e a opacidade/altura do feixe móvel. Movimento contínuo e diferenciação entre vitória/derrota preservados.
+- Não alterar dimensões, conteúdo, miniaturas, controles, ações, cálculos, OCR, avatares, cabeçalho/banner ou outras telas.
+- Código em lib/main.dart. Validação de Analyze, testes, NDK, Build Release APK e Upload APK pendente em uma única execução final; não gerar APK intermediário.
+- Validação visual no aparelho permanece separada da CI.

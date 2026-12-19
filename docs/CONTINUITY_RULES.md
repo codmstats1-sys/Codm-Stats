@@ -1607,3 +1607,10 @@ Começar com:
 - Testes de widget ampliados para verificar largura 64 px e alinhamento da miniatura da Análise na borda esquerda; comparação de largura entre Análise e Histórico.
 - Arquivos alterados: lib/main.dart, test/widget_test.dart, docs/PROJECT_MASTER.md e docs/CONTINUITY_RULES.md.
 - A validação de Analyze, testes, NDK, Build Release e Upload APK deve ocorrer em uma única execução final; não gerar APK intermediário. A validação visual no aparelho permanece separada da CI.
+
+
+## GO595 — animação suave dos cards de partidas
+- Aplicar apenas aos efeitos animados verde/vermelho compartilhados entre Histórico e Últimas Partidas da aba Análise.
+- Usar tons mais claros e discretos; manter o movimento contínuo, reduzindo glow, espessura/contraste da borda e intensidade do feixe.
+- Não alterar estrutura, dimensões, textos, ícones, miniaturas, ações ou qualquer área protegida.
+- Não entregar APK até Analyze, testes, Build release APK e Upload APK passarem na mesma execução.

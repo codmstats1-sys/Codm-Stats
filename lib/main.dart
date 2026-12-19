@@ -4447,22 +4447,23 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
 
   @override
   Widget build(BuildContext context) {
+    // Paleta suavizada: tons mais claros, com menor saturação e contraste.
     final base = !widget.enabled ? CodmColors.medium
-        : widget.won ? const Color(0xFF00C96B) : const Color(0xFFD91E49);
-    final peak = widget.won ? const Color(0xFF00FF8A) : const Color(0xFFFF315F);
+        : widget.won ? const Color(0xFF75CFA2) : const Color(0xFFE59AA8);
+    final peak = widget.won ? const Color(0xFF9BE2BC) : const Color(0xFFF0B2BC);
     return AnimatedBuilder(
       animation: Listenable.merge([_pulse, _rotation, _beam]),
       child: widget.child,
       builder: (context, child) {
         final phase = Curves.easeInOut.transform(_pulse.value);
         final border = Color.lerp(base, peak, phase)!;
-        final glow = .28 + phase * .50;
+        final glow = .07 + phase * .10;
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             boxShadow: widget.enabled ? [
-              BoxShadow(color: peak.withValues(alpha: glow), blurRadius: 5 + phase * 7),
-              BoxShadow(color: peak.withValues(alpha: .12 + phase * .23), blurRadius: 25),
+              BoxShadow(color: peak.withValues(alpha: glow), blurRadius: 3 + phase * 3),
+              BoxShadow(color: peak.withValues(alpha: .035 + phase * .055), blurRadius: 12),
             ] : const [],
           ),
           child: ClipRRect(
@@ -4502,23 +4503,25 @@ class _MatchCardNeonPainter extends CustomPainter {
     final ringRect = rect.deflate(2.5);
     final ring = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.8
+      ..strokeWidth = 1.8
       ..shader = SweepGradient(
         transform: GradientRotation(rotation * 6.28318530718),
-        colors: [Colors.transparent, color.withValues(alpha: .10), color,
-          Colors.white.withValues(alpha: .95), color, Colors.transparent],
+        colors: [Colors.transparent, color.withValues(alpha: .07),
+          color.withValues(alpha: .62), Colors.white.withValues(alpha: .28),
+          color.withValues(alpha: .62), Colors.transparent],
         stops: const [0, .58, .73, .76, .80, 1],
       ).createShader(ringRect);
     canvas.drawRRect(RRect.fromRectAndRadius(ringRect, const Radius.circular(15)), ring);
 
     final x = (-size.width * .34) + (size.width * 1.74 * beam);
-    final opacity = beam < .12 ? beam / .12 : beam > .75 ? (1 - beam) / .25 : .9;
-    final beamRect = Rect.fromLTWH(x, 0, size.width * .34, 3);
+    final opacity = (beam < .12 ? beam / .12 : beam > .75 ? (1 - beam) / .25 : .9) * .28;
+    final beamRect = Rect.fromLTWH(x, 0, size.width * .34, 2);
     final beamPaint = Paint()
       ..shader = LinearGradient(colors: [Colors.transparent,
-        Color.lerp(color, Colors.white, .48)!, color, Colors.transparent]).createShader(beamRect)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2)
-      ..color = color.withValues(alpha: opacity.clamp(0.0, 1.0));
+        Color.lerp(color, Colors.white, .30)!, color.withValues(alpha: .72),
+        Colors.transparent]).createShader(beamRect)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2)
+      ..color = color.withValues(alpha: opacity.clamp(0.0, .28));
     canvas.drawRRect(RRect.fromRectAndRadius(beamRect, const Radius.circular(3)), beamPaint);
   }
 
