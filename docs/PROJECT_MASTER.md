@@ -1497,5 +1497,8 @@ Começar com:
 - Teste widget responsivo atualizado para verificar os novos valores exatos de padding.
 - Arquivos: `lib/main.dart`, `test/widget_test.dart`.
 - Commit de código/teste: `ae9b6191c9af57699137ffe8d9c09308d6e7ec2b` (GO586).
-- Aguardando GitHub Actions para validar Analyze, testes, compilação release e APK.
+- GitHub Actions #981 / run ID `50516782742`, branch `flutter-migration`, commit `ae9b6191c9af57699137ffe8d9c09308d6e7ec2b`: Analyze, Run tests, Build release APK e Upload APK = SUCCESS.
+- Artefato `codm-stats-android-release`, ID `17321169328`, ZIP `CODM_STATS_GO586.zip`, tamanho 47.274.629 bytes; SHA-256 ZIP `9e1edaf5f08d65577990bc20dd66c04b6b4053270a79c9d431f176c3fcb1ce69`; expira em 02/01/2027.
+- APK extraído em `/mnt/data/codm_stats_go586/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `f28078087e01afc30ee70246c7192bba9ce2606ab27e10a05abad3007040d788`. ZIP validado sem erros.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50516782742.
 - A validação visual final depende da conferência da nova compilação no RedMagic 7.
