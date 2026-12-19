@@ -1711,17 +1711,6 @@ class _CompetitivePanel extends StatelessWidget {
                                   style: const TextStyle(color: Color(0xFFB7C9D8),
                                     fontSize: 15, height: 1.55, letterSpacing: .25)),
                                 const SizedBox(height: 18),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(999),
-                                    border: Border.all(color: const Color(0xFF36D8F8), width: 1.2),
-                                    color: const Color(0xFF0D2638),
-                                  ),
-                                  child: Text(strings('premiumInfoStatus').toUpperCase(),
-                                    style: const TextStyle(color: Color(0xFF72E7FF),
-                                      fontSize: 12, fontWeight: FontWeight.w900, letterSpacing: .25)),
-                                ),
                                 const SizedBox(height: 20),
                                 for (final key in const ['premiumInfoFeature1','premiumInfoFeature2','premiumInfoFeature3'])
                                   Padding(
@@ -4652,11 +4641,23 @@ class _BackupScreenState extends State<BackupScreen> {
           const SizedBox(height: 14),
           Row(children: [
             Expanded(child: FilledButton(
+              key: const Key('backup-export-button'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF0B1D35),
+                foregroundColor: Colors.white,
+                textStyle: const TextStyle(fontWeight: FontWeight.w900),
+              ),
               onPressed: _busy ? null : _exportBackup,
               child: Text(widget.strings('backupExport')),
             )),
             const SizedBox(width: 8),
             Expanded(child: FilledButton(
+              key: const Key('backup-restore-button'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF0B1D35),
+                foregroundColor: Colors.white,
+                textStyle: const TextStyle(fontWeight: FontWeight.w900),
+              ),
               onPressed: _busy ? null : _restoreBackup,
               child: Text(widget.strings('backupRestore')),
             )),
@@ -4745,7 +4746,7 @@ class AboutScreen extends StatelessWidget {
       _notice(context, 'legalTitle', ['legalP1', 'legalP2', 'legalP3', 'legalP4']),
       _notice(context, 'privacyTitle', ['privacyP1', 'privacyP2']),
       _notice(context, 'connectionTitle', ['connectionP1', 'connectionP2']),
-      _notice(context, 'appVersionTitle', ['appNameInfo', 'appVersionInfo', 'buildNumberInfo']),
+      _notice(context, 'appVersionTitle', ['appNameInfo', 'appVersionInfo']),
     ],
   );
 }
