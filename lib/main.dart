@@ -656,41 +656,41 @@ class _HudIntroState extends State<_HudIntro>
 
   late final Animation<double> _opacity = TweenSequence<double>([
     TweenSequenceItem(
-      tween: Tween(begin: .62, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: .0, end: 1.0).chain(CurveTween(curve: Curves.easeOutCubic)),
       weight: 65,
     ),
     TweenSequenceItem(
-      tween: Tween(begin: 1.0, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: 1.0, end: 1.0).chain(CurveTween(curve: Curves.easeInOut)),
       weight: 35,
     ),
   ]).animate(_entry);
   late final Animation<double> _verticalOffset = TweenSequence<double>([
     TweenSequenceItem(
-      tween: Tween(begin: 9.0, end: -1.0).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: 26.0, end: -3.0).chain(CurveTween(curve: Curves.easeOutCubic)),
       weight: 65,
     ),
     TweenSequenceItem(
-      tween: Tween(begin: -1.0, end: 0.0).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: -3.0, end: 0.0).chain(CurveTween(curve: Curves.easeInOut)),
       weight: 35,
     ),
   ]).animate(_entry);
   late final Animation<double> _scale = TweenSequence<double>([
     TweenSequenceItem(
-      tween: Tween(begin: .992, end: 1.002).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: .94, end: 1.018).chain(CurveTween(curve: Curves.easeOutCubic)),
       weight: 65,
     ),
     TweenSequenceItem(
-      tween: Tween(begin: 1.002, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: 1.018, end: 1.0).chain(CurveTween(curve: Curves.easeInOut)),
       weight: 35,
     ),
   ]).animate(_entry);
   late final Animation<double> _brightness = TweenSequence<double>([
     TweenSequenceItem(
-      tween: Tween(begin: .88, end: 1.06).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: .72, end: 1.18).chain(CurveTween(curve: Curves.easeOutCubic)),
       weight: 65,
     ),
     TweenSequenceItem(
-      tween: Tween(begin: 1.06, end: 1.0).chain(CurveTween(curve: Curves.ease)),
+      tween: Tween(begin: 1.18, end: 1.0).chain(CurveTween(curve: Curves.easeInOut)),
       weight: 35,
     ),
   ]).animate(_entry);
@@ -1379,8 +1379,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             won: RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY', caseSensitive: false)
                 .hasMatch(m.outcome),
             keyPrefix: 'history',
-            entryDelay: Duration(milliseconds: entry.key * 45),
-            entryDuration: const Duration(milliseconds: 400),
+            entryDelay: Duration(milliseconds: entry.key * 105),
+            entryDuration: const Duration(milliseconds: 640),
             animateEntry: entry.key < 8,
             onEdit: () => _editHistoryMatch(m),
             onDelete: () => _deleteHistoryMatch(m),
@@ -3810,7 +3810,10 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                   children:[
                     SizedBox(
                       height:90,
-                      child:InkWell(
+                      child:_HudIntro(
+                        delay:Duration(milliseconds:index*105),
+                        duration:const Duration(milliseconds:640),
+                        child:InkWell(
                         key:Key('analysis-map-card-${m.map}'),
                         onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),
                         child:_CardPressFeedback(child:_MapCardNeonFrame(child:Stack(
@@ -3875,6 +3878,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                   fontSize:29,height:1,fontWeight:FontWeight.w400))))),
                           ],
                         ))),
+                      ),
                       ),
                     ),
                     if(incompleteCount>0)Padding(
@@ -3941,8 +3945,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         return _AnalysisMatchCard(
           key:Key('analysis-card-${r.id}'),
           record:r, strings:strings, won:_win(r.outcome), keyPrefix:'analysis',
-          entryDelay:Duration(milliseconds:entry.key*65),
-          entryDuration:const Duration(milliseconds:420),
+          entryDelay:Duration(milliseconds:entry.key*110),
+          entryDuration:const Duration(milliseconds:640),
           onEdit:null,
           onView: () => _showMatchDetails(context, strings, r),
         );
@@ -4005,7 +4009,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
     required this.won, this.onEdit, this.onDelete, this.onView,
     this.keyPrefix = 'analysis', this.entryDelay = Duration.zero,
-    this.entryDuration = const Duration(milliseconds: 480),
+    this.entryDuration = const Duration(milliseconds: 640),
     this.animateEntry = true});
   final MatchRecord record;
   final AppStrings strings;
