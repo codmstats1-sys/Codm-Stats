@@ -1412,3 +1412,9 @@ Começar com:
 - Teste widget adicionado para conferir as seis barras, as cores brancas dos títulos/setas da aba Sobre e a ausência de barra no Perfil.
 - Arquivos alterados: lib/main.dart, test/widget_test.dart e docs/PROJECT_MASTER.md.
 - A validação Analyze, testes, Build Release e Upload APK depende da execução GitHub Actions iniciada após o commit desta etapa. A validação visual no aparelho continua separada.
+
+
+### GO581 — Ajuste do teste de visibilidade da seção Histórico (19/12/2026)
+- A primeira execução GitHub Actions #955 passou Analyze, mas o teste widget novo falhou porque a seção HISTÓRICO fica abaixo da área inicialmente visível da lista e ainda não havia sido construída pelo Flutter.
+- Corrigido somente o teste para rolar até a chave section-title-bar-history antes de verificar sua presença. Nenhum código de produção foi alterado nesta correção; o widget e a implementação visual permanecem iguais.
+- Nova execução CI integral necessária para confirmar Analyze, testes, Build Release APK e Upload APK.
