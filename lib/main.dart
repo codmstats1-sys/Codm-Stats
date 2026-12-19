@@ -4664,7 +4664,7 @@ class _AnalysisMatchCard extends StatelessWidget {
           const SizedBox(width: 3),
           SizedBox(width: 34, child: Column(
             mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: onView != null ? MainAxisAlignment.start : MainAxisAlignment.end,
             children: [
               if (onEdit != null) _MatchActionButton(
                 key: Key('${keyPrefix}-edit-${record.id}'),
@@ -4680,13 +4680,16 @@ class _AnalysisMatchCard extends StatelessWidget {
                 icon: Icons.delete_rounded,
                 color: const Color(0xFFFF3157),
               ),
-              if (onView != null) IconButton(
-                key: Key('${keyPrefix}-view-${record.id}'),
-                onPressed: onView,
-                visualDensity: VisualDensity.compact,
-                constraints: const BoxConstraints.tightFor(width: 30, height: 30),
-                padding: EdgeInsets.zero,
-                icon: const Icon(Icons.visibility_outlined, color: Color(0xFF55DFFF), size: 17),
+              if (onView != null) Align(
+                alignment: Alignment.topCenter,
+                child: IconButton(
+                  key: Key('${keyPrefix}-view-${record.id}'),
+                  onPressed: onView,
+                  visualDensity: VisualDensity.compact,
+                  constraints: const BoxConstraints.tightFor(width: 30, height: 30),
+                  padding: EdgeInsets.zero,
+                  icon: const Icon(Icons.visibility_rounded, color: Colors.white, size: 19),
+                ),
               ),
             ],
           )),
