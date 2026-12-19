@@ -225,6 +225,32 @@ class MatchRepository {
   Future<String> _restorePrintsToLocalFiles(String matchesJson) async {
     final decoded = jsonDecode(matchesJson);
     if (decoded is! List) throw const FormatException('Histórico inválido');
+    var hasRecoverablePrint = false;
+    for (final value in decoded) {
+      if (value is! Map) continue;
+      for (final field in ['printPartida', 'printIncompleto']) {
+        final raw = value[field];
+        if (raw is! String || raw.isEmpty) continue;
+        if (RegExp(r'^data:image/[^;]+;base64,').hasMatch(raw) ||
+            await File(raw).exists()) {
+          hasRecoverablePrint = true;
+        }
+      }
+    }
+    if (!hasRecoverablePrint) {
+      final normalized = decoded.map((value) {
+        final record = Map<String, Object?>.from(value as Map);
+        for (final field in ['printPartida', 'printIncompleto']) {
+          final raw = record[field];
+          if (raw is String && raw.isNotEmpty &&
+              !RegExp(r'^data:image/[^;]+;base64,').hasMatch(raw)) {
+            record.remove(field);
+          }
+        }
+        return record;
+      }).toList();
+      return jsonEncode(normalized);
+    }
     final directory = await getApplicationDocumentsDirectory();
     final printsDirectory = Directory('${directory.path}/match_prints');
     await printsDirectory.create(recursive: true);
