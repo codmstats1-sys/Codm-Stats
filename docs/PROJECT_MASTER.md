@@ -595,3 +595,12 @@ Nunca depender apenas do histórico da conversa.
 - Arquivos: lib/main.dart, lib/theme/codm_theme.dart e test/widget_test.dart. Teste automatizado registra a nova paleta dos três anéis.
 - Commits: tema `5c13b9fb4589485a155ddfe44ae09cb84e651de0`; código `179ada775ba2019fdec1091c7190a0c45650c504`; teste `99d3b6fd406268fb1ea399a2e6c5e721b34959eb`.
 - Aguardar uma única execução final de Analyze, Run tests, Preinstall NDK, Build release APK e Upload APK. Não entregar APK intermediário; validação visual no aparelho permanece separada.
+
+
+## GO597 — restauração das cores dos anéis e reforço dos cards (19/12/2026)
+- Solicitação: restaurar nos três anéis do Perfil as cores originais anteriores ao GO596; tornar o verde de vitória e o vermelho de derrota dos cards de partidas muito mais vivos e perceptíveis.
+- Anéis do Perfil: restaurada a paleta original do HTML, reutilizando os tokens gerais existentes: vermelho #C62828, amarelo #FFD600 e verde #00CB53. Removidos os tokens clareados exclusivos do Perfil.
+- Cards do Histórico e de Últimas Partidas: verde de vitória #00E676 com pico #B9FFD4; vermelho de derrota #FF1744 com pico #FF9AA8. Reforçados o glow externo, espessura/contraste da borda animada, brilho do gradiente e feixe móvel. Mantidos o movimento contínuo, o conteúdo, as dimensões e a estrutura dos cards.
+- Não alterar cálculos, faixas de KD/Impacto, OCR, avatares, cabeçalho/banner, navegação ou demais telas.
+- Arquivos: lib/main.dart, lib/theme/codm_theme.dart e test/widget_test.dart.
+- CI/APK pendentes; consolidar em uma única execução final com Analyze, Run tests, NDK, Build release APK e Upload APK aprovados na mesma execução. Validação visual no aparelho permanece separada.

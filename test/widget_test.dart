@@ -14,10 +14,10 @@ import 'package:codm_stats/models/match_record.dart';
 import 'package:codm_stats/repositories/match_repository.dart';
 
 void main() {
-  test('anéis do Perfil usam vermelho, amarelo e verde mais claros', () {
-    expect(CodmColors.profileRingBad, const Color(0xFFEF5350));
-    expect(CodmColors.profileRingMedium, const Color(0xFFFFE066));
-    expect(CodmColors.profileRingGood, const Color(0xFF39D98A));
+  test('anéis do Perfil preservam a paleta original do HTML', () {
+    expect(CodmColors.indicatorBad, const Color(0xFFC62828));
+    expect(CodmColors.indicatorMedium, const Color(0xFFFFD600));
+    expect(CodmColors.indicatorGood, const Color(0xFF00CB53));
   });
 
   test('arte oficial de mapa desconhecido está empacotada e íntegra', () async {

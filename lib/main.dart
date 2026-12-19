@@ -1630,10 +1630,10 @@ class ProfileScreen extends StatelessWidget {
         : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
     // Taxa de vitórias: abaixo de 50% = vermelho; exatamente 50% = amarelo; acima de 50% = verde.
     final winRateColor = roundedRate < 50
-        ? CodmColors.profileRingBad
+        ? CodmColors.indicatorBad
         : roundedRate == 50
-            ? CodmColors.profileRingMedium
-            : CodmColors.profileRingGood;
+            ? CodmColors.indicatorMedium
+            : CodmColors.indicatorGood;
     return LayoutBuilder(
       builder: (context, constraints) {
         // Nunca reduzir a escala do Perfil para fazê-lo caber.
@@ -4449,21 +4449,21 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
   Widget build(BuildContext context) {
     // Paleta mais visível, mantendo o brilho controlado e o movimento contínuo.
     final base = !widget.enabled ? CodmColors.medium
-        : widget.won ? const Color(0xFF52D68A) : const Color(0xFFF07885);
-    final peak = widget.won ? const Color(0xFFA0F0B9) : const Color(0xFFFFB0B8);
+        : widget.won ? const Color(0xFF00E676) : const Color(0xFFFF1744);
+    final peak = widget.won ? const Color(0xFFB9FFD4) : const Color(0xFFFF9AA8);
     return AnimatedBuilder(
       animation: Listenable.merge([_pulse, _rotation, _beam]),
       child: widget.child,
       builder: (context, child) {
         final phase = Curves.easeInOut.transform(_pulse.value);
         final border = Color.lerp(base, peak, phase)!;
-        final glow = .09 + phase * .13;
+        final glow = .22 + phase * .26;
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             boxShadow: widget.enabled ? [
-              BoxShadow(color: peak.withValues(alpha: glow), blurRadius: 4 + phase * 4),
-              BoxShadow(color: peak.withValues(alpha: .045 + phase * .065), blurRadius: 12),
+              BoxShadow(color: peak.withValues(alpha: glow), blurRadius: 8 + phase * 6, spreadRadius: .6),
+              BoxShadow(color: peak.withValues(alpha: .12 + phase * .14), blurRadius: 20, spreadRadius: 1),
             ] : const [],
           ),
           child: ClipRRect(
@@ -4503,25 +4503,25 @@ class _MatchCardNeonPainter extends CustomPainter {
     final ringRect = rect.deflate(2.5);
     final ring = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8
+      ..strokeWidth = 2.6
       ..shader = SweepGradient(
         transform: GradientRotation(rotation * 6.28318530718),
-        colors: [Colors.transparent, color.withValues(alpha: .12),
-          color.withValues(alpha: .76), Colors.white.withValues(alpha: .34),
-          color.withValues(alpha: .76), Colors.transparent],
+        colors: [Colors.transparent, color.withValues(alpha: .38),
+          color.withValues(alpha: .98), Colors.white.withValues(alpha: .72),
+          color.withValues(alpha: .98), Colors.transparent],
         stops: const [0, .58, .73, .76, .80, 1],
       ).createShader(ringRect);
     canvas.drawRRect(RRect.fromRectAndRadius(ringRect, const Radius.circular(15)), ring);
 
     final x = (-size.width * .34) + (size.width * 1.74 * beam);
-    final opacity = (beam < .12 ? beam / .12 : beam > .75 ? (1 - beam) / .25 : .9) * .34;
-    final beamRect = Rect.fromLTWH(x, 0, size.width * .34, 2);
+    final opacity = (beam < .12 ? beam / .12 : beam > .75 ? (1 - beam) / .25 : .9) * .62;
+    final beamRect = Rect.fromLTWH(x, 0, size.width * .34, 3);
     final beamPaint = Paint()
       ..shader = LinearGradient(colors: [Colors.transparent,
         Color.lerp(color, Colors.white, .30)!, color.withValues(alpha: .82),
         Colors.transparent]).createShader(beamRect)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2)
-      ..color = color.withValues(alpha: opacity.clamp(0.0, .34));
+      ..color = color.withValues(alpha: opacity.clamp(0.0, .62));
     canvas.drawRRect(RRect.fromRectAndRadius(beamRect, const Radius.circular(3)), beamPaint);
   }
 
@@ -5041,9 +5041,9 @@ class _Input extends StatelessWidget {
 }
 
 Color _indicatorColor(IndicatorLevel level) => switch (level) {
-  IndicatorLevel.bad => CodmColors.profileRingBad,
-  IndicatorLevel.medium => CodmColors.profileRingMedium,
-  IndicatorLevel.good => CodmColors.profileRingGood,
+  IndicatorLevel.bad => CodmColors.indicatorBad,
+  IndicatorLevel.medium => CodmColors.indicatorMedium,
+  IndicatorLevel.good => CodmColors.indicatorGood,
   IndicatorLevel.noData => CodmColors.noData,
 };
 
