@@ -468,3 +468,12 @@ Nunca depender apenas do histórico da conversa.
 - APK: `/mnt/data/codm_stats_go587/app-release.apk`; SHA-256 `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`; artefato ID `17322591715`.
 - Escopo: modal de conferência em lote, ações/data em azul-marinho e branco, texto MAPA/RESULTADO 13 px, espaçamento pós-PLACAR, título META DE KD + botão SALVAR e confirmação de backup.
 - Validação visual no RedMagic 7 ainda depende da instalação pelo usuário.
+
+
+### GO587 — confirmação final do artefato (19/12/2026)
+- GitHub Actions #996 / run ID `50519290791`, branch `flutter-migration`, commit `4849078817f025ee148ff2b1b9ff39d0126b17c3`: workflow concluído com `success`; Analyze, Run tests, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`, ID `17322591715`, não expirado no momento da verificação; ZIP de 47.275.269 bytes.
+- APK extraído e validado: `/mnt/data/codm_stats_apk/app-release.apk`, 92.615.532 bytes; SHA-256 `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`. Arquivo ZIP passou no teste de integridade.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50519290791.
+- APK entregue ao usuário. Validação visual e funcional no RedMagic 7 permanece pendente até instalação e feedback do usuário.
+- Próxima etapa deve aguardar novo comando explícito do usuário; preservar todas as áreas protegidas e decisões aprovadas.
