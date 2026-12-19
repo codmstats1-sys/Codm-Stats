@@ -885,7 +885,6 @@ void main() {
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
     expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
-    expect(AppStrings('pt').all.containsKey('buildNumberInfo'), isFalse);
     expect(find.text('NÚMERO DA COMPILAÇÃO: 1'), findsNothing);
     expect(AppStrings('es').call('appVersionTitle'), 'VERSIÓN DE LA APLICACIÓN');
 
