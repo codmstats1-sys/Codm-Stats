@@ -410,3 +410,11 @@ Nunca depender apenas do histórico da conversa.
 - Alterações restritas a `lib/main.dart` e `test/widget_test.dart`. OCR, avatares, cálculos, Perfil, cabeçalho/banner, navegação, Backups e Sobre não foram alterados.
 - Commit de implementação: `89712c8a8361de28b53da841556e97fdb1164961`; commit de testes: `d81cb2214dd42dad4c559e2833c156cfd3013a8f`.
 - GitHub Actions, APK e validação visual no RedMagic 7: pendentes. Não considerar a etapa concluída até Analyze, testes, NDK, Build Release e Upload APK aprovados na mesma execução; depois, aguardar conferência do usuário no aparelho.
+
+
+## GO568 — Estado de continuidade (18/12/2026)
+- Implementação publicada em lib/main.dart: brilho do KD reduzido e animação HUD dos cards alinhada aos keyframes codmHudEnter do HTML, com replay ao reentrar nas abas Partidas e Análise sem recriar telas.
+- Commit final de código: 98bca96874bf67c39fc4406d02a72c0c9e7e8f52.
+- GitHub Actions #882 / run ID 50420912913: SUCCESS em Analyze, Run tests, Android NDK, Build release APK e Upload APK.
+- APK verificado: 92.271.436 bytes; SHA-256 c978798f7a5e0f600a8b3558b769000d3bba5c01c4a4a3770c71a3d4d11edb1b. Artefato ID 17282310287; SHA-256 ZIP 8146020d38b91f751f6a990792595a390b48ba972ab5b38278d9bd039af91a8a.
+- Documento Mestre contém relatório completo GO568. Validação visual/funcional no RedMagic 7 continua pendente da instalação e confirmação do usuário.
