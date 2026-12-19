@@ -566,3 +566,13 @@ Nunca depender apenas do histórico da conversa.
 - Mantidos largura da miniatura, conteúdo textual, coluna de ações, animações, cores, cálculos, OCR e avatares.
 - Teste automatizado verifica que a miniatura começa alinhada à borda esquerda interna do card.
 - Consolidar a correção em uma única compilação final; não gerar APK intermediário.
+
+
+## GO594 — Padronização dos cards de Últimas Partidas com o Histórico (19/12/2026)
+- Solicitação corrigida conforme esclarecimento do usuário: os cards da aba Análise/Últimas Partidas devem ficar iguais aos cards do Histórico; o Histórico é a referência visual e não deve ser alterado.
+- Causa identificada em _AnalysisMatchCard: a Análise usava miniatura 58 × 84 px sem preenchimento vertical, enquanto o Histórico usava 64 × 92 px com preenchimento integral da altura do card e cantos esquerdos acompanhando o contorno.
+- Correção: padronizada a miniatura em todas as instâncias do card compartilhado para largura 64 px, altura-base 92 px e fillHeight: true. A Análise passa a usar o mesmo tamanho, preenchimento vertical, recorte e cantos esquerdos do Histórico.
+- Mantidos os controles próprios da Análise (botão de visualização), as ações de editar/excluir do Histórico, texto, estatísticas, espaçamentos internos, animações, cores, cálculos, OCR, avatares e demais telas.
+- Testes de widget ampliados para verificar largura 64 px e alinhamento da miniatura da Análise na borda esquerda; comparação de largura entre Análise e Histórico.
+- Arquivos alterados: lib/main.dart, test/widget_test.dart, docs/PROJECT_MASTER.md e docs/CONTINUITY_RULES.md.
+- A validação de Analyze, testes, NDK, Build Release e Upload APK deve ocorrer em uma única execução final; não gerar APK intermediário. A validação visual no aparelho permanece separada da CI.

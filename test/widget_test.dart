@@ -411,6 +411,13 @@ void main() {
     expect(find.descendant(of: analysisCard, matching: find.text('3.14')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
     expect(find.byKey(const Key('analysis-view-analysis-0')), findsOneWidget);
+    final analysisThumb = find.byKey(const Key('analysis-map-analysis-0'));
+    expect(analysisThumb, findsOneWidget);
+    expect(tester.getSize(analysisThumb).width, 64,
+      reason: 'A miniatura da Análise deve usar a mesma largura do Histórico.');
+    expect(tester.getTopLeft(analysisThumb).dx,
+      closeTo(tester.getTopLeft(analysisCard).dx, 0.1),
+      reason: 'A miniatura da Análise deve preencher a lateral esquerda do card.');
     final viewButton = tester.widget<IconButton>(
       find.byKey(const Key('analysis-view-analysis-0')));
     final viewIcon = viewButton.icon as Icon;
@@ -469,9 +476,12 @@ void main() {
     expect(historyCard, findsOneWidget);
     expect(find.byKey(const Key('history-map-history-card-1')), findsOneWidget);
     final historyThumb = find.byKey(const Key('history-map-history-card-1'));
+    expect(tester.getSize(historyThumb).width, 64);
     expect(tester.getTopLeft(historyThumb).dx,
       closeTo(tester.getTopLeft(historyCard).dx, 0.1),
       reason: 'A miniatura deve começar na borda esquerda interna do card, sem faixa vazia.');
+    expect(tester.getSize(analysisThumb).width, tester.getSize(historyThumb).width,
+      reason: 'Análise e Histórico devem usar miniaturas com dimensões horizontais idênticas.');
     expect(find.textContaining('250-213'), findsOneWidget);
     expect(find.text('22 KILLS'), findsOneWidget);
     expect(find.text('14 DEATHS'), findsOneWidget);

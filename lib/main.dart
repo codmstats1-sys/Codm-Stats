@@ -4616,9 +4616,9 @@ class _AnalysisMatchCard extends StatelessWidget {
     final thumb = _MapThumbnail(
       key: Key('${keyPrefix}-map-${record.id}'),
       map: record.map,
-      width: keyPrefix == 'analysis' ? 58 : 64,
-      height: keyPrefix == 'analysis' ? 84 : 92,
-      fillHeight: keyPrefix != 'analysis',
+      width: 64,
+      height: 92,
+      fillHeight: true,
     );
     return _CardPressFeedback(child: _HudIntro(
       delay: entryDelay, duration: entryDuration,
