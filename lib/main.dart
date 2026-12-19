@@ -1369,25 +1369,66 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       const SizedBox(height: 8),
       if (widget.records.isEmpty)
         _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
-      else
-        ...widget.records.asMap().entries.map((entry) {
-          final m = entry.value;
-          return _AnalysisMatchCard(
-            key: Key('history-card-${m.id}'),
-            record: m,
-            strings: s,
-            won: RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY', caseSensitive: false)
-                .hasMatch(m.outcome),
-            keyPrefix: 'history',
-            entryDelay: Duration(milliseconds: entry.key * 105),
-            entryDuration: const Duration(milliseconds: 640),
-            animateEntry: entry.key < 8,
-            onEdit: () => _editHistoryMatch(m),
-            onDelete: () => _deleteHistoryMatch(m),
-          );
-        }),
+      else ...() {
+        final ordered = widget.records.toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
+        final groups = <String, List<MatchRecord>>{};
+        for (final record in ordered) {
+          final monthKey = '${record.date.year.toString().padLeft(4, '0')}-${record.date.month.toString().padLeft(2, '0')}';
+          groups.putIfAbsent(monthKey, () => <MatchRecord>[]).add(record);
+        }
+        final monthKeys = groups.keys.toList()..sort((a, b) => b.compareTo(a));
+        return [
+          for (var groupIndex = 0; groupIndex < monthKeys.length; groupIndex++)
+            _Panel(
+              key: Key('history-month-${monthKeys[groupIndex]}'),
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              child: Theme(
+                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  key: PageStorageKey<String>('history-month-${monthKeys[groupIndex]}'),
+                  initiallyExpanded: groupIndex == 0,
+                  tilePadding: const EdgeInsets.symmetric(horizontal: 5),
+                  childrenPadding: const EdgeInsets.only(bottom: 5),
+                  leading: const Icon(Icons.calendar_month, color: CodmColors.accent, size: 17),
+                  title: Text(_historyMonthLabel(monthKeys[groupIndex], s.language),
+                    style: const TextStyle(color: CodmColors.text, fontSize: 11, fontWeight: FontWeight.w900)),
+                  subtitle: Text('${groups[monthKeys[groupIndex]]!.length} ${s('matches').toLowerCase()}',
+                    style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                  children: [
+                    for (var index = 0; index < groups[monthKeys[groupIndex]]!.length; index++)
+                      _AnalysisMatchCard(
+                        key: Key('history-card-${groups[monthKeys[groupIndex]]![index].id}'),
+                        record: groups[monthKeys[groupIndex]]![index],
+                        strings: s,
+                        won: RegExp(r'VIT[ÓO]RIA|VICTORIA|VICTORY', caseSensitive: false)
+                          .hasMatch(groups[monthKeys[groupIndex]]![index].outcome),
+                        keyPrefix: 'history',
+                        entryDelay: Duration(milliseconds: index * 70),
+                        entryDuration: const Duration(milliseconds: 640),
+                        animateEntry: index < 8,
+                        onEdit: () => _editHistoryMatch(groups[monthKeys[groupIndex]]![index]),
+                        onDelete: () => _deleteHistoryMatch(groups[monthKeys[groupIndex]]![index]),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ];
+      }(),
     ]);
   }
+}
+
+String _historyMonthLabel(String key, String language) {
+  final parts = key.split('-');
+  final year = int.parse(parts[0]);
+  final month = int.parse(parts[1]);
+  const pt = ['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+  const en = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  const es = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  final names = language == 'en' ? en : language == 'es' ? es : pt;
+  return '${names[month - 1]} $year';
 }
 
 class ProfileScreen extends StatelessWidget {
@@ -4105,33 +4146,28 @@ class _MatchActionButton extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 3),
     child: Tooltip(
       message: tooltip,
-      child: Material(
-        color: color.withValues(alpha: .14),
-        borderRadius: BorderRadius.circular(10),
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(9),
-          child: Container(
-            width: 31,
-            height: 31,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: color.withValues(alpha: .72), width: 1),
-              boxShadow: [BoxShadow(
-                color: color.withValues(alpha: .10),
-                blurRadius: 8,
-                spreadRadius: .4,
-              )],
+      child: SizedBox(
+        width: 34,
+        height: 34,
+        child: Material(
+          color: const Color(0xFF071522),
+          shape: CircleBorder(side: BorderSide(color: color.withValues(alpha: .78))),
+          child: InkWell(
+            onTap: onPressed,
+            customBorder: const CircleBorder(),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [BoxShadow(color: color.withValues(alpha: .16), blurRadius: 9, spreadRadius: .3)],
+              ),
+              child: Center(child: Icon(icon, color: color, size: 17)),
             ),
-            alignment: Alignment.center,
-            child: Icon(icon, color: color, size: 17),
           ),
         ),
       ),
     ),
   );
 }
-
 class _MatchCardContinuousNeon extends StatefulWidget {
   const _MatchCardContinuousNeon({required this.child, required this.won, required this.enabled});
   final Widget child;
