@@ -35,6 +35,21 @@ void main() {
     }
   });
 
+  test('resultados de partida e conclusão da análise são localizados em PT EN ES', () {
+    expect(AppStrings('pt').outcomeName('VITÓRIA'), 'VITÓRIA');
+    expect(AppStrings('pt').outcomeName('DERROTA'), 'DERROTA');
+    expect(AppStrings('en').outcomeName('VITÓRIA'), 'WIN');
+    expect(AppStrings('en').outcomeName('DERROTA'), 'LOSS');
+    expect(AppStrings('es').outcomeName('VITÓRIA'), 'VICTORIA');
+    expect(AppStrings('es').outcomeName('DERROTA'), 'DERROTA');
+    expect(AppStrings('pt').call('batchCompleteHint'),
+      'ANÁLISE CONCLUÍDA · 100%. CONFIRA CADA PARTIDA ANTES DE SALVAR.');
+    expect(AppStrings('en').call('batchCompleteHint'),
+      'ANALYSIS COMPLETE · 100%. REVIEW EACH MATCH BEFORE SAVING.');
+    expect(AppStrings('es').call('batchCompleteHint'),
+      'ANÁLISIS COMPLETADO · 100%. REVISA CADA PARTIDA ANTES DE GUARDAR.');
+  });
+
   test('tempo desde a inclusão do mapa é localizado e respeita singular/plural', () {
     final now = DateTime(2026, 12, 18, 12);
     final oneHourAgo = DateTime(2026, 12, 18, 11);
