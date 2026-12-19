@@ -97,6 +97,8 @@ void main() {
 
     expect(find.byKey(const Key('section-title-bar-matches')), findsOneWidget);
     expect(find.byKey(const Key('section-title-bar-manual-entry')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('section-title-bar-history')), 220);
     expect(find.byKey(const Key('section-title-bar-history')), findsOneWidget);
 
     await tester.tap(find.text('ANÁLISE'));
