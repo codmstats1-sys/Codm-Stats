@@ -589,7 +589,7 @@ void main() {
     final remaining = MatchRepository(preferences).getAll();
     expect(remaining.map((record) => record.id), ['keep-november-1']);
     expect(find.byKey(const Key('history-month-delete-2026-12')), findsNothing);
-    expect(find.byKey(const Key('history-month-delete-2026-11')), findsOneWidget);
+    expect(find.text('NOVEMBRO 2026'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
