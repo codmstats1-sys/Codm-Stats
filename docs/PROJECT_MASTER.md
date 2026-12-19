@@ -1402,3 +1402,13 @@ Começar com:
 - SHA-256 APK: `520895951de05b6e986d7f7db25a8510a34a1d090016c818b58b474dcba79608`.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50503876656.
 - APK aprovado pela CI e verificado localmente. Validação visual/funcional no RedMagic 7 ainda depende da instalação e conferência do usuário.
+
+
+## GO581 — Barras de identificação nos seis títulos solicitados (19/12/2026)
+- Aplicado o padrão visual de barra vertical ciano com brilho suave e título branco destacado exclusivamente aos seis títulos solicitados: PARTIDAS, REGISTRO MANUAL e HISTÓRICO na aba Partidas; ANÁLISE na aba Análise; BACKUPS na aba Backups; SOBRE na aba Sobre.
+- O componente _SectionTitle recebeu barra vertical com gradiente ciano, cantos arredondados e glow discreto, mantendo tipografia branca em negrito.
+- A aba Perfil não recebeu barra nem qualquer alteração visual.
+- Na aba Sobre, os títulos dos quatro cartões expansíveis e as setas foram alterados de ciano para branco destacado. Conteúdo, cartões, dimensões, bordas e comportamento de expansão foram preservados.
+- Teste widget adicionado para conferir as seis barras, as cores brancas dos títulos/setas da aba Sobre e a ausência de barra no Perfil.
+- Arquivos alterados: lib/main.dart, test/widget_test.dart e docs/PROJECT_MASTER.md.
+- A validação Analyze, testes, Build Release e Upload APK depende da execução GitHub Actions iniciada após o commit desta etapa. A validação visual no aparelho continua separada.
