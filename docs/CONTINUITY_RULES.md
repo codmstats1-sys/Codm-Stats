@@ -515,3 +515,13 @@ Nunca depender apenas do histórico da conversa.
 - APK entregue como `CODM-STATS-GO589.apk`; SHA-256 `bf4c02073d91852a9c623fb221a7007d4e66043490d4109335d387fa1b11dffd`.
 - Workflow: `https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50524031486`.
 - A alteração documental posterior não modifica o binário validado.
+
+
+## GO590 — Ajustes no botão de salvar lote e visualização das partidas (19/12/2026)
+- Escopo autorizado: (1) clarear o fundo do botão SALVAR PARTIDAS SELECIONADAS; (2) reposicionar o botão do olho das partidas recentes mais acima e centralizado na coluna de ações; (3) deixar o ícone do olho branco e visualmente mais encorpado.
+- Botão SALVAR PARTIDAS SELECIONADAS: fundo alterado de azul-marinho escuro `#0B1D35` para azul-marinho mais claro `#163A63`; texto e ícone brancos em negrito preservados.
+- Botão de visualização dos cards da Análise: alinhado ao topo da coluna de ações, centralizado horizontalmente nessa coluna; ícone atualizado para `visibility_rounded`, branco e tamanho 19 px. A ação continua sendo somente leitura; Histórico mantém editar/excluir.
+- Arquivos de código: `lib/main.dart`, `lib/widgets/match_batch_queue.dart`; testes: `test/widget_test.dart`.
+- Testes atualizados para a nova cor e para o ícone branco preenchido do botão de visualização.
+- OCR, avatares, cálculos, cabeçalho/banner, outras ações e identidade visual fora do escopo permanecem inalterados.
+- Validação CI/APK: pendente; não declarar a etapa concluída até Analyze, testes, Build release APK e Upload APK passarem.
