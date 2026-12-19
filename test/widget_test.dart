@@ -411,6 +411,11 @@ void main() {
     expect(find.descendant(of: analysisCard, matching: find.text('3.14')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
     expect(find.byKey(const Key('analysis-view-analysis-0')), findsOneWidget);
+    final viewButton = tester.widget<IconButton>(
+      find.byKey(const Key('analysis-view-analysis-0')));
+    final viewIcon = viewButton.icon as Icon;
+    expect(viewIcon.color, Colors.white);
+    expect(viewIcon.icon, Icons.visibility_rounded);
     await tester.tap(find.byKey(const Key('analysis-view-analysis-0')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('analysis-match-view-dialog')), findsOneWidget);
@@ -875,7 +880,7 @@ void main() {
     final batchSaveButton = tester.widget<FilledButton>(
       find.byKey(const Key('matches-batch-save-selected')));
     expect(batchSaveButton.style?.backgroundColor?.resolve({}),
-      const Color(0xFF0B1D35));
+      const Color(0xFF163A63));
     expect(batchSaveButton.style?.foregroundColor?.resolve({}), Colors.white);
     expect(batchSaveButton.style?.textStyle?.resolve({})?.fontWeight,
       FontWeight.w900);
