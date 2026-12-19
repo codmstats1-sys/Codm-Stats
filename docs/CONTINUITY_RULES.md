@@ -506,3 +506,12 @@ Nunca depender apenas do histórico da conversa.
 - Commits de código/testes: `96897ca945715df883ee424a5e8d8ae4f9dbf12a`, `9c181e20c199e2a3be996c15ba8866f49b876b87`, `787c9a114dcbcb12ccd99681cb897feb7214d9fe`, `b7e97a9882a43cf604db139aaf346bf704e502f4`, `44fa675dff24ff5ad40fca4a78651c427825d607`.
 - CI/ APK pendentes. Confirmar Analyze, testes, Build release APK e Upload APK antes de entregar.
 - Não alterar OCR, avatares, cálculos, banner ou áreas protegidas.
+
+
+### GO589 — compilação e artefato confirmados
+- GitHub Actions #1014 concluída com SUCCESS; Analyze, Run tests, Build release APK e Upload APK aprovados.
+- Commit de código validado: `207ffd552b1339fb96f1c9bdde89b0d44a3073ab`.
+- Artifact ID: `17324217524`, nome `codm-stats-android-release`.
+- APK entregue como `CODM-STATS-GO589.apk`; SHA-256 `bf4c02073d91852a9c623fb221a7007d4e66043490d4109335d387fa1b11dffd`.
+- Workflow: `https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50524031486`.
+- A alteração documental posterior não modifica o binário validado.
