@@ -698,7 +698,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
               FilledButton.icon(
                 key: const Key('matches-batch-save-selected'),
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF0B1D35),
+                  backgroundColor: const Color(0xFF163A63),
                   foregroundColor: Colors.white,
                   textStyle: const TextStyle(fontWeight: FontWeight.w900),
                   padding: const EdgeInsets.all(14),
