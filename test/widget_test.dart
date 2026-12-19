@@ -468,6 +468,10 @@ void main() {
     final historyCard = find.byKey(const Key('history-card-history-card-1'));
     expect(historyCard, findsOneWidget);
     expect(find.byKey(const Key('history-map-history-card-1')), findsOneWidget);
+    final historyThumb = find.byKey(const Key('history-map-history-card-1'));
+    expect(tester.getTopLeft(historyThumb).dx,
+      closeTo(tester.getTopLeft(historyCard).dx, 0.1),
+      reason: 'A miniatura deve começar na borda esquerda interna do card, sem faixa vazia.');
     expect(find.textContaining('250-213'), findsOneWidget);
     expect(find.text('22 KILLS'), findsOneWidget);
     expect(find.text('14 DEATHS'), findsOneWidget);

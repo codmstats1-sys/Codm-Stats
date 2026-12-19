@@ -1589,3 +1589,11 @@ Começar com:
 - O alinhamento do olho na aba Análise não é afetado.
 - Teste de widget atualizado para verificar que os controles continuam na região inferior, com margem acima da borda do card.
 - Consolidar tudo em uma única execução final CI/APK; não gerar artefatos intermediários.
+
+
+## GO593 — miniaturas preenchendo a borda esquerda dos cards de partidas (19/12/2026)
+- Solicitação: eliminar a faixa vazia na lateral esquerda dos cards de partidas, fazendo a miniatura do mapa ocupar todo esse espaço.
+- Implementação: removido o padding esquerdo e vertical do conteúdo interno do card; a miniatura de mapa passa a encostar na borda esquerda interna e preencher a altura integral do card. Mantido somente o espaçamento à direita do conteúdo textual; cantos esquerdos da miniatura acompanham o contorno do card.
+- Mantidos largura da miniatura, conteúdo textual, coluna de ações, animações, cores, cálculos, OCR e avatares.
+- Teste automatizado verifica que a miniatura começa alinhada à borda esquerda interna do card.
+- Consolidar a correção em uma única compilação final; não gerar APK intermediário.

@@ -2639,7 +2639,12 @@ class _MapThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(6),
+    borderRadius: fillHeight
+        ? const BorderRadius.only(
+            topLeft: Radius.circular(14),
+            bottomLeft: Radius.circular(14),
+          )
+        : BorderRadius.circular(6),
     child: SizedBox(
       key: Key('map-thumbnail-${map.trim().toUpperCase()}'),
       width: width,
@@ -4623,7 +4628,7 @@ class _AnalysisMatchCard extends StatelessWidget {
         won: won,
         enabled: complete,
         child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+        padding: const EdgeInsets.only(right: 6),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
           borderRadius: BorderRadius.circular(16),
