@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -292,8 +293,6 @@ class MatchRepository {
       }
 
       if (updates.containsKey('matches')) {
-        final beforeRestore = Directory.systemTemp;
-        final _ = beforeRestore; // Keep the validation phase side-effect free.
         updates['matches'] = await _restorePrintsToLocalFiles(updates['matches']!);
         final restored = jsonDecode(updates['matches']!) as List;
         for (final item in restored) {
