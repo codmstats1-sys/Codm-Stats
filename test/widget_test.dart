@@ -446,8 +446,6 @@ void main() {
     final deathGlyph = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('☠')));
     expect(deathGlyph.style?.color, Colors.white);
-    final kdLabel = tester.widget<Text>(find.descendant(
-      of: historyCard, matching: find.text('K/D')));
     expect(kdLabel.style?.color, Colors.white);
     expect(kdLabel.style?.fontWeight, FontWeight.w900);
     final kdValue = tester.widget<Text>(find.descendant(
