@@ -715,7 +715,7 @@ class _HudIntroState extends State<_HudIntro>
     } else {
       _entryDelayTimer = Timer(widget.delay, () {
         _entryDelayTimer = null;
-        if (mounted && TickerMode.of(context)) _entry.forward(from: 0);
+        if (mounted) _entry.forward(from: 0);
       });
     }
   }
@@ -1036,7 +1036,7 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
   @override
   void initState() {
     super.initState();
-    if (!kDebugMode) _pulse.repeat(reverse: true);
+    _pulse.repeat(reverse: true);
   }
 
   @override
