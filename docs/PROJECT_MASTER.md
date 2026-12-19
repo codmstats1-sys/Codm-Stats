@@ -1330,3 +1330,11 @@ Começar com:
 - A execução #936, referente ao commit anterior à alteração do Histórico, passou Analyze e testes e seguia no Build release APK quando consultada. #937 e #938 falharam em Analyze pelo mesmo parâmetro inválido.
 - A correção e este registro foram preparados para publicação em um único commit, evitando novas execuções redundantes.
 - Próxima validação: uma única GitHub Actions deve aprovar Analyze, testes, Build release APK e Upload APK. A validação visual/funcional no aparelho continua separada.
+
+
+### GO578 — Ajuste dos testes do Histórico e Material do ExpansionTile (19/12/2026)
+- A execução #939 passou Analyze, mas Run tests revelou duas regressões relacionadas à nova organização mensal: o ExpansionTile dentro do painel decorado precisava de um Material transparente próprio para evitar a asserção de ListTile/ink splash; e o teste de restauração buscava globalmente o texto “7 DEATHS”, que agora aparece em vários cards construídos nas listas/abas.
+- Correção de interface: inserido Material transparente entre o painel decorado e o Theme/ExpansionTile, sem alterar cores, dimensões ou estilo visual do Histórico.
+- Correção do teste de restauração: busca “7 DEATHS” restrita ao card restaurado por chave, verificando o registro correto sem exigir unicidade global.
+- Escopo: lib/main.dart e test/match_repository_restore_test.dart. OCR, avatares, dados, cálculos e demais áreas protegidas não foram alterados.
+- Uma única nova execução CI será usada para validar Analyze, testes, Build release APK e Upload APK.

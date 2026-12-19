@@ -1382,9 +1382,11 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           for (var groupIndex = 0; groupIndex < monthKeys.length; groupIndex++)
             _Panel(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-              child: Theme(
-                data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                child: ExpansionTile(
+              child: Material(
+                color: Colors.transparent,
+                child: Theme(
+                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
                   key: PageStorageKey<String>('history-month-${monthKeys[groupIndex]}'),
                   initiallyExpanded: groupIndex == 0,
                   tilePadding: const EdgeInsets.symmetric(horizontal: 5),
@@ -1409,7 +1411,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                         onEdit: () => _editHistoryMatch(groups[monthKeys[groupIndex]]![index]),
                         onDelete: () => _deleteHistoryMatch(groups[monthKeys[groupIndex]]![index]),
                       ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

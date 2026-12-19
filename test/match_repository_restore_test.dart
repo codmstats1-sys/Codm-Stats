@@ -147,7 +147,7 @@ void main() {
     expect(find.text('INCOMPLETA'), findsOneWidget);
     expect(find.textContaining('9-6'), findsOneWidget);
     expect(find.text('15 KILLS'), findsOneWidget);
-    expect(find.text('7 DEATHS'), findsOneWidget);
+    expect(find.descendant(of: restoredCard, matching: find.text('7 DEATHS')), findsOneWidget);
     expect(find.text('3 ASSISTS'), findsOneWidget);
     expect(find.byKey(const Key('history-edit-backup-incomplete')), findsOneWidget);
     expect(find.byKey(const Key('history-delete-backup-incomplete')), findsOneWidget);
