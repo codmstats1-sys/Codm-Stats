@@ -4394,9 +4394,10 @@ class _MatchActionButton extends StatelessWidget {
   );
 }
 // Paleta de resultado dos cards de partidas, compartilhada por Histórico e Análise.
-const Color matchCardVictoryBaseColor = Color(0xFF6B8E23); // verde abacate
-const Color matchCardVictoryPeakColor = Color(0xFFA4C639);
-const Color matchCardDefeatBaseColor = Color(0xFF8A0303); // vermelho-sangue
+// Paleta verde-esmeralda e vermelho-sangue para os cards de partidas.
+const Color matchCardVictoryBaseColor = Color(0xFF00B85A);
+const Color matchCardVictoryPeakColor = Color(0xFF39F28B);
+const Color matchCardDefeatBaseColor = Color(0xFF8A0303);
 const Color matchCardDefeatPeakColor = Color(0xFFC1121F);
 
 class _MatchCardContinuousNeon extends StatefulWidget {
@@ -4414,14 +4415,13 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
     duration: const Duration(milliseconds: 2600));
   late final AnimationController _rotation = AnimationController(vsync: this,
     duration: Duration(milliseconds: widget.won ? 3200 : 2800));
-  late final AnimationController _beam = AnimationController(vsync: this,
-    duration: Duration(milliseconds: widget.won ? 2300 : 2000));
 
   @override
   void initState() {
     super.initState();
     if (!kDebugMode && widget.enabled) {
-      _pulse.repeat(); _rotation.repeat(); _beam.repeat();
+      _pulse.repeat();
+      _rotation.repeat();
     }
   }
 
@@ -4430,46 +4430,46 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.won != widget.won) {
       _rotation.duration = Duration(milliseconds: widget.won ? 3200 : 2800);
-      _beam.duration = Duration(milliseconds: widget.won ? 2300 : 2000);
       if (!kDebugMode && widget.enabled) {
         _rotation..stop()..repeat();
-        _beam..stop()..repeat();
       }
     }
     if (oldWidget.enabled != widget.enabled) {
       if (!kDebugMode && widget.enabled) {
-        _pulse.repeat(); _rotation.repeat(); _beam.repeat();
+        _pulse.repeat();
+        _rotation.repeat();
       } else {
-        _pulse.stop(); _rotation.stop(); _beam.stop();
+        _pulse.stop();
+        _rotation.stop();
       }
     }
   }
 
   @override
   void dispose() {
-    _pulse.dispose(); _rotation.dispose(); _beam.dispose();
+    _pulse.dispose();
+    _rotation.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // Cores sólidas de abacate e vermelho-sangue; o feixe não clareia para branco.
     final base = !widget.enabled ? CodmColors.medium
         : widget.won ? matchCardVictoryBaseColor : matchCardDefeatBaseColor;
     final peak = widget.won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor;
     return AnimatedBuilder(
-      animation: Listenable.merge([_pulse, _rotation, _beam]),
+      animation: Listenable.merge([_pulse, _rotation]),
       child: widget.child,
       builder: (context, child) {
         final phase = Curves.easeInOut.transform(_pulse.value);
         final border = Color.lerp(base, peak, phase)!;
-        final glow = .22 + phase * .26;
+        final glow = .16 + phase * .16;
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             boxShadow: widget.enabled ? [
-              BoxShadow(color: peak.withValues(alpha: glow), blurRadius: 8 + phase * 6, spreadRadius: .6),
-              BoxShadow(color: peak.withValues(alpha: .12 + phase * .14), blurRadius: 20, spreadRadius: 1),
+              BoxShadow(color: peak.withValues(alpha: glow),
+                blurRadius: 7 + phase * 4, spreadRadius: .3),
             ] : const [],
           ),
           child: ClipRRect(
@@ -4482,8 +4482,7 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
                   child: IgnorePointer(
                     child: CustomPaint(
                       painter: widget.enabled
-                        ? _MatchCardNeonPainter(color: peak, rotation: _rotation.value,
-                            beam: _beam.value)
+                        ? _MatchCardNeonPainter(color: peak, progress: _rotation.value)
                         : _MatchCardStaticBorderPainter(color: border),
                     ),
                   ),
@@ -4497,43 +4496,57 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
   }
 }
 
+// O único elemento animado percorre o caminho arredondado do contorno.
+// Não há feixe horizontal nem qualquer desenho atravessando o interior do card.
 class _MatchCardNeonPainter extends CustomPainter {
-  const _MatchCardNeonPainter({required this.color, required this.rotation, required this.beam});
+  const _MatchCardNeonPainter({required this.color, required this.progress});
   final Color color;
-  final double rotation;
-  final double beam;
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    final ringRect = rect.deflate(2.5);
-    final ring = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.6
-      ..shader = SweepGradient(
-        transform: GradientRotation(rotation * 6.28318530718),
-        colors: [Colors.transparent, color.withValues(alpha: .48),
-          color.withValues(alpha: .98), color.withValues(alpha: .82),
-          color.withValues(alpha: .98), Colors.transparent],
-        stops: const [0, .58, .73, .76, .80, 1],
-      ).createShader(ringRect);
-    canvas.drawRRect(RRect.fromRectAndRadius(ringRect, const Radius.circular(15)), ring);
+    final borderRect = (Offset.zero & size).deflate(2.2);
+    final borderPath = Path()
+      ..addRRect(RRect.fromRectAndRadius(borderRect, const Radius.circular(13.8)));
+    final metric = borderPath.computeMetrics().first;
+    final length = metric.length;
+    const segmentFraction = .19;
+    final segmentLength = length * segmentFraction;
+    final start = length * progress;
+    final end = start + segmentLength;
+    final movingSegment = Path();
+    if (end <= length) {
+      movingSegment.addPath(metric.extractPath(start, end), Offset.zero);
+    } else {
+      movingSegment.addPath(metric.extractPath(start, length), Offset.zero);
+      movingSegment.addPath(metric.extractPath(0, end - length), Offset.zero);
+    }
 
-    final x = (-size.width * .34) + (size.width * 1.74 * beam);
-    final opacity = (beam < .12 ? beam / .12 : beam > .75 ? (1 - beam) / .25 : .9) * .62;
-    final beamRect = Rect.fromLTWH(x, 0, size.width * .34, 3);
-    final beamPaint = Paint()
-      ..shader = LinearGradient(colors: [Colors.transparent,
-        color.withValues(alpha: .68), color.withValues(alpha: .92),
-        Colors.transparent]).createShader(beamRect)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2)
-      ..color = color.withValues(alpha: opacity.clamp(0.0, .62));
-    canvas.drawRRect(RRect.fromRectAndRadius(beamRect, const Radius.circular(3)), beamPaint);
+    final trackPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.35
+      ..color = color.withValues(alpha: .30);
+    canvas.drawPath(borderPath, trackPaint);
+
+    final glowPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 4.0
+      ..color = color.withValues(alpha: .55)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2);
+    canvas.drawPath(movingSegment, glowPaint);
+
+    final segmentPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 2.4
+      ..color = color;
+    canvas.drawPath(movingSegment, segmentPaint);
   }
 
   @override
   bool shouldRepaint(covariant _MatchCardNeonPainter old) =>
-      old.rotation != rotation || old.beam != beam || old.color != color;
+      old.progress != progress || old.color != color;
 }
 
 class _MatchCardStaticBorderPainter extends CustomPainter {
@@ -4541,8 +4554,9 @@ class _MatchCardStaticBorderPainter extends CustomPainter {
   final Color color;
   @override
   void paint(Canvas canvas, Size size) {
+    final rect = (Offset.zero & size).deflate(1.2);
     final paint = Paint()..style = PaintingStyle.stroke..strokeWidth = 1.6..color = color;
-    canvas.drawRRect(RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(15)), paint);
+    canvas.drawRRect(RRect.fromRectAndRadius(rect, const Radius.circular(14.8)), paint);
   }
   @override
   bool shouldRepaint(covariant _MatchCardStaticBorderPainter old) => old.color != color;
