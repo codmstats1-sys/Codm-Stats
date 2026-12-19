@@ -4495,21 +4495,17 @@ class _MatchCardNeonPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Recorta todo el dibujo a una banda perimetral: el brillo no puede
-    // invadir el fondo ni el contenido interno del card.
-    final outerRect = (Offset.zero & size).deflate(.2);
-    final innerRect = (Offset.zero & size).deflate(4.2);
-    final outer = Path()..addRRect(RRect.fromRectAndRadius(
-      outerRect, const Radius.circular(15.8)));
-    final inner = Path()..addRRect(RRect.fromRectAndRadius(
-      innerRect, const Radius.circular(12.0)));
-    final borderBand = Path.combine(PathOperation.difference, outer, inner);
+    // Desenha exclusivamente traços finos sobre o perímetro. Não existe
+    // preenchimento, shader, blur ou camada translúcida sobre a face do card.
+    // O recorte externo mantém os pixels dos cantos dentro do raio do card.
+    final bounds = Offset.zero & size;
+    final cardRadius = Radius.circular(16);
     canvas.save();
-    canvas.clipPath(borderBand);
+    canvas.clipRRect(RRect.fromRectAndRadius(bounds, cardRadius));
 
     final borderPath = Path()
       ..addRRect(RRect.fromRectAndRadius(
-        (Offset.zero & size).deflate(1.5), const Radius.circular(14.5)));
+        bounds.deflate(.75), const Radius.circular(15.25)));
     final metric = borderPath.computeMetrics().first;
     final length = metric.length;
     const segmentFraction = .19;
@@ -4524,23 +4520,17 @@ class _MatchCardNeonPainter extends CustomPainter {
       movingSegment.addPath(metric.extractPath(0, end - length), Offset.zero);
     }
 
+    // A trilha e o segmento têm espessura de borda; sem glow externo/interno.
     final trackPaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
-      ..color = color.withValues(alpha: .24);
+      ..strokeWidth = 1.0
+      ..color = color.withValues(alpha: .28);
     canvas.drawPath(borderPath, trackPaint);
-
-    final glowPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 2.2
-      ..color = color.withValues(alpha: .48);
-    canvas.drawPath(movingSegment, glowPaint);
 
     final segmentPaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.butt
+      ..strokeWidth = 1.25
       ..color = color;
     canvas.drawPath(movingSegment, segmentPaint);
     canvas.restore();

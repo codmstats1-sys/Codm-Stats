@@ -646,3 +646,12 @@ Nunca depender apenas do histórico da conversa.
 - A primeira execução GO600 identificou erro de fechamento de widget após retirar o container de glow; o bloco foi corrigido.
 - Os testes de regressão GO600 e GO601 foram reposicionados dentro de main() para serem descobertos pelo runner Flutter.
 - GO601 mantém o rótulo VITÓRIA em verde esmeralda e DERROTA em vermelho, com registros incompletos em branco.
+
+
+## GO605 — remover invasão visual da animação no interior dos cards (19/12/2026)
+- Feedback: mesmo após o recorte perimetral da GO600, o efeito ainda aparentava entrar na face interna dos cards.
+- Causa técnica tratada: a pintura anterior combinava recorte por diferença de caminhos com traço de brilho de 2,2 px e segmento de 1,5 px. O brilho e a espessura tornavam o efeito visualmente largo junto à borda.
+- Correção: removidos completamente o glow e a camada de brilho. A animação passa a desenhar somente uma trilha de 1,0 px e um segmento móvel de 1,25 px, diretamente sobre o caminho arredondado do perímetro, com recorte pelo raio externo do card. Não há preenchimento, shader, blur ou pintura da face interna.
+- Mantidos movimento contínuo, comprimento do segmento, paleta aprovada, dimensões, espaçamento, textos, miniaturas e ações.
+- Escopo compartilhado: Histórico da aba PARTIDAS e Últimas Partidas da aba ANÁLISE. Nenhuma alteração em OCR, avatares, cálculos, cabeçalho/banner ou outras telas.
+- Arquivos: lib/main.dart, docs/PROJECT_MASTER.md e docs/CONTINUITY_RULES.md. Validação CI/APK obrigatória; teste visual no RedMagic 7 continua necessário.

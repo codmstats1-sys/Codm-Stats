@@ -1673,3 +1673,10 @@ Começar com:
 - A primeira execução GO600 identificou erro de fechamento de widget após retirar o container de glow; o bloco foi corrigido.
 - Os testes de regressão GO600 e GO601 foram reposicionados dentro de main() para serem descobertos pelo runner Flutter.
 - GO601 mantém o rótulo VITÓRIA em verde esmeralda e DERROTA em vermelho, com registros incompletos em branco.
+
+
+## GO605 — animação dos cards estritamente no perímetro
+- Não reutilizar o recorte anterior por diferença de caminhos nem reintroduzir glow/blur na animação dos cards.
+- A animação deve ser composta somente por traços finos (trilha 1,0 px e segmento 1,25 px) sobre o caminho arredondado da borda, com recorte pelo raio externo. Não pintar nem preencher a face interna.
+- Aplicação compartilhada entre Histórico e Últimas Partidas da Análise. Preservar cores, movimento contínuo, dimensões e conteúdo.
+- A compilação CI não substitui a inspeção visual no RedMagic 7.
