@@ -3395,7 +3395,7 @@ class ProfileRecentMatches extends StatelessWidget {
                       const SizedBox(width: 9),
                       Expanded(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(record.outcome.toUpperCase(),
+                          Text(strings.outcomeName(record.outcome),
                             style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900,
                               color: _won(record) ? CodmColors.good :
                                 _lost(record) ? CodmColors.loss : CodmColors.text)),
@@ -3536,7 +3536,7 @@ Future<void> _showMatchDetails(
           detail(strings('assists'), record.assists.toString()),
           detail(strings('accuracy'), '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
           detail(strings('impact'), (record.impact ?? 0).toString()),
-          detail(strings('result'), record.outcome),
+          detail(strings('result'), strings.outcomeName(record.outcome)),
           detail(strings('date'), date),
           detail(strings.mapAddedLabel(record.mapAddedAt ?? record.date), ''),
         ],
@@ -4083,7 +4083,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
 
   Widget _group(Key key,String title,String desc,Widget child,{bool initiallyExpanded=true})=>_Panel(padding:EdgeInsets.zero,child:Material(color:Colors.transparent,child:ExpansionTile(key:key,initiallyExpanded:initiallyExpanded,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:CodmColors.muted,iconColor:CodmColors.accent,title:Text(title,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:CodmColors.muted,fontSize:10)),children:[child])));
   Widget _stat(String label,String value,[String? sub])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
-  Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${r.outcome}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
+  Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${strings.outcomeName(r.outcome)}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
 }
 
 class _MatchActionButton extends StatelessWidget {
