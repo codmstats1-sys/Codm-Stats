@@ -1267,3 +1267,14 @@ Começar com:
 - APK extraído e verificado: `app-release.apk`, 92.435.276 bytes, SHA-256 `7963a832f25b20117c6a755c127567c052150002e18c3db9de4b2fb577a6b152`; ZIP contém o APK esperado.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50487315882. APK local: `/mnt/data/codm_stats_go574_911/app-release.apk`.
 - Status: CI, testes e APK aprovados; ainda depende de validação visual no RedMagic 7. Não marcar como visualmente aprovado sem retorno do usuário.
+
+
+### GO574 — resultado da validação e correção (19/12/2026)
+- A execução #909 falhou no `Run tests`: as barras animadas estavam sem restrição finita de tamanho dentro do `Stack` (`BoxConstraints forces an infinite width`). O Analyze havia passado.
+- Correção aplicada em `lib/main.dart`: `SizedBox(width: 8, height: 22)` envolve o `Stack` de cada barra, mantendo a dimensão aprovada e permitindo a faixa luminosa interna.
+- Commit corretivo: `052f92d490056cc75bb3566c4e4343007c6d90e7` (`Fix map bar animation layout constraints`).
+- GitHub Actions #911 / run ID `50487315882`: SUCCESS. Analyze, Run tests, NDK, Build release APK e Upload APK concluídos com sucesso.
+- Artefato `codm-stats-android-release`, ID `17309418180`, tamanho ZIP 47.226.693 bytes, SHA-256 `ab16294d01446cf64a74d5969984a0dca1b30c985d24860937fbd64ce533d576`, expira em 02/01/2027.
+- APK extraído e conferido: `app-release.apk`, 92.435.276 bytes, SHA-256 `7963a832f25b20117c6a755c127567c052150002e18c3db9de4b2fb577a6b152`, caminho local `/mnt/data/codm_stats_go574_911/app-release.apk`.
+- Execução aprovada: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50487315882
+- Validação de compilação/testes aprovada; avaliação visual das animações no RedMagic 7 ainda depende do usuário. Nenhuma alteração intencional em OCR, avatares, Perfil, cabeçalho/banner ou áreas fora de Desempenho por Mapas.
