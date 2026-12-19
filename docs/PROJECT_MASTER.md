@@ -1514,3 +1514,15 @@ Começar com:
 - Preservados OCR, avatares, cálculos, cabeçalho/banner, demais telas, identidade visual e animações não mencionadas.
 - Artefato `codm-stats-android-release`, ID `17322591715`, ZIP `CODM_STATS_GO587.zip`, 47.275.269 bytes; SHA-256 ZIP `9b24255e90f30b8c5ffcd0e4858a357a36c57e1bae35112789103e07a4f1954b`; expira em 02/01/2027. APK extraído em `/mnt/data/codm_stats_go587/app-release.apk`, 92.615.532 bytes; SHA-256 APK `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`. ZIP testado sem erros. Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50519290791.
 - Validação visual final ainda depende do usuário instalar no RedMagic 7.
+
+
+## GO588 — Ajustes tipográficos na revisão de partidas em lote (19/12/2026)
+- Feedback visual recebido após instalação da GO587, com dois prints da tela Partidas e do modal CONFERIR E EDITAR PARTIDA.
+- Escopo autorizado: (1) nome selecionado do MAPA em branco e negrito, com valor e rótulo menores; (2) PLACAR em branco e negrito; (3) rótulo e valor de RESULTADO menores; (4) status PRONTO PARA CONFERÊNCIA exibido integralmente, com quebra em até duas linhas e sem reticências.
+- Implementação restrita a lib/widgets/match_batch_queue.dart; testes ampliados em test/widget_test.dart.
+- MAPA e RESULTADO: valor em 12 px, branco, peso 900; rótulos em 11 px. PLACAR: 14 px, branco, peso 900. Status: até duas linhas, fonte 8 px, sem truncamento.
+- Altura dos controles, dimensões gerais do modal, fluxo de OCR, dados reconhecidos, demais telas e identidade visual preservados.
+- Não foram alterados OCR, avatares, cálculos, cabeçalho/banner ou animações.
+- Commits: 0264fc4d8da1e8c135d3cbb005f5bfa68b326fcb (código), 286231dea0eb3b4674aa715de7e7b2792a7e1273 e be9436edde5984e330532fe2b2e7bfe1b328d457 (testes).
+- GitHub Actions #1004 / run ID 50521090034, commit final de teste be9436edde5984e330532fe2b2e7bfe1b328d457: aguardando validação; não declarar APK pronto até Build e Upload concluírem com sucesso.
+- Próximo passo: validar CI e disponibilizar APK GO588; depois aguardar conferência visual no RedMagic 7.
