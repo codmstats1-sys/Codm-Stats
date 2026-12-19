@@ -1292,3 +1292,8 @@ Começar com:
 - GitHub Actions #922 / run ID `50489143553`: Analyze, Run tests e NDK aprovados; Build release APK ainda em andamento no último estado consultado.
 - GitHub Actions #923 / run ID `50489248772`, commit `c48b77ee22992b3ced0ee3daf1afe70b6b06d4c5`: Analyze, Run tests e NDK aprovados; Build release APK em andamento. Ainda não há artefato APK publicado; não entregar APK até Build e Upload concluírem com sucesso e o arquivo ser verificado.
 - OCR, avatares, Perfil, cabeçalho/banner, dados, cálculos e outras áreas fora do escopo não foram intencionalmente modificados.
+
+- Atualização final GO575 (19/12/2026): GitHub Actions #923 (`50489248772`, commit `c48b77ee22992b3ced0ee3daf1afe70b6b06d4c5`) concluiu `success`; Analyze, testes, Build release APK e Upload APK aprovados.
+- GitHub Actions #924 (`50489587161`, commit `8ff781da4d15b66e95c05f490d67402b6ca06017`, documentação atualizada) também concluiu `success` e publicou o artefato final `codm-stats-android-release` (artifact ID `17310721094`, ZIP 47.242.138 bytes).
+- APK extraído e verificado em `/mnt/data/codm_stats_924/app-release.apk`: 92.451.660 bytes; formato identificado como Android package; integridade ZIP interna validada sem erros; SHA-256 `a9bcc17eb9af6b2c73c23d5aad8522ca5eceffe4ad8b8281fa1ee8b76a4715c3`.
+- ZIP do artefato SHA-256: `c4fbe35934e528306eeb8ff86e88d7e329e847a0a98d937c55072118224a227e`. APK pronto para validação visual/funcional no dispositivo; sucesso da CI não substitui a validação em aparelho real.
