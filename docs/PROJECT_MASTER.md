@@ -1384,3 +1384,12 @@ Começar com:
 - SHA-256 do APK: `942e96b9d6229f01b91002c9c40fd431162fd0b19148e5989aa4170b4a6f251f`.
 - Correção de teste: total esperado 28 registros (25 existentes, substituição de um ID sem duplicação e três novos registros).
 - APK aprovado pela CI e verificado localmente. A validação visual/funcional no RedMagic 7 ainda depende da instalação e conferência do usuário.
+
+
+## GO580 — Conteúdo institucional da aba Sobre (19/12/2026)
+- Mantidas as três seções existentes: Aviso de Independência, Privacidade e Uso de Dados e Conexão com a Internet. Nenhum conteúdo legal ou de privacidade foi removido.
+- Adicionada a quarta seção expansível “VERSÃO DO APLICATIVO”, no mesmo padrão visual dos cards existentes, com nome do app, versão e número da compilação.
+- Valores sincronizados com `pubspec.yaml`: CODM STATS, versão `1.0.0`, build `1`. Atualizar estes rótulos junto com a versão/build no pubspec em futuras releases.
+- Textos localizados em português, inglês e espanhol; mantida a regra global de exibição em maiúsculas.
+- Alterações limitadas a `lib/main.dart`, `lib/i18n/app_strings.dart`, `test/widget_test.dart` e este documento. Sem mudanças no layout dos três cards atuais, OCR, avatares, Perfil, cabeçalho/banner, navegação, dados ou cálculos.
+- Validação GitHub Actions e APK release: pendentes. A aprovação da CI não substitui conferência visual no RedMagic 7.
