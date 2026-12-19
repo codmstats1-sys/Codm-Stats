@@ -456,3 +456,8 @@ Nunca depender apenas do histórico da conversa.
 - Arquivos: `lib/main.dart`, `lib/widgets/match_batch_queue.dart`, `lib/i18n/app_strings.dart`, `test/widget_test.dart`.
 - CI/ APK ainda não confirmados. Não afirmar compilação ou entregar APK até verificar o workflow e artefato.
 - Consultar a seção GO587 no Documento Mestre antes de continuar.
+
+### Atualização de validação — GO587
+- GitHub Actions #996, run ID `50519290791`: Analyze SUCCESS; Run tests SUCCESS; Build release APK ainda IN_PROGRESS; Upload APK pendente.
+- HEAD consultado antes desta atualização: `4849078817f025ee148ff2b1b9ff39d0126b17c3`.
+- Nenhum APK pode ser compartilhado até o workflow terminar com sucesso e o artefato ser confirmado.
