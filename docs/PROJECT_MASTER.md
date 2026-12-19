@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-19 — GO587 (ajustes de modal de revisão, meta KD, espaçamento e confirmação de backup; aguardando CI).
+> Última atualização: 2026-12-19 — GO587 (ajustes de modal de revisão, meta KD, espaçamento e confirmação de backup; CI e APK aprovados).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -1509,7 +1509,8 @@ Começar com:
 - Traduções do título da meta ajustadas: PT `META DE KD`, EN `K/D GOAL`, ES `META DE K/D`. Botão usa o rótulo simples localizado `SALVAR/SAVE/GUARDAR`.
 - Arquivos alterados: `lib/main.dart`, `lib/widgets/match_batch_queue.dart`, `lib/i18n/app_strings.dart`, `test/widget_test.dart`.
 - Teste widget da meta atualizado; teste do fluxo de revisão em lote ampliado para verificar os controles de data, cancelar, aplicar e tipografia 13 px dos seletores MAPA/RESULTADO.
-- Commits da etapa: `0707dac771c9cea464863aae1186266e3065cede`, `122467461867a59616322d738b4b11d514010a61`, `3a6dd5f4782b681dbb288a983d21304b220c4b66`, `6b33ebe6d12cd0ae0e3cd026b04004d3d5b1f7d7`, `043c3ca6f08d040334dde347c8b18ddd8b6f9f11`.
-- Estado no momento do registro: branch `flutter-migration`, HEAD `043c3ca6f08d040334dde347c8b18ddd8b6f9f11`. GitHub Actions e artefato APK ainda aguardam validação; não considerar a etapa concluída até Analyze, testes, Build release e Upload APK ficarem SUCCESS.
+- Commits da etapa: `0707dac771c9cea464863aae1186266e3065cede`, `122467461867a59616322d738b4b11d514010a61`, `3a6dd5f4782b681dbb288a983d21304b220c4b66`, `6b33ebe6d12cd0ae0e3cd026b04004d3d5b1f7d7`, `043c3ca6f08d040334dde347c8b18ddd8b6f9f11`, `f17f5a3d3ff4d99c1f0890ce63ac831b0bab7e4f`, `6b65107254fda26fede2c7261ac7ec9cbfa3223a`, `f8d73585e69fb804a272ae74e0fd317e7be3d0fb`, `4849078817f025ee148ff2b1b9ff39d0126b17c3`.
+- Validação final: GitHub Actions #996 / run ID `50519290791`, commit de código/testes `4849078817f025ee148ff2b1b9ff39d0126b17c3`: Analyze, Run tests, Build release APK e Upload APK = SUCCESS. A execução #991 e as tentativas #992–#995 falharam durante o refinamento dos testes; erros foram corrigidos antes da execução #996 aprovada.
 - Preservados OCR, avatares, cálculos, cabeçalho/banner, demais telas, identidade visual e animações não mencionadas.
-- Após CI, atualizar este registro com run ID, número da execução, artifact ID, hashes e caminho do APK. Validação visual final ainda depende do usuário instalar no RedMagic 7.
+- Artefato `codm-stats-android-release`, ID `17322591715`, ZIP `CODM_STATS_GO587.zip`, 47.275.269 bytes; SHA-256 ZIP `9b24255e90f30b8c5ffcd0e4858a357a36c57e1bae35112789103e07a4f1954b`; expira em 02/01/2027. APK extraído em `/mnt/data/codm_stats_go587/app-release.apk`, 92.615.532 bytes; SHA-256 APK `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`. ZIP testado sem erros. Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50519290791.
+- Validação visual final ainda depende do usuário instalar no RedMagic 7.
