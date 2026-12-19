@@ -1393,3 +1393,12 @@ Começar com:
 - Textos localizados em português, inglês e espanhol; mantida a regra global de exibição em maiúsculas.
 - Alterações limitadas a `lib/main.dart`, `lib/i18n/app_strings.dart`, `test/widget_test.dart` e este documento. Sem mudanças no layout dos três cards atuais, OCR, avatares, Perfil, cabeçalho/banner, navegação, dados ou cálculos.
 - Validação GitHub Actions e APK release: pendentes. A aprovação da CI não substitui conferência visual no RedMagic 7.
+
+### GO580 — CI aprovada e APK verificado (#951)
+- GitHub Actions #951 / run ID `50503876656`, commit de código/testes `a8fd35938732a8fc36f01e10bccc93b6632a52cf`: conclusão `success`.
+- Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK: todos `success` na mesma execução.
+- Artefato `codm-stats-android-release`, ID `17316467425`, ZIP 47.274.191 bytes; SHA-256 ZIP `fcfb51d88147d6f5d378eda89054e8efd717e8faf70ae77165ca7ea828f1b9fd`.
+- APK extraído: `app-release.apk`, 92.615.532 bytes; identificado como pacote Android; teste de integridade ZIP interna aprovado.
+- SHA-256 APK: `520895951de05b6e986d7f7db25a8510a34a1d090016c818b58b474dcba79608`.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50503876656.
+- APK aprovado pela CI e verificado localmente. Validação visual/funcional no RedMagic 7 ainda depende da instalação e conferência do usuário.
