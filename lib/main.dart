@@ -2307,11 +2307,27 @@ class _MapArrowContinuousRight extends StatefulWidget {
 class _MapArrowContinuousRightState extends State<_MapArrowContinuousRight>
     with SingleTickerProviderStateMixin {
   late final AnimationController _motion = AnimationController(
-    vsync: this, duration: const Duration(milliseconds: 1050));
-  late final Animation<double> _slide = Tween<double>(begin: 0, end: 6).animate(
-    CurvedAnimation(parent: _motion, curve: Curves.easeInOut));
-  late final Animation<double> _opacity = Tween<double>(begin: .82, end: 1).animate(
-    CurvedAnimation(parent: _motion, curve: Curves.easeInOut));
+    vsync: this, duration: const Duration(milliseconds: 1650));
+  // Deslocamento menor e linear para a direita; o fade nas extremidades
+  // esconde o retorno do ciclo e evita o salto visual da seta.
+  late final Animation<double> _slide = Tween<double>(begin: 0, end: 3.5).animate(
+    CurvedAnimation(parent: _motion, curve: Curves.linear));
+  late final Animation<double> _opacity = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween<double>(begin: .18, end: .92)
+          .chain(CurveTween(curve: Curves.easeOut)),
+      weight: 18,
+    ),
+    TweenSequenceItem(
+      tween: Tween<double>(begin: .92, end: .92),
+      weight: 64,
+    ),
+    TweenSequenceItem(
+      tween: Tween<double>(begin: .92, end: .18)
+          .chain(CurveTween(curve: Curves.easeIn)),
+      weight: 18,
+    ),
+  ]).animate(_motion);
 
   @override
   void initState() {
@@ -4455,7 +4471,7 @@ class _BackupScreenState extends State<BackupScreen> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final backup = jsonEncode(widget.repository.createLegacyBackup());
+      final backup = jsonEncode(await widget.repository.createLegacyBackup());
       final bytes = Uint8List.fromList(utf8.encode(backup));
       final saved = await PublicFileSaver().save(
         bytes: bytes,
