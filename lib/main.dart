@@ -411,6 +411,18 @@ class _CodmHomePageState extends State<CodmHomePage>
     );
   }
 
+  Future<bool> _deleteMatches(List<String> ids) async {
+    if (ids.isEmpty) return true;
+    final deletedIds = ids.toSet();
+    final remaining = widget.repository.getAll()
+        .where((record) => !deletedIds.contains(record.id))
+        .toList();
+    final ok = await widget.repository.replaceAll(remaining);
+    if (!mounted) return false;
+    if (ok) await _refresh();
+    return ok;
+  }
+
   Future<void> _afterBackupRestore() async {
     if (!mounted) return;
     setState(() {
@@ -454,6 +466,7 @@ class _CodmHomePageState extends State<CodmHomePage>
         onSaveBatch: _saveMatchesBatch,
         onEdit: _updateMatch, onDelete: _deleteMatch,
         onDeleteAll: _deleteAllMatches,
+        onDeleteMany: _deleteMatches,
       )),
       ProfileScreen(strings: s, name: _playerName, records: _records,
           animationVersion: _profileIntroVersion,
@@ -1135,6 +1148,7 @@ class MatchEntryScreen extends StatefulWidget {
     required this.onEdit,
     required this.onDelete,
     required this.onDeleteAll,
+    this.onDeleteMany,
   });
   final AppStrings strings;
   final List<MatchRecord> records;
@@ -1143,6 +1157,7 @@ class MatchEntryScreen extends StatefulWidget {
   final Future<void> Function(MatchRecord) onEdit;
   final Future<void> Function(String) onDelete;
   final Future<bool> Function() onDeleteAll;
+  final Future<bool> Function(List<String>)? onDeleteMany;
 
   @override
   State<MatchEntryScreen> createState() => _MatchEntryScreenState();
@@ -1207,6 +1222,73 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       ),
     );
     if (confirmed == true) await widget.onDelete(record.id);
+  }
+
+  Future<void> _deleteHistoryMonth(String monthKey) async {
+    // Always delete every record from the selected calendar month, even if
+    // the history search field is currently filtering the visible cards.
+    final monthRecords = widget.records.where((record) {
+      final key = '${record.date.year.toString().padLeft(4, '0')}-'
+          '${record.date.month.toString().padLeft(2, '0')}';
+      return key == monthKey;
+    }).toList();
+    if (monthRecords.isEmpty) return;
+    final monthLabel = _historyMonthLabel(monthKey, widget.strings.language);
+    final count = monthRecords.length;
+    final confirmationText = widget.strings.language == 'en'
+        ? 'Delete all $count matches from $monthLabel? This action cannot be undone.'
+        : widget.strings.language == 'es'
+            ? '¿Eliminar las $count partidas de $monthLabel? Esta acción no se puede deshacer.'
+            : 'Excluir as $count partidas de $monthLabel? Esta ação não pode ser desfeita.';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: CodmColors.panel,
+        title: Text(widget.strings('confirmDelete')),
+        content: Text(confirmationText),
+        actions: [
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white,
+              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+            ),
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(widget.strings('cancel')),
+          ),
+          FilledButton(
+            key: const Key('history-month-delete-confirm'),
+            style: FilledButton.styleFrom(
+              backgroundColor: CodmColors.loss,
+              foregroundColor: Colors.white,
+              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(widget.strings('delete')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    final ids = monthRecords.map((record) => record.id).toList();
+    var ok = true;
+    if (widget.onDeleteMany != null) {
+      ok = await widget.onDeleteMany!(ids);
+    } else {
+      for (final id in ids) {
+        await widget.onDelete(id);
+      }
+    }
+    if (!mounted) return;
+    final message = widget.strings.language == 'en'
+        ? (ok ? '$count matches deleted from $monthLabel.' : 'Could not delete this month.')
+        : widget.strings.language == 'es'
+            ? (ok ? 'Se eliminaron $count partidas de $monthLabel.' : 'No se pudo eliminar este mes.')
+            : (ok ? '$count partidas de $monthLabel excluídas.' : 'Não foi possível excluir este mês.');
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(message),
+    ));
   }
 
   Future<void> _deleteAllHistory() async {
@@ -1456,6 +1538,22 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                 subtitle: Text('${groups[monthKeys[groupIndex]]!.length} ${s('matches').toLowerCase()}',
                   style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
                 children: [
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 5, top: 3),
+                      child: _MatchActionButton(
+                        key: Key('history-month-delete-${monthKeys[groupIndex]}'),
+                        tooltip: s.language == 'en' ? 'DELETE MONTH'
+                            : s.language == 'es' ? 'ELIMINAR MES' : 'EXCLUIR MÊS',
+                        onPressed: () {
+                          _deleteHistoryMonth(monthKeys[groupIndex]);
+                        },
+                        icon: Icons.delete_rounded,
+                        color: CodmColors.loss,
+                      ),
+                    ),
+                  ),
                   for (var index = 0; index < (groups[monthKeys[groupIndex]]!.length < (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30) ? groups[monthKeys[groupIndex]]!.length : (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30)); index++)
                     _AnalysisMatchCard(
                       key: Key('history-card-${groups[monthKeys[groupIndex]]![index].id}'),
