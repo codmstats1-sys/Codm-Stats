@@ -634,10 +634,12 @@ class _HudIntro extends StatefulWidget {
     required this.child,
     this.delay = Duration.zero,
     this.duration = const Duration(milliseconds: 480),
+    this.enabled = true,
   });
   final Widget child;
   final Duration delay;
   final Duration duration;
+  final bool enabled;
 
   @override
   State<_HudIntro> createState() => _HudIntroState();
@@ -659,6 +661,10 @@ class _HudIntroState extends State<_HudIntro>
   void _startEntry() {
     _entry.stop();
     _entry.value = 0;
+    if (!widget.enabled) {
+      _entry.value = 1;
+      return;
+    }
     if (widget.delay == Duration.zero) {
       _entry.forward();
     } else {
@@ -682,7 +688,9 @@ class _HudIntroState extends State<_HudIntro>
   @override
   void didUpdateWidget(covariant _HudIntro oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.delay != widget.delay || oldWidget.duration != widget.duration) {
+    if (oldWidget.delay != widget.delay ||
+        oldWidget.duration != widget.duration ||
+        oldWidget.enabled != widget.enabled) {
       _entry.duration = widget.duration;
       _startEntry();
     }
@@ -1326,7 +1334,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       if (widget.records.isEmpty)
         _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
       else
-        ...widget.records.take(8).toList().asMap().entries.map((entry) {
+        ...widget.records.asMap().entries.map((entry) {
           final m = entry.value;
           return _AnalysisMatchCard(
             key: Key('history-card-${m.id}'),
@@ -1337,6 +1345,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             keyPrefix: 'history',
             entryDelay: Duration(milliseconds: entry.key * 45),
             entryDuration: const Duration(milliseconds: 400),
+            animateEntry: entry.key < 8,
             onEdit: () => _editHistoryMatch(m),
             onDelete: () => _deleteHistoryMatch(m),
           );
@@ -3939,7 +3948,8 @@ class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
     required this.won, this.onEdit, this.onDelete, this.onView,
     this.keyPrefix = 'analysis', this.entryDelay = Duration.zero,
-    this.entryDuration = const Duration(milliseconds: 480)});
+    this.entryDuration = const Duration(milliseconds: 480),
+    this.animateEntry = true});
   final MatchRecord record;
   final AppStrings strings;
   final bool won;
@@ -3949,6 +3959,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   final String keyPrefix;
   final Duration entryDelay;
   final Duration entryDuration;
+  final bool animateEntry;
 
   String _date(DateTime d) =>
       '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
@@ -4017,7 +4028,8 @@ class _AnalysisMatchCard extends StatelessWidget {
       fillHeight: keyPrefix != 'analysis',
     );
     return _CardPressFeedback(child: _HudIntro(
-      delay: entryDelay, duration: entryDuration, child: Padding(
+      delay: entryDelay, duration: entryDuration,
+      enabled: animateEntry, child: Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
