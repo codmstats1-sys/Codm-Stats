@@ -587,10 +587,12 @@ void main() {
     await tester.tap(find.text('EDITAR META'));
     await tester.pumpAndSettle();
 
-    expect(find.text('EDITAR META DE KD'), findsOneWidget);
-    expect(find.text('SALVAR META'), findsOneWidget);
+    expect(find.text('META DE KD'), findsOneWidget);
+    expect(find.text('SALVAR'), findsOneWidget);
+    expect(find.text('EDITAR META DE KD'), findsNothing);
+    expect(find.text('SALVAR META'), findsNothing);
     expect(find.text('SALVAR PARTIDA'), findsNothing);
-    final saveGoal = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'SALVAR META'));
+    final saveGoal = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'SALVAR'));
     final cancel = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'CANCELAR'));
     expect(saveGoal.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
     expect(saveGoal.style?.foregroundColor?.resolve({}), Colors.white);
