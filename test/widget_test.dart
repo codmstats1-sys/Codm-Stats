@@ -788,6 +788,11 @@ void main() {
 
     expect(find.byKey(const Key('matches-batch-result-0')), findsOneWidget);
     expect(find.text('RAID  ·  3-1'), findsOneWidget);
+    final readyStatus = tester.widget<Text>(
+      find.byKey(const Key('matches-batch-status-0')));
+    expect(readyStatus.data, 'PRONTO PARA CONFERIR');
+    expect(readyStatus.maxLines, 2);
+    expect(readyStatus.overflow, TextOverflow.visible);
     expect(find.textContaining('BAIXAS: 25'), findsOneWidget);
     expect(find.text('PRECISÃO: 30.0%'), findsOneWidget,
       reason: 'O percentual deve vir imediatamente após o rótulo PRECISÃO, sem marcador redundante.');
@@ -812,8 +817,17 @@ void main() {
       find.byKey(const Key('batch-edit-map-item-RAID')));
     final resultValue = tester.widget<Text>(
       find.byKey(const Key('batch-edit-result-item-win')));
-    expect(mapValue.style?.fontSize, 13);
-    expect(resultValue.style?.fontSize, 13);
+    expect(mapValue.style?.fontSize, 12);
+    expect(mapValue.style?.color, Colors.white);
+    expect(mapValue.style?.fontWeight, FontWeight.w900);
+    expect(resultValue.style?.fontSize, 12);
+    expect(resultValue.style?.color, Colors.white);
+    expect(resultValue.style?.fontWeight, FontWeight.w900);
+    final scoreField = tester.widget<TextField>(
+      find.byKey(const Key('batch-edit-score')));
+    expect(scoreField.style?.color, Colors.white);
+    expect(scoreField.style?.fontWeight, FontWeight.w900);
+    expect(scoreField.style?.fontSize, 14);
     await tester.tap(find.byKey(const Key('batch-edit-cancel')));
     await tester.pumpAndSettle();
 
