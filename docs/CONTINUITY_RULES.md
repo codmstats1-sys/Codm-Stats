@@ -449,3 +449,10 @@ Nunca depender apenas do histórico da conversa.
 - Animações reforçadas em Últimas Partidas, Histórico (primeiros oito cards) e cards individuais de Desempenho por Mapas. A validação visual no RedMagic 7 ainda está pendente.
 - Próximo passo: usuário instalar GO572 e avaliar se a entrada HUD agora está claramente perceptível; ajustar somente se houver feedback visual concreto.
 - Não alterar OCR, avatares, Perfil, cabeçalho/banner ou áreas protegidas.
+
+## Estado corrente — GO587 (19/12/2026)
+- Etapa em execução na branch `flutter-migration`, HEAD de código `043c3ca6f08d040334dde347c8b18ddd8b6f9f11`.
+- Ajustes: título/meta KD simplificados para META DE KD + SALVAR; modal de conferência em lote com ações e data azul-marinho/branco, tipografia MAPA/RESULTADO 13 px; espaçamento após PLACAR; confirmação de restauração reforçada em azul-marinho/branco.
+- Arquivos: `lib/main.dart`, `lib/widgets/match_batch_queue.dart`, `lib/i18n/app_strings.dart`, `test/widget_test.dart`.
+- CI/ APK ainda não confirmados. Não afirmar compilação ou entregar APK até verificar o workflow e artefato.
+- Consultar a seção GO587 no Documento Mestre antes de continuar.
