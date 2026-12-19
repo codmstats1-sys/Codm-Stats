@@ -697,6 +697,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                 .map((entry) => _resultCard(entry.key, entry.value)),
               FilledButton.icon(
                 key: const Key('matches-batch-save-selected'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF0B1D35),
+                  foregroundColor: Colors.white,
+                  textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                  padding: const EdgeInsets.all(14),
+                ),
                 onPressed: _selectedCount > 0 && !_saving && !_processing ? _saveSelected : null,
                 icon: const Icon(Icons.save_alt, size: 17),
                 label: Text(s('batchSaveSelected')),
@@ -762,7 +768,8 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
         ]),
         if (record != null) ...[
           Text('${record.map.isEmpty ? s('unknownMap') : record.map.toUpperCase()}  ·  ${record.score.isEmpty ? '—' : record.score}',
-            style: const TextStyle(color: Color(0xFF00CFFF), fontSize: 12, fontWeight: FontWeight.w900)),
+            key: Key('matches-batch-map-score-$index'),
+            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
           const SizedBox(height: 5),
           Wrap(spacing: 10, runSpacing: 4, children: [
             _metric(s('kills'), record.kills.toString()),
