@@ -1297,3 +1297,11 @@ Começar com:
 - GitHub Actions #924 (`50489587161`, commit `8ff781da4d15b66e95c05f490d67402b6ca06017`, documentação atualizada) também concluiu `success` e publicou o artefato final `codm-stats-android-release` (artifact ID `17310721094`, ZIP 47.242.138 bytes).
 - APK extraído e verificado em `/mnt/data/codm_stats_924/app-release.apk`: 92.451.660 bytes; formato identificado como Android package; integridade ZIP interna validada sem erros; SHA-256 `a9bcc17eb9af6b2c73c23d5aad8522ca5eceffe4ad8b8281fa1ee8b76a4715c3`.
 - ZIP do artefato SHA-256: `c4fbe35934e528306eeb8ff86e88d7e329e847a0a98d937c55072118224a227e`. APK pronto para validação visual/funcional no dispositivo; sucesso da CI não substitui a validação em aparelho real.
+
+
+## GO576 — Ações circulares na revisão de prints e rótulo de precisão (19/12/2026)
+- Na revisão de resultados do Leitor de Partidas, Ampliar Print, Editar e Excluir foram convertidos em controles circulares compactos de 34×34 px, com superfície azul-marinho escura, contorno e glow discreto. Ampliar Print e Editar usam ciano; Excluir usa vermelho. Tooltips preservam a identificação acessível das ações.
+- O rótulo de precisão foi simplificado em PT/EN/ES para PRECISÃO / ACCURACY / PRECISIÓN, sem o marcador redundante '(%)'. O valor percentual continua sendo exibido junto ao rótulo no mesmo texto, no formato 'PRECISÃO: 18.5%', sem coluna ou alinhamento separado.
+- Escopo restrito a `lib/widgets/match_batch_queue.dart`, `lib/i18n/app_strings.dart` e `test/widget_test.dart`. Não alterar OCR, leitura dos dados, fluxo de edição/exclusão, seleção, salvamento, Perfil, banner, avatares ou demais áreas.
+- Commits: `67772c1ba21ae77f2169e28962d224eeedac94a7` (controles circulares e métrica), `b9ee040a8719eba75cb6747f4b02d85420ff3e62` (rótulos localizados), `6494096aeee5acd7176e3e2d5b91e82aa860f571` (testes de tooltips e formato).
+- GitHub Actions: aguardando execução integral para Analyze, testes, NDK, Build Release APK e Upload APK. A validação visual no RedMagic 7 permanece dependente da instalação e do retorno do usuário.
