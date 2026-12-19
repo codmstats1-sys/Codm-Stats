@@ -296,7 +296,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(infoBadge);
     await tester.pumpAndSettle();
-    expect(find.text('CODM STATS — INFORMAÇÕES'), findsOneWidget);
+    expect(find.text('CODM STATS INFORMAÇÕES'), findsOneWidget);
     expect(find.text('CONHEÇA OS RECURSOS DISPONÍVEIS NO CODM STATS.'), findsOneWidget);
     await tester.tap(find.text('FECHAR'));
     await tester.pumpAndSettle();
@@ -880,7 +880,7 @@ void main() {
     expect(find.text('PRIVACIDADE E USO DE DADOS'), findsOneWidget);
     expect(find.text('CONEXÃO COM A INTERNET'), findsOneWidget);
     expect(find.text('VERSÃO DO APLICATIVO'), findsOneWidget);
-    expect(find.text('NOME: CODM STATS'), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText() == 'NOME: CODM STATS'), findsOneWidget);
     expect(find.text('VERSÃO: 1.0.0'), findsOneWidget);
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
