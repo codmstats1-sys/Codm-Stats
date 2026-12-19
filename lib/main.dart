@@ -4745,6 +4745,7 @@ class AboutScreen extends StatelessWidget {
       _notice(context, 'legalTitle', ['legalP1', 'legalP2', 'legalP3', 'legalP4']),
       _notice(context, 'privacyTitle', ['privacyP1', 'privacyP2']),
       _notice(context, 'connectionTitle', ['connectionP1', 'connectionP2']),
+      _notice(context, 'appVersionTitle', ['appNameInfo', 'appVersionInfo', 'buildNumberInfo']),
     ],
   );
 }
