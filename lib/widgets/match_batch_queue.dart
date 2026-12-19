@@ -46,7 +46,7 @@ class MatchBatchQueue extends StatefulWidget {
   State<MatchBatchQueue> createState() => _MatchBatchQueueState();
 }
 
-class _MatchBatchQueueState extends State<MatchBatchQueue> {
+class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAliveClientMixin<MatchBatchQueue> {
   static const int _maxImages = 20;
   static const int _maxBytes = 15 * 1024 * 1024;
   final ImagePicker _picker = ImagePicker();
@@ -516,7 +516,11 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> {
   }
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     final s = widget.strings;
     final percent = (_progress * 100).round();
     return Container(
