@@ -128,7 +128,9 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     final repository = MatchRepository(preferences);
 
-    expect(await repository.restoreLegacyBackup(backupJson()), isTrue);
+    expect(await tester.runAsync<bool>(
+      () => repository.restoreLegacyBackup(backupJson()),
+    ), isTrue);
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
