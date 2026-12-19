@@ -85,6 +85,44 @@ void main() {
       firstStamp);
   });
 
+  testWidgets('exibe as seis barras solicitadas e mantém o Perfil sem alteração', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('section-title-bar-matches')), findsOneWidget);
+    expect(find.byKey(const Key('section-title-bar-manual-entry')), findsOneWidget);
+    expect(find.byKey(const Key('section-title-bar-history')), findsOneWidget);
+
+    await tester.tap(find.text('ANÁLISE'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('section-title-bar-analysis')), findsOneWidget);
+
+    await tester.tap(find.text('BACKUPS'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('section-title-bar-backups')), findsOneWidget);
+
+    await tester.tap(find.text('SOBRE'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('section-title-bar-about')), findsOneWidget);
+    final aboutTitleFinder = find.text('AVISO DE INDEPENDÊNCIA');
+    final aboutTitle = tester.widget<Text>(aboutTitleFinder);
+    expect(aboutTitle.style?.color, Colors.white);
+    final aboutTile = tester.widget<ExpansionTile>(find.ancestor(
+      of: aboutTitleFinder, matching: find.byType(ExpansionTile)).first);
+    expect(aboutTile.iconColor, Colors.white);
+    expect(aboutTile.collapsedIconColor, Colors.white);
+
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('section-title-bar-profile')), findsNothing);
+  });
+
   testWidgets('abre a estrutura nativa e exibe as cinco abas', (tester) async {
     // Use a phone-sized viewport so the full avatar picker is visible.
     tester.view.physicalSize = const Size(1080, 2400);
