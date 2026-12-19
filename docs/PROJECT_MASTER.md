@@ -1224,3 +1224,17 @@ Começar com:
 - APK extraído e validado: `app-release.apk`, 92.271.436 bytes, SHA-256 `c1811c9a6d9b02e9979051520b8afe651eaf9cf654e6c30d2f1fcfcc43d3fd28`. ZIP íntegro; APK íntegro e contém 425 entradas.
 - Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50472241707.
 - Status: CI e APK aprovados. A validação visual/funcional das animações no RedMagic 7 permanece pendente; não declarar correção visual confirmada até novo vídeo ou confirmação do usuário.
+
+
+## GO572 — Reforço das animações HUD (19/12/2026)
+- Feedback que motivou a etapa: animações de Últimas Partidas e Histórico quase imperceptíveis no aparelho; reforçar a entrada sem introduzir efeitos fora da identidade visual HTML.
+- Commit de código: `7e581213d7b9d599b81d0e7755398c3b4bcb8b8a`, branch `flutter-migration`.
+- `_HudIntro`: entrada mais perceptível, opacity 0→1, translateY 26→-3→0, scale .94→1.018→1.0 e brightness .72→1.18→1.0.
+- Histórico: duração 640 ms e stagger 105 ms nos oito primeiros cards. Últimas Partidas: duração 640 ms e stagger 110 ms. Desempenho por Mapas: animação individual dos cards com 640 ms e stagger 105 ms, mantendo o pulso neon existente, dados, miniaturas e interações.
+- GitHub Actions #899 / run ID `50476610741`: SUCCESS integral. Analyze, testes, preparação do Android NDK, Build release APK e Upload APK concluídos.
+- Artefato `codm-stats-android-release`, ID `17305332912`, ZIP 47.187.880 bytes, SHA-256 `ba15cfb5b331896bec59f236cd770e4f48886e9abe6ae7d0a850a764470eb7ab`.
+- APK extraído e validado: `app-release.apk`, 92.271.436 bytes, SHA-256 `d17cf9f981e1f3d9ad1b6576431630d522bdf8350fb068b2714412bda63a0e34`. ZIP íntegro e pacote identificado como Android APK.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50476610741
+- APK: `/mnt/data/codm_stats_go572_899/app-release.apk`.
+- Estado de validação: compilação e testes automatizados aprovados; efeito visual ainda depende de instalação e conferência pelo usuário no RedMagic 7. Não declarar animações visualmente aprovadas antes desse retorno.
+- Escopo protegido: OCR, avatares, Perfil, cabeçalho/banner e demais áreas não relacionadas não foram intencionalmente alterados.
