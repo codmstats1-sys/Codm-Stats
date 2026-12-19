@@ -477,3 +477,13 @@ Nunca depender apenas do histórico da conversa.
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50519290791.
 - APK entregue ao usuário. Validação visual e funcional no RedMagic 7 permanece pendente até instalação e feedback do usuário.
 - Próxima etapa deve aguardar novo comando explícito do usuário; preservar todas as áreas protegidas e decisões aprovadas.
+
+
+## GO588 — Estado e continuidade (19/12/2026)
+- Ajustes solicitados nos prints: MAPA branco/negrito e menor; PLACAR branco/negrito; rótulo e valor RESULTADO menores; texto PRONTO PARA CONFERÊNCIA completo em até duas linhas.
+- Implementação em lib/widgets/match_batch_queue.dart; testes em test/widget_test.dart.
+- MAPA/RESULTADO 12 px, branco, peso 900; rótulos 11 px; PLACAR 14 px, branco, peso 900; status com duas linhas, sem ellipsis. Altura dos controles preservada.
+- Commits de código/testes: 0264fc4d8da1e8c135d3cbb005f5bfa68b326fcb, 286231dea0eb3b4674aa715de7e7b2792a7e1273, be9436edde5984e330532fe2b2e7bfe1b328d457.
+- Actions #1004 / run ID 50521090034 ainda aguardando; verificar Analyze, testes, Build release APK, Upload APK antes de entregar.
+- Não alterar OCR, avatares, cálculos, banner, identidade visual ou áreas fora do escopo.
+- Após CI, fornecer APK GO588 e aguardar validação no RedMagic 7.
