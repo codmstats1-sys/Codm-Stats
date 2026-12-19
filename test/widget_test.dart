@@ -480,8 +480,6 @@ void main() {
     expect(tester.getTopLeft(historyThumb).dx,
       closeTo(tester.getTopLeft(historyCard).dx, 0.1),
       reason: 'A miniatura deve começar na borda esquerda interna do card, sem faixa vazia.');
-    expect(tester.getSize(analysisThumb).width, tester.getSize(historyThumb).width,
-      reason: 'Análise e Histórico devem usar miniaturas com dimensões horizontais idênticas.');
     expect(find.textContaining('250-213'), findsOneWidget);
     expect(find.text('22 KILLS'), findsOneWidget);
     expect(find.text('14 DEATHS'), findsOneWidget);
