@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-19 — GO585 (padronização global de ações, rótulo SALVAR META e confirmação de backup; CI e APK aprovados).
+> Última atualização: 2026-12-19 — GO587 (ajustes de modal de revisão, meta KD, espaçamento e confirmação de backup; aguardando CI).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -1502,3 +1502,14 @@ Começar com:
 - APK extraído em `/mnt/data/codm_stats_go586/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `f28078087e01afc30ee70246c7192bba9ce2606ab27e10a05abad3007040d788`. ZIP validado sem erros.
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50516782742.
 - A validação visual final depende da conferência da nova compilação no RedMagic 7.
+
+## GO587 — Padronização da revisão em lote, meta KD e espaçamentos (19/12/2026)
+- Escopo autorizado pelo usuário: (1) no modal META DE KD, título passa a `META DE KD` e botão passa a `SALVAR`; (2) na janela CONFERIR E EDITAR PARTIDA, botões CANCELAR e APLICAR ALTERAÇÕES seguem o padrão de backup, com fundo azul-marinho `#0B1D35`, texto branco e negrito; (3) controle de DATA com o mesmo padrão e ações do date picker também estilizadas; (4) reduzir a tipografia dos valores de MAPA e RESULTADO para 13 px sem alterar a altura dos controles; (5) inserir separação vertical após PLACAR antes da linha BAIXAS/MORTES/ASSISTÊNCIAS; (6) no editor de partida do histórico, acrescentar espaço de 10 px após PLACAR; (7) confirmação de restauração de backup com painel azul-marinho e título/conteúdo brancos em negrito.
+- O padrão de fundo/texto dos botões EXPORTAR BACKUP e RESTAURAR BACKUP foi conferido no código e mantido; a confirmação de restauração foi explicitamente reforçada.
+- Traduções do título da meta ajustadas: PT `META DE KD`, EN `K/D GOAL`, ES `META DE K/D`. Botão usa o rótulo simples localizado `SALVAR/SAVE/GUARDAR`.
+- Arquivos alterados: `lib/main.dart`, `lib/widgets/match_batch_queue.dart`, `lib/i18n/app_strings.dart`, `test/widget_test.dart`.
+- Teste widget da meta atualizado; teste do fluxo de revisão em lote ampliado para verificar os controles de data, cancelar, aplicar e tipografia 13 px dos seletores MAPA/RESULTADO.
+- Commits da etapa: `0707dac771c9cea464863aae1186266e3065cede`, `122467461867a59616322d738b4b11d514010a61`, `3a6dd5f4782b681dbb288a983d21304b220c4b66`, `6b33ebe6d12cd0ae0e3cd026b04004d3d5b1f7d7`, `043c3ca6f08d040334dde347c8b18ddd8b6f9f11`.
+- Estado no momento do registro: branch `flutter-migration`, HEAD `043c3ca6f08d040334dde347c8b18ddd8b6f9f11`. GitHub Actions e artefato APK ainda aguardam validação; não considerar a etapa concluída até Analyze, testes, Build release e Upload APK ficarem SUCCESS.
+- Preservados OCR, avatares, cálculos, cabeçalho/banner, demais telas, identidade visual e animações não mencionadas.
+- Após CI, atualizar este registro com run ID, número da execução, artifact ID, hashes e caminho do APK. Validação visual final ainda depende do usuário instalar no RedMagic 7.
