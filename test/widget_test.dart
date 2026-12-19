@@ -552,7 +552,7 @@ void main() {
     expect(kdValue.style?.color, Colors.white);
     expect(kdValue.style?.fontWeight, FontWeight.w900);
     expect(kdValue.style?.shadows, isNotEmpty);
-    expect(resultLabel.style?.color, Colors.white);
+    expect(resultLabel.style?.color, matchCardVictoryPeakColor);
 
     final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
     await tester.ensureVisible(unknownCard);
