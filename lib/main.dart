@@ -3464,8 +3464,12 @@ class ProfileRecentMatches extends StatelessWidget {
         title: Text(strings('confirmDelete')),
         content: Text(strings('deleteWarning')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(strings('cancel'))),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(strings('cancel')),
+          ),
           FilledButton(style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(strings('delete'))),
