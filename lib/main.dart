@@ -4005,6 +4005,151 @@ class _MatchActionButton extends StatelessWidget {
   );
 }
 
+class _MatchCardContinuousNeon extends StatefulWidget {
+  const _MatchCardContinuousNeon({required this.child, required this.won, required this.enabled});
+  final Widget child;
+  final bool won;
+  final bool enabled;
+  @override
+  State<_MatchCardContinuousNeon> createState() => _MatchCardContinuousNeonState();
+}
+
+class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
+    with TickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(vsync: this,
+    duration: const Duration(milliseconds: 2600));
+  late final AnimationController _rotation = AnimationController(vsync: this,
+    duration: Duration(milliseconds: widget.won ? 3200 : 2800));
+  late final AnimationController _beam = AnimationController(vsync: this,
+    duration: Duration(milliseconds: widget.won ? 2300 : 2000));
+
+  @override
+  void initState() {
+    super.initState();
+    if (!kDebugMode && widget.enabled) {
+      _pulse.repeat(); _rotation.repeat(); _beam.repeat();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _MatchCardContinuousNeon oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.won != widget.won) {
+      _rotation.duration = Duration(milliseconds: widget.won ? 3200 : 2800);
+      _beam.duration = Duration(milliseconds: widget.won ? 2300 : 2000);
+      if (!kDebugMode && widget.enabled) {
+        _rotation..stop()..repeat();
+        _beam..stop()..repeat();
+      }
+    }
+    if (oldWidget.enabled != widget.enabled) {
+      if (!kDebugMode && widget.enabled) {
+        _pulse.repeat(); _rotation.repeat(); _beam.repeat();
+      } else {
+        _pulse.stop(); _rotation.stop(); _beam.stop();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose(); _rotation.dispose(); _beam.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = widget.won ? const Color(0xFF00C96B) : const Color(0xFFD91E49);
+    final peak = widget.won ? const Color(0xFF00FF8A) : const Color(0xFFFF315F);
+    return AnimatedBuilder(
+      animation: Listenable.merge([_pulse, _rotation, _beam]),
+      child: widget.child,
+      builder: (context, child) {
+        final phase = Curves.easeInOut.transform(_pulse.value);
+        final border = Color.lerp(base, peak, phase)!;
+        final glow = .28 + phase * .50;
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: widget.enabled ? [
+              BoxShadow(color: peak.withValues(alpha: glow), blurRadius: 5 + phase * 7),
+              BoxShadow(color: peak.withValues(alpha: .12 + phase * .23), blurRadius: 25),
+            ] : const [],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Stack(
+              fit: StackFit.passthrough,
+              children: [
+                child!,
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: widget.enabled
+                        ? _MatchCardNeonPainter(color: peak, rotation: _rotation.value,
+                            beam: _beam.value)
+                        : _MatchCardStaticBorderPainter(color: border),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _MatchCardNeonPainter extends CustomPainter {
+  const _MatchCardNeonPainter({required this.color, required this.rotation, required this.beam});
+  final Color color;
+  final double rotation;
+  final double beam;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final ringRect = rect.deflate(2.5);
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.8
+      ..shader = SweepGradient(
+        transform: GradientRotation(rotation * 6.28318530718),
+        colors: [Colors.transparent, color.withValues(alpha: .10), color,
+          Colors.white.withValues(alpha: .95), color, Colors.transparent],
+        stops: const [0, .58, .73, .76, .80, 1],
+      ).createShader(ringRect);
+    canvas.drawRRect(RRect.fromRectAndRadius(ringRect, const Radius.circular(15)), ring);
+
+    final x = (-size.width * .34) + (size.width * 1.74 * beam);
+    final opacity = beam < .12 ? beam / .12 : beam > .75 ? (1 - beam) / .25 : .9;
+    final beamRect = Rect.fromLTWH(x, 0, size.width * .34, 3);
+    final beamPaint = Paint()
+      ..shader = LinearGradient(colors: [Colors.transparent,
+        Color.lerp(color, Colors.white, .48)!, color, Colors.transparent]).createShader(beamRect)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2)
+      ..color = color.withValues(alpha: opacity.clamp(0.0, 1.0));
+    canvas.drawRRect(RRect.fromRectAndRadius(beamRect, const Radius.circular(3)), beamPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _MatchCardNeonPainter old) =>
+      old.rotation != rotation || old.beam != beam || old.color != color;
+}
+
+class _MatchCardStaticBorderPainter extends CustomPainter {
+  const _MatchCardStaticBorderPainter({required this.color});
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..style = PaintingStyle.stroke..strokeWidth = 1.6..color = color;
+    canvas.drawRRect(RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(15)), paint);
+  }
+  @override
+  bool shouldRepaint(covariant _MatchCardStaticBorderPainter old) => old.color != color;
+}
+
 class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
     required this.won, this.onEdit, this.onDelete, this.onView,
@@ -4092,14 +4237,14 @@ class _AnalysisMatchCard extends StatelessWidget {
       delay: entryDelay, duration: entryDuration,
       enabled: animateEntry, child: Padding(
       padding: const EdgeInsets.only(bottom: 6),
-      child: Container(
+      child: _MatchCardContinuousNeon(
+        won: won,
+        enabled: complete,
+        child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
         decoration: BoxDecoration(
           color: const Color(0xFF031522),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: accent, width: 1.6),
-          boxShadow: [BoxShadow(color: accent.withValues(alpha: .22),
-            blurRadius: 9, spreadRadius: .4)],
         ),
         child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           thumb,
@@ -4164,6 +4309,7 @@ class _AnalysisMatchCard extends StatelessWidget {
             ],
           )),
         ]),
+      ),
       ),
     ))));
   }
