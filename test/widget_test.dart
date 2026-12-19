@@ -573,6 +573,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('meta de KD usa salvar meta e ações azul-marinho', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('PERFIL'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('EDITAR META'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('EDITAR META DE KD'), findsOneWidget);
+    expect(find.text('SALVAR META'), findsOneWidget);
+    expect(find.text('SALVAR PARTIDA'), findsNothing);
+    final saveGoal = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'SALVAR META'));
+    final cancel = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'CANCELAR'));
+    expect(saveGoal.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(saveGoal.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(cancel.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(cancel.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('perfil termina no cartão da fase competitiva e não mostra seções abaixo', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
