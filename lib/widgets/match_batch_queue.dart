@@ -311,10 +311,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                   key: const Key('batch-edit-map'),
                   initialValue: maps.contains(map.text) ? map.text : null,
                   isExpanded: true,
-                  style: const TextStyle(color: Color(0xFFE5F8FF), fontSize: 13,
-                    fontWeight: FontWeight.w800),
+                  style: const TextStyle(color: Colors.white, fontSize: 12,
+                    fontWeight: FontWeight.w900),
                   dropdownColor: const Color(0xFF102B3D),
                   decoration: InputDecoration(labelText: widget.strings('map'),
+                    labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                    floatingLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
                   items: maps.map((value) => DropdownMenuItem(
@@ -322,11 +324,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                     child: Text(value == 'DESCONHECIDO'
                       ? widget.strings('unknownMap') : value,
                       key: Key('batch-edit-map-item-$value'),
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+                      style: const TextStyle(color: Colors.white, fontSize: 12,
+                        fontWeight: FontWeight.w900)),
                   )).toList(),
                   onChanged: (value) => setDialogState(() => map.text = value ?? ''),
                 )),
-                _editField(score, widget.strings('score')),
+                _editField(score, widget.strings('score'), key: const Key('batch-edit-score'), emphasis: true),
                 const SizedBox(height: 10),
                 Row(children: [
                   Expanded(child: _editField(kills, widget.strings('kills'), numeric: true)),
@@ -341,19 +344,21 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                   key: const Key('batch-edit-result'),
                   initialValue: outcome.isEmpty ? null : outcome,
                   isExpanded: true,
-                  style: const TextStyle(color: Color(0xFFE5F8FF), fontSize: 13,
-                    fontWeight: FontWeight.w800),
+                  style: const TextStyle(color: Colors.white, fontSize: 12,
+                    fontWeight: FontWeight.w900),
                   dropdownColor: const Color(0xFF102B3D),
                   decoration: InputDecoration(labelText: widget.strings('result'),
+                    labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                    floatingLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
                   items: [
                     DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'),
                       key: const Key('batch-edit-result-item-win'),
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800))),
+                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
                     DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'),
                       key: const Key('batch-edit-result-item-loss'),
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800))),
+                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
                   ],
                   onChanged: (value) => setDialogState(() => outcome = value ?? ''),
                 )),
@@ -424,13 +429,20 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     }
   }
 
-  Widget _editField(TextEditingController controller, String label, {bool numeric = false}) {
+  Widget _editField(TextEditingController controller, String label, {
+    bool numeric = false, bool emphasis = false, Key? key,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: TextField(
+        key: key,
         controller: controller,
         keyboardType: numeric ? const TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-        style: const TextStyle(color: Color(0xFFE5F8FF), fontSize: 13),
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: emphasis ? 14 : 13,
+          fontWeight: emphasis ? FontWeight.w900 : FontWeight.normal,
+        ),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 11),
@@ -647,10 +659,14 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Text(_statusText(item), maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                        Text(_statusText(item),
+                          key: Key('matches-batch-status-${_queue.indexOf(item)}'),
+                          maxLines: 2,
+                          softWrap: true,
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.visible,
                           style: TextStyle(color: _statusColor(item), fontSize: 8,
-                            fontWeight: FontWeight.w800)),
+                            height: 1.05, fontWeight: FontWeight.w800)),
                       ],
                     ),
                   );
