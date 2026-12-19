@@ -4249,8 +4249,6 @@ class _AnalysisMatchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final complete = record.isComplete;
-    final accent = !complete ? CodmColors.medium
-        : won ? const Color(0xFF00E96B) : const Color(0xFFFF3157);
     final resultLabel = !complete ? strings('incomplete').toUpperCase()
         : won ? strings('win').toUpperCase() : strings('loss').toUpperCase();
     final kd = CodmStatsCalculator.formatKd(
