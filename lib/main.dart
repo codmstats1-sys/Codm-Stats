@@ -1291,8 +1291,14 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _FieldLabel(s('date')),
-          OutlinedButton.icon(
+          FilledButton.icon(
             key: const Key('manual-entry-date'),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white,
+              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            ),
             onPressed: () async {
               final value = await showDatePicker(context: context, initialDate: _date ?? DateTime.now(),
                 firstDate: DateTime(2018), lastDate: DateTime.now());
@@ -1348,8 +1354,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           ),
           const SizedBox(height: 16),
           FilledButton.icon(
-            style: FilledButton.styleFrom(backgroundColor: CodmColors.accent,
-              foregroundColor: CodmColors.background, padding: const EdgeInsets.all(14)),
+            key: const Key('manual-entry-save'),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white,
+              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+              padding: const EdgeInsets.all(14),
+            ),
             onPressed: _save, icon: const Icon(Icons.save_outlined), label: Text(s('save')),
           ),
           const SizedBox(height: 8),
@@ -3721,7 +3732,14 @@ Future<MatchRecord?> _showProfileMatchEditor(
                 DropdownMenuItem(value: 'DERROTA', child: Text(strings('loss')))],
               onChanged: (v) { if (v != null) setDialogState(() => outcome = v); }),
             const SizedBox(height: 8),
-            OutlinedButton.icon(
+            FilledButton.icon(
+              key: const Key('edit-match-date'),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF0B1D35),
+                foregroundColor: Colors.white,
+                textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              ),
               onPressed: () async {
                 final picked = await showDatePicker(context: dialogContext,
                   initialDate: date, firstDate: DateTime(2018), lastDate: DateTime.now());
@@ -3732,9 +3750,24 @@ Future<MatchRecord?> _showProfileMatchEditor(
           ],
         )),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext),
-            child: Text(strings('cancel'))),
-          FilledButton(onPressed: () {
+          FilledButton(
+            key: const Key('edit-match-cancel'),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white,
+              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+            ),
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(strings('cancel')),
+          ),
+          FilledButton(
+            key: const Key('edit-match-save'),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0B1D35),
+              foregroundColor: Colors.white,
+              textStyle: const TextStyle(fontWeight: FontWeight.w900),
+            ),
+            onPressed: () {
             final k = int.tryParse(kills.text.trim());
             final d = int.tryParse(deaths.text.trim());
             final a = int.tryParse(assists.text.trim());
