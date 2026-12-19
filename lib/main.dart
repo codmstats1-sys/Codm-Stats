@@ -320,6 +320,7 @@ class _CodmHomePageState extends State<CodmHomePage>
     with SingleTickerProviderStateMixin {
   int _selectedIndex = 0;
   int _profileIntroVersion = 0;
+  int _hudReplayVersion = 0;
   late final AnimationController _tabTransition = AnimationController(
     vsync: this, duration: const Duration(milliseconds: 320),
   );
@@ -445,19 +446,24 @@ class _CodmHomePageState extends State<CodmHomePage>
   Widget build(BuildContext context) {
     final labels = [s('matches'), s('profile'), s('analysis'), s('backups'), s('about')];
     final pages = <Widget>[
-      MatchEntryScreen(
+      _HudReplayScope(
+        version: _selectedIndex == 0 ? _hudReplayVersion : 0,
+        child: MatchEntryScreen(
         strings: s, records: _records, onSave: _saveMatch,
         onSaveBatch: _saveMatchesBatch,
         onEdit: _updateMatch, onDelete: _deleteMatch,
         onDeleteAll: _deleteAllMatches,
-      ),
+      )),
       ProfileScreen(strings: s, name: _playerName, records: _records,
           animationVersion: _profileIntroVersion,
           onNameChanged: _setName, avatarId: _avatarId, onAvatarChanged: _setAvatar,
           language: _language, onLanguageChanged: _setLanguage,
           kdGoal: _kdGoal, onKdGoalChanged: _setKdGoal,
           onEditMatch: _updateMatch, onDeleteMatch: _deleteMatch),
-      AnalysisScreen(strings: s, records: _records, onEditMatch: _updateMatch),
+      _HudReplayScope(
+        version: _selectedIndex == 2 ? _hudReplayVersion : 0,
+        child: AnalysisScreen(strings: s, records: _records, onEditMatch: _updateMatch),
+      ),
       BackupScreen(strings: s, repository: widget.repository, onRestored: _afterBackupRestore),
       AboutScreen(strings: s),
     ];
@@ -493,6 +499,7 @@ class _CodmHomePageState extends State<CodmHomePage>
           if (index == _selectedIndex) return;
           setState(() {
             _selectedIndex = index;
+            _hudReplayVersion++;
             if (index == 1) _profileIntroVersion++;
           });
           _tabTransition.forward(from: 0);
@@ -611,8 +618,19 @@ class _CardPressFeedbackState extends State<_CardPressFeedback> {
   );
 }
 
+class _HudReplayScope extends InheritedWidget {
+  const _HudReplayScope({required this.version, required super.child});
+  final int version;
+
+  static int versionOf(BuildContext context) =>
+      context.de dependOnInheritedWidgetOfExactType<_HudReplayScope>()?.version ?? 0;
+
+  @override
+  bool updateShouldNotify(_HudReplayScope oldWidget) => version != oldWidget.version;
+}
+
 class _HudIntro extends StatefulWidget {
-  const _HudIntro({required this.child, this.delay = Duration.zero});
+  const _HudIntro({super.key, required this.child, this.delay = Duration.zero});
   final Widget child;
   final Duration delay;
 
@@ -623,11 +641,19 @@ class _HudIntro extends StatefulWidget {
 class _HudIntroState extends State<_HudIntro>
     with SingleTickerProviderStateMixin {
   late final AnimationController _entry = AnimationController(
-    vsync: this, duration: const Duration(milliseconds: 440));
+    vsync: this, duration: const Duration(milliseconds: 480));
+  int _scopeVersion = 0;
+  bool _started = false;
 
   @override
   void initState() {
     super.initState();
+    _startEntry();
+  }
+
+  void _startEntry() {
+    _entry.stop();
+    _entry.value = 0;
     if (widget.delay == Duration.zero) {
       _entry.forward();
     } else {
@@ -635,6 +661,23 @@ class _HudIntroState extends State<_HudIntro>
         if (mounted) _entry.forward();
       });
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final nextVersion = _HudReplayScope.versionOf(context);
+    if (_started && nextVersion != _scopeVersion && nextVersion > 0) {
+      _startEntry();
+    }
+    _scopeVersion = nextVersion;
+    _started = true;
+  }
+
+  @override
+  void didUpdateWidget(covariant _HudIntro oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.delay != widget.delay) _startEntry();
   }
 
   @override
@@ -648,12 +691,30 @@ class _HudIntroState extends State<_HudIntro>
     animation: _entry,
     child: widget.child,
     builder: (context, child) {
-      final value = Curves.easeOutCubic.transform(_entry.value);
+      final t = _entry.value;
+      final eased = Curves.easeOutCubic.transform(t);
+      final brightness = t < .65
+          ? .88 + (.18 * Curves.easeOutCubic.transform(t / .65))
+          : 1.06 - (.06 * Curves.easeOutCubic.transform((t - .65) / .35));
+      final matrix = <double>[
+        brightness, 0, 0, 0, 0,
+        0, brightness, 0, 0, 0,
+        0, 0, brightness, 0, 0,
+        0, 0, 0, 1, 0,
+      ];
       return Opacity(
-        opacity: .62 + (.38 * value),
+        opacity: .62 + (.38 * eased),
         child: Transform.translate(
-          offset: Offset(0, 9 * (1 - value)),
-          child: Transform.scale(scale: .992 + (.008 * value), child: child),
+          offset: Offset(0, 9 * (1 - eased) - (t > .65 ? (1 - Curves.easeOutCubic.transform((t - .65) / .35)) : 0)),
+          child: Transform.scale(
+            scale: t < .65
+                ? .992 + (.010 * Curves.easeOutCubic.transform(t / .65))
+                : 1.002 - (.002 * Curves.easeOutCubic.transform((t - .65) / .35)),
+            child: ColorFiltered(
+              colorFilter: ColorFilter.matrix(matrix),
+              child: child,
+            ),
+          ),
         ),
       );
     },
@@ -3898,12 +3959,11 @@ class _AnalysisMatchCard extends StatelessWidget {
     children: [
       const Text('K/D', style: TextStyle(color: Colors.white,
         fontSize: 10, fontWeight: FontWeight.w900, height: 1.0,
-        shadows: [Shadow(color: Color(0xCCFFFFFF), blurRadius: 4)])),
+        shadows: [Shadow(color: Color(0x55FFFFFF), blurRadius: 2)])),
       const SizedBox(width: 3),
       Text(kd, style: const TextStyle(color: Colors.white,
         fontSize: 11, fontWeight: FontWeight.w900, height: 1.0,
-        shadows: [Shadow(color: Color(0xFFFFFFFF), blurRadius: 6),
-          Shadow(color: Color(0x99FFFFFF), blurRadius: 10)])),
+        shadows: [Shadow(color: Color(0x66FFFFFF), blurRadius: 3)])),
     ],
   );
 
