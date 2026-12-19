@@ -40,13 +40,10 @@ jobs:
           import re
           path = Path("android/settings.gradle.kts")
           source = path.read_text()
-          match = re.search(r"(?s)(pluginManagement\\s*\\{.*?repositories\\s*\\{)(.*?)(\\})", source)
-          if not match:
+          if "pluginManagement" not in source or "repositories {" not in source:
               raise SystemExit("Could not locate pluginManagement.repositories in settings.gradle.kts")
-          repositories = match.group(2)
-          if not re.search(r"(?m)^\\s*mavenCentral\\(\\)\\s*$", repositories):
-              repositories = "            mavenCentral()\\n" + repositories
-              source = source[:match.start(2)] + repositories + source[match.end(2):]
+          if "mavenCentral()" not in source:
+              source = source.replace("repositories {", "repositories {\\n        mavenCentral()", 1)
               path.write_text(source)
           print("Gradle plugin repositories include Maven Central.")
           PY
