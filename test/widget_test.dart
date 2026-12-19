@@ -808,16 +808,12 @@ void main() {
     expect(batchCancel.style?.foregroundColor?.resolve({}), Colors.white);
     expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
     expect(batchApply.style?.foregroundColor?.resolve({}), Colors.white);
-    expect(find.descendant(
-      of: find.byKey(const Key('batch-edit-map')),
-      matching: find.byWidgetPredicate((widget) =>
-        widget is Text && widget.style?.fontSize == 13),
-    ), findsOneWidget);
-    expect(find.descendant(
-      of: find.byKey(const Key('batch-edit-result')),
-      matching: find.byWidgetPredicate((widget) =>
-        widget is Text && widget.style?.fontSize == 13),
-    ), findsOneWidget);
+    final mapValue = tester.widget<Text>(
+      find.byKey(const Key('batch-edit-map-item-RAID')));
+    final resultValue = tester.widget<Text>(
+      find.byKey(const Key('batch-edit-result-item-win')));
+    expect(mapValue.style?.fontSize, 13);
+    expect(resultValue.style?.fontSize, 13);
     await tester.tap(find.byKey(const Key('batch-edit-cancel')));
     await tester.pumpAndSettle();
 
