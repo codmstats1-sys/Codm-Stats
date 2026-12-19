@@ -585,3 +585,13 @@ Nunca depender apenas do histórico da conversa.
 - Não alterar dimensões, conteúdo, miniaturas, controles, ações, cálculos, OCR, avatares, cabeçalho/banner ou outras telas.
 - Código em lib/main.dart. Validação de Analyze, testes, NDK, Build Release APK e Upload APK pendente em uma única execução final; não gerar APK intermediário.
 - Validação visual no aparelho permanece separada da CI.
+
+
+## GO596 — reforço das cores das animações e dos três anéis do Perfil (19/12/2026)
+- Solicitação: tornar o verde de vitória e o vermelho de derrota dos cards do Histórico/Últimas Partidas mais visíveis; clarear vermelho, amarelo e verde dos três anéis do Perfil (KD, KD de Impacto e Taxa de Vitórias).
+- Cards: paleta atualizada para verde #52D68A / #A0F0B9 e vermelho #F07885 / #FFB0B8. Glow externo, contorno animado e feixe móvel receberam reforço moderado; animação contínua e distinção vitória/derrota preservadas.
+- Anéis do Perfil: novas cores exclusivas #EF5350, #FFE066 e #39D98A. As cores gerais dos demais indicadores permanecem inalteradas.
+- Mantidos dimensões, espessuras, estrutura, textos, miniaturas, controles, cálculos, faixas de classificação, OCR, avatares, cabeçalho/banner e demais telas.
+- Arquivos: lib/main.dart, lib/theme/codm_theme.dart e test/widget_test.dart. Teste automatizado registra a nova paleta dos três anéis.
+- Commits: tema `5c13b9fb4589485a155ddfe44ae09cb84e651de0`; código `179ada775ba2019fdec1091c7190a0c45650c504`; teste `99d3b6fd406268fb1ea399a2e6c5e721b34959eb`.
+- Aguardar uma única execução final de Analyze, Run tests, Preinstall NDK, Build release APK e Upload APK. Não entregar APK intermediário; validação visual no aparelho permanece separada.
