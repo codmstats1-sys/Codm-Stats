@@ -880,6 +880,10 @@ void main() {
     expect(find.text('PRIVACIDADE E USO DE DADOS'), findsOneWidget);
     expect(find.text('CONEXÃO COM A INTERNET'), findsOneWidget);
     expect(find.text('VERSÃO DO APLICATIVO'), findsOneWidget);
+    final versionTitle = find.text('VERSÃO DO APLICATIVO');
+    await tester.ensureVisible(versionTitle);
+    await tester.tap(versionTitle);
+    await tester.pumpAndSettle();
     expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText() == 'NOME: CODM STATS'), findsOneWidget);
     expect(find.text('VERSÃO: 1.0.0'), findsOneWidget);
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
