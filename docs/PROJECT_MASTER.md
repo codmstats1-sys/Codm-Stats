@@ -1184,3 +1184,17 @@ Começar com:
 - Artefato `codm-stats-android-release`, ID `17280564969`, ZIP 47.173.979 bytes, SHA-256 `4f85356984373bee46eff3b442774b713154836d83c4a38631b2c567c813f9df`, expira em 02/01/2027.
 - APK extraído e verificado: `app-release.apk`, 92.271.436 bytes, SHA-256 `6f230c5a123bfb23eedd07aca70ab8d2c205855db3e33b386b2661bcc1f9d421`. ZIP íntegro; contém o APK esperado.
 - Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50418914558.
+
+
+## GO568 — Brilho do KD e animação HUD dos cards (18/12/2026)
+- Solicitação: reduzir o brilho do K/D e reproduzir nos cards a animação de entrada existente no HTML final.
+- lib/main.dart: brilho branco do rótulo KD reduzido (opacidade 0x55, blur 2) e do valor (opacidade 0x66, blur 3), mantendo texto branco puro e peso w900.
+- _HudIntro alinhado aos keyframes de codmHudEnter: duração 480 ms, opacidade, deslocamento vertical, pequena escala e pico transitório de brilho. Criado _HudReplayScope para reiniciar a animação ao reentrar nas abas Partidas e Análise, sem recriar telas nem descartar filtros/estado.
+- Correção final de Analyze: removido parâmetro key não utilizado do construtor privado _HudIntro.
+- Commits de implementação: c65804a25e06917aecc68b56a08742ab0a3cd0e0, e12d0b4ea9fb2cbacb376531e57a1167eaa194fb, 6eb396af86046346c4f931b7afad6fa0dd15dc09; correção final: 98bca96874bf67c39fc4406d02a72c0c9e7e8f52.
+- Execuções intermediárias #879–#881 falharam em Analyze durante a sequência de implementação/correção; não geraram APK válido para GO568.
+- GitHub Actions #882 / run ID 50420912913, commit 98bca96874bf67c39fc4406d02a72c0c9e7e8f52: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK aprovados.
+- Artefato codm-stats-android-release, ID 17282310287, ZIP 47.186.249 bytes, SHA-256 8146020d38b91f751f6a990792595a390b48ba972ab5b38278d9bd039af91a8a, expira em 02/01/2027.
+- APK extraído e verificado: app-release.apk, 92.271.436 bytes, SHA-256 c978798f7a5e0f600a8b3558b769000d3bba5c01c4a4a3770c71a3d4d11edb1b. ZIP íntegro e contém o APK esperado.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50420912913.
+- Status: CI e APK aprovados; validação visual/funcional no RedMagic 7 ainda depende da instalação e confirmação do usuário. Não confundir aprovação de CI com aprovação visual.
