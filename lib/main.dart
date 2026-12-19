@@ -1830,7 +1830,7 @@ class _CompetitivePanel extends StatelessWidget {
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
             foregroundColor: Colors.white, textStyle: const TextStyle(fontWeight: FontWeight.w900)),
-          onPressed: () => Navigator.pop(ctx, controller.text), child: Text(strings('saveGoal')),
+          onPressed: () => Navigator.pop(ctx, controller.text), child: Text(strings('saveName')),
         ),
       ],
     ));
@@ -3738,6 +3738,7 @@ Future<MatchRecord?> _showProfileMatchEditor(
               labelText: strings('score'), isDense: true,
               labelStyle: const TextStyle(fontSize: 11),
               contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13))),
+            const SizedBox(height: 10),
             Row(children: [
               Expanded(child: TextField(controller: kills, keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: strings('kills'), isDense: true,
