@@ -1667,3 +1667,9 @@ Começar com:
 - O texto DERROTA usa o mesmo vermelho do segmento luminoso da animação dos cards.
 - Registros incompletos continuam com texto branco.
 - Alteração restrita ao rótulo de resultado dos cards compartilhados entre Histórico e Últimas Partidas da Análise; sem mudanças de layout.
+
+
+## GO600/GO601 — correção de sintaxe e validação
+- A primeira execução GO600 identificou erro de fechamento de widget após retirar o container de glow; o bloco foi corrigido.
+- Os testes de regressão GO600 e GO601 foram reposicionados dentro de main() para serem descobertos pelo runner Flutter.
+- GO601 mantém o rótulo VITÓRIA em verde esmeralda e DERROTA em vermelho, com registros incompletos em branco.

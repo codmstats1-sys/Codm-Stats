@@ -4480,7 +4480,6 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
                 ),
               ],
             ),
-          ),
         );
       },
     );
