@@ -4393,6 +4393,12 @@ class _MatchActionButton extends StatelessWidget {
     ),
   );
 }
+// Paleta de resultado dos cards de partidas, compartilhada por Histórico e Análise.
+const Color matchCardVictoryBaseColor = Color(0xFF6B8E23); // verde abacate
+const Color matchCardVictoryPeakColor = Color(0xFFA4C639);
+const Color matchCardDefeatBaseColor = Color(0xFF8A0303); // vermelho-sangue
+const Color matchCardDefeatPeakColor = Color(0xFFC1121F);
+
 class _MatchCardContinuousNeon extends StatefulWidget {
   const _MatchCardContinuousNeon({required this.child, required this.won, required this.enabled});
   final Widget child;
@@ -4447,10 +4453,10 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
 
   @override
   Widget build(BuildContext context) {
-    // Paleta mais visível, mantendo o brilho controlado e o movimento contínuo.
+    // Cores sólidas de abacate e vermelho-sangue; o feixe não clareia para branco.
     final base = !widget.enabled ? CodmColors.medium
-        : widget.won ? const Color(0xFF00E676) : const Color(0xFFFF1744);
-    final peak = widget.won ? const Color(0xFFB9FFD4) : const Color(0xFFFF9AA8);
+        : widget.won ? matchCardVictoryBaseColor : matchCardDefeatBaseColor;
+    final peak = widget.won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor;
     return AnimatedBuilder(
       animation: Listenable.merge([_pulse, _rotation, _beam]),
       child: widget.child,
@@ -4506,8 +4512,8 @@ class _MatchCardNeonPainter extends CustomPainter {
       ..strokeWidth = 2.6
       ..shader = SweepGradient(
         transform: GradientRotation(rotation * 6.28318530718),
-        colors: [Colors.transparent, color.withValues(alpha: .38),
-          color.withValues(alpha: .98), Colors.white.withValues(alpha: .72),
+        colors: [Colors.transparent, color.withValues(alpha: .48),
+          color.withValues(alpha: .98), color.withValues(alpha: .82),
           color.withValues(alpha: .98), Colors.transparent],
         stops: const [0, .58, .73, .76, .80, 1],
       ).createShader(ringRect);
@@ -4518,7 +4524,7 @@ class _MatchCardNeonPainter extends CustomPainter {
     final beamRect = Rect.fromLTWH(x, 0, size.width * .34, 3);
     final beamPaint = Paint()
       ..shader = LinearGradient(colors: [Colors.transparent,
-        Color.lerp(color, Colors.white, .30)!, color.withValues(alpha: .82),
+        color.withValues(alpha: .68), color.withValues(alpha: .92),
         Colors.transparent]).createShader(beamRect)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2)
       ..color = color.withValues(alpha: opacity.clamp(0.0, .62));
@@ -4626,7 +4632,8 @@ class _AnalysisMatchCard extends StatelessWidget {
     return _CardPressFeedback(child: _HudIntro(
       delay: entryDelay, duration: entryDuration,
       enabled: animateEntry, child: Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      key: Key('match-card-spacing-$keyPrefix-${record.id}'),
+      padding: const EdgeInsets.only(bottom: 14),
       child: _MatchCardContinuousNeon(
         won: won,
         enabled: complete,
