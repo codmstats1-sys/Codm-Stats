@@ -810,8 +810,16 @@ void main() {
     expect(batchApply.style?.foregroundColor?.resolve({}), Colors.white);
     final batchMap = tester.widget<DropdownButtonFormField<String>>(find.byKey(const Key('batch-edit-map')));
     final batchResult = tester.widget<DropdownButtonFormField<String>>(find.byKey(const Key('batch-edit-result')));
-    expect(batchMap.style?.fontSize, 13);
-    expect(batchResult.style?.fontSize, 13);
+    expect(find.descendant(
+      of: find.byKey(const Key('batch-edit-map')),
+      matching: find.byWidgetPredicate((widget) =>
+        widget is Text && widget.style?.fontSize == 13),
+    ), findsOneWidget);
+    expect(find.descendant(
+      of: find.byKey(const Key('batch-edit-result')),
+      matching: find.byWidgetPredicate((widget) =>
+        widget is Text && widget.style?.fontSize == 13),
+    ), findsOneWidget);
     await tester.tap(find.byKey(const Key('batch-edit-cancel')));
     await tester.pumpAndSettle();
 
