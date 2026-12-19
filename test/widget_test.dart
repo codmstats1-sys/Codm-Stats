@@ -446,9 +446,15 @@ void main() {
     final deathGlyph = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('☠')));
     expect(deathGlyph.style?.color, Colors.white);
+    final kdLabel = tester.widget<Text>(find.descendant(
+      of: historyCard, matching: find.text('K/D')));
+    expect(kdLabel.style?.color, Colors.white);
+    expect(kdLabel.style?.fontWeight, FontWeight.w900);
     final kdValue = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('2.00')));
-    expect(kdValue.style?.color, const Color(0xFF58DFF8));
+    expect(kdValue.style?.color, Colors.white);
+    expect(kdValue.style?.fontWeight, FontWeight.w900);
+    expect(kdValue.style?.shadows, isNotEmpty);
     expect(resultLabel.style?.color, Colors.white);
 
     final unknownCard = find.byKey(const Key('history-card-history-unknown-map'));
