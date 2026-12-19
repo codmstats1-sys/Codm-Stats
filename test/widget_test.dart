@@ -1107,3 +1107,12 @@ void main() {
 
 
 }
+
+
+test('GO600 documents border-only clipping for match-card animation', () {
+  final source = File('lib/main.dart').readAsStringSync();
+  expect(source, contains('Path.combine(PathOperation.difference, outer, inner)'));
+  expect(source, contains('canvas.clipPath(borderBand)'));
+  expect(source, contains('canvas.restore()'));
+  expect(source, isNot(contains('MaskFilter.blur(BlurStyle.normal, 2.2)')));
+});

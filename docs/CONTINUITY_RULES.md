@@ -1651,3 +1651,12 @@ Começar com:
 - Reduzido o glow externo para não invadir visualmente o conteúdo interno. Nenhuma alteração nos anéis do Perfil, OCR, avatares, cabeçalho/banner ou demais telas.
 - Testes de widget atualizados para a nova paleta. Arquivos: lib/main.dart, test/widget_test.dart, docs/PROJECT_MASTER.md, docs/CONTINUITY_RULES.md.
 - Validar Analyze, testes, NDK, Build release APK e Upload APK na mesma execução CI; inspeção visual no RedMagic 7 continua necessária.
+
+
+## GO600 — animação confinada à borda dos cards
+- Correção de feedback: no GO599 o brilho da animação ainda parecia avançar para o interior dos cards.
+- A pintura animada agora é recortada por uma faixa perimetral (diferença entre dois retângulos arredondados), impedindo matematicamente que o segmento e seu brilho sejam desenhados na área interna.
+- Removido o glow externo do container; a animação fica limitada à faixa da borda.
+- Mantidas paleta esmeralda/vermelha, velocidade, comprimento do segmento, conteúdo, dimensões e espaçamento dos cards.
+- Aplicação compartilhada por Histórico e Últimas Partidas da Análise.
+- Exigir Analyze, testes, NDK, build release e upload do APK aprovados; validação visual final no RedMagic 7.

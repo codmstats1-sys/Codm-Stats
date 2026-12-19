@@ -4463,16 +4463,7 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
       builder: (context, child) {
         final phase = Curves.easeInOut.transform(_pulse.value);
         final border = Color.lerp(base, peak, phase)!;
-        final glow = .16 + phase * .16;
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: widget.enabled ? [
-              BoxShadow(color: peak.withValues(alpha: glow),
-                blurRadius: 7 + phase * 4, spreadRadius: .3),
-            ] : const [],
-          ),
-          child: ClipRRect(
+        return ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: Stack(
               fit: StackFit.passthrough,
@@ -4505,9 +4496,21 @@ class _MatchCardNeonPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final borderRect = (Offset.zero & size).deflate(2.2);
+    // Recorta todo el dibujo a una banda perimetral: el brillo no puede
+    // invadir el fondo ni el contenido interno del card.
+    final outerRect = (Offset.zero & size).deflate(.2);
+    final innerRect = (Offset.zero & size).deflate(4.2);
+    final outer = Path()..addRRect(RRect.fromRectAndRadius(
+      outerRect, const Radius.circular(15.8)));
+    final inner = Path()..addRRect(RRect.fromRectAndRadius(
+      innerRect, const Radius.circular(12.0)));
+    final borderBand = Path.combine(PathOperation.difference, outer, inner);
+    canvas.save();
+    canvas.clipPath(borderBand);
+
     final borderPath = Path()
-      ..addRRect(RRect.fromRectAndRadius(borderRect, const Radius.circular(13.8)));
+      ..addRRect(RRect.fromRectAndRadius(
+        (Offset.zero & size).deflate(1.5), const Radius.circular(14.5)));
     final metric = borderPath.computeMetrics().first;
     final length = metric.length;
     const segmentFraction = .19;
@@ -4524,24 +4527,24 @@ class _MatchCardNeonPainter extends CustomPainter {
 
     final trackPaint = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.35
-      ..color = color.withValues(alpha: .30);
+      ..strokeWidth = 1.2
+      ..color = color.withValues(alpha: .24);
     canvas.drawPath(borderPath, trackPaint);
 
     final glowPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = 4.0
-      ..color = color.withValues(alpha: .55)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.2);
+      ..strokeWidth = 2.2
+      ..color = color.withValues(alpha: .48);
     canvas.drawPath(movingSegment, glowPaint);
 
     final segmentPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = 2.4
+      ..strokeWidth = 1.5
       ..color = color;
     canvas.drawPath(movingSegment, segmentPaint);
+    canvas.restore();
   }
 
   @override
