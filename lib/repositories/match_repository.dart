@@ -116,7 +116,7 @@ class MatchRepository {
       existing, record.map, <String, DateTime>{}));
     records.insert(0, stamped);
     // O HTML oficial limita o histórico principal às 20 partidas mais recentes.
-    final payload = records.take(20).map((item) => item.toLegacyJson()).toList();
+    final payload = records.map((item) => item.toLegacyJson()).toList();
     return _preferences.setString(storageKey, jsonEncode(payload));
   }
 
@@ -139,7 +139,7 @@ class MatchRepository {
       ...stampedIncoming,
       ...existing.where((record) => !incomingIds.contains(record.id)),
     ];
-    final payload = merged.take(20).map((record) => record.toLegacyJson()).toList();
+    final payload = merged.map((record) => record.toLegacyJson()).toList();
     return _preferences.setString(storageKey, jsonEncode(payload));
   }
 
@@ -427,7 +427,7 @@ class MatchRepository {
   Future<bool> replaceAll(List<MatchRecord> records) {
     return _preferences.setString(
       storageKey,
-      jsonEncode(_ensureMapAddedAt(records).take(20).map((item) => item.toLegacyJson()).toList()),
+      jsonEncode(_ensureMapAddedAt(records).map((item) => item.toLegacyJson()).toList()),
     );
   }
 

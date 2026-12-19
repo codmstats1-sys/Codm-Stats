@@ -1356,3 +1356,12 @@ Começar com:
 - APK extraído: `app-release.apk`, 92,599,148 bytes.
 - SHA-256 do APK: `0a8fe0c5cff73077c6c2055b9481b9f67a302a03ea0d4a0e0fa272116f0455a3`.
 - O ZIP foi extraído e o APK verificado localmente. A validação visual e funcional final ainda depende de instalação no dispositivo Android de referência.
+
+
+## GO579 — Histórico escalável e retenção integral (19/12/2026)
+- Removido o limite de 20 partidas de `save`, `saveAll` e `replaceAll` no `MatchRepository`; novos registros não descartam partidas antigas.
+- Histórico recebe busca textual por mapa, modo, resultado e placar.
+- Cada mês mostra inicialmente 30 partidas; botão de carregar mais expande somente o mês selecionado. Todos os registros permanecem acessíveis.
+- Agrupamento mensal/ano, cards e ações existentes preservados. Últimas Partidas, OCR, avatares, Perfil e cabeçalho/banner não foram intencionalmente alterados.
+- Teste de repositório atualizado para validar retenção acima de 20 partidas.
+- Pendente: Analyze, testes, Build Release APK e Upload APK; validação visual no aparelho permanece separada.

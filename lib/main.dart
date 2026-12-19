@@ -1166,9 +1166,12 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   ];
 
   @override
+  final _historySearchController = TextEditingController();
+  final Map<String, int> _historyVisibleCounts = {};
+
   void dispose() {
     _score.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
-    _accuracy.dispose(); _impact.dispose(); super.dispose();
+    _accuracy.dispose(); _impact.dispose(); _historySearchController.dispose(); super.dispose();
   }
 
   String _dateText(DateTime d) =>
@@ -1367,10 +1370,24 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           ),
       ]),
       const SizedBox(height: 8),
+      if (widget.records.isNotEmpty)
+        Padding(padding: const EdgeInsets.only(bottom: 9), child: TextField(
+          key: const Key('history-search'), controller: _historySearchController,
+          onChanged: (_) => setState(() => _historyVisibleCounts.clear()),
+          style: const TextStyle(color: CodmColors.text, fontSize: 12),
+          decoration: InputDecoration(
+            hintText: s.language == 'en' ? 'SEARCH MAP, MODE OR RESULT' : s.language == 'es' ? 'BUSCAR MAPA, MODO O RESULTADO' : 'BUSCAR MAPA, MODO OU RESULTADO',
+            prefixIcon: const Icon(Icons.search, color: CodmColors.accent, size: 18), isDense: true, filled: true, fillColor: CodmColors.panel,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: CodmColors.border)),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: CodmColors.border)),
+          ),
+        )),
       if (widget.records.isEmpty)
         _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
       else ...() {
-        final ordered = widget.records.toList()
+        final query = _historySearchController.text.trim().toLowerCase();
+        final ordered = widget.records.where((record) => query.isEmpty || record.map.toLowerCase().contains(query) || record.mode.toLowerCase().contains(query) || record.outcome.toLowerCase().contains(query) || record.score.toLowerCase().contains(query)).toList()
           ..sort((a, b) => b.date.compareTo(a.date));
         final groups = <String, List<MatchRecord>>{};
         for (final record in ordered) {
@@ -1378,6 +1395,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           groups.putIfAbsent(monthKey, () => <MatchRecord>[]).add(record);
         }
         final monthKeys = groups.keys.toList()..sort((a, b) => b.compareTo(a));
+        if (groups.isEmpty) return [_Panel(child: Text(s.language == 'en' ? 'NO MATCHES FOUND' : s.language == 'es' ? 'NO SE ENCONTRARON PARTIDAS' : 'NENHUMA PARTIDA ENCONTRADA', style: const TextStyle(color: CodmColors.muted)))];
         return [
           for (var groupIndex = 0; groupIndex < monthKeys.length; groupIndex++)
             _Panel(
@@ -1397,7 +1415,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                   subtitle: Text('${groups[monthKeys[groupIndex]]!.length} ${s('matches').toLowerCase()}',
                     style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
                   children: [
-                    for (var index = 0; index < groups[monthKeys[groupIndex]]!.length; index++)
+                    for (var index = 0; index < (groups[monthKeys[groupIndex]]!.length < (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30) ? groups[monthKeys[groupIndex]]!.length : (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30)); index++)
                       _AnalysisMatchCard(
                         key: Key('history-card-${groups[monthKeys[groupIndex]]![index].id}'),
                         record: groups[monthKeys[groupIndex]]![index],
@@ -1412,7 +1430,15 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                         onDelete: () => _deleteHistoryMatch(groups[monthKeys[groupIndex]]![index]),
                       ),
                     ],
-                  ),
+                    if (groups[monthKeys[groupIndex]]!.length > (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30))
+                      Padding(padding: const EdgeInsets.only(top: 7), child: OutlinedButton.icon(
+                        key: Key('history-load-more-${monthKeys[groupIndex]}'),
+                        onPressed: () => setState(() => _historyVisibleCounts[monthKeys[groupIndex]] = (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30) + 30),
+                        icon: const Icon(Icons.expand_more, size: 17),
+                        label: Text(s.language == 'en' ? 'LOAD 30 MORE' : s.language == 'es' ? 'CARGAR 30 MÁS' : 'CARREGAR MAIS 30'),
+                        style: OutlinedButton.styleFrom(foregroundColor: CodmColors.accent, side: const BorderSide(color: CodmColors.border)),
+                      )),
+                  ],
                 ),
               ),
             ),

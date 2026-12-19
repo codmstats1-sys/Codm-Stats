@@ -66,10 +66,10 @@ void main() {
     expect(saved[1].printPartida, second.printPartida);
   });
 
-  test('saveAll replaces matching IDs and keeps only the 20 newest records', () async {
+  test('saveAll replaces matching IDs and preserves complete history beyond 20 records', () async {
     final preferences = await SharedPreferences.getInstance();
     final repository = MatchRepository(preferences);
-    for (var i = 0; i < 20; i++) {
+    for (var i = 0; i < 25; i++) {
       await repository.save(record('old-$i', 'RAID'));
     }
 
@@ -78,9 +78,10 @@ void main() {
     expect(await repository.saveAll([replacement, ...newest]), isTrue);
 
     final saved = repository.getAll();
-    expect(saved, hasLength(20));
+    expect(saved, hasLength(27));
     expect(saved.where((item) => item.id == 'old-0'), hasLength(1));
     expect(saved.take(3).map((item) => item.id), ['old-0', 'new-0', 'new-1']);
+    expect(saved.any((item) => item.id == 'old-24'), isTrue);
   });
   test('deleteAll removes every match record', () async {
     final preferences = await SharedPreferences.getInstance();
