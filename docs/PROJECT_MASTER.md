@@ -1,7 +1,7 @@
 # CODM STATS — Documento Mestre do Projeto
 
 > Documento vivo de continuidade. Atualizar ao final de cada etapa concluída e antes de encerrar uma conversa longa.
-> Última atualização: 2026-12-11 — GO 520 (fila de prints em lote; validação de CI e APK concluída).
+> Última atualização: 2026-12-19 — GO583 (CI integral aprovada e APK release verificado).
 
 ## 1. Identificação e fonte oficial
 - Repositório: https://github.com/codmstats1-sys/Codm-Stats
@@ -1452,3 +1452,13 @@ Começar com:
 - Revisão final de código/testes: `7c98b0ed609569467f2ac088f92b6b94baa3368b`.
 - GitHub Actions para a revisão final e APK release ainda não foram confirmados por esta consulta; não considerar a etapa compilada nem entregar APK até confirmar Analyze, Run tests, Build release APK e Upload APK.
 - Validação visual no RedMagic 7 permanece pendente.
+
+## GO583 — Correção dos testes e validação final da GO582 (19/12/2026)
+- Investigação das execuções #966 e #967 confirmou duas expectativas de teste desatualizadas, sem falha de Analyze ou no código de produção: o teste do modal ainda esperava o título com travessão; o teste da seção Sobre procurava o nome do aplicativo sem expandir o cartão VERSÃO DO APLICATIVO.
+- Corrigido exclusivamente `test/widget_test.dart`: expectativa do título alinhada a `CODM STATS INFORMAÇÕES`; teste passa a expandir o cartão de versão antes de verificar os textos em RichText. Nenhuma alteração em `lib/main.dart`, traduções, identidade visual, Perfil, cabeçalho/banner, avatares, OCR, cálculos ou navegação.
+- Commit de correção: `1ebf6247d883eeb1cb49bb4364d3919c4624fc51`; ajuste de expansão do cartão: `52a792d57894e5d5556cfeec600041dca67bc492`.
+- GitHub Actions #969, run ID `50511659468`, branch `flutter-migration`, commit `52a792d57894e5d5556cfeec600041dca67bc492`: tentativa 1 passou Analyze e testes, mas o Build Release foi temporariamente bloqueado por HTTP 429 do Maven Central. A tentativa 2 (reexecução dos jobs falhos) passou integralmente: Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK = SUCCESS.
+- Artefato `codm-stats-android-release`, ID `17319701689`, ZIP `CODM_STATS_GO583.zip`, tamanho 47.274.145 bytes; SHA-256 ZIP `9866cd914148f7b96d796cada2bb22537f390b16c80bb633c52ef79f3f1b3346`. Expira em 02/01/2027.
+- APK extraído em `/mnt/data/codm_stats_go583/app-release.apk`, tamanho 92.615.532 bytes; SHA-256 APK `512d7de1515c793dde009824ce0eb43dc2977bc6adc81663600b302d1cbbe15c`. Identificado como pacote Android; verificação `unzip -t` concluída sem erros.
+- Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50511659468.
+- GO582 validada por CI e APK. A validação visual/funcional no RedMagic 7 continua pendente até instalação e conferência pelo usuário.
