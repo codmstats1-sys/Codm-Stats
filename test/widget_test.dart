@@ -924,6 +924,14 @@ void main() {
     expect(saved.single.kills, 25);
     expect(saved.single.printPartida, startsWith('/mock/'));
     expect(find.text('SALVA'), findsOneWidget);
+
+    final closeAnalyzed = find.byKey(const Key('matches-batch-close-analyzed'));
+    expect(closeAnalyzed, findsOneWidget);
+    await tester.tap(closeAnalyzed);
+    await tester.pump();
+    expect(find.byKey(const Key('matches-batch-result-0')), findsNothing);
+    expect(find.text('RAID  ·  3-1'), findsNothing);
+    expect(find.text('0/20 PRINTS NA FILA · LIMITE DE 20'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

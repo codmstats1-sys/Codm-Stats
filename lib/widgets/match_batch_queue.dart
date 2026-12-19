@@ -113,6 +113,19 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     }
   }
 
+  void _clearAnalyzedResults() {
+    if (_processing || _saving) return;
+    setState(() {
+      _queue.removeWhere((item) =>
+          item.status == _BatchImageStatus.complete ||
+          item.status == _BatchImageStatus.failed);
+      _completedThisRun = 0;
+      _runTotal = 0;
+      _currentIndex = 0;
+      _notice = 'Partidas analisadas fechadas. Prints aguardando análise foram preservados.';
+    });
+  }
+
   Future<void> _analyzeQueue() async {
     if (_processing || _saving) return;
     final pending = _queue
@@ -690,6 +703,16 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                     fontWeight: FontWeight.w900))),
                 Text('$_selectedCount ${s('batchSelected')}',
                   style: const TextStyle(color: Color(0xFF00CFFF), fontSize: 10)),
+                const SizedBox(width: 6),
+                IconButton(
+                  key: const Key('matches-batch-close-analyzed'),
+                  tooltip: 'FECHAR PARTIDAS ANALISADAS',
+                  onPressed: _processing || _saving ? null : _clearAnalyzedResults,
+                  visualDensity: VisualDensity.compact,
+                  constraints: const BoxConstraints.tightFor(width: 30, height: 30),
+                  padding: EdgeInsets.zero,
+                  icon: const Icon(Icons.close_rounded, color: Color(0xFFFF626C), size: 20),
+                ),
               ]),
               const SizedBox(height: 8),
               ..._queue.asMap().entries.where((entry) =>
