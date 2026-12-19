@@ -1211,3 +1211,16 @@ Começar com:
 - Artefato codm-stats-android-release, ID 17291042758, ZIP 47.185.851 bytes, SHA-256 1ef5f23e13cce9b41c541621643caba8cfc11f695ae2a48c31408c888b668be7, expira em 02/01/2027.
 - APK extraído e validado: app-release.apk, 92.271.436 bytes; SHA-256 e7d8e4c3fa65537d21d6c8ffe40e90f95f5d3aa9863391492cf4aeee363412cb. ZIP do artefato e conteúdo APK íntegros.
 - Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50442136421. Validação visual/funcional no RedMagic 7 permanece pendente; CI aprovada não significa confirmação visual.
+
+
+## GO570 — Correção da animação HUD e pulso neon dos mapas (19/12/2026)
+- Corrigida a interpolação de `_HudIntro` para reproduzir os três estágios do keyframe HTML `codmHudEnter`: opacidade .62→1, deslocamento 9→-1→0 px, escala .992→1.002→1 e brilho .88→1.06→1, com sequência 65%/35%.
+- Reinício de entrada controla timer anterior, verifica `mounted` e `TickerMode`; `didChangeDependencies` observa a versão de replay; `didUpdateWidget` reinicia quando parâmetros mudam; `dispose` cancela timer e controller.
+- `_MapCardNeonFrame` anima a borda entre #087DA5 e #27EAFF e a intensidade do glow em ciclo de 3200 ms, sem alterar conteúdo, dados, fundo ou geometria dos cards.
+- Workflow corrigido para adicionar `mavenCentral()` em `pluginManagement.repositories` no `settings.gradle.kts` gerado pelo Flutter. Tentativas #892 e #893 falharam antes da correção final (dependências Kotlin e script de inserção, respectivamente).
+- Commit final de implementação/workflow: `66e1ba55346bb5d4f264dcdb845aef970583dbb5`.
+- GitHub Actions #894 / run ID `50472241707`, branch `flutter-migration`: SUCCESS integral. Ensure Maven Central, Gradle host, dependências, Analyze, testes, Android NDK, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`, ID `17303393084`, ZIP 47.188.004 bytes, SHA-256 `8f27e92014036c83f8469bc921f30eb1349befdf47745369c91d8b52d7faa3a6`, expira em 02/01/2027.
+- APK extraído e validado: `app-release.apk`, 92.271.436 bytes, SHA-256 `c1811c9a6d9b02e9979051520b8afe651eaf9cf654e6c30d2f1fcfcc43d3fd28`. ZIP íntegro; APK íntegro e contém 425 entradas.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50472241707.
+- Status: CI e APK aprovados. A validação visual/funcional das animações no RedMagic 7 permanece pendente; não declarar correção visual confirmada até novo vídeo ou confirmação do usuário.
