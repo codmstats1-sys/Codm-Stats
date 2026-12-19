@@ -1165,10 +1165,10 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     'HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL',
   ];
 
-  @override
   final _historySearchController = TextEditingController();
   final Map<String, int> _historyVisibleCounts = {};
 
+  @override
   void dispose() {
     _score.dispose(); _kills.dispose(); _deaths.dispose(); _assists.dispose();
     _accuracy.dispose(); _impact.dispose(); _historySearchController.dispose(); super.dispose();
