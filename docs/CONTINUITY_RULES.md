@@ -487,3 +487,12 @@ Nunca depender apenas do histórico da conversa.
 - Actions #1004 / run ID 50521090034 ainda aguardando; verificar Analyze, testes, Build release APK, Upload APK antes de entregar.
 - Não alterar OCR, avatares, cálculos, banner, identidade visual ou áreas fora do escopo.
 - Após CI, fornecer APK GO588 e aguardar validação no RedMagic 7.
+
+
+## GO588 — validação final e artefato (19/12/2026)
+- Ajustes solicitados a partir dos prints da tela Partidas: valores de MAPA e RESULTADO com tipografia reduzida, branca e em negrito; rótulos MAPA/RESULTADO reduzidos; valor do PLACAR branco e em negrito; status `PRONTO PARA CONFERÊNCIA` sem truncamento, com quebra de linha quando necessário. Altura dos controles preservada.
+- GitHub Actions #1004 / run ID `50521090034`, branch `flutter-migration`, commit `be9436edde5984e330532fe2b2e7bfe1b328d457`: workflow concluído com `success`; Analyze, Run tests, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`, ID `17323068279`, ZIP de 47.276.650 bytes, não expirado no momento da verificação.
+- ZIP validado sem erros; APK extraído em `/mnt/data/codm_stats_go588/app-release.apk`, 92.615.532 bytes; SHA-256 `f860f4cb22873d9fe5dd05bb486a8d29d730a70f851ba810c9cb754fa3b0713e`.
+- Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50521090034.
+- APK GO588 entregue. Validação visual no RedMagic 7 permanece pendente de instalação e retorno do usuário.
