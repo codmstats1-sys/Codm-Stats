@@ -1178,3 +1178,9 @@ Começar com:
 - Nenhum outro ícone, cor, miniatura, animação, dimensão, cálculo, dado ou estrutura foi alterado. Perfil, OCR e avatares permanecem protegidos.
 - Testes atualizados para confirmar branco, peso w900 e brilho no valor de KD.
 - Commits: implementação `dc277a3bb611a9c2000a40e4d53fcc5af2f34337`; teste `540a18de21e3eaa656dfc673ffd430e54d02f72e`. Aguardando CI integral.
+
+- Validação GO567: teste corrigido para reutilizar a referência de rótulo K/D já declarada no teste de Histórico. Commit final de teste `8d5715f33eb56a76eb70ec58f49c5d88b4926287`.
+- GitHub Actions #877 / run ID `50418914558`, commit `8d5715f33eb56a76eb70ec58f49c5d88b4926287`: SUCCESS integral. Analyze, Run tests, Android NDK, Build release APK e Upload APK aprovados.
+- Artefato `codm-stats-android-release`, ID `17280564969`, ZIP 47.173.979 bytes, SHA-256 `4f85356984373bee46eff3b442774b713154836d83c4a38631b2c567c813f9df`, expira em 02/01/2027.
+- APK extraído e verificado: `app-release.apk`, 92.271.436 bytes, SHA-256 `6f230c5a123bfb23eedd07aca70ab8d2c205855db3e33b386b2661bcc1f9d421`. ZIP íntegro; contém o APK esperado.
+- Execução oficial: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50418914558.
