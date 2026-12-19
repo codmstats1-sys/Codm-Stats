@@ -867,6 +867,12 @@ void main() {
     expect(find.text('Exporte seus registros para um arquivo ou restaure um backup anterior.'.toUpperCase()), findsOneWidget);
     expect(find.text('EXPORTAR BACKUP'), findsOneWidget);
     expect(find.text('RESTAURAR BACKUP'), findsOneWidget);
+    final exportButton = tester.widget<FilledButton>(find.byKey(const Key('backup-export-button')));
+    final restoreButton = tester.widget<FilledButton>(find.byKey(const Key('backup-restore-button')));
+    expect(exportButton.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(restoreButton.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(exportButton.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(restoreButton.style?.foregroundColor?.resolve({}), Colors.white);
 
     await tester.tap(find.text('SOBRE'));
     await tester.pumpAndSettle();
@@ -874,9 +880,13 @@ void main() {
     expect(find.text('PRIVACIDADE E USO DE DADOS'), findsOneWidget);
     expect(find.text('CONEXÃO COM A INTERNET'), findsOneWidget);
     expect(find.text('VERSÃO DO APLICATIVO'), findsOneWidget);
+    expect(find.text('NOME: CODM STATS'), findsOneWidget);
+    expect(find.text('VERSÃO: 1.0.0'), findsOneWidget);
+    expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
-    expect(AppStrings('pt').call('buildNumberInfo'), contains('1'));
     expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
+    expect(AppStrings('pt').all.containsKey('buildNumberInfo'), isFalse);
+    expect(find.text('NÚMERO DA COMPILAÇÃO: 1'), findsNothing);
     expect(AppStrings('es').call('appVersionTitle'), 'VERSIÓN DE LA APLICACIÓN');
 
     final legalTitle = find.text('AVISO DE INDEPENDÊNCIA');
