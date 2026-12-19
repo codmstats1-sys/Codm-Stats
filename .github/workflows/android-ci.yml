@@ -147,7 +147,7 @@ jobs:
       - name: Run tests
         run: flutter test --reporter expanded
 
-      - name: Preinstall Android NDK with retry
+      - name: Preinstall Android NDK with clean-cache retry
         shell: bash
         run: |
           set -euo pipefail
@@ -161,21 +161,23 @@ jobs:
             echo "sdkmanager not found under $SDK_ROOT"
             exit 1
           fi
+
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null 2>&1 || true
+
           for attempt in 1 2 3; do
             echo "Installing Android NDK $NDK_VERSION (attempt $attempt/3)"
-            rm -rf "$SDK_ROOT/ndk/$NDK_VERSION"
-            set +o pipefail
-            yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "ndk;$NDK_VERSION"
-            install_status=${PIPESTATUS[1]}
-            set -o pipefail
-            if [ "$install_status" -eq 0 ] && [ -f "$SDK_ROOT/ndk/$NDK_VERSION/source.properties" ]; then
-              echo "Android NDK installed successfully."
-              exit 0
+            rm -rf "$SDK_ROOT/ndk/$NDK_VERSION" "$SDK_ROOT/.temp" "$HOME/.android/cache"
+            if "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "ndk;$NDK_VERSION" --verbose; then
+              if [ -f "$SDK_ROOT/ndk/$NDK_VERSION/source.properties" ]; then
+                echo "Android NDK installed successfully."
+                exit 0
+              fi
             fi
-            echo "NDK installation failed (sdkmanager exit: $install_status); retrying after cleanup."
-            sleep 10
+            echo "NDK installation failed or was incomplete; clearing SDK download cache before retry."
+            sleep $((attempt * 10))
           done
-          echo "Could not install Android NDK after 3 attempts."
+
+          echo "Could not install Android NDK after 3 clean-cache attempts."
           exit 1
 
       - name: Build release APK
