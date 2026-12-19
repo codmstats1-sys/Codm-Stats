@@ -611,16 +611,44 @@ class _CardPressFeedbackState extends State<_CardPressFeedback> {
   );
 }
 
-class _HudIntro extends StatelessWidget {
-  const _HudIntro({required this.child});
+class _HudIntro extends StatefulWidget {
+  const _HudIntro({required this.child, this.delay = Duration.zero});
   final Widget child;
+  final Duration delay;
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween<double>(begin: 0, end: 1),
-    duration: const Duration(milliseconds: 440),
-    curve: Curves.easeOutCubic,
-    builder: (context, value, child) {
+  State<_HudIntro> createState() => _HudIntroState();
+}
+
+class _HudIntroState extends State<_HudIntro>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _entry = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 440));
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.delay == Duration.zero) {
+      _entry.forward();
+    } else {
+      Future<void>.delayed(widget.delay, () {
+        if (mounted) _entry.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _entry.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _entry,
+    child: widget.child,
+    builder: (context, child) {
+      final value = Curves.easeOutCubic.transform(_entry.value);
       return Opacity(
         opacity: .62 + (.38 * value),
         child: Transform.translate(
@@ -629,7 +657,6 @@ class _HudIntro extends StatelessWidget {
         ),
       );
     },
-    child: child,
   );
 }
 
@@ -2145,7 +2172,7 @@ class _MapThumbnail extends StatelessWidget {
         builder: (context, snapshot) => snapshot.data == null
           ? const ColoredBox(
               color: Color(0xFF071521),
-              child: Icon(Icons.map_outlined, color: CodmColors.muted),
+              child: Icon(Icons.map_outlined, color: Colors.white),
             )
           : Image.memory(
               snapshot.data!,
@@ -3639,7 +3666,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                       child:InkWell(
                         key:Key('analysis-map-card-${m.map}'),
                         onTap:()=>setState(()=>_expandedAnalysisMap=expanded?null:m.map),
-                        child:_HudIntro(child:_MapCardNeonFrame(child:Stack(
+                        child:_CardPressFeedback(child:_HudIntro(
+                          delay:Duration(milliseconds:index*85),
+                          child:_MapCardNeonFrame(child:Stack(
                           fit:StackFit.expand,
                           children:[
                             FutureBuilder<Uint8List?>(
@@ -3700,7 +3729,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                 style:TextStyle(color:Color(0xFFF0FBFF),
                                   fontSize:29,height:1,fontWeight:FontWeight.w400))))),
                           ],
-                        ))),
+                        )))),
                       ),
                     ),
                     if(incompleteCount>0)Padding(
@@ -3761,12 +3790,16 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           child:Text(_t('Nenhum mapa encontrado.','No maps found.','No se encontraron mapas.'),style:const TextStyle(color:CodmColors.muted))),
       ])), 
       const SizedBox(height:10),
-      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).map((r)=>_AnalysisMatchCard(
-        key:Key('analysis-card-${r.id}'),
-        record:r, strings:strings, won:_win(r.outcome), keyPrefix:'analysis',
-        onEdit:null,
-        onView: () => _showMatchDetails(context, strings, r),
-      )).toList())),
+      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).toList().asMap().entries.map((entry){
+        final r=entry.value;
+        return _AnalysisMatchCard(
+          key:Key('analysis-card-${r.id}'),
+          record:r, strings:strings, won:_win(r.outcome), keyPrefix:'analysis',
+          entryDelay:Duration(milliseconds:entry.key*65),
+          onEdit:null,
+          onView: () => _showMatchDetails(context, strings, r),
+        );
+      }).toList())),
     ]);
   }
 
@@ -3824,7 +3857,7 @@ class _MatchActionButton extends StatelessWidget {
 class _AnalysisMatchCard extends StatelessWidget {
   const _AnalysisMatchCard({super.key, required this.record, required this.strings,
     required this.won, this.onEdit, this.onDelete, this.onView,
-    this.keyPrefix = 'analysis'});
+    this.keyPrefix = 'analysis', this.entryDelay = Duration.zero});
   final MatchRecord record;
   final AppStrings strings;
   final bool won;
@@ -3832,6 +3865,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   final VoidCallback? onDelete;
   final VoidCallback? onView;
   final String keyPrefix;
+  final Duration entryDelay;
 
   String _date(DateTime d) =>
       '${d.day.toString().padLeft(2,'0')}/${d.month.toString().padLeft(2,'0')}/${d.year}';
@@ -3839,7 +3873,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _stat(IconData icon, String value, {bool compact = false, bool readable = false}) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: compact ? (readable ? 12 : 10) : 12, color: const Color(0xFF58DFF8)),
+      Icon(icon, size: compact ? (readable ? 12 : 10) : 12, color: Colors.white),
       SizedBox(width: compact ? (readable ? 4 : 3) : 5),
       Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
         style: TextStyle(color: Colors.white,
@@ -3850,7 +3884,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _deathStat() => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Text('☠', style: TextStyle(color: Color(0xFF58DFF8),
+      const Text('☠', style: TextStyle(color: Colors.white,
         fontSize: 10, height: 1)),
       const SizedBox(width: 5),
       Text('${record.deaths} DEATHS', style: const TextStyle(
@@ -3873,7 +3907,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _impactStat() => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Icon(Icons.adjust, size: 10, color: Color(0xFF58DFF8)),
+      const Icon(Icons.adjust, size: 10, color: Colors.white),
       const SizedBox(width: 3),
       Flexible(child: Text('${strings('impact').toUpperCase()} ${record.impact ?? 0}',
         maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -3893,11 +3927,11 @@ class _AnalysisMatchCard extends StatelessWidget {
     final thumb = _MapThumbnail(
       key: Key('${keyPrefix}-map-${record.id}'),
       map: record.map,
-      width: 64,
-      height: 92,
-      fillHeight: true,
+      width: keyPrefix == 'analysis' ? 58 : 64,
+      height: keyPrefix == 'analysis' ? 84 : 92,
+      fillHeight: keyPrefix != 'analysis',
     );
-    return _CardPressFeedback(child: _HudIntro(child: Padding(
+    return _CardPressFeedback(child: _HudIntro(delay: entryDelay, child: Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
