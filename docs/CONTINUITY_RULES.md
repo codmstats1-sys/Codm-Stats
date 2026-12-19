@@ -461,3 +461,10 @@ Nunca depender apenas do histórico da conversa.
 - GitHub Actions #996, run ID `50519290791`: Analyze SUCCESS; Run tests SUCCESS; Build release APK ainda IN_PROGRESS; Upload APK pendente.
 - HEAD consultado antes desta atualização: `4849078817f025ee148ff2b1b9ff39d0126b17c3`.
 - Nenhum APK pode ser compartilhado até o workflow terminar com sucesso e o artefato ser confirmado.
+
+## GO587 — concluída por CI (19/12/2026)
+- Commit de código/testes: `4849078817f025ee148ff2b1b9ff39d0126b17c3`.
+- GitHub Actions #996 / run ID `50519290791`: Analyze, Run tests, Build release APK e Upload APK = SUCCESS.
+- APK: `/mnt/data/codm_stats_go587/app-release.apk`; SHA-256 `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`; artefato ID `17322591715`.
+- Escopo: modal de conferência em lote, ações/data em azul-marinho e branco, texto MAPA/RESULTADO 13 px, espaçamento pós-PLACAR, título META DE KD + botão SALVAR e confirmação de backup.
+- Validação visual no RedMagic 7 ainda depende da instalação pelo usuário.
