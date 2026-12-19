@@ -540,7 +540,7 @@ void main() {
       find.byKey(const Key('manual-entry-map')));
     expect(mapField.decoration.isDense, isTrue);
     expect(mapField.decoration.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 12, vertical: 8));
+      const EdgeInsets.symmetric(horizontal: 12, vertical: 10));
     final resultField = tester.widget<DropdownButtonFormField<String>>(
       find.byKey(const Key('manual-entry-result')));
     expect(resultField.decoration.isDense, isTrue);
@@ -549,7 +549,7 @@ void main() {
     final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
       (w) => w is TextField && w.decoration?.hintText == '250-200'));
     expect(scoreField.decoration?.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 10, vertical: 9));
+      const EdgeInsets.symmetric(horizontal: 10, vertical: 11));
     expect(tester.takeException(), isNull);
   });
 
