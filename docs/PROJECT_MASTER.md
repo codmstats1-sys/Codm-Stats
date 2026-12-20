@@ -698,3 +698,12 @@ Nunca depender apenas do histórico da conversa.
 - Correção mínima: removido somente o helper privado `_Input` obsoleto (18 linhas), sem tocar nos novos helpers do Registro Manual, campos, controladores, validações, callbacks, layout, OCR ou avatares.
 - Commit corretivo: `b7a5cab6be140a20e144d5b063ee01b90730d504` na branch `flutter-migration`.
 - Próximo passo: validar a nova execução CI correspondente à HEAD corretiva. Não entregar APK nem iniciar a renomeação pública para RIVAL até Analyze, testes, NDK, Build release APK e Upload APK passarem na mesma execução.
+
+
+### GO609 — correção das falhas dos testes de widget (20/12/2026)
+- Após a remoção do helper não utilizado, Analyze passou na #1067 e #1068. Os testes identificaram três incompatibilidades no novo Registro Manual: um teste ainda procurava o antigo título `section-title-bar-manual-entry`; a expectativa de padding horizontal do seletor de mapa estava desatualizada (implementação aprovada usa 9 px); e o título do grupo provocava overflow horizontal em celulares estreitos.
+- Correção funcional/visual mínima: o título de cada grupo agora usa `Flexible`, uma linha e ellipsis, evitando overflow sem mudar dimensões dos campos ou conteúdo.
+- Testes alinhados ao layout aprovado: localizar o título REGISTRO MANUAL e o grupo INFORMAÇÕES DA PARTIDA; padding do dropdown verificado em 9 px, conforme implementação.
+- Commits: `415c6e4a3ca2176064fdadf8e1f0b5383731cea3` (layout responsivo) e `c1cb8f0c290992bf8138127ea8d7632ab7d6de75` (testes).
+- As execuções #1067 e #1068 passaram Analyze, mas falharam em Run tests; NDK, Build Release e Upload APK foram ignorados. Nenhum APK GO609 aprovado.
+- Próximo passo: validar a nova execução da HEAD consolidada. Não renomear o app para RIVAL nem entregar APK até Analyze, testes, NDK, Build release e Upload APK passarem na mesma execução.
