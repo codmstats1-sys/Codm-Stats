@@ -665,6 +665,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -520));
+    await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('INFORMAÇÕES DA PARTIDA'));
     await tester.pumpAndSettle();
@@ -686,6 +688,8 @@ void main() {
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -520));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('manual-entry-map')));
     await tester.pumpAndSettle();
@@ -937,6 +941,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('matches-batch-select')));
     await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('matches-batch-analyze')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('matches-batch-analyze')));
