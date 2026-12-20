@@ -71,9 +71,26 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
   @override
   void didUpdateWidget(covariant MatchBatchQueue oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.strings.language != widget.strings.language &&
-        _notice == oldWidget.strings('batchCompleteHint')) {
+    if (oldWidget.strings.language == widget.strings.language || _notice == null) {
+      return;
+    }
+
+    final previousNotice = _notice!;
+    if (previousNotice == oldWidget.strings('batchClosedPreserved')) {
+      _notice = widget.strings('batchClosedPreserved');
+      return;
+    }
+    if (previousNotice == oldWidget.strings('batchCompleteHint')) {
       _notice = widget.strings('batchCompleteHint');
+      return;
+    }
+
+    final addedCount = RegExp(r'^([0-9]+)\\s+').firstMatch(previousNotice)?.group(1);
+    if (addedCount != null &&
+        previousNotice == oldWidget.strings.format(
+          'batchImagesAdded', {'count': addedCount})) {
+      _notice = widget.strings.format(
+        'batchImagesAdded', {'count': addedCount});
     }
   }
 
