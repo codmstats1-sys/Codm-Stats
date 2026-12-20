@@ -1757,3 +1757,11 @@ Começar com:
 - Nenhuma alteração em comportamento de seleção, OCR, análise, fila, limite, persistência ou animação. Mudanças apenas nos testes.
 - Commit corretivo: 5496b2112e79c48dfa3b1203c659de3b7195165c.
 - Próximo passo: executar nova CI na HEAD com docs atualizados e exigir Analyze, Run tests, NDK, Build release APK e Upload APK na mesma execução.
+
+
+### GO611 — ajuste final das expectativas de texto (20/12/2026)
+- CI #1085–#1087: Analyze aprovado; Run tests falhou porque AppStrings.call() converte todas as strings para caixa alta. O widget apresentava corretamente o texto em caixa alta, mas os testes procuravam parte do subtítulo e o limite em caixa mista.
+- Testes atualizados para procurar `IMPORTE CAPTURAS DE PARTIDAS` e `LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.` em caixa alta, conforme comportamento padrão de localização já existente no app.
+- Nenhuma alteração na interface, animação ou lógica de fila; somente expectativas dos testes.
+- Commit: d6cdd03720008050d8cf6cf603eaa64df5d6f576.
+- Nova CI obrigatória ainda pendente.
