@@ -636,7 +636,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             key: const Key('matches-batch-select'),
             actionKey: const Key('matches-batch-select-action'),
             onPressed: _processing || _saving ? null : _addImages,
-            icon: Icons.collections_outlined,
+            icon: Icons.file_upload_outlined,
             label: _queue.isEmpty ? s('batchSelect') : s('batchAdd'),
           ),
           const SizedBox(height: 7),
