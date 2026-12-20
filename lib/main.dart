@@ -158,7 +158,7 @@ class CodmStartupScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('RIVAL',
+                    const Text('RIVAL COMPETITIVE PERFORMANCE',
                       style: TextStyle(
                         color: Color(0xFFE5F8FF),
                         fontSize: 23,
@@ -167,7 +167,7 @@ class CodmStartupScreen extends StatelessWidget {
                         height: 1,
                       )),
                     const SizedBox(height: 13),
-                    const Text('COMPETITIVE PERFORMANCE TRACKER',
+                    const Text('TRACKING COMPETITIVE PERFORMANCE',
                       style: TextStyle(
                         color: Color(0xFF7895A8),
                         fontSize: 9,
