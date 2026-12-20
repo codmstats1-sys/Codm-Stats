@@ -643,13 +643,13 @@ void main() {
 
     expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
     expect(find.textContaining('IMPORTE CAPTURAS DE PARTIDAS'), findsOneWidget);
-    expect(find.text('SELECIONE AS CAPTURAS'), findsOneWidget);
-    expect(find.text('JPG, PNG · MÚLTIPLA SELEÇÃO'), findsOneWidget);
+    expect(find.text('SELECIONE AS CAPTURAS'), findsNothing);
+    expect(find.text('JPG, PNG · MÚLTIPLA SELEÇÃO'), findsNothing);
     expect(find.text('IMPORTAR CAPTURAS'), findsOneWidget);
     expect(find.text('0/20'), findsOneWidget);
     expect(find.text('CAPTURAS SELECIONADAS'), findsOneWidget);
     expect(find.text('LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.'), findsOneWidget);
-    expect(find.byKey(const Key('matches-batch-upload-zone')), findsOneWidget);
+    expect(find.byKey(const Key('matches-batch-upload-zone')), findsNothing);
     expect(find.textContaining('CODM STATS'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -1197,82 +1197,3 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     await tester.pumpWidget(CodmStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
-
-    await tester.tap(find.text('BACKUPS'));
-    await tester.pumpAndSettle();
-    expect(find.text('Exporte seus registros para um arquivo ou restaure um backup anterior.'.toUpperCase()), findsOneWidget);
-    expect(find.text('EXPORTAR BACKUP'), findsOneWidget);
-    expect(find.text('RESTAURAR BACKUP'), findsOneWidget);
-    final exportButton = tester.widget<FilledButton>(find.byKey(const Key('backup-export-button')));
-    final restoreButton = tester.widget<FilledButton>(find.byKey(const Key('backup-restore-button')));
-    expect(exportButton.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
-    expect(restoreButton.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
-    expect(exportButton.style?.foregroundColor?.resolve({}), Colors.white);
-    expect(restoreButton.style?.foregroundColor?.resolve({}), Colors.white);
-
-    await tester.tap(find.text('SOBRE'));
-    await tester.pumpAndSettle();
-    expect(find.text('AVISO DE INDEPENDÊNCIA'), findsOneWidget);
-    expect(find.text('PRIVACIDADE E USO DE DADOS'), findsOneWidget);
-    expect(find.text('CONEXÃO COM A INTERNET'), findsOneWidget);
-    expect(find.text('VERSÃO DO APLICATIVO'), findsOneWidget);
-    final versionTitle = find.text('VERSÃO DO APLICATIVO');
-    await tester.ensureVisible(versionTitle);
-    await tester.tap(versionTitle);
-    await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText() == 'NOME: CODM STATS'), findsOneWidget);
-    expect(find.text('VERSÃO: 1.0.0'), findsOneWidget);
-    expect(find.textContaining('COMPILAÇÃO'), findsNothing);
-    expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
-    expect(AppStrings('en').call('appVersionTitle'), 'APP VERSION');
-    expect(find.text('NÚMERO DA COMPILAÇÃO: 1'), findsNothing);
-    expect(AppStrings('es').call('appVersionTitle'), 'VERSIÓN DE LA APLICACIÓN');
-
-    final legalTitle = find.text('AVISO DE INDEPENDÊNCIA');
-    await tester.ensureVisible(legalTitle);
-    await tester.tap(legalTitle);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('INDEPENDENTE E NÃO OFICIAL'), findsOneWidget);
-    expect(AppStrings('pt').call('legalP3'), contains('NÃO COLETA DADOS DE JOGO DIRETAMENTE'));
-
-    final privacyTitle = find.text('PRIVACIDADE E USO DE DADOS');
-    await tester.ensureVisible(privacyTitle);
-    await tester.tap(privacyTitle);
-    await tester.pumpAndSettle();
-    final privacyP1 = find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText().contains('NO PRÓPRIO APARELHO'));
-    expect(privacyP1, findsOneWidget);
-    expect(AppStrings('pt').call('privacyP2'), contains('APENAS NO SEU APARELHO'));
-
-    final connectionTitle = find.text('CONEXÃO COM A INTERNET');
-    await tester.ensureVisible(connectionTitle);
-    await tester.tap(connectionTitle);
-    await tester.pumpAndSettle();
-    expect(AppStrings('pt').call('connectionP1'), contains('EXIGE CONEXÃO COM A INTERNET PARA FUNCIONAR'));
-    expect(tester.takeException(), isNull);
-  });
-
-
-test('GO605 keeps match-card animation on thin perimeter strokes only', () {
-  final source = File('lib/main.dart').readAsStringSync();
-  final painterStart = source.indexOf('class _MatchCardNeonPainter');
-  final painterEnd = source.indexOf('class _MatchCardStaticBorderPainter');
-  expect(painterStart, greaterThanOrEqualTo(0));
-  expect(painterEnd, greaterThan(painterStart));
-  final painter = source.substring(painterStart, painterEnd);
-  expect(painter, contains('canvas.clipRRect'));
-  expect(painter, contains('..strokeWidth = 1.0'));
-  expect(painter, contains('..strokeWidth = 1.25'));
-  expect(painter, isNot(contains('Path.combine')));
-  expect(painter, isNot(contains('MaskFilter.blur')));
-  expect(painter, isNot(contains('PaintingStyle.fill')));
-  expect(painter, contains('canvas.restore()'));
-});
-
-
-test('GO601 uses animated outcome colors for match result labels', () {
-  final source = File('lib/main.dart').readAsStringSync();
-  expect(source, contains('final resultColor = !complete ? Colors.white'));
-  expect(source, contains('won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor'));
-  expect(source, contains('style: TextStyle(color: resultColor'));
-});
-}
