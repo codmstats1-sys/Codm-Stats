@@ -65,6 +65,15 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
 
   int get _selectedCount => _queue.where((item) => item.selected && !item.saved && item.record != null).length;
 
+  String _batchText(String key, Map<String, String> values) {
+    var text = widget.strings(key);
+    for (final entry in values.entries) {
+      final token = RegExp(RegExp.escape('{\${entry.key}}'), caseSensitive: false);
+      text = text.replaceAll(token, entry.value);
+    }
+    return text;
+  }
+
   @override
   void didUpdateWidget(covariant MatchBatchQueue oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -112,11 +121,8 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       if (!mounted) return;
       setState(() {
         _notice = skipped > 0
-            ? widget.strings('batchImagesAddedWithSkipped')
-                .replaceAll('{added}', '$added')
-                .replaceAll('{skipped}', '$skipped')
-            : widget.strings(added == 1 ? 'batchOneImageAdded' : 'batchImagesAdded')
-                .replaceAll('{count}', '$added');
+            ? _batchText('batchImagesAddedWithSkipped', {'added': '$added', 'skipped': '$skipped'})
+            : _batchText(added == 1 ? 'batchOneImageAdded' : 'batchImagesAdded', {'count': '$added'});
       });
     } catch (error) {
       if (mounted) {
@@ -162,9 +168,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       setState(() {
         _currentIndex = index + 1;
         item.status = _BatchImageStatus.processing;
-        _notice = widget.strings('batchAnalyzingPrint')
-            .replaceAll('{current}', '${index + 1}')
-            .replaceAll('{total}', '${pending.length}');
+        _notice = _batchText('batchAnalyzingPrint', {'current': '${index + 1}', 'total': '${pending.length}'});
       });
       try {
         final result = widget.analyzeImage != null
@@ -182,9 +186,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       if (!mounted) return;
       setState(() {
         _completedThisRun++;
-        _notice = widget.strings('batchProgressCount')
-            .replaceAll('{completed}', '$_completedThisRun')
-            .replaceAll('{total}', '$_runTotal');
+        _notice = _batchText('batchProgressCount', {'completed': '$_completedThisRun', 'total': '$_runTotal'});
       });
     }
 
