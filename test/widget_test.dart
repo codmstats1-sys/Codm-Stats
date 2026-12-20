@@ -640,10 +640,10 @@ void main() {
     await tester.pump();
 
     expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
-    expect(find.textContaining('Importe capturas de partidas'), findsOneWidget);
+    expect(find.textContaining('IMPORTE CAPTURAS DE PARTIDAS'), findsOneWidget);
     expect(find.text('IMPORTAR CAPTURAS'), findsOneWidget);
     expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
-    expect(find.text('Limite de 20 capturas por lote de análise.'), findsOneWidget);
+    expect(find.text('LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
