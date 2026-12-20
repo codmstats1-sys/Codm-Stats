@@ -849,6 +849,11 @@ void main() {
 
 
   testWidgets('registro manual recebe a data atual automaticamente', (tester) async {
+    // Mantém o formulário completo e as ações inferiores dentro da área visível do teste.
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: MatchEntryScreen(
@@ -966,6 +971,11 @@ void main() {
   });
 
   testWidgets('fila apresenta resultado editável e salva somente os prints selecionados', (tester) async {
+    // Mantém o formulário completo e as ações inferiores dentro da área visível do teste.
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final saved = <MatchRecord>[];
     final image = XFile.fromData(
       Uint8List.fromList([1, 2, 3]),
@@ -1096,6 +1106,11 @@ void main() {
 
 
   testWidgets('fila analisa e salva dois prints TAKEOFF como Zona de Conflito', (tester) async {
+    // Mantém o formulário completo e as ações inferiores dentro da área visível do teste.
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final saved = <MatchRecord>[];
     final images = [
       XFile.fromData(Uint8List.fromList([1, 2, 3]), name: 'takeoff-1.jpg', mimeType: 'image/jpeg'),
