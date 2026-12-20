@@ -120,7 +120,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       });
     } catch (error) {
       if (mounted) {
-        setState(() => _notice = 'Não foi possível selecionar as imagens: $error');
+        setState(() => _notice = '${widget.strings('batchSelectError')}: $error');
       }
     }
   }
@@ -134,7 +134,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       _completedThisRun = 0;
       _runTotal = 0;
       _currentIndex = 0;
-      _notice = 'Partidas analisadas fechadas. Prints aguardando análise foram preservados.';
+      _notice = widget.strings('batchClosedPreserved');
     });
   }
 
@@ -596,7 +596,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _notice = 'Falha ao salvar o lote. Os itens continuam selecionados para nova tentativa.';
+        _notice = widget.strings('batchSaveError');
       });
     }
   }
@@ -865,7 +865,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                 const SizedBox(width: 6),
                 IconButton(
                   key: const Key('matches-batch-close-analyzed'),
-                  tooltip: 'FECHAR PARTIDAS ANALISADAS',
+                  tooltip: widget.strings('batchCloseAnalyzed'),
                   onPressed: _processing || _saving ? null : _clearAnalyzedResults,
                   visualDensity: VisualDensity.compact,
                   constraints: const BoxConstraints.tightFor(width: 30, height: 30),
