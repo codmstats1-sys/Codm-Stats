@@ -1363,24 +1363,24 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 
   Widget _manualGroup(IconData icon, String title, Widget child) => Container(
     key: ValueKey('manual-group-$title'),
-    padding: const EdgeInsets.all(12),
+    padding: const EdgeInsets.all(9),
     decoration: BoxDecoration(
       color: const Color(0xFF04111D),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(15),
       border: Border.all(color: const Color(0xFF10445D), width: 1),
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Icon(icon, color: CodmColors.accent, size: 19),
-        const SizedBox(width: 9),
+        const SizedBox(width: 7),
         Expanded(child: Text(title,
           softWrap: true,
           style: const TextStyle(color: Colors.white,
-            fontSize: 12, height: 1.15, fontWeight: FontWeight.w900))),
+            fontSize: 11, height: 1.15, fontWeight: FontWeight.w900))),
       ]),
-      const SizedBox(height: 7),
+      const SizedBox(height: 5),
       const Divider(color: CodmColors.accent, thickness: 1, height: 1),
-      const SizedBox(height: 10),
+      const SizedBox(height: 7),
       child,
     ]),
   );
@@ -1396,7 +1396,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         decoration: InputDecoration(
           hintText: hint,
           isDense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: CodmColors.line.withValues(alpha:.9)),
@@ -1408,10 +1408,10 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 
   Widget _manualMetricField(TextEditingController controller, String label,
       Color accent, {String? hint, Key? key}) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 9),
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
     decoration: BoxDecoration(
       color: const Color(0xFF071B2A),
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(12),
       border: Border.all(color: const Color(0xFF10445D)),
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1420,25 +1420,25 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           : label == widget.strings('deaths') ? Icons.dangerous
           : label == widget.strings('assists') ? Icons.handshake
           : label == widget.strings('impact') ? Icons.bar_chart : Icons.gps_fixed,
-          color: accent, size: 17),
+          color: accent, size: 15),
         const SizedBox(width: 6),
         Expanded(child: Text(label,
           maxLines: 2,
           softWrap: true,
           overflow: TextOverflow.visible,
           style: const TextStyle(color: CodmColors.muted,
-            fontSize: 9, height: 1.05, fontWeight: FontWeight.w800))),
+            fontSize: 8, height: 1.05, fontWeight: FontWeight.w800))),
       ]),
       TextField(
         key: key,
         controller: controller,
         keyboardType: const TextInputType.numberWithOptions(decimal:true),
-        style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
+        style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
         decoration: InputDecoration(
           hintText: hint,
           isDense: true,
           border: InputBorder.none,
-          contentPadding: const EdgeInsets.only(left: 23, top: 5, bottom: 1),
+          contentPadding: const EdgeInsets.only(left: 21, top: 2, bottom: 0),
         ),
       ),
     ]),
@@ -1453,21 +1453,21 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       onTap: () => setState(() => _outcome = value),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
-        height: 52,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
           color: selected ? color.withValues(alpha:.14) : const Color(0xFF071522),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: selected ? color : color.withValues(alpha:.55), width: selected ? 1.6 : 1),
         ),
         child: Row(children: [
-          Icon(isWin ? Icons.emoji_events : Icons.dangerous, color: color, size: 20),
-          const SizedBox(width: 7),
+          Icon(isWin ? Icons.emoji_events : Icons.dangerous, color: color, size: 17),
+          const SizedBox(width: 5),
           Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: TextStyle(color: selected ? color : Colors.white,
-              fontSize: 12, fontWeight: FontWeight.w900))),
+              fontSize: 11, fontWeight: FontWeight.w900))),
           Icon(selected ? Icons.check_circle : Icons.radio_button_unchecked,
-            color: selected ? color : CodmColors.muted, size: 19),
+            color: selected ? color : CodmColors.muted, size: 16),
         ]),
       ),
     );
@@ -1476,9 +1476,9 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.strings;
-    return ListView(padding: const EdgeInsets.all(14), children: [
+    return ListView(padding: const EdgeInsets.all(11), children: [
       _SectionTitle(s('matches'), sectionKey: 'matches'),
-      const SizedBox(height: 10),
+      const SizedBox(height: 7),
 
       MatchBatchQueue(
         strings: s,
@@ -1486,13 +1486,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         onSaveBatch: widget.onSaveBatch,
       ),
       Padding(
-        padding: const EdgeInsets.only(bottom: 12, top: 2),
+        padding: const EdgeInsets.only(bottom: 8, top: 1),
         child: Row(children: [
-          const Icon(Icons.assignment_add, color: CodmColors.accent, size: 29),
-          const SizedBox(width: 12),
+          const Icon(Icons.assignment_add, color: CodmColors.accent, size: 24),
+          const SizedBox(width: 9),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(s('manualEntryTitle'), style: const TextStyle(
-              color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900,
+              color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900,
             )),
             Text(s('manualEntrySubtitle'), style: const TextStyle(
               color: CodmColors.muted, fontSize: 11, fontWeight: FontWeight.w600,
@@ -1508,7 +1508,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               Row(children: [
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   _FieldLabel(s('date')),
-                  SizedBox(height: 48, child: FilledButton.icon(
+                  SizedBox(height: 42, child: FilledButton.icon(
                     key: const Key('manual-entry-date'),
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color(0xFF0B1D35),
@@ -1541,14 +1541,14 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                 const SizedBox(width: 9),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   _FieldLabel(s('map')),
-                  SizedBox(height: 48, child: DropdownButtonFormField<String>(
+                  SizedBox(height: 42, child: DropdownButtonFormField<String>(
                     key: const Key('manual-entry-map'),
                     isExpanded: true,
                     initialValue: _map.isEmpty ? null : _map,
                     dropdownColor: CodmColors.panel2,
                     decoration: InputDecoration(
                       isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 9, vertical: 10),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(color: CodmColors.line.withValues(alpha:.9)),
@@ -1562,15 +1562,15 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                   )),
                 ])),
               ]),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               _manualField(_score, s('score'), hint: '250-200', key: const Key('manual-entry-score')),
             ],
           )),
-          const SizedBox(height: 10),
+          const SizedBox(height: 7),
           _manualGroup(Icons.bar_chart_rounded, s('playerPerformance'), Row(children: [
             Expanded(child: _manualMetricField(_kills, s('kills'), const Color(0xFF00E676),
               key: const Key('manual-entry-kills'))),
-            const SizedBox(width: 8),
+            const SizedBox(width: 6),
             Expanded(child: _manualMetricField(_deaths, s('deaths'), const Color(0xFFFF416C),
               key: const Key('manual-entry-deaths'))),
             const SizedBox(width: 8),
@@ -1581,7 +1581,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           _manualGroup(Icons.track_changes, s('matchStatistics'), Row(children: [
             Expanded(child: _manualMetricField(_impact, s('impact'), CodmColors.accent,
               key: const Key('manual-entry-impact'))),
-            const SizedBox(width: 9),
+            const SizedBox(width: 7),
             Expanded(child: _manualMetricField(_accuracy, s('accuracy'), CodmColors.accent,
               hint: '20.9', key: const Key('manual-entry-accuracy'))),
           ])),
@@ -1591,18 +1591,18 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             const SizedBox(width: 9),
             Expanded(child: _manualOutcomeButton('DERROTA', s('loss'), false)),
           ])),
-          const SizedBox(height: 14),
-          SizedBox(height: 56, child: OutlinedButton.icon(
+          const SizedBox(height: 9),
+          SizedBox(height: 48, child: OutlinedButton.icon(
             key: const Key('manual-entry-save'),
             style: OutlinedButton.styleFrom(
               backgroundColor: const Color(0xFF020B15),
               foregroundColor: Colors.white,
               side: const BorderSide(color: Color(0xFF15506A), width: 1.2),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
+              textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
             ),
             onPressed: _save,
-            icon: const Icon(Icons.save_outlined, color: CodmColors.accent, size: 22),
+            icon: const Icon(Icons.save_outlined, color: CodmColors.accent, size: 19),
             label: Text(s('save')),
           )),
           const SizedBox(height: 8),
