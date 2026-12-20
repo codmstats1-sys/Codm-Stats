@@ -58,6 +58,41 @@ void main() {
       'ANÁLISIS COMPLETADO · 100%. REVISA CADA PARTIDA ANTES DE GUARDAR.');
   });
 
+  test('mensagens do leitor substituem todos os placeholders em PT EN ES', () {
+    final samples = <String, Map<String, String>>{
+      'batchAnalyzingPrint': {'current': '2', 'total': '5'},
+      'batchProgressCount': {'completed': '2', 'total': '5'},
+      'batchImagesAdded': {'count': '3'},
+      'batchImagesAddedWithSkipped': {'added': '3', 'skipped': '1'},
+    };
+    for (final language in AppStrings.supported) {
+      final strings = AppStrings(language);
+      for (final sample in samples.entries) {
+        final formatted = strings.format(sample.key, sample.value);
+        expect(formatted, isNot(contains('{')),
+          reason: '${sample.key} deixou uma chave aberta em $language.');
+        expect(formatted, isNot(contains('}')),
+          reason: '${sample.key} deixou uma chave fechada em $language.');
+      }
+    }
+
+    expect(AppStrings('pt').format('batchAnalyzingPrint',
+      {'current': '2', 'total': '5'}), 'ANALISANDO CAPTURA 2 DE 5...');
+    expect(AppStrings('en').format('batchAnalyzingPrint',
+      {'current': '2', 'total': '5'}), 'ANALYZING SCREENSHOT 2 OF 5...');
+    expect(AppStrings('es').format('batchAnalyzingPrint',
+      {'current': '2', 'total': '5'}), 'ANALIZANDO CAPTURA 2 DE 5...');
+    expect(AppStrings('pt').format('batchProgressCount',
+      {'completed': '2', 'total': '5'}),
+      'PROGRESSO GERAL: 2 DE 5 CAPTURAS CONCLUÍDAS.');
+    expect(AppStrings('en').format('batchProgressCount',
+      {'completed': '2', 'total': '5'}),
+      'OVERALL PROGRESS: 2 OF 5 SCREENSHOTS COMPLETED.');
+    expect(AppStrings('es').format('batchProgressCount',
+      {'completed': '2', 'total': '5'}),
+      'PROGRESO GENERAL: 2 DE 5 CAPTURAS COMPLETADAS.');
+  });
+
   test('tempo desde a inclusão do mapa é localizado e respeita singular/plural', () {
     final now = DateTime(2026, 12, 18, 12);
     final oneHourAgo = DateTime(2026, 12, 18, 11);
