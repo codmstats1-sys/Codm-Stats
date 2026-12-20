@@ -58,6 +58,22 @@ void main() {
       'ANÁLISIS COMPLETADO · 100%. REVISA CADA PARTIDA ANTES DE GUARDAR.');
   });
 
+  test('mensagens da fila de capturas estão traduzidas em PT EN ES', () {
+    expect(AppStrings('pt').format('batchImagesAdded', {'count': '2'}),
+      '2 CAPTURAS ADICIONADAS À FILA.');
+    expect(AppStrings('en').format('batchImagesAdded', {'count': '2'}),
+      '2 SCREENSHOTS ADDED TO THE QUEUE.');
+    expect(AppStrings('es').format('batchImagesAdded', {'count': '2'}),
+      '2 CAPTURAS AÑADIDAS A LA COLA.');
+
+    expect(AppStrings('pt').call('batchClosedPreserved'),
+      'ANÁLISE ENCERRADA. AS CAPTURAS QUE AGUARDAM ANÁLISE FORAM MANTIDAS.');
+    expect(AppStrings('en').call('batchClosedPreserved'),
+      'ANALYSIS CLOSED. SCREENSHOTS WAITING TO BE ANALYZED WERE KEPT.');
+    expect(AppStrings('es').call('batchClosedPreserved'),
+      'ANÁLISIS CERRADO. SE CONSERVARON LAS CAPTURAS PENDIENTES DE ANÁLISIS.');
+  });
+
   test('mensagens do leitor substituem todos os placeholders em PT EN ES', () {
     final samples = <String, Map<String, String>>{
       'batchAnalyzingPrint': {'current': '2', 'total': '5'},
