@@ -5223,24 +5223,6 @@ class _FieldLabel extends StatelessWidget {
       fontSize: 10, fontWeight: FontWeight.w800)));
 }
 
-class _Input extends StatelessWidget {
-  const _Input({required this.controller, required this.label,
-    this.numeric = false, this.hint, this.fieldVerticalPadding = 12});
-  final TextEditingController controller;
-  final String label;
-  final bool numeric;
-  final String? hint;
-  final double fieldVerticalPadding;
-  @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _FieldLabel(label),
-      TextField(controller: controller,
-        keyboardType: numeric ? const TextInputType.numberWithOptions(decimal:true) : TextInputType.text,
-        decoration: InputDecoration(hintText: hint, isDense: true,
-          contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: fieldVerticalPadding))),
-    ]);
-}
-
 Color _indicatorColor(IndicatorLevel level) => switch (level) {
   IndicatorLevel.bad => CodmColors.indicatorBad,
   IndicatorLevel.medium => CodmColors.indicatorMedium,
