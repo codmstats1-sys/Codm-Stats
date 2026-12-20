@@ -1780,3 +1780,5 @@ Começar com:
 - Seleção múltipla, limite de 20, miniaturas, fila, estados, análise OCR, revisão, edição, exclusão, salvamento, persistência e progresso permanecem inalterados.
 - Adicionadas traduções PT/EN/ES para a instrução de seleção e formatos de arquivo. O nome CODM STATS não deve aparecer dentro da área visual do leitor; cabeçalho global do aplicativo não faz parte desta alteração.
 - Testes devem verificar a nova hierarquia visual, o contador separado, o limite e ausência do nome CODM STATS no widget isolado. Validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK em uma única execução final. A validação visual no RedMagic 7 permanece obrigatória.
+
+- GO612 CI #1099: Analyze identificou erros de regressão introduzidos no primeiro corte: duplicidade de chaves de localização, helpers de cartões de resultado removidos acidentalmente e uso inválido de Transform.skewX. Correção limitada à restauração dos helpers originais, ajuste do skew via Matrix4 e normalização das traduções. Não alterar animação nem lógica.
