@@ -644,15 +644,12 @@ void main() {
     expect(mapField.decoration.isDense, isTrue);
     expect(mapField.decoration.contentPadding,
       const EdgeInsets.symmetric(horizontal: 12, vertical: 10));
-    final resultField = tester.widget<DropdownButtonFormField<String>>(
-      find.byKey(const Key('manual-entry-result')));
-    expect(resultField.decoration.isDense, isTrue);
-    expect(resultField.decoration.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 12, vertical: 8));
+    expect(find.byKey(const Key('manual-entry-result-win')), findsOneWidget);
+    expect(find.byKey(const Key('manual-entry-result-loss')), findsOneWidget);
     final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
       (w) => w is TextField && w.decoration?.hintText == '250-200'));
     expect(scoreField.decoration?.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 10, vertical: 11));
+      const EdgeInsets.symmetric(horizontal: 12, vertical: 12));
     expect(tester.takeException(), isNull);
   });
 
