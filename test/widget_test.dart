@@ -641,9 +641,14 @@ void main() {
 
     expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
     expect(find.textContaining('IMPORTE CAPTURAS DE PARTIDAS'), findsOneWidget);
+    expect(find.text('SELECIONE AS CAPTURAS'), findsOneWidget);
+    expect(find.text('JPG, PNG · MÚLTIPLA SELEÇÃO'), findsOneWidget);
     expect(find.text('IMPORTAR CAPTURAS'), findsOneWidget);
-    expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
+    expect(find.text('0/20'), findsOneWidget);
+    expect(find.text('CAPTURAS SELECIONADAS'), findsOneWidget);
     expect(find.text('LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.'), findsOneWidget);
+    expect(find.byKey(const Key('matches-batch-upload-zone')), findsOneWidget);
+    expect(find.textContaining('CODM STATS'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -877,7 +882,8 @@ void main() {
     expect(find.byKey(const Key('matches-batch-queue')), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-select')), findsOneWidget);
     expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
-    expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
+    expect(find.text('0/20'), findsOneWidget);
+    expect(find.text('CAPTURAS SELECIONADAS'), findsOneWidget);
     expect(find.text('LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -1111,7 +1117,7 @@ void main() {
     await tester.tap(find.byKey(const Key('matches-batch-select')));
     await tester.pumpAndSettle();
     final queueCount = tester.widget<Text>(find.byKey(const Key('matches-batch-count')));
-    expect(queueCount.data, startsWith('2/20'), reason: 'As duas imagens selecionadas devem entrar na fila.');
+    expect(queueCount.data, '2/20', reason: 'As duas imagens selecionadas devem entrar na fila.');
 
     await tester.tap(find.byKey(const Key('matches-batch-analyze')));
     await tester.pump();
