@@ -630,14 +630,14 @@ void main() {
   });
 
   testWidgets('leitor de partidas usa linguagem profissional e mantém a animação', (tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
-    tester.view.devicePixelRatio = 2.75;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    SharedPreferences.setMockInitialValues({});
-    final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: MatchBatchQueue(strings: AppStrings('pt')),
+        ),
+      ),
+    ));
+    await tester.pump();
 
     expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
     expect(find.textContaining('Importe capturas de partidas'), findsOneWidget);
@@ -877,7 +877,8 @@ void main() {
     expect(find.byKey(const Key('matches-batch-queue')), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-select')), findsOneWidget);
     expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
-    expect(find.text('0/20 PRINTS NA FILA · LIMITE DE 20'), findsOneWidget);
+    expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
+    expect(find.text('Limite de 20 capturas por lote de análise.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1017,6 +1018,8 @@ void main() {
     expect(batchSaveButton.style?.textStyle?.resolve({})?.fontWeight,
       FontWeight.w900);
 
+    await tester.ensureVisible(find.byTooltip('EDITAR'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('EDITAR'));
     await tester.pumpAndSettle();
     expect(find.text('CONFERIR E EDITAR PARTIDA'), findsOneWidget);
@@ -1047,6 +1050,8 @@ void main() {
     await tester.tap(find.byKey(const Key('batch-edit-cancel')));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.byKey(const Key('matches-batch-save-selected')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('matches-batch-save-selected')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
