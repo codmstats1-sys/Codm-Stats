@@ -1362,7 +1362,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   }
 
   Widget _manualGroup(IconData icon, String title, Widget child) => Container(
-    key: Key('manual-group-\${title.toLowerCase().replaceAll(' ', '-')}'),
+    key: ValueKey('manual-group-$title'),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: const Color(0xFF04111D),
