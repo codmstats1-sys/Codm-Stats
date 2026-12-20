@@ -672,40 +672,6 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
   Widget _metric(String label, String value, {Key? key}) => Text('$label: $value',
     key: key,
     style: const TextStyle(color: Color(0xFFB8CEDA), fontSize: 10));
-}
-
-class _BatchRoundAction extends StatelessWidget {
-  const _BatchRoundAction({super.key, required this.tooltip, required this.icon,
-    required this.color, required this.onPressed});
-  final String tooltip;
-  final IconData icon;
-  final Color color;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: SizedBox(width: 34, height: 34, child: Material(
-      color: const Color(0xFF071B29),
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onPressed,
-        child: Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: color.withValues(alpha: .62), width: 1),
-            boxShadow: [BoxShadow(color: color.withValues(alpha: .12), blurRadius: 7)],
-          ),
-          alignment: Alignment.center,
-          child: Icon(icon, size: 17, color: onPressed == null ? color.withValues(alpha: .35) : color),
-        ),
-      ),
-    )),
-  );
-}
-
-
 
   @override
   bool get wantKeepAlive => true;
@@ -986,6 +952,39 @@ class _BatchRoundAction extends StatelessWidget {
   }
 }
 
+}
+
+class _BatchRoundAction extends StatelessWidget {
+  const _BatchRoundAction({super.key, required this.tooltip, required this.icon,
+    required this.color, required this.onPressed});
+  final String tooltip;
+  final IconData icon;
+  final Color color;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: SizedBox(width: 34, height: 34, child: Material(
+      color: const Color(0xFF071B29),
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onPressed,
+        child: Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: color.withValues(alpha: .62), width: 1),
+            boxShadow: [BoxShadow(color: color.withValues(alpha: .12), blurRadius: 7)],
+          ),
+          alignment: Alignment.center,
+          child: Icon(icon, size: 17, color: onPressed == null ? color.withValues(alpha: .35) : color),
+        ),
+      ),
+    )),
+  );
+}
+
 class _BatchTitleSlash extends StatelessWidget {
   const _BatchTitleSlash();
 
@@ -1022,6 +1021,26 @@ class _BatchDashedBorderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _BatchDashedBorderPainter oldDelegate) => false;
+}
+
+class _BatchHolographicButton extends StatefulWidget {
+  const _BatchHolographicButton({
+    super.key,
+    required this.actionKey,
+    required this.onPressed,
+    required this.icon,
+    required this.label,
+    this.busy = false,
+  });
+
+  final Key actionKey;
+  final VoidCallback? onPressed;
+  final IconData icon;
+  final String label;
+  final bool busy;
+
+  @override
+  State<_BatchHolographicButton> createState() => _BatchHolographicButtonState();
 }
 
 class _BatchHolographicButtonState extends State<_BatchHolographicButton>
