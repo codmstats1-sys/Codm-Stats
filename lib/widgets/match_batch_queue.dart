@@ -112,8 +112,11 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       if (!mounted) return;
       setState(() {
         _notice = skipped > 0
-            ? '$added adicionada(s); $skipped ignorada(s). Limite: 20 imagens de até 15 MB.'
-            : '$added imagem(ns) adicionada(s) à fila.';
+            ? widget.strings('batchImagesAddedWithSkipped')
+                .replaceAll('{added}', '$added')
+                .replaceAll('{skipped}', '$skipped')
+            : widget.strings(added == 1 ? 'batchOneImageAdded' : 'batchImagesAdded')
+                .replaceAll('{count}', '$added');
       });
     } catch (error) {
       if (mounted) {
