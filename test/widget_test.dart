@@ -687,6 +687,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('manual-entry-map')));
+    await tester.pumpAndSettle();
     final mapField = tester.widget<DropdownButtonFormField<String>>(
       find.byKey(const Key('manual-entry-map')));
     expect(mapField.decoration.isDense, isTrue);
@@ -858,10 +860,10 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('REGISTRO MANUAL'), findsOneWidget);
     final dateButton = find.byKey(const Key('manual-entry-date'));
     await tester.ensureVisible(dateButton);
     await tester.pumpAndSettle();
+    expect(find.text('REGISTRO MANUAL'), findsOneWidget);
     final now = DateTime.now();
     final expectedDate = '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     expect(find.text(expectedDate), findsOneWidget);
@@ -935,6 +937,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('matches-batch-select')));
     await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('matches-batch-analyze')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('matches-batch-analyze')));
