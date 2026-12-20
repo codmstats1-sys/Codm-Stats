@@ -1,0 +1,1 @@
+RIVAL header fallback wordmark fix. Build trigger.
