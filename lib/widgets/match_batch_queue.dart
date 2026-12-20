@@ -606,32 +606,86 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     return Container(
       key: const Key('matches-batch-queue'),
       margin: const EdgeInsets.only(top: 12, bottom: 12),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.fromLTRB(14, 18, 14, 16),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF031E30), Color(0xFF061522), Color(0xFF032337)],
+          colors: [Color(0xFF020D17), Color(0xFF031A29), Color(0xFF020B14)],
         ),
-        border: Border.all(color: const Color(0xFF20CDFF).withValues(alpha: .72)),
+        border: Border.all(color: const Color(0xFF12DFFF).withValues(alpha: .82), width: 1.15),
         boxShadow: const [
-          BoxShadow(color: Color(0x2200BEFF), blurRadius: 16),
-          BoxShadow(color: Color(0x1600BEFF), blurRadius: 26, spreadRadius: -8),
+          BoxShadow(color: Color(0x2200CFFF), blurRadius: 18),
+          BoxShadow(color: Color(0x1600CFFF), blurRadius: 30, spreadRadius: -10),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(s('batchTitle'), style: const TextStyle(
-            color: Color(0xFFE5F8FF), fontSize: 13, fontWeight: FontWeight.w900,
-            letterSpacing: .35,
-          )),
-          const SizedBox(height: 5),
-          Text(s('batchSubtitle'), style: const TextStyle(
-            color: Color(0xFF9CB3C2), fontSize: 11, height: 1.45,
-          )),
+          const SizedBox(height: 2),
+          const Icon(Icons.image_search_outlined,
+            key: Key('matches-batch-header-icon'),
+            color: Color(0xFF12DFFF), size: 48),
           const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const _BatchTitleSlash(),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(s('batchTitle'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFFF2FAFF), fontSize: 20,
+                    fontWeight: FontWeight.w900, letterSpacing: .45,
+                  )),
+              ),
+              const SizedBox(width: 10),
+              const _BatchTitleSlash(),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(s('batchSubtitle'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Color(0xFFE0EDF4), fontSize: 12, height: 1.45,
+            )),
+          const SizedBox(height: 22),
+          CustomPaint(
+            key: const Key('matches-batch-upload-zone'),
+            painter: const _BatchDashedBorderPainter(),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 166),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
+              decoration: BoxDecoration(
+                color: const Color(0xFF031521).withValues(alpha: .76),
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.add_photo_alternate_outlined,
+                    color: Color(0xFF12DFFF), size: 58),
+                  const SizedBox(height: 12),
+                  Text(s('batchSelectPrompt'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Color(0xFFF0FAFF), fontSize: 16,
+                      fontWeight: FontWeight.w900,
+                    )),
+                  const SizedBox(height: 6),
+                  Text(s('batchFormats'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Color(0xFF9BB6C6), fontSize: 11,
+                      fontWeight: FontWeight.w600, letterSpacing: .25,
+                    )),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
           _BatchHolographicButton(
             key: const Key('matches-batch-select'),
             actionKey: const Key('matches-batch-select-action'),
@@ -639,23 +693,62 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             icon: Icons.file_upload_outlined,
             label: _queue.isEmpty ? s('batchSelect') : s('batchAdd'),
           ),
-          const SizedBox(height: 7),
-          Text(
-            '${_queue.length}/$_maxImages ${s('batchQueueCount')}',
-            key: const Key('matches-batch-count'),
-            style: const TextStyle(
-              color: Color(0xFFD8EDF6), fontSize: 10,
-              fontWeight: FontWeight.w800, letterSpacing: .45,
+          const SizedBox(height: 18),
+          Container(
+            key: const Key('matches-batch-count-panel'),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: Color(0xFF15516A), width: 1)),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.layers_outlined,
+                  color: Color(0xFF12DFFF), size: 34),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(s('batchQueueCount'),
+                        style: const TextStyle(
+                          color: Color(0xFFE5F8FF), fontSize: 10,
+                          fontWeight: FontWeight.w800, letterSpacing: .25,
+                        )),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${_queue.length}/$_maxImages',
+                        key: const Key('matches-batch-count'),
+                        style: const TextStyle(
+                          color: Color(0xFF12DFFF), fontSize: 23,
+                          fontWeight: FontWeight.w900, height: 1,
+                        )),
+                    ],
+                  ),
+                ),
+                Container(width: 1, height: 48, color: const Color(0xFF12DFFF)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(s('batchQueueLimit'),
+                          key: const Key('matches-batch-limit'),
+                          style: const TextStyle(
+                            color: Color(0xFFE0EDF4), fontSize: 10,
+                            fontWeight: FontWeight.w700, height: 1.35,
+                          )),
+                      ),
+                      const SizedBox(width: 5),
+                      const Icon(Icons.info_outline,
+                        color: Color(0xFF9BB6C6), size: 19),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            s('batchQueueLimit'),
-            key: const Key('matches-batch-limit'),
-            style: const TextStyle(color: Color(0xFF829AAA), fontSize: 9, height: 1.3),
-          ),
           if (_queue.isNotEmpty) ...[
-            const SizedBox(height: 9),
+            const SizedBox(height: 12),
             SizedBox(
               height: 116,
               child: ListView.separated(
@@ -693,9 +786,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                         const SizedBox(height: 4),
                         Text(_statusText(item),
                           key: Key('matches-batch-status-${_queue.indexOf(item)}'),
-                          maxLines: 2,
-                          softWrap: true,
-                          textAlign: TextAlign.center,
+                          maxLines: 2, softWrap: true, textAlign: TextAlign.center,
                           overflow: TextOverflow.visible,
                           style: TextStyle(color: _statusColor(item), fontSize: 8,
                             height: 1.05, fontWeight: FontWeight.w800)),
@@ -775,142 +866,48 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
           if (_notice != null) ...[
             const SizedBox(height: 8),
             Text(_notice!, key: const Key('matches-batch-notice'),
-              style: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 10)),
+              style: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 10))
           ],
         ],
       ),
     );
   }
 
-  Widget _resultCard(int index, _BatchImage item) {
-    final record = item.record;
-    final s = widget.strings;
-    return Container(
-      key: Key('matches-batch-result-$index'),
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0A2030),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFF1B5269)),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Checkbox(
-            value: item.selected,
-            onChanged: item.saved || _saving ? null : (value) => setState(() => item.selected = value ?? false),
-            activeColor: const Color(0xFF00CFFF),
-          ),
-          Expanded(child: Text('${s('batchPrint')} ${index + 1}',
-            style: const TextStyle(color: Color(0xFFE5F8FF), fontWeight: FontWeight.w900))),
-          Text(item.saved ? s('batchSaved') : (record?.isComplete == true ? s('complete') : s('incomplete')),
-            style: TextStyle(color: item.saved ? const Color(0xFF31D68B) :
-              (record?.isComplete == true ? const Color(0xFF31D68B) : const Color(0xFFFFC857)),
-              fontSize: 9, fontWeight: FontWeight.w900)),
-        ]),
-        if (record != null) ...[
-          Text('${record.map.isEmpty ? s('unknownMap') : record.map.toUpperCase()}  ·  ${record.score.isEmpty ? '—' : record.score}',
-            key: Key('matches-batch-map-score-$index'),
-            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
-          const SizedBox(height: 5),
-          Wrap(spacing: 10, runSpacing: 4, children: [
-            _metric(s('kills'), record.kills.toString()),
-            _metric(s('deaths'), record.deaths.toString()),
-            _metric(s('assists'), record.assists.toString()),
-            _metric(s('impact'), record.impact?.toString() ?? '—'),
-            _metric(s('accuracy'), record.accuracy == null ? '—' : '${record.accuracy}%', key: const Key('matches-batch-accuracy')),
-            _metric(s('result'), record.outcome.isEmpty ? '—' : widget.strings.outcomeName(record.outcome)),
-          ]),
-          if (record.missingFields.isNotEmpty)
-            Padding(padding: const EdgeInsets.only(top: 6),
-              child: Text('${s('batchMissing')}: ${record.missingFields.join(', ')}',
-                style: const TextStyle(color: Color(0xFFFFC857), fontSize: 9))),
-        ] else if (item.error != null)
-          Text(item.error!.toUpperCase(), style: const TextStyle(color: Color(0xFFFF626C), fontSize: 10)),
-        const SizedBox(height: 6),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            _BatchRoundAction(
-              key: Key('matches-batch-view-print-${item.record?.id ?? index}'),
-              tooltip: s('batchViewPrint'), icon: Icons.zoom_in_rounded,
-              color: const Color(0xFF20DFFF), onPressed: () => _showImage(item),
-            ),
-            const SizedBox(width: 8),
-            if (record != null) _BatchRoundAction(
-              key: Key('matches-batch-edit-${record.id}'),
-              tooltip: s('edit'), icon: Icons.edit_rounded,
-              color: const Color(0xFF00DFFF),
-              onPressed: item.saved || _saving ? null : () => _editItem(item),
-            ),
-            if (record != null) const SizedBox(width: 8),
-            _BatchRoundAction(
-              key: Key('matches-batch-delete-${record?.id ?? index}'),
-              tooltip: s('delete'), icon: Icons.delete_rounded,
-              color: const Color(0xFFFF4965),
-              onPressed: _saving || _processing ? null : () => _deleteItem(item),
-            ),
-          ],
-        ),
-      ]),
-    );
+class _BatchTitleSlash extends StatelessWidget {
+  const _BatchTitleSlash();
+
+  @override
+  Widget build(BuildContext context) => Transform.skewX(-.35,
+    child: Container(width: 13, height: 24,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(colors: [Color(0xFF00DFFF), Color(0xFF008BAA)]),
+      )));
+}
+
+class _BatchDashedBorderPainter extends CustomPainter {
+  const _BatchDashedBorderPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const radius = 17.0;
+    const dash = 10.0;
+    const gap = 6.0;
+    final path = Path()
+      ..addRRect(RRect.fromRectAndRadius(
+        Offset.zero & size, const Radius.circular(radius)));
+    final metric = path.computeMetrics().first;
+    final paint = Paint()
+      ..color = const Color(0xFF12DFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8;
+    for (double distance = 0; distance < metric.length; distance += dash + gap) {
+      canvas.drawPath(metric.extractPath(
+        distance, (distance + dash).clamp(0, metric.length)), paint);
+    }
   }
 
-  Widget _metric(String label, String value, {Key? key}) => Text('$label: $value',
-    key: key,
-    style: const TextStyle(color: Color(0xFFB8CEDA), fontSize: 10));
-}
-
-class _BatchRoundAction extends StatelessWidget {
-  const _BatchRoundAction({super.key, required this.tooltip, required this.icon,
-    required this.color, required this.onPressed});
-  final String tooltip;
-  final IconData icon;
-  final Color color;
-  final VoidCallback? onPressed;
-
   @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: SizedBox(width: 34, height: 34, child: Material(
-      color: const Color(0xFF071B29),
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onPressed,
-        child: Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: color.withValues(alpha: .62), width: 1),
-            boxShadow: [BoxShadow(color: color.withValues(alpha: .12), blurRadius: 7)],
-          ),
-          alignment: Alignment.center,
-          child: Icon(icon, size: 17, color: onPressed == null ? color.withValues(alpha: .35) : color),
-        ),
-      ),
-    )),
-  );
-}
-
-
-class _BatchHolographicButton extends StatefulWidget {
-  const _BatchHolographicButton({
-    super.key,
-    required this.actionKey,
-    required this.onPressed,
-    required this.icon,
-    required this.label,
-    this.busy = false,
-  });
-
-  final Key actionKey;
-  final VoidCallback? onPressed;
-  final IconData icon;
-  final String label;
-  final bool busy;
-
-  @override
-  State<_BatchHolographicButton> createState() => _BatchHolographicButtonState();
+  bool shouldRepaint(covariant _BatchDashedBorderPainter oldDelegate) => false;
 }
 
 class _BatchHolographicButtonState extends State<_BatchHolographicButton>
