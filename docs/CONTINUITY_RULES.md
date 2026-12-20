@@ -1687,3 +1687,10 @@ Começar com:
 - Atualizar somente essa mensagem localizada; preservar PT, EN e ES existentes e não sobrescrever avisos diferentes.
 - Teste de widget obrigatório: concluir análise em PT, alternar para EN e verificar a mensagem inglesa.
 - Não alterar layout, estilo, OCR, avatares, cálculos ou outros textos fora do escopo.
+
+
+## GO607 — ciano elétrico no botão Editar
+- Aplicar `#00DFFF` ao contorno, brilho e ícone do botão Editar nos cartões do leitor de partidas.
+- Preservar botão Visualizar, botão Excluir vermelho `#FF4965`, dimensões, formato, espaçamento e ações.
+- Teste de widget deve validar a cor `#00DFFF`.
+- Não modificar outras ações ou telas.

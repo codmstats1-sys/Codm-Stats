@@ -664,3 +664,11 @@ Nunca depender apenas do histórico da conversa.
 - Escopo: `lib/widgets/match_batch_queue.dart` e `test/widget_test.dart`; documentação atualizada. Layout, estilo, animações, OCR, avatares, cálculos e demais telas permanecem inalterados.
 - Validar Analyze, testes, NDK, Build release APK e Upload APK na mesma execução CI. A compilação não substitui a inspeção visual no aparelho.
 
+
+
+## GO607 — cor do botão Editar na fila de análise
+- Cor do contorno e ícone do botão Editar ajustada de `#20DFFF` para ciano elétrico `#00DFFF`, alinhado à recomendação visual aprovada pelo usuário.
+- Botões Visualizar e Excluir preservados; Excluir continua vermelho `#FF4965`.
+- Nenhuma alteração de tamanho, forma, espaçamento, interação ou layout.
+- Teste de widget verifica a cor do ícone Editar.
+- Escopo restrito ao botão Editar dos cartões de resultado do leitor de partidas.

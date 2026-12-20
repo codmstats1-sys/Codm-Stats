@@ -961,6 +961,11 @@ void main() {
       reason: 'O percentual deve vir imediatamente após o rótulo PRECISÃO, sem marcador redundante.');
     expect(find.byTooltip('AMPLIAR PRINT'), findsOneWidget);
     expect(find.byTooltip('EDITAR'), findsOneWidget);
+    final editActionIcon = tester.widget<Icon>(find.descendant(
+      of: find.byTooltip('EDITAR'),
+      matching: find.byIcon(Icons.edit_rounded),
+    ));
+    expect(editActionIcon.color, const Color(0xFF00DFFF));
     expect(find.byTooltip('EXCLUIR'), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-save-selected')), findsOneWidget);
     final mapScoreLine = tester.widget<Text>(

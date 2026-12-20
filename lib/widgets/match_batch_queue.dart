@@ -830,7 +830,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             if (record != null) _BatchRoundAction(
               key: Key('matches-batch-edit-${record.id}'),
               tooltip: s('edit'), icon: Icons.edit_rounded,
-              color: const Color(0xFF20DFFF),
+              color: const Color(0xFF00DFFF),
               onPressed: item.saved || _saving ? null : () => _editItem(item),
             ),
             if (record != null) const SizedBox(width: 8),
