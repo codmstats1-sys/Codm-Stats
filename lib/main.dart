@@ -1373,100 +1373,130 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         onSave: widget.onSave,
         onSaveBatch: widget.onSaveBatch,
       ),
-      _SectionTitle(s('manualEntryTitle'), sectionKey: 'manual-entry'),
-      const SizedBox(height: 10),
-      _Panel(child: Form(key: _formKey, child: Column(
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12, top: 2),
+        child: Row(children: [
+          const Icon(Icons.assignment_add, color: CodmColors.accent, size: 29),
+          const SizedBox(width: 12),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s('manualEntryTitle'), style: const TextStyle(
+              color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900,
+            )),
+            Text(s('manualEntrySubtitle'), style: const TextStyle(
+              color: CodmColors.muted, fontSize: 11, fontWeight: FontWeight.w600,
+            )),
+          ])),
+        ]),
+      ),
+      Form(key: _formKey, child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _FieldLabel(s('date')),
-          FilledButton.icon(
-            key: const Key('manual-entry-date'),
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF0B1D35),
-              foregroundColor: Colors.white,
-              textStyle: const TextStyle(fontWeight: FontWeight.w900),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            ),
-            onPressed: () async {
-              final value = await showDatePicker(
-                context: context, initialDate: _date ?? DateTime.now(),
-                firstDate: DateTime(2018), lastDate: DateTime.now(),
-                builder: (pickerContext, child) => Theme(
-                  data: Theme.of(pickerContext).copyWith(
-                    textButtonTheme: TextButtonThemeData(
-                      style: TextButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
-                        foregroundColor: Colors.white,
-                        textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+          _manualGroup(Icons.sports_esports, s('matchInformation'), Column(
+            children: [
+              Row(children: [
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  _FieldLabel(s('date')),
+                  SizedBox(height: 48, child: FilledButton.icon(
+                    key: const Key('manual-entry-date'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF0B1D35),
+                      foregroundColor: Colors.white,
+                      textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 9),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                  ),
-                  child: child!,
-                ),
-              );
-              if (value != null) setState(() => _date = value);
-            },
-            icon: const Icon(Icons.calendar_today, size: 16),
-            label: Text(_date == null ? s('chooseDate') : _dateText(_date!)),
-          ),
+                    onPressed: () async {
+                      final value = await showDatePicker(
+                        context: context, initialDate: _date ?? DateTime.now(),
+                        firstDate: DateTime(2018), lastDate: DateTime.now(),
+                        builder: (pickerContext, child) => Theme(
+                          data: Theme.of(pickerContext).copyWith(
+                            textButtonTheme: TextButtonThemeData(
+                              style: TextButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
+                                foregroundColor: Colors.white,
+                                textStyle: const TextStyle(fontWeight: FontWeight.w900)),
+                            ),
+                          ),
+                          child: child!,
+                        ),
+                      );
+                      if (value != null) setState(() => _date = value);
+                    },
+                    icon: const Icon(Icons.calendar_today, size: 16),
+                    label: Text(_date == null ? s('chooseDate') : _dateText(_date!)),
+                  )),
+                ])),
+                const SizedBox(width: 9),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  _FieldLabel(s('map')),
+                  SizedBox(height: 48, child: DropdownButtonFormField<String>(
+                    key: const Key('manual-entry-map'),
+                    isExpanded: true,
+                    initialValue: _map.isEmpty ? null : _map,
+                    dropdownColor: CodmColors.panel2,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 9, vertical: 10),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: CodmColors.line.withValues(alpha:.9)),
+                      ),
+                    ),
+                    items: _maps.map((m) => DropdownMenuItem(value: m,
+                      child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m,
+                        overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
+                    )).toList(),
+                    onChanged: (v) { if (v != null) setState(() => _map = v); },
+                  )),
+                ])),
+              ]),
+              const SizedBox(height: 4),
+              _manualField(_score, s('score'), hint: '250-200', key: const Key('manual-entry-score')),
+            ],
+          )),
           const SizedBox(height: 10),
-          _FieldLabel(s('map')),
-          DropdownButtonFormField<String>(
-            key: const Key('manual-entry-map'),
-            isExpanded: true,
-            initialValue: _map.isEmpty ? null : _map,
-            dropdownColor: CodmColors.panel2,
-            decoration: const InputDecoration(
-              isDense: true,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            ),
-            items: _maps.map((m) => DropdownMenuItem(value: m,
-              child: Text(m == 'DESCONHECIDO' ? s('unknownMap') : m),
-            )).toList(),
-            onChanged: (v) { if (v != null) setState(() => _map = v); },
-          ),
-          const SizedBox(height: 13),
-          _Input(controller: _score, label: s('score'), hint: '250-200',
-            fieldVerticalPadding: 11),
-          Row(children: [
-            Expanded(child: _Input(controller: _kills, label: s('kills'), numeric: true)),
+          _manualGroup(Icons.bar_chart_rounded, s('playerPerformance'), Row(children: [
+            Expanded(child: _manualMetricField(_kills, s('kills'), const Color(0xFF00E676),
+              key: const Key('manual-entry-kills'))),
             const SizedBox(width: 8),
-            Expanded(child: _Input(controller: _deaths, label: s('deaths'), numeric: true)),
+            Expanded(child: _manualMetricField(_deaths, s('deaths'), const Color(0xFFFF416C),
+              key: const Key('manual-entry-deaths'))),
             const SizedBox(width: 8),
-            Expanded(child: _Input(controller: _assists, label: s('assists'), numeric: true)),
-          ]),
-          Row(children: [
-            Expanded(child: _Input(controller: _impact, label: s('impact'), numeric: true)),
-            const SizedBox(width: 8),
-            Expanded(child: _Input(controller: _accuracy, label: s('accuracy'), numeric: true, hint: '20.9')),
-          ]),
-          _FieldLabel(s('result')),
-          DropdownButtonFormField<String>(
-            key: const Key('manual-entry-result'),
-            initialValue: _outcome.isEmpty ? null : _outcome,
-            isExpanded: true,
-            dropdownColor: CodmColors.panel2,
-            decoration: const InputDecoration(
-              isDense: true,
-              contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            ),
-            items: [DropdownMenuItem(value: 'VITÓRIA', child: Text(s('win'))),
-              DropdownMenuItem(value: 'DERROTA', child: Text(s('loss')))],
-            onChanged: (v) { if (v != null) setState(() => _outcome = v); },
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
+            Expanded(child: _manualMetricField(_assists, s('assists'), CodmColors.accent,
+              key: const Key('manual-entry-assists'))),
+          ])),
+          const SizedBox(height: 10),
+          _manualGroup(Icons.track_changes, s('matchStatistics'), Row(children: [
+            Expanded(child: _manualMetricField(_impact, s('impact'), CodmColors.accent,
+              key: const Key('manual-entry-impact'))),
+            const SizedBox(width: 9),
+            Expanded(child: _manualMetricField(_accuracy, s('accuracy'), CodmColors.accent,
+              hint: '20.9', key: const Key('manual-entry-accuracy'))),
+          ])),
+          const SizedBox(height: 10),
+          _manualGroup(Icons.flag_rounded, s('result'), Row(children: [
+            Expanded(child: _manualOutcomeButton('VITÓRIA', s('win'), true)),
+            const SizedBox(width: 9),
+            Expanded(child: _manualOutcomeButton('DERROTA', s('loss'), false)),
+          ])),
+          const SizedBox(height: 14),
+          SizedBox(height: 56, child: OutlinedButton.icon(
             key: const Key('manual-entry-save'),
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF0B1D35),
+            style: OutlinedButton.styleFrom(
+              backgroundColor: const Color(0xFF020B15),
               foregroundColor: Colors.white,
-              textStyle: const TextStyle(fontWeight: FontWeight.w900),
-              padding: const EdgeInsets.all(14),
+              side: const BorderSide(color: Color(0xFF15506A), width: 1.2),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
             ),
-            onPressed: _save, icon: const Icon(Icons.save_outlined), label: Text(s('save')),
-          ),
+            onPressed: _save,
+            icon: const Icon(Icons.save_outlined, color: CodmColors.accent, size: 22),
+            label: Text(s('save')),
+          )),
           const SizedBox(height: 8),
           Text(s('required'), style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
         ],
-      ))),
+      )),
       const SizedBox(height: 18),
       Row(children: [
         Expanded(child: _SectionTitle(s('history'), sectionKey: 'history')),
