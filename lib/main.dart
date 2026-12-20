@@ -1373,8 +1373,9 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       Row(children: [
         Icon(icon, color: CodmColors.accent, size: 19),
         const SizedBox(width: 9),
-        Text(title, style: const TextStyle(color: Colors.white,
-          fontSize: 13, fontWeight: FontWeight.w900)),
+        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.white,
+            fontSize: 13, fontWeight: FontWeight.w900))),
         const SizedBox(width: 10),
         const Expanded(child: Divider(color: CodmColors.accent, thickness: 1)),
       ]),
