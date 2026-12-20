@@ -104,6 +104,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('section-title-bar-matches')), findsOneWidget);
+    await tester.ensureVisible(find.text('REGISTRO MANUAL'));
+    await tester.pumpAndSettle();
     expect(find.text('REGISTRO MANUAL'), findsOneWidget);
     expect(find.byKey(const ValueKey('manual-group-INFORMAÇÕES DA PARTIDA')), findsOneWidget);
     await tester.scrollUntilVisible(
@@ -664,6 +666,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('INFORMAÇÕES DA PARTIDA'));
+    await tester.pumpAndSettle();
     expect(find.text('INFORMAÇÕES DA PARTIDA'), findsOneWidget);
     expect(find.text('DESEMPENHO DO JOGADOR'), findsOneWidget);
     expect(find.text('ESTATÍSTICAS DA PARTIDA'), findsOneWidget);
@@ -931,6 +935,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('matches-batch-select')));
     await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('matches-batch-analyze')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
