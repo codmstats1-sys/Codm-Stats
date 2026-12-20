@@ -1729,3 +1729,12 @@ Começar com:
 - Commits: `415c6e4a3ca2176064fdadf8e1f0b5383731cea3` (layout responsivo) e `c1cb8f0c290992bf8138127ea8d7632ab7d6de75` (testes).
 - As execuções #1067 e #1068 passaram Analyze, mas falharam em Run tests; NDK, Build Release e Upload APK foram ignorados. Nenhum APK GO609 aprovado.
 - Próximo passo: validar a nova execução da HEAD consolidada. Não renomear o app para RIVAL nem entregar APK até Analyze, testes, NDK, Build release e Upload APK passarem na mesma execução.
+
+
+## GO610 — correção de fidelidade visual do Registro Manual (20/12/2026)
+- Validação do usuário no RedMagic 7 mostrou divergência visual na GO609: títulos de grupos e rótulo ASSISTÊNCIAS estavam truncados por ellipsis.
+- Correção: cabeçalho dos grupos passa a mostrar o título completo com quebra natural de linha; divisor ciano passa para uma linha separada abaixo do título. Rótulos das métricas podem ocupar até duas linhas, sem truncar ASSISTÊNCIAS.
+- Adicionado teste de widget em viewport estreita (921 × 2048; DPR 2.6) verificando os quatro títulos completos e ASSISTÊNCIAS, além de ausência de exceções.
+- Preservados campos, dimensões dos controles, callbacks, validações, dados, OCR, avatares, cabeçalho/banner, navegação e identidade aprovada. Botão SALVAR PARTIDA permanece #020B15 com contorno #15506A, ícone ciano e texto branco.
+- Commits de código/teste: 2efb3d75adfcfa60066100a350b1250aaaf2e41f; d39c152f8daed455fb1ddaeac04e97a6826af770; 0115b54dbd3c68446538f0d54da3fcd3e3b68a7e.
+- Próximo passo: CI única com Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK. Aguardar feedback visual do usuário após instalar o APK validado; não considerar a aparência aprovada apenas pela CI.
