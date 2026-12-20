@@ -95,7 +95,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       return CodmStatsApp(preferences: preferences);
     }
     return MaterialApp(
-      title: 'CODM STATS',
+      title: 'RIVAL',
       debugShowCheckedModeBanner: false,
       theme: CodmTheme.dark,
       home: CodmStartupScreen(
@@ -158,7 +158,7 @@ class CodmStartupScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('CODM STATS',
+                    const Text('RIVAL',
                       style: TextStyle(
                         color: Color(0xFFE5F8FF),
                         fontSize: 23,
@@ -290,7 +290,7 @@ class CodmStatsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'CODM STATS',
+        title: 'RIVAL',
         debugShowCheckedModeBanner: false,
         theme: CodmTheme.dark,
         home: CodmHomePage(repository: MatchRepository(preferences)),
@@ -4940,7 +4940,7 @@ class _BackupScreenState extends State<BackupScreen> {
   String _todayFileName() {
     final now = DateTime.now();
     final date = '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-    return 'codm-stats-backup-$date.json';
+    return 'rival-backup-$date.json';
   }
 
   Future<void> _exportBackup() async {
@@ -4953,7 +4953,7 @@ class _BackupScreenState extends State<BackupScreen> {
         bytes: bytes,
         fileName: _todayFileName(),
         mimeType: 'application/json',
-        subDir: 'CODM STATS',
+        subDir: 'RIVAL',
       );
       if (!mounted) return;
       if (saved?.isSuccess == true) {
