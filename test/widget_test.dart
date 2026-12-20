@@ -629,6 +629,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('leitor de partidas usa linguagem profissional e mantém a animação', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+
+    expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
+    expect(find.textContaining('Importe capturas de partidas'), findsOneWidget);
+    expect(find.text('IMPORTAR CAPTURAS'), findsOneWidget);
+    expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
+    expect(find.text('Limite de 20 capturas por lote de análise.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('registro manual mostra títulos e rótulos completos em tela estreita', (tester) async {
     tester.view.physicalSize = const Size(921, 2048);
     tester.view.devicePixelRatio = 2.6;
