@@ -983,6 +983,39 @@ class _CodmHeader extends StatelessWidget {
           'assets/header-banner.webp',
           fit: BoxFit.fill,
           alignment: Alignment.center,
+          errorBuilder: (context, error, stackTrace) => const ColoredBox(
+            color: Color(0xFF030A11),
+          ),
+        ),
+        // Marca em texto nativo para que o cabeçalho nunca fique vazio
+        // caso a imagem de fundo falhe ao carregar em algum dispositivo.
+        const Positioned(
+          left: 18,
+          bottom: 7,
+          child: IgnorePointer(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('RIVAL', style: TextStyle(
+                  color: Color(0xFFEAF8FF),
+                  fontSize: 22,
+                  height: .95,
+                  fontWeight: FontWeight.w900,
+                  fontStyle: FontStyle.italic,
+                  letterSpacing: 1.1,
+                )),
+                SizedBox(height: 3),
+                Text('COMPETITIVE PERFORMANCE', style: TextStyle(
+                  color: Color(0xFFEAF8FF),
+                  fontSize: 6.5,
+                  height: 1,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.7,
+                )),
+              ],
+            ),
+          ),
         ),
         const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
           begin: Alignment.topCenter,
