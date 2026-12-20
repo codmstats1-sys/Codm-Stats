@@ -78,7 +78,7 @@ jobs:
           if not manifest.exists():
               raise SystemExit("AndroidManifest.xml not found")
           content = manifest.read_text()
-          updated, count = re.subn(r'android:label="[^"]*"', 'android:label="CODM STATS"', content, count=1)
+          updated, count = re.subn(r'android:label="[^"]*"', 'android:label="RIVAL"', content, count=1)
           if count != 1:
               raise SystemExit("Could not find application android:label")
           manifest.write_text(updated)
