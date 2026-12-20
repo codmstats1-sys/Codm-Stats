@@ -85,7 +85,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       return;
     }
 
-    final addedCount = RegExp(r'^([0-9]+)\\s+').firstMatch(previousNotice)?.group(1);
+    final addedCount = RegExp(r'^([0-9]+)\s+').firstMatch(previousNotice)?.group(1);
     if (addedCount != null &&
         previousNotice == oldWidget.strings.format(
           'batchImagesAdded', {'count': addedCount})) {
