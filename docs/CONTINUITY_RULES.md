@@ -1738,3 +1738,14 @@ Começar com:
 - Preservados campos, dimensões dos controles, callbacks, validações, dados, OCR, avatares, cabeçalho/banner, navegação e identidade aprovada. Botão SALVAR PARTIDA permanece #020B15 com contorno #15506A, ícone ciano e texto branco.
 - Commits de código/teste: 2efb3d75adfcfa60066100a350b1250aaaf2e41f; d39c152f8daed455fb1ddaeac04e97a6826af770; 0115b54dbd3c68446538f0d54da3fcd3e3b68a7e.
 - Próximo passo: CI única com Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK. Aguardar feedback visual do usuário após instalar o APK validado; não considerar a aparência aprovada apenas pela CI.
+
+
+## GO611 — refinamento profissional do Leitor de Partidas (20/12/2026)
+- Feedback do usuário: preservar a animação holográfica atual, mas substituir a linguagem informal do subtítulo, botão e contador por apresentação profissional.
+- PT: subtítulo “Importe capturas de partidas para extrair automaticamente as estatísticas. Revise os dados identificados antes de salvá-los no histórico.”; botão “IMPORTAR CAPTURAS”; contador “CAPTURAS SELECIONADAS”; apoio “Limite de 20 capturas por lote de análise.”
+- EN/ES receberam traduções equivalentes.
+- Botão usa ícone de importação file_upload_outlined; preservados animação contínua, scanlines, feixe, cores, contorno, dimensões gerais e ação de seleção múltipla.
+- Contador passou a ter hierarquia em duas linhas: quantidade selecionada em destaque e limite em texto secundário.
+- Escopo restrito a lib/widgets/match_batch_queue.dart, lib/i18n/app_strings.dart, test/widget_test.dart e documentação. OCR, processamento, fila, limite de 20, persistência, Registro Manual, avatares, cabeçalho/banner e demais telas não foram alterados.
+- Commits de implementação/teste: 467c95b981c571dcad7168a09f524ad2191be288; b636f516e0a1cb85a6fbc18ab37fabf7bce0b6bd; 707bb4dd026200f2366c1e2ee7a6d7c3eb78ed34; 3c21892862a306af1c8ffcd06244ea0a52c8eee8.
+- Próximo passo: executar e validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK na mesma execução CI. Não considerar a tela aprovada visualmente até conferência no RedMagic 7.
