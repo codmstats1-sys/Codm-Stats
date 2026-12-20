@@ -629,6 +629,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('registro manual mostra títulos e rótulos completos em tela estreita', (tester) async {
+    tester.view.physicalSize = const Size(921, 2048);
+    tester.view.devicePixelRatio = 2.6;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('INFORMAÇÕES DA PARTIDA'), findsOneWidget);
+    expect(find.text('DESEMPENHO DO JOGADOR'), findsOneWidget);
+    expect(find.text('ESTATÍSTICAS DA PARTIDA'), findsOneWidget);
+    expect(find.text('RESULTADO'), findsOneWidget);
+    expect(find.text('ASSISTÊNCIAS'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('seletores de mapa e resultado usam altura compacta', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
