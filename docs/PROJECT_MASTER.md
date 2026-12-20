@@ -690,3 +690,11 @@ Nunca depender apenas do histórico da conversa.
 - Traduções PT/EN/ES adicionadas para os novos títulos e subtítulo. Testes de widget atualizados para os seletores de resultado e estilo do botão de salvar.
 - Arquivos: lib/main.dart, lib/i18n/app_strings.dart, test/widget_test.dart e este documento.
 - Próximo passo: validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK em uma única execução CI sobre a HEAD final. A validação visual no RedMagic 7 permanece separada e depende da instalação pelo usuário.
+
+
+### GO609 — correção da falha de Analyze (20/12/2026)
+- GitHub Actions #1066 / run ID `50601278398`, commit `8128d0468d527dbab0db7a111196cc959a2eeef7`: Analyze falhou; testes, NDK, Build release APK e Upload APK foram ignorados.
+- Causa confirmada no log: o redesign do Registro Manual deixou a classe privada `_Input` sem referências em `lib/main.dart`. O analyzer reportou `unused_element` e três parâmetros opcionais não utilizados; com warnings fatais, o comando `flutter analyze --no-fatal-infos` terminou com exit code 1. Os demais avisos informativos não foram fatais.
+- Correção mínima: removido somente o helper privado `_Input` obsoleto (18 linhas), sem tocar nos novos helpers do Registro Manual, campos, controladores, validações, callbacks, layout, OCR ou avatares.
+- Commit corretivo: `b7a5cab6be140a20e144d5b063ee01b90730d504` na branch `flutter-migration`.
+- Próximo passo: validar a nova execução CI correspondente à HEAD corretiva. Não entregar APK nem iniciar a renomeação pública para RIVAL até Analyze, testes, NDK, Build release APK e Upload APK passarem na mesma execução.
