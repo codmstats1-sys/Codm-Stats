@@ -1795,3 +1795,9 @@ Começar com:
 - CI #1107: Analyze passou; Run tests falhou porque os testes tocavam em controles do leitor fora do viewport após o aumento de altura do painel. Os erros de Registro Manual também decorriam de verificações antes de rolar até a seção correspondente.
 - Correção restrita a `test/widget_test.dart`: testes agora trazem Registro Manual e controles de análise para a área visível antes das verificações/interações. Nenhum código de produção foi alterado nesta correção; layout, animação holográfica, OCR e processamento permanecem intactos.
 - Commit dos testes: fa0e773d2f19c8e6a8af90af0f47eb4dbc8323a2. Aguardando CI integral; não liberar APK até Analyze, Run tests, NDK, Build release APK e Upload APK passarem na mesma execução.
+
+
+### GO612 — segunda correção de rolagem dos testes (20/12/2026)
+- CI #1111: Analyze aprovado; Run tests ainda falhou porque alguns alvos de teste não estavam montados no viewport e a rolagem anterior não havia sido aplicada em todos os trechos corretos.
+- Correção: adicionar rolagem explícita antes das verificações de campos do Registro Manual e antes de tocar nos botões de análise em testes da fila. Somente `test/widget_test.dart` foi alterado; nenhuma mudança de produção, interface, animação ou OCR.
+- Commit corretivo: 654df9810ddfd44c8dcc7cbe989d06920ecb7796. Aguardando nova CI completa.
