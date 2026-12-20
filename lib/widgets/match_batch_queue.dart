@@ -66,6 +66,15 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
   int get _selectedCount => _queue.where((item) => item.selected && !item.saved && item.record != null).length;
 
   @override
+  void didUpdateWidget(covariant MatchBatchQueue oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.strings.language != widget.strings.language &&
+        _notice == oldWidget.strings('batchCompleteHint')) {
+      _notice = widget.strings('batchCompleteHint');
+    }
+  }
+
+  @override
   void dispose() {
     _ocr?.dispose();
     super.dispose();

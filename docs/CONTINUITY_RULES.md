@@ -1680,3 +1680,10 @@ Começar com:
 - A animação deve ser composta somente por traços finos (trilha 1,0 px e segmento 1,25 px) sobre o caminho arredondado da borda, com recorte pelo raio externo. Não pintar nem preencher a face interna.
 - Aplicação compartilhada entre Histórico e Últimas Partidas da Análise. Preservar cores, movimento contínuo, dimensões e conteúdo.
 - A compilação CI não substitui a inspeção visual no RedMagic 7.
+
+ 
+## GO606 — atualização de idioma da mensagem de conclusão da fila
+- Ao trocar o idioma do aplicativo depois de uma análise concluída, a mensagem `batchCompleteHint` deve acompanhar imediatamente o novo idioma, em vez de manter o texto previamente armazenado.
+- Atualizar somente essa mensagem localizada; preservar PT, EN e ES existentes e não sobrescrever avisos diferentes.
+- Teste de widget obrigatório: concluir análise em PT, alternar para EN e verificar a mensagem inglesa.
+- Não alterar layout, estilo, OCR, avatares, cálculos ou outros textos fora do escopo.

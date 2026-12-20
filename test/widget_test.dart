@@ -845,6 +845,66 @@ void main() {
   });
 
 
+  testWidgets('mensagem de conclusão da fila acompanha a troca de idioma', (tester) async {
+    var language = 'pt';
+    late StateSetter updateLanguage;
+    final image = XFile.fromData(
+      Uint8List.fromList([1, 2, 3]),
+      name: 'match-language.jpg',
+      mimeType: 'image/jpeg',
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: StatefulBuilder(
+          builder: (context, setState) {
+            updateLanguage = setState;
+            return SingleChildScrollView(
+              child: MatchBatchQueue(
+                strings: AppStrings(language),
+                pickImages: () async => [image],
+                analyzeImage: (_) async => const CodmOcrResult(
+                  fullText: 'RAID 3:1',
+                  lines: [],
+                  detectedMap: 'RAID',
+                  detectedOutcome: 'VITÓRIA',
+                  detectedScore: '3-1',
+                  highlightedBlueRow: 1,
+                  rowDetectionConfident: true,
+                  kills: 25,
+                  deaths: 10,
+                  assists: 5,
+                  impact: 180,
+                  accuracy: 30,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    ));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('matches-batch-select')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('matches-batch-analyze')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.text(
+      'ANÁLISE CONCLUÍDA · 100%. CONFIRA CADA PARTIDA ANTES DE SALVAR.'),
+      findsOneWidget);
+
+    updateLanguage(() => language = 'en');
+    await tester.pump();
+
+    expect(find.text(
+      'ANALYSIS COMPLETE · 100%. REVIEW EACH MATCH BEFORE SAVING.'),
+      findsOneWidget);
+    expect(find.textContaining('CONFIRA CADA PARTIDA'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('fila apresenta resultado editável e salva somente os prints selecionados', (tester) async {
     final saved = <MatchRecord>[];
     final image = XFile.fromData(

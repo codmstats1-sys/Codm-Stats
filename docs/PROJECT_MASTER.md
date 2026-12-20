@@ -655,3 +655,12 @@ Nunca depender apenas do histórico da conversa.
 - Mantidos movimento contínuo, comprimento do segmento, paleta aprovada, dimensões, espaçamento, textos, miniaturas e ações.
 - Escopo compartilhado: Histórico da aba PARTIDAS e Últimas Partidas da aba ANÁLISE. Nenhuma alteração em OCR, avatares, cálculos, cabeçalho/banner ou outras telas.
 - Arquivos: lib/main.dart, docs/PROJECT_MASTER.md e docs/CONTINUITY_RULES.md. Validação CI/APK obrigatória; teste visual no RedMagic 7 continua necessário.
+
+## GO606 — atualizar a mensagem de conclusão ao trocar idioma
+- Corrige o caso em que a fila de análise mantém uma mensagem de conclusão já traduzida no idioma anterior, mesmo depois de o usuário alterar o idioma do aplicativo.
+- `MatchBatchQueue.didUpdateWidget` detecta a troca de idioma e atualiza somente a mensagem `batchCompleteHint` quando ela está sendo exibida; outros avisos e estados não são sobrescritos.
+- Traduções PT/EN/ES já existentes foram preservadas. Nenhum texto ou regra de OCR foi alterado.
+- Teste de widget reproduz a análise em português, troca o idioma para inglês e confirma a atualização imediata da mensagem.
+- Escopo: `lib/widgets/match_batch_queue.dart` e `test/widget_test.dart`; documentação atualizada. Layout, estilo, animações, OCR, avatares, cálculos e demais telas permanecem inalterados.
+- Validar Analyze, testes, NDK, Build release APK e Upload APK na mesma execução CI. A compilação não substitui a inspeção visual no aparelho.
+
