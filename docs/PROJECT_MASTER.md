@@ -760,3 +760,10 @@ Nunca depender apenas do histórico da conversa.
 - Testes devem verificar a nova hierarquia visual, o contador separado, o limite e ausência do nome CODM STATS no widget isolado. Validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK em uma única execução final. A validação visual no RedMagic 7 permanece obrigatória.
 
 - GO612 CI #1099: Analyze identificou erros de regressão introduzidos no primeiro corte: duplicidade de chaves de localização, helpers de cartões de resultado removidos acidentalmente e uso inválido de Transform.skewX. Correção limitada à restauração dos helpers originais, ajuste do skew via Matrix4 e normalização das traduções. Não alterar animação nem lógica.
+
+
+### GO612 — correção estrutural do widget (20/12/2026)
+- CI #1103 identificou que `_BatchRoundAction` havia sido inserido antes do `build()` e encerrado prematuramente o escopo de `_MatchBatchQueueState`; a declaração de `_BatchHolographicButton` também estava ausente, embora seu State permanecesse no arquivo.
+- Correção: recolocado `build()` e os métodos da fila dentro de `_MatchBatchQueueState`, movido `_BatchRoundAction` para fora da classe de estado e restaurada a declaração do widget holográfico compatível com o State existente.
+- A animação holográfica, incluindo controlador de 3800 ms, feixe, scanlines e animação do ícone, não foi modificada. Nenhuma mudança em OCR ou lógica de processamento.
+- Commit corretivo: f20fdee8e2b64501e470319784965361f8edb20a. CI final ainda pendente; não distribuir APK até todos os passos obrigatórios passarem na mesma execução.
