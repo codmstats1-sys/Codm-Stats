@@ -821,11 +821,12 @@ void main() {
     final expectedDate = '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     expect(find.text(expectedDate), findsOneWidget);
     final dateWidget = tester.widget<FilledButton>(dateButton);
-    final saveButton = tester.widget<FilledButton>(find.byKey(const Key('manual-entry-save')));
+    final saveButton = tester.widget<OutlinedButton>(find.byKey(const Key('manual-entry-save')));
     expect(dateWidget.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
     expect(dateWidget.style?.foregroundColor?.resolve({}), Colors.white);
-    expect(saveButton.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(saveButton.style?.backgroundColor?.resolve({}), const Color(0xFF020B15));
     expect(saveButton.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(saveButton.style?.side?.resolve({})?.color, const Color(0xFF15506A));
     expect(tester.takeException(), isNull);
   });
 
