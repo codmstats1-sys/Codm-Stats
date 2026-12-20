@@ -750,3 +750,11 @@ Nunca depender apenas do histórico da conversa.
 - Atualizadas ambas as expectativas: `LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.` e `0/20 CAPTURAS SELECIONADAS`.
 - Commit de testes: fd21e844e8842c76ead541d6b45f5d0a1987b95e.
 - Nenhuma mudança no código de produção, na animação ou na lógica da fila. Nova CI ainda necessária.
+
+
+## GO612 — redesign visual do Leitor de Partidas (20/12/2026)
+- Aplicar a referência aprovada pelo usuário: painel navy/ciano sem o nome CODM STATS na área do leitor; ícone de leitura, título central LEITOR DE PARTIDAS, instrução centralizada, zona de seleção com contorno tracejado, botão IMPORTAR CAPTURAS holográfico e painel inferior de quantidade/limite.
+- Preservar integralmente o movimento contínuo já existente em _BatchHolographicButton (feixe diagonal, scanlines, duração de 3800 ms e animação do ícone); não substituir por efeito estático nem alterar o comportamento do ticker.
+- Seleção múltipla, limite de 20, miniaturas, fila, estados, análise OCR, revisão, edição, exclusão, salvamento, persistência e progresso permanecem inalterados.
+- Adicionadas traduções PT/EN/ES para a instrução de seleção e formatos de arquivo. O nome CODM STATS não deve aparecer dentro da área visual do leitor; cabeçalho global do aplicativo não faz parte desta alteração.
+- Testes devem verificar a nova hierarquia visual, o contador separado, o limite e ausência do nome CODM STATS no widget isolado. Validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK em uma única execução final. A validação visual no RedMagic 7 permanece obrigatória.
