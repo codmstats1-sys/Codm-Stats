@@ -629,7 +629,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
           )),
           const SizedBox(height: 5),
           Text(s('batchSubtitle'), style: const TextStyle(
-            color: Color(0xFF8AA4B5), fontSize: 10, height: 1.4,
+            color: Color(0xFF9CB3C2), fontSize: 11, height: 1.45,
           )),
           const SizedBox(height: 10),
           _BatchHolographicButton(
@@ -639,10 +639,20 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             icon: Icons.collections_outlined,
             label: _queue.isEmpty ? s('batchSelect') : s('batchAdd'),
           ),
+          const SizedBox(height: 7),
           Text(
             '${_queue.length}/$_maxImages ${s('batchQueueCount')}',
             key: const Key('matches-batch-count'),
-            style: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 10),
+            style: const TextStyle(
+              color: Color(0xFFD8EDF6), fontSize: 10,
+              fontWeight: FontWeight.w800, letterSpacing: .45,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            s('batchQueueLimit'),
+            key: const Key('matches-batch-limit'),
+            style: const TextStyle(color: Color(0xFF829AAA), fontSize: 9, height: 1.3),
           ),
           if (_queue.isNotEmpty) ...[
             const SizedBox(height: 9),
