@@ -1702,3 +1702,13 @@ Começar com:
 - CANCEL e SAVE MATCH usam estilo idêntico: fundo `#0B1D2B`, texto branco em negrito, contorno `#24465D`, raio 16 px e altura mínima 48 px.
 - Controladores, validações, mapeamento, data, callbacks, identificador da partida e caminhos dos prints preservados. Modal rolável com limite de altura responsivo; chaves estáveis adicionadas aos campos para regressão.
 - CI/APK ainda precisa validar Analyze, testes, NDK, Build release APK e Upload APK na mesma execução. Inspeção visual final depende do RedMagic 7.
+
+
+## GO609 — redesign do Registro Manual (20/12/2026)
+- Referência aprovada pelo usuário: layout competitivo por categorias, com informações da partida, desempenho do jogador, estatísticas da partida e resultado.
+- Cabeçalho da área com ícone ciano, título REGISTRO MANUAL e subtítulo; data e mapa em duas colunas; placar em largura total; BAIXAS/MORTES/ASSISTÊNCIAS em três cartões; IMPACTO/PRECISÃO em dois cartões; seleção visual de VITÓRIA/DERROTA em botões lado a lado.
+- Botão SALVAR PARTIDA: fundo azul-marinho muito escuro (#020B15), contorno ciano-azulado discreto (#15506A), ícone ciano e texto branco. Sem brilho forte ou preenchimento ciano.
+- Preservados campos, controladores, validações, formato de dados, mapeamento do modo pelo mapa, callback de salvamento e regras de cálculo. A alteração é visual; OCR e fila de prints não foram modificados.
+- Traduções PT/EN/ES adicionadas para os novos títulos e subtítulo. Testes de widget atualizados para os seletores de resultado e estilo do botão de salvar.
+- Arquivos: lib/main.dart, lib/i18n/app_strings.dart, test/widget_test.dart e este documento.
+- Próximo passo: validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK em uma única execução CI sobre a HEAD final. A validação visual no RedMagic 7 permanece separada e depende da instalação pelo usuário.
