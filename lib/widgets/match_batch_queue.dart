@@ -144,7 +144,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
         .where((item) => item.status == _BatchImageStatus.waiting)
         .toList();
     if (pending.isEmpty) {
-      setState(() => _notice = 'Não há imagens aguardando análise.');
+      setState(() => _notice = widget.strings('batchNoImages'));
       return;
     }
 
@@ -153,7 +153,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       _completedThisRun = 0;
       _runTotal = pending.length;
       _currentIndex = 0;
-      _notice = 'Preparando o leitor de prints...';
+      _notice = widget.strings('batchPreparing');
     });
 
     for (var index = 0; index < pending.length; index++) {
@@ -162,7 +162,9 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       setState(() {
         _currentIndex = index + 1;
         item.status = _BatchImageStatus.processing;
-        _notice = 'Analisando print ${index + 1} de ${pending.length}...';
+        _notice = widget.strings('batchAnalyzingPrint')
+            .replaceAll('{current}', '${index + 1}')
+            .replaceAll('{total}', '${pending.length}');
       });
       try {
         final result = widget.analyzeImage != null
@@ -180,7 +182,9 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       if (!mounted) return;
       setState(() {
         _completedThisRun++;
-        _notice = 'Progresso geral: $_completedThisRun de $_runTotal concluído(s).';
+        _notice = widget.strings('batchProgressCount')
+            .replaceAll('{completed}', '$_completedThisRun')
+            .replaceAll('{total}', '$_runTotal');
       });
     }
 
