@@ -1749,3 +1749,11 @@ Começar com:
 - Escopo restrito a lib/widgets/match_batch_queue.dart, lib/i18n/app_strings.dart, test/widget_test.dart e documentação. OCR, processamento, fila, limite de 20, persistência, Registro Manual, avatares, cabeçalho/banner e demais telas não foram alterados.
 - Commits de implementação/teste: 467c95b981c571dcad7168a09f524ad2191be288; b636f516e0a1cb85a6fbc18ab37fabf7bce0b6bd; 707bb4dd026200f2366c1e2ee7a6d7c3eb78ed34; 3c21892862a306af1c8ffcd06244ea0a52c8eee8.
 - Próximo passo: executar e validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK na mesma execução CI. Não considerar a tela aprovada visualmente até conferência no RedMagic 7.
+
+
+### GO611 — correções de testes após CI (20/12/2026)
+- As execuções #1080–#1084 passaram Analyze, mas falharam em Run tests. O log de #1084 identificou: o teste novo procurava o texto de explicação em árvore de widget diferente da aba inicial; um teste antigo ainda esperava o contador anterior `PRINTS NA FILA · LIMITE DE 20`; e o aumento legítimo de altura do cartão deixou o botão de salvar fora do viewport do teste automatizado.
+- Correção: teste novo agora instancia MatchBatchQueue isoladamente em SingleChildScrollView; teste antigo verifica os novos textos de quantidade e limite; teste de salvamento rola até os controles antes de tocar em Editar/Salvar.
+- Nenhuma alteração em comportamento de seleção, OCR, análise, fila, limite, persistência ou animação. Mudanças apenas nos testes.
+- Commit corretivo: 5496b2112e79c48dfa3b1203c659de3b7195165c.
+- Próximo passo: executar nova CI na HEAD com docs atualizados e exigir Analyze, Run tests, NDK, Build release APK e Upload APK na mesma execução.
