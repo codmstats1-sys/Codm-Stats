@@ -767,3 +767,9 @@ Nunca depender apenas do histórico da conversa.
 - Correção: recolocado `build()` e os métodos da fila dentro de `_MatchBatchQueueState`, movido `_BatchRoundAction` para fora da classe de estado e restaurada a declaração do widget holográfico compatível com o State existente.
 - A animação holográfica, incluindo controlador de 3800 ms, feixe, scanlines e animação do ícone, não foi modificada. Nenhuma mudança em OCR ou lógica de processamento.
 - Commit corretivo: f20fdee8e2b64501e470319784965361f8edb20a. CI final ainda pendente; não distribuir APK até todos os passos obrigatórios passarem na mesma execução.
+
+
+### GO612 — alinhamento dos testes ao novo layout (20/12/2026)
+- CI #1107: Analyze passou; Run tests falhou porque os testes tocavam em controles do leitor fora do viewport após o aumento de altura do painel. Os erros de Registro Manual também decorriam de verificações antes de rolar até a seção correspondente.
+- Correção restrita a `test/widget_test.dart`: testes agora trazem Registro Manual e controles de análise para a área visível antes das verificações/interações. Nenhum código de produção foi alterado nesta correção; layout, animação holográfica, OCR e processamento permanecem intactos.
+- Commit dos testes: fa0e773d2f19c8e6a8af90af0f47eb4dbc8323a2. Aguardando CI integral; não liberar APK até Analyze, Run tests, NDK, Build release APK e Upload APK passarem na mesma execução.
