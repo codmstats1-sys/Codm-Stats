@@ -872,6 +872,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       ),
     );
   }
+}
 
 class _BatchTitleSlash extends StatelessWidget {
   const _BatchTitleSlash();
@@ -902,7 +903,7 @@ class _BatchDashedBorderPainter extends CustomPainter {
       ..strokeWidth = 1.8;
     for (double distance = 0; distance < metric.length; distance += dash + gap) {
       canvas.drawPath(metric.extractPath(
-        distance, (distance + dash).clamp(0, metric.length)), paint);
+        distance, (distance + dash).clamp(0.0, metric.length).toDouble()), paint);
     }
   }
 
