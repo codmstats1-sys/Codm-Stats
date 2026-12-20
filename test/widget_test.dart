@@ -1064,7 +1064,7 @@ void main() {
     expect(find.textContaining('BAIXAS: 25'), findsOneWidget);
     expect(find.text('PRECISÃO: 30.0%'), findsOneWidget,
       reason: 'O percentual deve vir imediatamente após o rótulo PRECISÃO, sem marcador redundante.');
-    expect(find.byTooltip('AMPLIAR PRINT'), findsOneWidget);
+    expect(find.byTooltip('AMPLIAR CAPTURA'), findsOneWidget);
     expect(find.byTooltip('EDITAR'), findsOneWidget);
     final editActionIcon = tester.widget<Icon>(find.descendant(
       of: find.byTooltip('EDITAR'),
