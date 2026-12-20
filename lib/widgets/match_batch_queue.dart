@@ -601,6 +601,20 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     }
   }
 
+  String _missingFieldLabel(String field) {
+    switch (field) {
+      case 'map': return widget.strings('map');
+      case 'score': return widget.strings('score');
+      case 'k': return widget.strings('kills');
+      case 'd': return widget.strings('deaths');
+      case 'a': return widget.strings('assists');
+      case 'acc': return widget.strings('accuracy');
+      case 'impact': return widget.strings('impact');
+      case 'o': return widget.strings('result');
+      default: return field;
+    }
+  }
+
   Widget _resultCard(int index, _BatchImage item) {
     final record = item.record;
     final s = widget.strings;
@@ -642,10 +656,10 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
           ]),
           if (record.missingFields.isNotEmpty)
             Padding(padding: const EdgeInsets.only(top: 6),
-              child: Text('${s('batchMissing')}: ${record.missingFields.join(', ')}',
+              child: Text('${s('batchMissing')}: ${record.missingFields.map(_missingFieldLabel).join(', ')}',
                 style: const TextStyle(color: Color(0xFFFFC857), fontSize: 9))),
         ] else if (item.error != null)
-          Text(item.error!.toUpperCase(), style: const TextStyle(color: Color(0xFFFF626C), fontSize: 10)),
+          Text(s('batchReadError'), style: const TextStyle(color: Color(0xFFFF626C), fontSize: 10)),
         const SizedBox(height: 6),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
