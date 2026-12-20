@@ -878,7 +878,7 @@ void main() {
     expect(find.byKey(const Key('matches-batch-select')), findsOneWidget);
     expect(find.text('LEITOR DE PARTIDAS'), findsOneWidget);
     expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
-    expect(find.text('Limite de 20 capturas por lote de análise.'), findsOneWidget);
+    expect(find.text('LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1068,7 +1068,7 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('matches-batch-result-0')), findsNothing);
     expect(find.text('RAID  ·  3-1'), findsNothing);
-    expect(find.text('0/20 PRINTS NA FILA · LIMITE DE 20'), findsOneWidget);
+    expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
