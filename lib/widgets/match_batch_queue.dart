@@ -705,10 +705,10 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     final percent = (_progress * 100).round();
     return Container(
       key: const Key('matches-batch-queue'),
-      margin: const EdgeInsets.only(top: 9, bottom: 9),
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      margin: const EdgeInsets.only(top: 7, bottom: 7),
+      padding: const EdgeInsets.fromLTRB(10, 9, 10, 9),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -726,7 +726,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
           const SizedBox(height: 0),
           const Icon(Icons.image_search_outlined,
             key: Key('matches-batch-header-icon'),
-            color: Color(0xFF12DFFF), size: 34),
+            color: Color(0xFF12DFFF), size: 30),
           const SizedBox(height: 5),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -737,7 +737,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                 child: Text(s('batchTitle'),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: Color(0xFFF2FAFF), fontSize: 17,
+                    color: Color(0xFFF2FAFF), fontSize: 16,
                     fontWeight: FontWeight.w900, letterSpacing: .45,
                   )),
               ),
@@ -745,13 +745,13 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
               const _BatchTitleSlash(),
             ],
           ),
-          const SizedBox(height: 9),
+          const SizedBox(height: 7),
           Text(s('batchSubtitle'),
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Color(0xFFE0EDF4), fontSize: 10.5, height: 1.3,
+              color: Color(0xFFE0EDF4), fontSize: 10, height: 1.25,
             )),
-          const SizedBox(height: 22),
+          const SizedBox(height: 16),
           _BatchHolographicButton(
             key: const Key('matches-batch-select'),
             actionKey: const Key('matches-batch-select-action'),
@@ -762,14 +762,14 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
           const SizedBox(height: 4),
           Container(
             key: const Key('matches-batch-count-panel'),
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 11),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
             decoration: const BoxDecoration(
               border: Border(top: BorderSide(color: Color(0xFF15516A), width: 1)),
             ),
             child: Row(
               children: [
                 const Icon(Icons.layers_outlined,
-                  color: Color(0xFF12DFFF), size: 30),
+                  color: Color(0xFF12DFFF), size: 27),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -777,7 +777,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                     children: [
                       Text(s('batchQueueCount'),
                         style: const TextStyle(
-                          color: Color(0xFFE5F8FF), fontSize: 11,
+                          color: Color(0xFFE5F8FF), fontSize: 10,
                           fontWeight: FontWeight.w800, letterSpacing: .2,
                         )),
                       const SizedBox(height: 2),
@@ -785,12 +785,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                         '${_queue.length}/$_maxImages',
                         key: const Key('matches-batch-count'),
                         style: const TextStyle(
-                          color: Color(0xFF12DFFF), fontSize: 24,                          fontWeight: FontWeight.w900, height: 1,
+                          color: Color(0xFF12DFFF), fontSize: 22,                          fontWeight: FontWeight.w900, height: 1,
                         )),
                     ],
                   ),
                 ),
-                Container(width: 1, height: 48, color: const Color(0xFF12DFFF)),
+                Container(width: 1, height: 42, color: const Color(0xFF12DFFF)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Row(
@@ -799,13 +799,13 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                         child: Text(s('batchQueueLimit'),
                           key: const Key('matches-batch-limit'),
                           style: const TextStyle(
-                            color: Color(0xFFE0EDF4), fontSize: 9.5,
+                            color: Color(0xFFE0EDF4), fontSize: 9,
                             fontWeight: FontWeight.w700, height: 1.35,
                           )),
                       ),
                       const SizedBox(width: 5),
                       const Icon(Icons.info_outline,
-                        color: Color(0xFF9BB6C6), size: 19),
+                        color: Color(0xFF9BB6C6), size: 18),
                     ],
                   ),
                 ),
@@ -1081,7 +1081,7 @@ class _BatchHolographicButtonState extends State<_BatchHolographicButton>
                       foregroundColor: const Color(0xFFB8F6FF),
                       disabledForegroundColor: const Color(0xFFB8F6FF),
                       side: BorderSide.none,
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                     ),
                     icon: widget.busy
                       ? const SizedBox(
@@ -1092,11 +1092,11 @@ class _BatchHolographicButtonState extends State<_BatchHolographicButton>
                         )
                       : Transform.translate(
                           offset: Offset(0, -2 * _motion.value),
-                          child: Icon(widget.icon, size: 21, color: const Color(0xFF12DFFF)),
+                          child: Icon(widget.icon, size: 20, color: const Color(0xFF12DFFF)),
                         ),
                     label: Text(
                       widget.label.toUpperCase(),
-                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: .25),
+                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, letterSpacing: .25),
                     ),
                   ),
                 ),
