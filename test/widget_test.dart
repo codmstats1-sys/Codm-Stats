@@ -104,7 +104,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('section-title-bar-matches')), findsOneWidget);
-    expect(find.byKey(const Key('section-title-bar-manual-entry')), findsOneWidget);
+    expect(find.text('REGISTRO MANUAL'), findsOneWidget);
+    expect(find.byKey(const ValueKey('manual-group-INFORMAÇÕES DA PARTIDA')), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('section-title-bar-history')), 220,
       scrollable: find.byType(Scrollable).first,
@@ -643,7 +644,7 @@ void main() {
       find.byKey(const Key('manual-entry-map')));
     expect(mapField.decoration.isDense, isTrue);
     expect(mapField.decoration.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 12, vertical: 10));
+      const EdgeInsets.symmetric(horizontal: 9, vertical: 10));
     expect(find.byKey(const Key('manual-entry-result-win')), findsOneWidget);
     expect(find.byKey(const Key('manual-entry-result-loss')), findsOneWidget);
     final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
