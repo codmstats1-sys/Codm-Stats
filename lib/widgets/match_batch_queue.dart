@@ -952,8 +952,6 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
   }
 }
 
-}
-
 class _BatchRoundAction extends StatelessWidget {
   const _BatchRoundAction({super.key, required this.tooltip, required this.icon,
     required this.color, required this.onPressed});
