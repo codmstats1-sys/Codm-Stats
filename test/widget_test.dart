@@ -1100,7 +1100,8 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('matches-batch-result-0')), findsNothing);
     expect(find.text('RAID  ·  3-1'), findsNothing);
-    expect(find.text('0/20 CAPTURAS SELECIONADAS'), findsOneWidget);
+    expect(find.byKey(const Key('matches-batch-count')), findsOneWidget);
+    expect(find.text('0/20'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
