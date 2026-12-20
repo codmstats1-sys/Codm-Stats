@@ -207,8 +207,10 @@ void main() {
     expect(mainContentFade.opacity.value, 1.0,
       reason: 'O conteúdo da aba inicial deve estar visível sem exigir toque na navegação.');
 
-    expect(find.byWidgetPredicate((widget) =>
-      widget is MaterialApp && widget.title == 'RIVAL'), findsOneWidget);
+    final appShell = tester.widget<MaterialApp>(find.byType(MaterialApp).first);
+    expect(appShell.title, 'RIVAL',
+      reason: 'O título nativo do aplicativo deve ser RIVAL.');
+    expect(find.textContaining('CODM STATS'), findsNothing);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
 
     expect(find.text('PERFIL'), findsOneWidget);
@@ -1271,7 +1273,7 @@ void main() {
     await tester.ensureVisible(versionTitle);
     await tester.tap(versionTitle);
     await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText() == 'NOME: RIVAL'), findsOneWidget);
+    expect(find.text('NOME: RIVAL'), findsOneWidget);
     expect(find.text('VERSÃO: 1.0.0'), findsOneWidget);
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
