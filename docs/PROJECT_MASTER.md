@@ -743,3 +743,10 @@ Nunca depender apenas do histórico da conversa.
 - Nenhuma alteração na interface, animação ou lógica de fila; somente expectativas dos testes.
 - Commit: d6cdd03720008050d8cf6cf603eaa64df5d6f576.
 - Nova CI obrigatória ainda pendente.
+
+
+### GO611 — correção das duas expectativas remanescentes do contador (20/12/2026)
+- A CI #1090 revelou que dois testes legados ainda continham texto em caixa mista e rótulo antigo. AppStrings.call() converte o resultado para caixa alta.
+- Atualizadas ambas as expectativas: `LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.` e `0/20 CAPTURAS SELECIONADAS`.
+- Commit de testes: fd21e844e8842c76ead541d6b45f5d0a1987b95e.
+- Nenhuma mudança no código de produção, na animação ou na lógica da fila. Nova CI ainda necessária.
