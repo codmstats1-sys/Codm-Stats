@@ -971,6 +971,7 @@ class _CodmHeader extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     // Paridade com a última regra do HTML oficial: 64 px em mobile e
     // 100 px em desktop. A arte usa o mesmo enquadramento do HTML.
+    // Banner horizontal original: preservar arte completa e proporção no mobile.
     final height = width <= 600 ? 70.0 : 100.0;
 
     return SizedBox(
