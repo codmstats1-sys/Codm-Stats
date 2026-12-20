@@ -1361,6 +1361,113 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     setState(() { _map = ''; _outcome = ''; _date = DateTime.now(); });
   }
 
+  Widget _manualGroup(IconData icon, String title, Widget child) => Container(
+    key: Key('manual-group-\${title.toLowerCase().replaceAll(' ', '-')}'),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: const Color(0xFF04111D),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: const Color(0xFF10445D), width: 1),
+    ),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Row(children: [
+        Icon(icon, color: CodmColors.accent, size: 19),
+        const SizedBox(width: 9),
+        Text(title, style: const TextStyle(color: Colors.white,
+          fontSize: 13, fontWeight: FontWeight.w900)),
+        const SizedBox(width: 10),
+        const Expanded(child: Divider(color: CodmColors.accent, thickness: 1)),
+      ]),
+      const SizedBox(height: 10),
+      child,
+    ]),
+  );
+
+  Widget _manualField(TextEditingController controller, String label,
+      {String? hint, Key? key}) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _FieldLabel(label),
+      TextField(
+        key: key,
+        controller: controller,
+        decoration: InputDecoration(
+          hintText: hint,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: CodmColors.line.withValues(alpha:.9)),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  Widget _manualMetricField(TextEditingController controller, String label,
+      Color accent, {String? hint, Key? key}) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 9),
+    decoration: BoxDecoration(
+      color: const Color(0xFF071B2A),
+      borderRadius: BorderRadius.circular(15),
+      border: Border.all(color: const Color(0xFF10445D)),
+    ),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        Icon(label == widget.strings('kills') ? Icons.my_location
+          : label == widget.strings('deaths') ? Icons.dangerous
+          : label == widget.strings('assists') ? Icons.handshake
+          : label == widget.strings('impact') ? Icons.bar_chart : Icons.gps_fixed,
+          color: accent, size: 17),
+        const SizedBox(width: 6),
+        Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: CodmColors.muted,
+            fontSize: 10, fontWeight: FontWeight.w800))),
+      ]),
+      TextField(
+        key: key,
+        controller: controller,
+        keyboardType: const TextInputType.numberWithOptions(decimal:true),
+        style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
+        decoration: InputDecoration(
+          hintText: hint,
+          isDense: true,
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.only(left: 23, top: 5, bottom: 1),
+        ),
+      ),
+    ]),
+  );
+
+  Widget _manualOutcomeButton(String value, String label, bool isWin) {
+    final selected = _outcome == value;
+    final color = isWin ? const Color(0xFF00C853) : const Color(0xFFFF416C);
+    return InkWell(
+      key: Key(isWin ? 'manual-entry-result-win' : 'manual-entry-result-loss'),
+      borderRadius: BorderRadius.circular(14),
+      onTap: () => setState(() => _outcome = value),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        height: 52,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: selected ? color.withValues(alpha:.14) : const Color(0xFF071522),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: selected ? color : color.withValues(alpha:.55), width: selected ? 1.6 : 1),
+        ),
+        child: Row(children: [
+          Icon(isWin ? Icons.emoji_events : Icons.dangerous, color: color, size: 20),
+          const SizedBox(width: 7),
+          Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: selected ? color : Colors.white,
+              fontSize: 12, fontWeight: FontWeight.w900))),
+          Icon(selected ? Icons.check_circle : Icons.radio_button_unchecked,
+            color: selected ? color : CodmColors.muted, size: 19),
+        ]),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = widget.strings;
