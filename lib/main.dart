@@ -3793,171 +3793,220 @@ Future<MatchRecord?> _showProfileMatchEditor(
   final impact = TextEditingController(text: (record.impact ?? 0).toString());
   const maps = ['DESCONHECIDO','FIRING RANGE','SLUMS','RAID','STANDOFF','CROSSROADS',
     'MELTDOWN','HACIENDA','SUMMIT','COMBINE','ARSENAL','TUNISIA','TAKEOFF','COASTAL'];
+  const navy = Color(0xFF0B1D2B), field = Color(0xFF0D2233);
+  const cyan = Color(0xFF00CFFF), line = Color(0xFF1B5269);
+  const muted = Color(0xFF91A9B8);
   var map = maps.contains(record.map) ? record.map : 'DESCONHECIDO';
   var outcome = record.outcome;
   var date = record.date.millisecondsSinceEpoch > 0 ? record.date : DateTime.now();
   MatchRecord? result;
+
+  InputDecoration decoration(String label, {double size = 11}) => InputDecoration(
+    labelText: label, isDense: true, filled: true, fillColor: field,
+    labelStyle: TextStyle(color: muted, fontSize: size, fontWeight: FontWeight.w800),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13),
+      borderSide: const BorderSide(color: line)),
+    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13),
+      borderSide: const BorderSide(color: cyan, width: 1.35)),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(13),
+      borderSide: const BorderSide(color: line)),
+  );
+  final buttonStyle = FilledButton.styleFrom(
+    backgroundColor: navy, foregroundColor: Colors.white,
+    minimumSize: const Size(0, 48),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+    textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16),
+      side: const BorderSide(color: Color(0xFF24465D))),
+  );
+
   await showDialog<void>(context: context,
     builder: (dialogContext) => StatefulBuilder(
-      builder: (dialogContext, setDialogState) => AlertDialog(
+      builder: (dialogContext, setDialogState) => Dialog(
         backgroundColor: CodmColors.panel,
-        title: Text(strings('editMatch')),
-        content: SingleChildScrollView(child: Column(
-          mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (((record.printPartida ?? record.printIncompleto)?.toString() ?? '').isNotEmpty &&
-                File((record.printPartida ?? record.printIncompleto).toString()).existsSync())
-              Padding(
-                padding: const EdgeInsets.only(bottom: 9),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(strings('originalMatchPrint'),
-                    style: TextStyle(color: CodmColors.muted, fontSize: 9,
-                      fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 5),
-                  InkWell(
-                    key: Key('edit-match-print-${record.id}'),
-                    onTap: () => _showStoredMatchPrint(dialogContext, record),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: SizedBox(height: 150, width: double.infinity,
-                        child: Image.file(
-                          File((record.printPartida ?? record.printIncompleto).toString()),
-                          fit: BoxFit.contain,
-                        )),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 520,
+            maxHeight: MediaQuery.sizeOf(dialogContext).height * .88),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 17, 16, 14),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Row(children: [
+                const Icon(Icons.edit_note_rounded, color: cyan, size: 31),
+                const SizedBox(width: 10),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(strings('editMatch').toUpperCase(),
+                      style: const TextStyle(color: Colors.white,
+                        fontSize: 19, fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 2),
+                    const Text('UPDATE MATCH INFORMATION',
+                      style: TextStyle(color: muted, fontSize: 9,
+                        fontWeight: FontWeight.w800, letterSpacing: .35)),
+                  ])),
+                IconButton(key: const Key('edit-match-close'),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => Navigator.pop(dialogContext),
+                  icon: const Icon(Icons.close_rounded, color: muted, size: 23)),
+              ]),
+              const SizedBox(height: 10),
+              Container(height: 1, color: line),
+              const SizedBox(height: 12),
+              Expanded(child: SingleChildScrollView(child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (((record.printPartida ?? record.printIncompleto)?.toString() ?? '').isNotEmpty &&
+                      File((record.printPartida ?? record.printIncompleto).toString()).existsSync()) ...[
+                    Row(children: [
+                      const Icon(Icons.image_outlined, color: cyan, size: 16),
+                      const SizedBox(width: 7),
+                      Expanded(child: Text(strings('originalMatchPrint').toUpperCase(),
+                        style: const TextStyle(color: Colors.white,
+                          fontSize: 10, fontWeight: FontWeight.w900))),
+                    ]),
+                    const SizedBox(height: 8),
+                    InkWell(key: Key('edit-match-print-\u0024{record.id}'),
+                      onTap: () => _showStoredMatchPrint(dialogContext, record),
+                      borderRadius: BorderRadius.circular(13),
+                      child: ClipRRect(borderRadius: BorderRadius.circular(13),
+                        child: Container(height: 142, width: double.infinity,
+                          decoration: BoxDecoration(color: field,
+                            border: Border.all(color: line),
+                            borderRadius: BorderRadius.circular(13)),
+                          child: Image.file(
+                            File((record.printPartida ?? record.printIncompleto).toString()),
+                            fit: BoxFit.contain))),
                     ),
-                  ),
-                ]),
-              ),
-            DropdownButtonFormField<String>(
-              initialValue: map, isExpanded: true,
-              decoration: InputDecoration(labelText: strings('map'), isDense: true,
-                labelStyle: const TextStyle(fontSize: 11),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12)),
-              dropdownColor: CodmColors.panel2,
-              items: maps.map((m) => DropdownMenuItem(value: m,
-                child: Text(m, maxLines: 1, overflow: TextOverflow.ellipsis))).toList(),
-              onChanged: (v) { if (v != null) setDialogState(() => map = v); }),
-            const SizedBox(height: 10),
-            TextField(controller: score, decoration: InputDecoration(
-              labelText: strings('score'), isDense: true,
-              labelStyle: const TextStyle(fontSize: 11),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13))),
-            const SizedBox(height: 10),
-            Row(children: [
-              Expanded(child: TextField(controller: kills, keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: strings('kills'), isDense: true,
-                  labelStyle: const TextStyle(fontSize: 10),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13)))),
-              const SizedBox(width: 6),
-              Expanded(child: TextField(controller: deaths, keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: strings('deaths'), isDense: true,
-                  labelStyle: const TextStyle(fontSize: 10),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13)))),
-              const SizedBox(width: 6),
-              Expanded(child: TextField(controller: assists, keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: strings('assists'), isDense: true,
-                  labelStyle: const TextStyle(fontSize: 9),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 7, vertical: 13)))),
+                    const SizedBox(height: 14),
+                  ],
+                  Row(children: [
+                    Expanded(child: DropdownButtonFormField<String>(
+                      key: const Key('edit-match-map'), initialValue: map,
+                      isExpanded: true, decoration: decoration(strings('map')),
+                      dropdownColor: CodmColors.panel2,
+                      items: maps.map((m) => DropdownMenuItem(value: m,
+                        child: Text(m, maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Colors.white,
+                            fontWeight: FontWeight.w800)))).toList(),
+                      onChanged: (v) { if (v != null) setDialogState(() => map = v); })),
+                    const SizedBox(width: 9),
+                    Expanded(child: TextField(key: const Key('edit-match-score'),
+                      controller: score,
+                      style: const TextStyle(color: Colors.white,
+                        fontSize: 17, fontWeight: FontWeight.w900),
+                      decoration: decoration(strings('score')))),
+                  ]),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    Expanded(child: TextField(key: const Key('edit-match-kills'),
+                      controller: kills, keyboardType: TextInputType.number,
+                      style: const TextStyle(color: Colors.white,
+                        fontSize: 19, fontWeight: FontWeight.w900),
+                      decoration: decoration(strings('kills')))),
+                    const SizedBox(width: 7),
+                    Expanded(child: TextField(key: const Key('edit-match-deaths'),
+                      controller: deaths, keyboardType: TextInputType.number,
+                      style: const TextStyle(color: Colors.white,
+                        fontSize: 19, fontWeight: FontWeight.w900),
+                      decoration: decoration(strings('deaths')))),
+                    const SizedBox(width: 7),
+                    Expanded(child: TextField(key: const Key('edit-match-assists'),
+                      controller: assists, keyboardType: TextInputType.number,
+                      style: const TextStyle(color: Colors.white,
+                        fontSize: 19, fontWeight: FontWeight.w900),
+                      decoration: decoration(strings('assists')))),
+                  ]),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    Expanded(child: TextField(key: const Key('edit-match-impact'),
+                      controller: impact, keyboardType: TextInputType.number,
+                      style: const TextStyle(color: Colors.white,
+                        fontSize: 17, fontWeight: FontWeight.w900),
+                      decoration: decoration(strings('impact')))),
+                    const SizedBox(width: 8),
+                    Expanded(child: TextField(key: const Key('edit-match-accuracy'),
+                      controller: accuracy,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      style: const TextStyle(color: Colors.white,
+                        fontSize: 17, fontWeight: FontWeight.w900),
+                      decoration: decoration(strings('accuracy')))),
+                  ]),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    Expanded(child: DropdownButtonFormField<String>(
+                      key: const Key('edit-match-result'), initialValue: outcome,
+                      isExpanded: true, decoration: decoration(strings('result')),
+                      dropdownColor: CodmColors.panel2,
+                      items: [
+                        DropdownMenuItem(value: 'VITÓRIA',
+                          child: Text(strings('win'), style: const TextStyle(
+                            color: Color(0xFF00D85A), fontWeight: FontWeight.w900))),
+                        DropdownMenuItem(value: 'DERROTA',
+                          child: Text(strings('loss'), style: const TextStyle(
+                            color: Color(0xFFFF4965), fontWeight: FontWeight.w900))),
+                      ],
+                      onChanged: (v) { if (v != null) setDialogState(() => outcome = v); })),
+                    const SizedBox(width: 8),
+                    Expanded(child: FilledButton.icon(
+                      key: const Key('edit-match-date'), style: buttonStyle,
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: dialogContext, initialDate: date,
+                          firstDate: DateTime(2018), lastDate: DateTime.now(),
+                          builder: (pickerContext, child) => Theme(
+                            data: Theme.of(pickerContext).copyWith(
+                              textButtonTheme: TextButtonThemeData(
+                                style: TextButton.styleFrom(backgroundColor: navy,
+                                  foregroundColor: Colors.white,
+                                  textStyle: const TextStyle(fontWeight: FontWeight.w900)))),
+                            child: child!));
+                        if (picked != null) setDialogState(() => date = picked);
+                      },
+                      icon: const Icon(Icons.calendar_month_rounded, size: 16),
+                      label: Text(_profileDate(date), maxLines: 1,
+                        overflow: TextOverflow.ellipsis))),
+                  ]),
+                ],
+              ))),
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(child: FilledButton(key: const Key('edit-match-cancel'),
+                  style: buttonStyle, onPressed: () => Navigator.pop(dialogContext),
+                  child: Text(strings('cancel').toUpperCase()))),
+                const SizedBox(width: 9),
+                Expanded(child: FilledButton(key: const Key('edit-match-save'),
+                  style: buttonStyle, onPressed: () {
+                    final k = int.tryParse(kills.text.trim());
+                    final d = int.tryParse(deaths.text.trim());
+                    final a = int.tryParse(assists.text.trim());
+                    final imp = int.tryParse(impact.text.trim());
+                    final acc = double.tryParse(accuracy.text.trim().replaceAll(',', '.'));
+                    if (k == null || d == null || a == null || imp == null || acc == null ||
+                        k < 0 || d < 0 || a < 0 || imp < 0 || acc < 0 || acc > 100 ||
+                        score.text.trim().isEmpty ||
+                        (MatchRecord.modeForMap(map).isNotEmpty &&
+                         !MatchRecord.isValidScoreForMap(map, score.text.trim()))) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(strings('editValidationError'))));
+                      return;
+                    }
+                    result = MatchRecord(id: record.id, date: date,
+                      mode: MatchRecord.modeForMap(map), map: map,
+                      score: score.text.trim(), kills: k, deaths: d, assists: a,
+                      impact: imp, accuracy: acc, outcome: outcome, missingFields: const [],
+                      printPartida: record.printPartida, printIncompleto: record.printIncompleto,
+                      mapAddedAt: record.mapAddedAt);
+                    Navigator.pop(dialogContext);
+                  }, child: Text(strings('save').toUpperCase()))),
+              ]),
             ]),
-            const SizedBox(height: 8),
-            Row(children: [
-              Expanded(child: TextField(controller: impact, keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: strings('impact'), isDense: true,
-                  labelStyle: const TextStyle(fontSize: 11),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 9, vertical: 13)))),
-              const SizedBox(width: 7),
-              Expanded(child: TextField(controller: accuracy,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: strings('accuracy'), isDense: true,
-                  labelStyle: const TextStyle(fontSize: 11),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 9, vertical: 13)))),
-            ]),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<String>(
-              initialValue: outcome,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: strings('result'), isDense: true,
-                labelStyle: const TextStyle(fontSize: 11),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12)),
-              dropdownColor: CodmColors.panel2,
-              items: [
-                DropdownMenuItem(value: 'VITÓRIA', child: Text(strings('win'))),
-                DropdownMenuItem(value: 'DERROTA', child: Text(strings('loss')))],
-              onChanged: (v) { if (v != null) setDialogState(() => outcome = v); }),
-            const SizedBox(height: 8),
-            FilledButton.icon(
-              key: const Key('edit-match-date'),
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF0B1D35),
-                foregroundColor: Colors.white,
-                textStyle: const TextStyle(fontWeight: FontWeight.w900),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              ),
-              onPressed: () async {
-                final picked = await showDatePicker(
-                  context: dialogContext, initialDate: date,
-                  firstDate: DateTime(2018), lastDate: DateTime.now(),
-                  builder: (pickerContext, child) => Theme(
-                    data: Theme.of(pickerContext).copyWith(
-                      textButtonTheme: TextButtonThemeData(
-                        style: TextButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
-                          foregroundColor: Colors.white,
-                          textStyle: const TextStyle(fontWeight: FontWeight.w900)),
-                      ),
-                    ),
-                    child: child!,
-                  ),
-                );
-                if (picked != null) setDialogState(() => date = picked);
-              },
-              icon: const Icon(Icons.calendar_today, size: 15),
-              label: Text(_profileDate(date))),
-          ],
-        )),
-        actions: [
-          FilledButton(
-            key: const Key('edit-match-cancel'),
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF0B1D35),
-              foregroundColor: Colors.white,
-              textStyle: const TextStyle(fontWeight: FontWeight.w900),
-            ),
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(strings('cancel')),
           ),
-          FilledButton(
-            key: const Key('edit-match-save'),
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF0B1D35),
-              foregroundColor: Colors.white,
-              textStyle: const TextStyle(fontWeight: FontWeight.w900),
-            ),
-            onPressed: () {
-            final k = int.tryParse(kills.text.trim());
-            final d = int.tryParse(deaths.text.trim());
-            final a = int.tryParse(assists.text.trim());
-            final imp = int.tryParse(impact.text.trim());
-            final acc = double.tryParse(accuracy.text.trim().replaceAll(',', '.'));
-            if (k == null || d == null || a == null || imp == null || acc == null ||
-                k < 0 || d < 0 || a < 0 || imp < 0 || acc < 0 || acc > 100 ||
-                score.text.trim().isEmpty ||
-                (MatchRecord.modeForMap(map).isNotEmpty &&
-                 !MatchRecord.isValidScoreForMap(map, score.text.trim()))) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(strings('editValidationError'))));
-              return;
-            }
-            result = MatchRecord(id: record.id, date: date,
-              mode: MatchRecord.modeForMap(map), map: map,
-              score: score.text.trim(), kills: k, deaths: d, assists: a,
-              impact: imp, accuracy: acc, outcome: outcome, missingFields: const [],
-              printPartida: record.printPartida, printIncompleto: record.printIncompleto,
-              mapAddedAt: record.mapAddedAt);
-            Navigator.pop(dialogContext);
-          }, child: Text(strings('save'))),
-        ],
+        ),
       ),
-    ));
+    ),
+  );
   score.dispose(); kills.dispose(); deaths.dispose(); assists.dispose();
   accuracy.dispose(); impact.dispose();
   return result;

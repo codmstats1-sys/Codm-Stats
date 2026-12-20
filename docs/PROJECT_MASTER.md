@@ -672,3 +672,11 @@ Nunca depender apenas do histórico da conversa.
 - Nenhuma alteração de tamanho, forma, espaçamento, interação ou layout.
 - Teste de widget verifica a cor do ícone Editar.
 - Escopo restrito ao botão Editar dos cartões de resultado do leitor de partidas.
+
+
+## GO608 — refinamento visual do modal Edit Match (20/12/2026)
+- Referência aprovada: painel azul-marinho, cabeçalho com ícone ciano, captura original em moldura arredondada, campos agrupados e cores discretas para KILLS/DEATHS e resultado.
+- Alteração restrita ao modal compartilhado de edição em `lib/main.dart`; nenhuma mudança em OCR, avatares, cálculos, persistência, outras telas, cabeçalho/banner ou navegação.
+- CANCEL e SAVE MATCH usam estilo idêntico: fundo `#0B1D2B`, texto branco em negrito, contorno `#24465D`, raio 16 px e altura mínima 48 px.
+- Controladores, validações, mapeamento, data, callbacks, identificador da partida e caminhos dos prints preservados. Modal rolável com limite de altura responsivo; chaves estáveis adicionadas aos campos para regressão.
+- CI/APK ainda precisa validar Analyze, testes, NDK, Build release APK e Upload APK na mesma execução. Inspeção visual final depende do RedMagic 7.
