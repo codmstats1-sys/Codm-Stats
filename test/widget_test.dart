@@ -697,13 +697,13 @@ void main() {
       find.byKey(const Key('manual-entry-map')));
     expect(mapField.decoration.isDense, isTrue);
     expect(mapField.decoration.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 9, vertical: 10));
+      const EdgeInsets.symmetric(horizontal: 8, vertical: 7));
     expect(find.byKey(const Key('manual-entry-result-win')), findsOneWidget);
     expect(find.byKey(const Key('manual-entry-result-loss')), findsOneWidget);
     final scoreField = tester.widget<TextField>(find.byWidgetPredicate(
       (w) => w is TextField && w.decoration?.hintText == '250-200'));
     expect(scoreField.decoration?.contentPadding,
-      const EdgeInsets.symmetric(horizontal: 12, vertical: 12));
+      const EdgeInsets.symmetric(horizontal: 10, vertical: 8));
     expect(tester.takeException(), isNull);
   });
 
