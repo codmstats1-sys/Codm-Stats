@@ -208,7 +208,7 @@ void main() {
       reason: 'O conteúdo da aba inicial deve estar visível sem exigir toque na navegação.');
 
     expect(find.byWidgetPredicate((widget) =>
-      widget is MaterialApp && widget.title == 'CODM STATS'), findsOneWidget);
+      widget is MaterialApp && widget.title == 'RIVAL'), findsOneWidget);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
 
     expect(find.text('PERFIL'), findsOneWidget);
@@ -358,8 +358,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(infoBadge);
     await tester.pumpAndSettle();
-    expect(find.text('CODM STATS INFORMAÇÕES'), findsOneWidget);
-    expect(find.text('CONHEÇA OS RECURSOS DISPONÍVEIS NO CODM STATS.'), findsOneWidget);
+    expect(find.text('RIVAL INFORMAÇÕES'), findsOneWidget);
+    expect(find.text('CONHEÇA OS RECURSOS DISPONÍVEIS NO RIVAL.'), findsOneWidget);
     await tester.tap(find.text('FECHAR'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
@@ -1271,7 +1271,7 @@ void main() {
     await tester.ensureVisible(versionTitle);
     await tester.tap(versionTitle);
     await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText() == 'NOME: CODM STATS'), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is RichText && widget.text.toPlainText() == 'NOME: RIVAL'), findsOneWidget);
     expect(find.text('VERSÃO: 1.0.0'), findsOneWidget);
     expect(find.textContaining('COMPILAÇÃO'), findsNothing);
     expect(AppStrings('pt').call('appVersionInfo'), contains('1.0.0'));
