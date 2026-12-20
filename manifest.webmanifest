@@ -1,6 +1,6 @@
 {
-  "name": "CODM STATS",
-  "short_name": "CODM STATS",
+  "name": "RIVAL",
+  "short_name": "RIVAL",
   "description": "Aplicativo independente e nao oficial para organizar estatisticas de partidas. Sem vinculo com a Activision ou Call of Duty.",
   "start_url": "./index.html",
   "scope": "./",
