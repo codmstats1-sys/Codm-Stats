@@ -65,14 +65,8 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
 
   int get _selectedCount => _queue.where((item) => item.selected && !item.saved && item.record != null).length;
 
-  String _batchText(String key, Map<String, String> values) {
-    var text = widget.strings(key);
-    for (final entry in values.entries) {
-      final token = RegExp(RegExp.escape('{\${entry.key}}'), caseSensitive: false);
-      text = text.replaceAll(token, entry.value);
-    }
-    return text;
-  }
+  String _batchText(String key, Map<String, String> values) =>
+      widget.strings.format(key, values);
 
   @override
   void didUpdateWidget(covariant MatchBatchQueue oldWidget) {
