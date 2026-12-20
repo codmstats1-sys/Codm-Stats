@@ -1370,15 +1370,16 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       border: Border.all(color: const Color(0xFF10445D), width: 1),
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Row(children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Icon(icon, color: CodmColors.accent, size: 19),
         const SizedBox(width: 9),
-        Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
+        Expanded(child: Text(title,
+          softWrap: true,
           style: const TextStyle(color: Colors.white,
-            fontSize: 13, fontWeight: FontWeight.w900))),
-        const SizedBox(width: 10),
-        const Expanded(child: Divider(color: CodmColors.accent, thickness: 1)),
+            fontSize: 12, height: 1.15, fontWeight: FontWeight.w900))),
       ]),
+      const SizedBox(height: 7),
+      const Divider(color: CodmColors.accent, thickness: 1, height: 1),
       const SizedBox(height: 10),
       child,
     ]),
