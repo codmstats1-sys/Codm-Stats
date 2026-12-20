@@ -729,40 +729,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
               color: Color(0xFFE0EDF4), fontSize: 8.5, height: 1.08,
             )),
           const SizedBox(height: 4),
-          CustomPaint(
-            key: const Key('matches-batch-upload-zone'),
-            painter: const _BatchDashedBorderPainter(),
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-              decoration: BoxDecoration(
-                color: const Color(0xFF031521).withValues(alpha: .76),
-                borderRadius: BorderRadius.circular(13),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.add_photo_alternate_outlined,
-                    color: Color(0xFF12DFFF), size: 23),
-                  const SizedBox(height: 2),
-                  Text(s('batchSelectPrompt'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xFFF0FAFF), fontSize: 10,
-                      fontWeight: FontWeight.w900,
-                    )),
-                  const SizedBox(height: 1),
-                  Text(s('batchFormats'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xFF9BB6C6), fontSize: 8,
-                      fontWeight: FontWeight.w600, letterSpacing: .25,
-                    )),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 12),
           _BatchHolographicButton(
             key: const Key('matches-batch-select'),
             actionKey: const Key('matches-batch-select-action'),
@@ -991,32 +958,6 @@ class _BatchTitleSlash extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(colors: [Color(0xFF00DFFF), Color(0xFF008BAA)]),
       )));
-}
-
-class _BatchDashedBorderPainter extends CustomPainter {
-  const _BatchDashedBorderPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const radius = 17.0;
-    const dash = 10.0;
-    const gap = 6.0;
-    final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(
-        Offset.zero & size, const Radius.circular(radius)));
-    final metric = path.computeMetrics().first;
-    final paint = Paint()
-      ..color = const Color(0xFF12DFFF)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8;
-    for (double distance = 0; distance < metric.length; distance += dash + gap) {
-      canvas.drawPath(metric.extractPath(
-        distance, (distance + dash).clamp(0.0, metric.length).toDouble()), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _BatchDashedBorderPainter oldDelegate) => false;
 }
 
 class _BatchHolographicButton extends StatefulWidget {
