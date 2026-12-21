@@ -981,7 +981,7 @@ class _CodmHeader extends StatelessWidget {
       child: Stack(fit: StackFit.expand, children: [
         const ColoredBox(color: Color(0xFF030A11)),
         Image.asset(
-          'assets/header-banner.webp',
+          'assets/RIVAL_header_banner_final.webp',
           width: double.infinity,
           height: double.infinity,
           fit: BoxFit.cover,
