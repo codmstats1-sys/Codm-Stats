@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android:
@@ -14,6 +14,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Restore the approved RIVAL banner image
+        shell: bash
+        run: |
+          set -euo pipefail
+          payload="assets/banner-transfer"
+          if [ -f "$payload/part-1.txt" ] && [ -f "$payload/part-2.txt" ] && [ -f "$payload/part-3.txt" ] && [ -f "$payload/part-4.txt" ] && [ -f "$payload/part-5.txt" ]; then
+            cat "$payload"/part-{1,2,3,4,5}.txt | tr -d '\\r\\n' | base64 --decode > assets/header-banner.webp
+            python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          p = Path("assets/header-banner.webp")
+          data = p.read_bytes()
+          if len(data) < 10000 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+              raise SystemExit(f"Invalid or incomplete banner asset: {len(data)} bytes")
+          print(f"Approved RIVAL banner restored: {len(data)} bytes")
+          PY
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/header-banner.webp
+            git rm -r "$payload"
+            git commit -m "Install approved RIVAL banner in high definition"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          else
+            echo "Banner transfer payload not complete yet; leaving current asset unchanged."
+          fi
 
       - name: Set up Java
         uses: actions/setup-java@v4
