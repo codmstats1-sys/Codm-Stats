@@ -29,7 +29,7 @@ flutter:
     - assets/avatars/
     - assets/profile_avatars/
     - assets/maps/unknown-map.jpg.b64
-    - assets/header-banner.webp
+    - assets/RIVAL_header_banner_final.webp
     - index.html
 
 flutter_launcher_icons:
