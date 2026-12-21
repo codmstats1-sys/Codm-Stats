@@ -998,12 +998,9 @@ class _CodmHeader extends StatelessWidget {
         ))),
         Positioned(
           key: const Key('codm-header-controls'),
-          top: 0,
-          bottom: 0,
+          top: 28,
           right: 8,
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
             _HeaderControlPulse(
               color: const Color(0xFF39D9FF),
               child: Material(
@@ -1059,7 +1056,6 @@ class _CodmHeader extends StatelessWidget {
               ),
             ),
           ]),
-          ),
         ),
       ]),
     );
