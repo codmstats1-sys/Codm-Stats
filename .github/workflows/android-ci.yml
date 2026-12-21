@@ -20,8 +20,12 @@ jobs:
         run: |
           set -euo pipefail
           payload="assets/banner-transfer"
-          if [ -f "$payload/part-1.txt" ] && [ -f "$payload/part-2.txt" ] && [ -f "$payload/part-3.txt" ] && [ -f "$payload/part-4.txt" ] && [ -f "$payload/part-5.txt" ]; then
-            cat "$payload"/part-{1,2,3,4,5}.txt | tr -d '\r\n' | base64 --decode > assets/header-banner.webp
+          complete=true
+          for n in {1..20}; do
+            if [ ! -s "$payload/part-$n.txt" ]; then complete=false; fi
+          done
+          if [ "$complete" = true ]; then
+            cat "$payload"/part-{1..20}.txt | tr -d '\r\n' | base64 --decode > assets/header-banner.webp
             python3 - <<'PY'
           from pathlib import Path
           import struct
@@ -41,7 +45,7 @@ jobs:
             git commit -m "Install approved RIVAL banner in high definition"
             git push origin "HEAD:$GITHUB_REF_NAME"
           else
-            echo "Banner transfer payload not complete yet; leaving current asset unchanged."
+            echo "Banner transfer payload is incomplete; leaving current asset unchanged."
           fi
 
       - name: Set up Java
