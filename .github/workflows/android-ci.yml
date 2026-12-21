@@ -21,15 +21,18 @@ jobs:
           set -euo pipefail
           payload="assets/banner-transfer"
           if [ -f "$payload/part-1.txt" ] && [ -f "$payload/part-2.txt" ] && [ -f "$payload/part-3.txt" ] && [ -f "$payload/part-4.txt" ] && [ -f "$payload/part-5.txt" ]; then
-            cat "$payload"/part-{1,2,3,4,5}.txt | tr -d '\\r\\n' | base64 --decode > assets/header-banner.webp
+            cat "$payload"/part-{1,2,3,4,5}.txt | tr -d '\r\n' | base64 --decode > assets/header-banner.webp
             python3 - <<'PY'
           from pathlib import Path
           import struct
           p = Path("assets/header-banner.webp")
           data = p.read_bytes()
-          if len(data) < 10000 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
-              raise SystemExit(f"Invalid or incomplete banner asset: {len(data)} bytes")
-          print(f"Approved RIVAL banner restored: {len(data)} bytes")
+          import hashlib
+          expected = "dfafea6a35521f9e32640e5445860b3cff1a5640a8b53140283972500ec2e927"
+          actual = hashlib.sha256(data).hexdigest()
+          if len(data) < 10000 or data[:4] != b"RIFF" or data[8:12] != b"WEBP" or actual != expected:
+              raise SystemExit(f"Invalid RIVAL banner: bytes={len(data)} sha256={actual}")
+          print(f"Verified exact RIVAL banner: {len(data)} bytes sha256={actual}")
           PY
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
