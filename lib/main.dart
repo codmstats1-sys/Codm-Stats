@@ -972,7 +972,7 @@ class _CodmHeader extends StatelessWidget {
     // Paridade com a última regra do HTML oficial: 64 px em mobile e
     // 100 px em desktop. A arte usa o mesmo enquadramento do HTML.
     // Banner RIVAL: arte WebP validada, preservando a composição original.
-    final height = width <= 600 ? 70.0 : 100.0;
+    final height = width <= 600 ? width * (140 / 900) : 100.0;
 
     return SizedBox(
       key: const Key('codm-header'),
