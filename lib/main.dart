@@ -980,12 +980,19 @@ class _CodmHeader extends StatelessWidget {
       width: double.infinity,
       child: Stack(fit: StackFit.expand, children: [
         const ColoredBox(color: Color(0xFF030A11)),
-        Image.asset(
-          'assets/header-banner.webp',
-          fit: BoxFit.fill,
-          alignment: Alignment.center,
-          errorBuilder: (context, error, stackTrace) => const ColoredBox(
-            color: Color(0xFF030A11),
+        Center(
+          child: FractionallySizedBox(
+            widthFactor: 0.82,
+            heightFactor: 0.82,
+            child: Image.asset(
+              'assets/header-banner.webp',
+              fit: BoxFit.contain,
+              alignment: Alignment.center,
+              filterQuality: FilterQuality.high,
+              errorBuilder: (context, error, stackTrace) => const ColoredBox(
+                color: Color(0xFF030A11),
+              ),
+            ),
           ),
         ),
         const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(
