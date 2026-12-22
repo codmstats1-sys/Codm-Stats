@@ -235,8 +235,9 @@ void main() {
     await tester.pumpAndSettle();
 
     // Header and Profile layout must retain the official HTML dimensions and grid.
-    final headerHeight = tester.getSize(find.byKey(const Key('codm-header'))).height;
-    expect(headerHeight, closeTo(MediaQuery.of(tester.element(find.byKey(const Key('codm-header')))).size.width / 6, 0.1));
+    final headerSize = tester.getSize(find.byKey(const Key('codm-header')));
+    final headerHeight = headerSize.height;
+    expect(headerHeight, closeTo(headerSize.width / 6, 0.1));
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     expect(
