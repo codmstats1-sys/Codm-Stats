@@ -998,7 +998,7 @@ class _CodmHeader extends StatelessWidget {
         ))),
         Positioned(
           key: const Key('codm-header-controls'),
-          top: 28,
+          top: 16,
           right: 8,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             _HeaderControlPulse(
