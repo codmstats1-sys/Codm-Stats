@@ -507,7 +507,8 @@ class _CodmHomePageState extends State<CodmHomePage>
       AboutScreen(strings: s),
     ];
 
-    final headerHeight = MediaQuery.sizeOf(context).width <= 600 ? 64.0 : 100.0;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final headerHeight = screenWidth <= 600 ? screenWidth / 6.0 : 100.0;
     return Scaffold(
       body: SafeArea(
         top: true,
