@@ -969,10 +969,9 @@ class _CodmHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    // Paridade com a última regra do HTML oficial: 64 px em mobile e
-    // 100 px em desktop. A arte usa o mesmo enquadramento do HTML.
-    // Banner RIVAL: arte WebP validada, preservando a composição original.
-    final height = width <= 600 ? 64.0 : 100.0;
+    // Mantém a proporção nativa da arte RIVAL (1800 × 300 = 6:1).
+    // Em telas móveis, a altura acompanha a largura para evitar recorte ou achatamento.
+    final height = width <= 600 ? width / 6.0 : 100.0;
 
     return SizedBox(
       key: const Key('codm-header'),
@@ -984,7 +983,7 @@ class _CodmHeader extends StatelessWidget {
           'assets/RIVAL_header_banner_final.webp',
           width: double.infinity,
           height: double.infinity,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           alignment: Alignment.center,
           filterQuality: FilterQuality.high,
           errorBuilder: (context, error, stackTrace) => const ColoredBox(
@@ -998,7 +997,7 @@ class _CodmHeader extends StatelessWidget {
         ))),
         Positioned(
           key: const Key('codm-header-controls'),
-          top: 16,
+          top: (height - 32) / 2,
           right: 8,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             _HeaderControlPulse(
