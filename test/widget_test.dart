@@ -239,7 +239,7 @@ void main() {
       64);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
-    expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 28);
+    expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 16);
     expect(find.byKey(const Key('codm-main-scroll')), findsOneWidget);
     expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0);
     await tester.drag(find.byKey(const Key('codm-main-scroll')), const Offset(0, -360));
