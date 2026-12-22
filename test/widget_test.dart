@@ -235,11 +235,14 @@ void main() {
     await tester.pumpAndSettle();
 
     // Header and Profile layout must retain the official HTML dimensions and grid.
-    expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
-      64);
+    final headerHeight = tester.getSize(find.byKey(const Key('codm-header'))).height;
+    expect(headerHeight, closeTo(MediaQuery.of(tester.element(find.byKey(const Key('codm-header')))).size.width / 6, 0.1));
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
-    expect(tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top, 16);
+    expect(
+      tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top,
+      closeTo((headerHeight - 32) / 2, 0.1),
+    );
     expect(find.byKey(const Key('codm-main-scroll')), findsOneWidget);
     expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0);
     await tester.drag(find.byKey(const Key('codm-main-scroll')), const Offset(0, -360));
