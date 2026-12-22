@@ -775,8 +775,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byKey(const Key('codm-header'))).height,
-      64);
+    final narrowHeader = tester.getSize(find.byKey(const Key('codm-header')));
+    expect(narrowHeader.height, closeTo(narrowHeader.width / 6, 0.1));
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(40, 40));
     expect(find.byKey(const Key('profile-ring-win-rate')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
