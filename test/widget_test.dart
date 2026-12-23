@@ -239,9 +239,21 @@ void main() {
     expect(headerHeight, 64);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
+    final controlsPadding = tester.widget<Padding>(
+      find.ancestor(
+        of: find.byKey(const Key('codm-header-controls')),
+        matching: find.byType(Padding),
+      ).first,
+    );
+    expect(controlsPadding.padding, const EdgeInsets.only(right: 6, bottom: 4));
     expect(
-      tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top,
-      28,
+      tester.widget<Align>(
+        find.ancestor(
+          of: find.byKey(const Key('codm-header-controls')),
+          matching: find.byType(Align),
+        ).first,
+      ).alignment,
+      Alignment.bottomRight,
     );
     expect(find.byKey(const Key('codm-main-scroll')), findsOneWidget);
     expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0);
