@@ -191,14 +191,7 @@ class CodmStartupScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 13),
-                    const Text('TRACKING COMPETITIVE PERFORMANCE',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color(0xFF7895A8),
-                        fontSize: 9,
-                        letterSpacing: 1.5,
-                        fontWeight: FontWeight.w500,
-                      )),
+
                     SizedBox(height: compact ? 34 : 48),
                     SizedBox(
                       width: compact ? 208 : 244,
