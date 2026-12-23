@@ -2,7 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'dart:ui' as ui;\nimport 'dart:math' as math;
+import 'dart:ui' as ui;
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kDebugMode;
 
@@ -71,13 +72,17 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   }
 
   void _updateStatus() {
-    Future<void>.delayed(const Duration(milliseconds: 1050), () {
+    Future<void>.delayed(const Duration(milliseconds: 900), () {
       if (!mounted || _ready) return;
       setState(() => _status = 'CARREGANDO RECURSOS');
     });
-    Future<void>.delayed(const Duration(milliseconds: 2350), () {
+    Future<void>.delayed(const Duration(milliseconds: 1800), () {
       if (!mounted || _ready) return;
-      setState(() => _status = 'PREPARANDO AMBIENTE');
+      setState(() => _status = 'CONFIGURANDO');
+    });
+    Future<void>.delayed(const Duration(milliseconds: 2950), () {
+      if (!mounted || _ready) return;
+      setState(() => _status = 'FINALIZANDO');
     });
   }
 
