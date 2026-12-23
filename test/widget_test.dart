@@ -235,14 +235,13 @@ void main() {
     await tester.pumpAndSettle();
 
     // Header and Profile layout must retain the official HTML dimensions and grid.
-    final headerSize = tester.getSize(find.byKey(const Key('codm-header')));
-    final headerHeight = headerSize.height;
-    expect(headerHeight, closeTo(headerSize.width / 6, 0.1));
+    final headerHeight = tester.getSize(find.byKey(const Key('codm-header'))).height;
+    expect(headerHeight, 64);
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     expect(
       tester.widget<Positioned>(find.byKey(const Key('codm-header-controls'))).top,
-      closeTo((headerHeight - 32) / 2, 0.1),
+      28,
     );
     expect(find.byKey(const Key('codm-main-scroll')), findsOneWidget);
     expect(tester.getTopLeft(find.byKey(const Key('codm-header'))).dy, 0);
@@ -775,8 +774,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
-    final narrowHeader = tester.getSize(find.byKey(const Key('codm-header')));
-    expect(narrowHeader.height, closeTo(narrowHeader.width / 6, 0.1));
+    expect(tester.getSize(find.byKey(const Key('codm-header'))).height, 64);
     expect(tester.getSize(find.byKey(const Key('profile-avatar-image'))), const Size(40, 40));
     expect(find.byKey(const Key('profile-ring-win-rate')), findsOneWidget);
     expect(tester.getSize(find.byKey(const Key('profile-ring-kd'))), const Size(68, 68));
