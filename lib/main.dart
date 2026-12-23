@@ -995,11 +995,12 @@ class _CodmHeader extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [Color(0x22000000), Color(0x00000000), Color(0x44000000)],
         ))),
-        Positioned(
-          key: const Key('codm-header-controls'),
-          top: height - 32 - 4,
-          right: 6,
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Align(
+          alignment: Alignment.bottomRight,
+          child: Padding(
+            key: const Key('codm-header-controls'),
+            padding: const EdgeInsets.only(right: 6, bottom: 4),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
             _HeaderControlPulse(
               color: const Color(0xFF39D9FF),
               child: Material(
@@ -1054,7 +1055,8 @@ class _CodmHeader extends StatelessWidget {
                 ),
               ),
             ),
-          ]),
+            ]),
+          ),
         ),
       ]),
     );
