@@ -146,7 +146,7 @@ class CodmStartupScreen extends StatelessWidget {
         final stage = _stage;
         return LayoutBuilder(builder: (context, constraints) {
           final compact = constraints.maxHeight < 760;
-          final gaugeSize = (constraints.maxWidth * .86).clamp(250.0, compact ? 330.0 : 370.0).toDouble();
+          final gaugeSize = (constraints.maxWidth * .92).clamp(270.0, compact ? 370.0 : 430.0).toDouble();
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -192,7 +192,7 @@ class CodmStartupScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 12),
                                 const Text('RIVAL',
-                                  style: TextStyle(color: Color(0xFFF2FAFF), fontSize: 39,
+                                  style: TextStyle(color: Color(0xFFF2FAFF), fontSize: 43,
                                     fontWeight: FontWeight.w900, fontStyle: FontStyle.italic,
                                     letterSpacing: 2.0, height: 1)),
                                 const SizedBox(height: 8),
@@ -215,7 +215,7 @@ class CodmStartupScreen extends StatelessWidget {
                       ),
                       SizedBox(height: compact ? 10 : 22),
                       Text('$percent%',
-                        style: const TextStyle(color: Color(0xFFEAFBFF), fontSize: 54,
+                        style: const TextStyle(color: Color(0xFFEAFBFF), fontSize: 58,
                           fontWeight: FontWeight.w900, fontStyle: FontStyle.italic,
                           letterSpacing: -1.5, height: 1)),
                       const SizedBox(height: 18),
@@ -241,9 +241,9 @@ class CodmStartupScreen extends StatelessWidget {
                             transform: Matrix4.rotationZ(.65)),
                         ],
                       ),
-                      const SizedBox(height: 34),
+                      const SizedBox(height: 28),
                       _RivalStripedProgress(value: value),
-                      const SizedBox(height: 42),
+                      const SizedBox(height: 36),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: List.generate(4, (i) {
@@ -259,7 +259,7 @@ class CodmStartupScreen extends StatelessWidget {
                                     else Expanded(child: Container(height: 2,
                                       color: i <= stage ? _cyan : const Color(0xFF24536B))),
                                     Container(
-                                      width: 42, height: 42,
+                                      width: 46, height: 46,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         border: Border.all(
@@ -288,7 +288,7 @@ class CodmStartupScreen extends StatelessWidget {
                                 const SizedBox(height: 13),
                                 Text(labels[i], textAlign: TextAlign.center,
                                   style: TextStyle(color: done || active ? const Color(0xFFE4F7FF) : const Color(0xFF7895A8),
-                                    fontSize: 9, height: 1.45, fontWeight: FontWeight.w800,
+                                    fontSize: 10, height: 1.4, fontWeight: FontWeight.w800,
                                     letterSpacing: .65)),
                               ],
                             ),
@@ -316,7 +316,7 @@ class _RivalStripedProgress extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
     return Container(
       width: box.maxWidth,
-      height: 38,
+      height: 42,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         border: Border.all(color: const Color(0xFF00D9F5), width: 2),
