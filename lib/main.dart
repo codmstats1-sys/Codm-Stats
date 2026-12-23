@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'dart:ui' as ui;
+import 'dart:ui' as ui;\nimport 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kDebugMode;
 
@@ -119,187 +119,319 @@ class CodmStartupScreen extends StatelessWidget {
   final Animation<double> rings;
   final String status;
 
+  static const _cyan = Color(0xFF00D9F5);
+  static const _navy = Color(0xFF020D19);
+
+  int get _stage {
+    final p = progress.value;
+    if (p < .25) return 0;
+    if (p < .50) return 1;
+    if (p < .82) return 2;
+    return 3;
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF03101D),
+    backgroundColor: _navy,
     body: AnimatedBuilder(
       animation: Listenable.merge([progress, rings]),
       builder: (context, _) {
-        final value = progress.value;
-        final percent = (value * 100).clamp(0, 100).round();
+        final value = progress.value.clamp(0.0, 1.0);
+        final percent = (value * 100).round();
+        final stage = _stage;
         return LayoutBuilder(builder: (context, constraints) {
-          final compact = constraints.maxHeight < 650;
-          return Stack(children: [
-            Positioned.fill(
-              child: DecoratedBox(
+          final compact = constraints.maxHeight < 760;
+          final gaugeSize = (constraints.maxWidth * .86).clamp(250.0, compact ? 330.0 : 370.0);
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
-                    center: const Alignment(0, -.08),
+                    center: Alignment(0, -.05),
                     radius: 1.05,
-                    colors: [
-                      const Color(0xFF0A2940).withValues(alpha: .82),
-                      const Color(0xFF041525),
-                      const Color(0xFF020A13),
-                    ],
-                    stops: const [0, .58, 1],
+                    colors: [Color(0xFF06243A), Color(0xFF031321), Color(0xFF010812)],
+                    stops: [0, .58, 1],
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              left: 18, top: 0, bottom: 0,
-              child: Center(
-                child: Container(width: 1, height: constraints.maxHeight * .62,
-                  color: const Color(0xFF1B526B).withValues(alpha: .22)),
-              ),
-            ),
-            SafeArea(
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      width: constraints.maxWidth.clamp(0.0, 340.0),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
+              CustomPaint(painter: _RivalHudFramePainter(rings.value)),
+              SafeArea(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: compact ? 20 : 26, vertical: compact ? 12 : 20),
+                  child: Column(
+                    children: [
+                      const Spacer(flex: 2),
+                      SizedBox(
+                        width: gaugeSize,
+                        height: gaugeSize,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            CustomPaint(
+                              size: Size.square(gaugeSize),
+                              painter: _RivalGaugePainter(value, rings.value),
+                            ),
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                ShaderMask(
+                                  shaderCallback: (bounds) => const LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [Color(0xFFB8F8FF), Color(0xFF00B9E8)],
+                                  ).createShader(bounds),
+                                  child: const Text('R',
+                                    style: TextStyle(color: Colors.white, fontSize: 94,
+                                      fontWeight: FontWeight.w900, fontStyle: FontStyle.italic, height: .95)),
+                                ),
+                                const SizedBox(height: 12),
+                                const Text('RIVAL',
+                                  style: TextStyle(color: Color(0xFFF2FAFF), fontSize: 39,
+                                    fontWeight: FontWeight.w900, fontStyle: FontStyle.italic,
+                                    letterSpacing: 2.0, height: 1)),
+                                const SizedBox(height: 8),
+                                const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.remove, color: _cyan, size: 15),
+                                    SizedBox(width: 5),
+                                    Text('COMPETITIVE PERFORMANCE',
+                                      style: TextStyle(color: Color(0xFFE1F6FF), fontSize: 9,
+                                        fontWeight: FontWeight.w700, letterSpacing: 2.0)),
+                                    SizedBox(width: 5),
+                                    Icon(Icons.remove, color: _cyan, size: 15),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: compact ? 10 : 22),
+                      Text('$percent%',
+                        style: const TextStyle(color: Color(0xFFEAFBFF), fontSize: 54,
+                          fontWeight: FontWeight.w900, fontStyle: FontStyle.italic,
+                          letterSpacing: -1.5, height: 1)),
+                      const SizedBox(height: 18),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Text('RIVAL',
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                            style: TextStyle(
-                              color: Color(0xFFE5F8FF),
-                              fontSize: 30,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 2.0,
-                              height: 1.05,
-                            )),
-                          const SizedBox(height: 5),
-                          const FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text('COMPETITIVE PERFORMANCE',
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              style: TextStyle(
-                                color: Color(0xFFB9D8E6),
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 1.15,
-                                height: 1.1,
-                              )),
+                          Container(width: 24, height: 2, color: _cyan,
+                            transform: Matrix4.rotationZ(-.65)),
+                          const SizedBox(width: 13),
+                          Flexible(
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 220),
+                              child: Text(status,
+                                key: ValueKey(status),
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                style: const TextStyle(color: Color(0xFFE2F7FF),
+                                  fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 1.7)),
+                            ),
                           ),
+                          const SizedBox(width: 13),
+                          Container(width: 24, height: 2, color: _cyan,
+                            transform: Matrix4.rotationZ(.65)),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 13),
-
-                    SizedBox(height: compact ? 34 : 48),
-                    SizedBox(
-                      width: compact ? 208 : 244,
-                      height: compact ? 208 : 244,
-                      child: Stack(alignment: Alignment.center, children: [
-                        for (int i = 0; i < 4; i++)
-                          Transform.scale(
-                            scale: 1 + (i * .17) + (rings.value * .025),
-                            child: Container(
-                              width: 94, height: 94,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: const Color(0xFF00CFFF).withValues(
-                                    alpha: i == 0 ? .48 : .12 + (.04 * (1 - rings.value)),
-                                  ),
-                                  width: i == 0 ? 1.2 : .8,
+                      const SizedBox(height: 34),
+                      _RivalStripedProgress(value: value),
+                      const SizedBox(height: 42),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: List.generate(4, (i) {
+                          final done = i < stage;
+                          final active = i == stage;
+                          final labels = const ['INICIALIZANDO', 'CARREGANDO\nRECURSOS', 'CONFIGURANDO', 'FINALIZANDO'];
+                          return Expanded(
+                            child: Column(
+                              children: [
+                                Row(
+                                  children: [
+                                    if (i == 0) const SizedBox(width: 0)
+                                    else Expanded(child: Container(height: 2,
+                                      color: i <= stage ? _cyan : const Color(0xFF24536B))),
+                                    Container(
+                                      width: 42, height: 42,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: done || active ? _cyan : const Color(0xFF376A84),
+                                          width: 2.2),
+                                        boxShadow: active ? [BoxShadow(color: _cyan.withValues(alpha: .42), blurRadius: 13)] : null,
+                                      ),
+                                      child: Center(
+                                        child: done
+                                          ? const Icon(Icons.check_rounded, color: _cyan, size: 28)
+                                          : active
+                                            ? SizedBox(width: 24, height: 24,
+                                                child: CircularProgressIndicator(
+                                                  value: null, strokeWidth: 2.4,
+                                                  color: _cyan))
+                                            : Container(width: 17, height: 17,
+                                                decoration: const BoxDecoration(
+                                                  shape: BoxShape.circle, color: Color(0xFF17364B))),
+                                      ),
+                                    ),
+                                    if (i == 3) const SizedBox(width: 0)
+                                    else Expanded(child: Container(height: 2,
+                                      color: i < stage ? _cyan : const Color(0xFF24536B))),
+                                  ],
                                 ),
-                              ),
+                                const SizedBox(height: 13),
+                                Text(labels[i], textAlign: TextAlign.center,
+                                  style: TextStyle(color: done || active ? const Color(0xFFE4F7FF) : const Color(0xFF7895A8),
+                                    fontSize: 9, height: 1.45, fontWeight: FontWeight.w800,
+                                    letterSpacing: .65)),
+                              ],
                             ),
-                          ),
-                        Transform.rotate(
-                          angle: rings.value * 6.28318,
-                          child: SizedBox(width: 144, height: 144,
-                            child: CircularProgressIndicator(
-                              value: .72,
-                              strokeWidth: 1.4,
-                              strokeCap: StrokeCap.round,
-                              color: const Color(0xFF00CFFF).withValues(alpha: .62),
-                              backgroundColor: Colors.transparent,
-                            )),
-                        ),
-                        Container(
-                          width: 102, height: 102,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: const Color(0xFF00CFFF).withValues(alpha: .68),
-                              width: 1.5,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF00BFFF).withValues(alpha: .12),
-                                blurRadius: 24,
-                                spreadRadius: 2,
-                              ),
-                            ],
-                          ),
-                        ),
-                        ShaderMask(
-                          shaderCallback: (bounds) => const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Color(0xFFB8F5FF), Color(0xFF00A9E8)],
-                          ).createShader(bounds),
-                          child: const Text('R', style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 74,
-                            fontWeight: FontWeight.w900,
-                            height: 1,
-                            fontStyle: FontStyle.italic,
-                          )),
-                        ),
-                      ]),
-                    ),
-                    const SizedBox(height: 15),
-                    Text('$percent%',
-                      style: const TextStyle(
-                        color: Color(0xFFD9F7FF),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: .7,
-                      )),
-                    const SizedBox(height: 14),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 240),
-                      child: Text(status, key: ValueKey(status),
-                        style: const TextStyle(
-                          color: Color(0xFF7895A8),
-                          fontSize: 9,
-                          letterSpacing: 1.3,
-                          fontWeight: FontWeight.w600,
-                        )),
-                    ),
-                    const SizedBox(height: 27),
-                    SizedBox(
-                      width: compact ? 220 : 260,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: SizedBox(height: 5,
-                          child: LinearProgressIndicator(
-                            value: value,
-                            backgroundColor: const Color(0xFF17364B),
-                            valueColor: const AlwaysStoppedAnimation<Color>(
-                              Color(0xFF00CFFF),
-                            ),
-                          )),
+                          );
+                        }),
                       ),
-                    ),
-                  ],
+                      const Spacer(flex: 3),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ]);
+            ],
+          );
         });
       },
     ),
   );
+}
+
+class _RivalStripedProgress extends StatelessWidget {
+  const _RivalStripedProgress({required this.value});
+  final double value;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+    return Container(
+      width: box.maxWidth,
+      height: 38,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        border: Border.all(color: const Color(0xFF00D9F5), width: 2),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [BoxShadow(color: const Color(0xFF00D9F5).withValues(alpha: .15), blurRadius: 12)],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Stack(
+          children: [
+            Container(color: const Color(0xFF09283B)),
+            FractionallySizedBox(
+              widthFactor: value,
+              alignment: Alignment.centerLeft,
+              child: CustomPaint(
+                painter: _RivalStripePainter(),
+                child: const SizedBox.expand(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RivalStripePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final fill = Paint()..shader = const LinearGradient(
+      colors: [Color(0xFF00AFCF), Color(0xFF00E8FF), Color(0xFF00AFCF)],
+    ).createShader(Offset.zero & size);
+    canvas.drawRect(Offset.zero & size, fill);
+    final stripe = Paint()..color = const Color(0xFF007DAD).withValues(alpha: .7);
+    for (double x = -size.height; x < size.width + size.height; x += 24) {
+      final path = Path()
+        ..moveTo(x, 0)..lineTo(x + 10, 0)
+        ..lineTo(x + size.height - 3, size.height)
+        ..lineTo(x + size.height - 13, size.height)..close();
+      canvas.drawPath(path, stripe);
+    }
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _RivalGaugePainter extends CustomPainter {
+  _RivalGaugePainter(this.progress, this.rotation);
+  final double progress;
+  final double rotation;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = Offset(size.width / 2, size.height / 2);
+    final r = size.width * .405;
+    final rect = Rect.fromCircle(center: c, radius: r);
+    final faint = Paint()..style = PaintingStyle.stroke..strokeWidth = 1.2
+      ..color = const Color(0xFF08769A).withValues(alpha: .42);
+    canvas.drawCircle(c, r + 16, faint);
+    canvas.drawCircle(c, r - 16, faint);
+    final arc = Paint()..style = PaintingStyle.stroke..strokeCap = StrokeCap.butt
+      ..strokeWidth = size.width * .085
+      ..shader = const SweepGradient(
+        colors: [Color(0xFF00B9E8), Color(0xFF00E8FF), Color(0xFF007DAA)],
+      ).createShader(rect);
+    canvas.drawArc(rect, -math.pi / 2, math.pi * 2 * progress, false, arc);
+    final inner = Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5
+      ..color = const Color(0xFF00CFF3).withValues(alpha: .65);
+    canvas.drawCircle(c, r - 27, inner);
+    final tick = Paint()..color = const Color(0xFF20DDF5).withValues(alpha: .72)
+      ..strokeWidth = 1.4;
+    for (int i = 0; i < 100; i++) {
+      final a = -math.pi / 2 + (i * math.pi * 2 / 100);
+      final major = i % 5 == 0;
+      final outer = r - 30;
+      final innerRadius = outer - (major ? 13 : 6);
+      final p1 = Offset(c.dx + math.cos(a) * innerRadius, c.dy + math.sin(a) * innerRadius);
+      final p2 = Offset(c.dx + math.cos(a) * outer, c.dy + math.sin(a) * outer);
+      canvas.drawLine(p1, p2, tick);
+    }
+    final sweep = Paint()..style = PaintingStyle.stroke..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFF00D9F5).withValues(alpha: .75);
+    canvas.drawArc(Rect.fromCircle(center: c, radius: r + 31),
+      rotation * math.pi * 2, math.pi * .42, false, sweep);
+    canvas.drawArc(Rect.fromCircle(center: c, radius: r + 31),
+      math.pi + rotation * math.pi * 2, math.pi * .18, false, sweep);
+  }
+
+  @override
+  bool shouldRepaint(covariant _RivalGaugePainter old) =>
+    old.progress != progress || old.rotation != rotation;
+}
+
+class _RivalHudFramePainter extends CustomPainter {
+  _RivalHudFramePainter(this.phase);
+  final double phase;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()..style = PaintingStyle.stroke..strokeWidth = 2
+      ..color = const Color(0xFF087DA0).withValues(alpha: .55 + .12 * math.sin(phase * math.pi * 2));
+    final glow = Paint()..style = PaintingStyle.stroke..strokeWidth = 4
+      ..color = const Color(0xFF00CFF4).withValues(alpha: .38);
+    final path = Path()
+      ..moveTo(12, 80)..lineTo(78, 12)..lineTo(size.width * .25, 12)
+      ..lineTo(size.width * .29, 2)
+      ..moveTo(size.width * .71, 2)..lineTo(size.width * .75, 12)
+      ..lineTo(size.width - 78, 12)..lineTo(size.width - 12, 80)
+      ..lineTo(size.width - 12, size.height - 80)
+      ..lineTo(size.width - 78, size.height - 12)
+      ..lineTo(size.width * .75, size.height - 12)
+      ..lineTo(size.width * .71, size.height - 2)
+      ..moveTo(size.width * .29, size.height - 2)
+      ..lineTo(size.width * .25, size.height - 12)
+      ..lineTo(78, size.height - 12)..lineTo(12, size.height - 80)..close();
+    canvas.drawPath(path, p);
+    canvas.drawPath(path, glow..color = glow.color.withValues(alpha: .10));
+  }
+  @override
+  bool shouldRepaint(covariant _RivalHudFramePainter old) => old.phase != phase;
 }
 
 class CodmStatsApp extends StatelessWidget {
