@@ -340,7 +340,7 @@ class _RivalStripedProgress extends StatelessWidget {
         ),
       ),
     );
-  }
+  });
 }
 
 class _RivalStripePainter extends CustomPainter {
