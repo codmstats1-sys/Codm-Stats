@@ -44,7 +44,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   )..repeat();
   SharedPreferences? _preferences;
   bool _ready = false;
-  String _status = 'INICIALIZANDO SISTEMA';
+  String _status = 'INICIALIZANDO';
 
   @override
   void initState() {
@@ -141,7 +141,7 @@ class CodmStartupScreen extends StatelessWidget {
         final stage = _stage;
         return LayoutBuilder(builder: (context, constraints) {
           final compact = constraints.maxHeight < 760;
-          final gaugeSize = (constraints.maxWidth * .86).clamp(250.0, compact ? 330.0 : 370.0);
+          final gaugeSize = (constraints.maxWidth * .86).clamp(250.0, compact ? 330.0 : 370.0).toDouble();
           return Stack(
             fit: StackFit.expand,
             children: [
