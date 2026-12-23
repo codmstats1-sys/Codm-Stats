@@ -35,5 +35,5 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: icon-512.png
+  image_path: icon_512.png
   remove_alpha_ios: true
