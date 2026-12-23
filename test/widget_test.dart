@@ -240,10 +240,7 @@ void main() {
     expect(find.byKey(const Key('codm-header-instagram')), findsOneWidget);
     expect(find.byKey(const Key('codm-header-language')), findsOneWidget);
     final controlsPadding = tester.widget<Padding>(
-      find.ancestor(
-        of: find.byKey(const Key('codm-header-controls')),
-        matching: find.byType(Padding),
-      ).first,
+      find.byKey(const Key('codm-header-controls')),
     );
     expect(controlsPadding.padding, const EdgeInsets.only(right: 6, bottom: 4));
     expect(
