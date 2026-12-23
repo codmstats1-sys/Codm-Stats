@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a12">
+<meta name="description" content="RIVAL — Competitive Performance. Acompanhe estatísticas, histórico e evolução no Call of Duty: Mobile.">
+<title>RIVAL — Competitive Performance</title>
+<style>
+:root{color-scheme:dark;--bg:#050a12;--panel:#0b1421;--panel2:#101d2d;--cyan:#28d9ef;--text:#f3f7fb;--muted:#9aaabd;--line:#203246}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123347 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid #1c2b3b;background:#050a12d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.18em;font-size:22px}.brand span{color:var(--cyan)}nav{display:flex;gap:24px}nav a{text-decoration:none;color:var(--muted);font-size:13px}nav a:hover{color:var(--cyan)}
+.hero{padding:94px 0 78px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.24em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(42px,8vw,82px);line-height:.98;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{max-width:690px;margin:22px auto;color:#b7c5d3;font-size:18px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:7px;text-decoration:none;font-weight:800;font-size:14px;border:1px solid var(--cyan)}.primary{background:var(--cyan);color:#041018}.secondary{color:var(--text);background:#0b1421}
+.strip{border-block:1px solid var(--line);background:#08111d;padding:18px 0}.stripin{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;color:#a9bac9;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.strip b{color:var(--cyan)}
+section{padding:76px 0}.section-head{max-width:700px;margin-bottom:30px}.section-head small{color:var(--cyan);letter-spacing:.18em;font-weight:800;text-transform:uppercase}.section-head h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#101d2c,#09121e);border:1px solid var(--line);border-radius:12px;padding:23px;min-height:190px}.icon{font-size:23px;color:var(--cyan)}.card h3{margin:12px 0 7px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}.step{border-top:2px solid var(--cyan);padding:20px;background:#0a1420}.step:before{counter-increment:step;content:"0" counter(step);color:var(--cyan);font-weight:900;letter-spacing:.1em}.step h3{margin:8px 0}.step p{color:var(--muted);font-size:14px;margin:0}
+.notice{border:1px solid #285064;background:#0a1b28;padding:24px;border-radius:10px;color:#c4d2df}.notice strong{color:var(--cyan)}
+ul{padding-left:20px;color:var(--muted)}li{margin:7px 0}.legal{font-size:13px;color:#91a1b2}
+.cta{background:linear-gradient(120deg,#0c2635,#0b1421 70%);border:1px solid #235065;border-radius:14px;padding:42px;text-align:center}.cta h2{font-size:clamp(28px,5vw,42px);margin:0 0 10px}.cta p{color:var(--muted);margin:0 auto 22px;max-width:620px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#8394a5;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){nav{gap:12px}nav a{font-size:11px}.grid,.workflow{grid-template-columns:1fr}.hero{padding:70px 0 58px}section{padding:58px 0}.cta{padding:28px 20px}}
+@media(max-width:480px){nav a:nth-child(2),nav a:nth-child(3){display:none}.wrap{width:min(100% - 28px,1120px)}.stripin{gap:12px 20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">RI<span>V</span>AL</div><nav aria-label="Navegação"><a href="#recursos">Recursos</a><a href="#como-funciona">Como funciona</a><a href="#privacidade">Privacidade</a><a href="#requisitos">Requisitos</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Competitive Performance</div><h1>SEU DESEMPENHO.<br><span>SOB SEU CONTROLE.</span></h1><p>Uma plataforma de acompanhamento estatístico para jogadores de Call of Duty: Mobile que querem entender melhor seus resultados, acompanhar partidas e observar sua evolução competitiva.</p><div class="actions"><a class="btn primary" href="#recursos">CONHECER O RIVAL</a><a class="btn secondary" href="https://github.com/codmstats1-sys/Codm-Stats/releases" target="_blank" rel="noopener">VERSÕES E DOWNLOAD</a></div></div></section>
+<div class="strip"><div class="wrap stripin"><span><b>01</b> Estatísticas</span><span><b>02</b> Histórico</span><span><b>03</b> Análise</span><span><b>04</b> Backups</span></div></div>
+<section id="recursos"><div class="wrap"><div class="section-head"><small>Ferramentas</small><h2>Dados organizados para uma leitura mais clara do jogo.</h2><p>O RIVAL reúne registros e indicadores em um só lugar para facilitar a consulta do seu desempenho.</p></div><div class="grid">
+<article class="card"><div class="icon">▤</div><h3>Registro de partidas</h3><p>Registre resultados e estatísticas manualmente ou utilize a leitura de capturas para preencher os dados identificados.</p></article>
+<article class="card"><div class="icon">◎</div><h3>Perfil competitivo</h3><p>Consulte indicadores de desempenho, KD, impacto e outros dados apresentados no perfil.</p></article>
+<article class="card"><div class="icon">⌁</div><h3>Análise por mapas</h3><p>Observe seus números por mapa e identifique padrões nos resultados registrados.</p></article>
+<article class="card"><div class="icon">▦</div><h3>Histórico</h3><p>Revise partidas anteriores e acompanhe os registros ao longo do tempo.</p></article>
+<article class="card"><div class="icon">⇧</div><h3>Leitor de capturas</h3><p>Use reconhecimento de imagem para identificar informações da tela de resultados. Revise os dados antes de confirmar o registro.</p></article>
+<article class="card"><div class="icon">⟲</div><h3>Backups</h3><p>Exporte seus dados e restaure um backup para preservar seus registros ao trocar ou reinstalar o aplicativo.</p></article>
+</div></div></section>
+<section id="como-funciona"><div class="wrap"><div class="section-head"><small>Fluxo de uso</small><h2>Do registro à análise.</h2><p>O aplicativo organiza as informações fornecidas ou reconhecidas a partir das capturas.</p></div><div class="workflow">
+<div class="step"><h3>Registre</h3><p>Adicione partidas manualmente ou selecione capturas compatíveis para leitura.</p></div>
+<div class="step"><h3>Revise</h3><p>Confira os campos reconhecidos e corrija eventuais divergências antes de salvar.</p></div>
+<div class="step"><h3>Acompanhe</h3><p>Consulte perfil, histórico e indicadores para observar seus resultados ao longo do tempo.</p></div>
+</div></div></section>
+<section id="privacidade"><div class="wrap"><div class="section-head"><small>Transparência</small><h2>Antes de começar, saiba como seus dados são tratados.</h2><p>Privacidade e armazenamento precisam ser compreendidos antes da instalação.</p></div><div class="notice"><strong>Importante:</strong> esta página não substitui uma política de privacidade. Antes da distribuição pública, o responsável pelo RIVAL deve publicar informações verificadas sobre armazenamento local ou em servidor, serviços externos utilizados pelo leitor de capturas, dados transmitidos, permissões e retenção. Não envie informações pessoais ou capturas sensíveis sem compreender o tratamento aplicado.</div><ul><li>Revise os dados reconhecidos pelo leitor antes de salvá-los.</li><li>Guarde seus arquivos de backup em local seguro.</li><li>Não compartilhe backups que possam conter informações pessoais.</li></ul></div></section>
+<section id="requisitos"><div class="wrap"><div class="section-head"><small>Compatibilidade e avisos</small><h2>Confira antes de instalar.</h2></div><div class="grid">
+<article class="card"><h3>Plataforma</h3><p>Esta distribuição do RIVAL é destinada a Android. Consulte os requisitos da versão disponibilizada antes de instalar.</p></article>
+<article class="card"><h3>Conexão</h3><p>O RIVAL requer conexão com a internet para utilizar seus recursos online.</p></article>
+<article class="card"><h3>Instalação</h3><p>Baixe o instalador somente de uma fonte oficial e confira a versão e a origem do arquivo.</p></article>
+</div><p class="legal">RIVAL é um projeto independente e não é afiliado, patrocinado ou endossado pela Activision. Call of Duty: Mobile é uma marca de seus respectivos titulares. O RIVAL não modifica o jogo, não oferece vantagens dentro das partidas e não garante melhoria automática de desempenho.</p></div></section>
+<section><div class="wrap"><div class="cta"><div class="eyebrow">RIVAL — Competitive Performance</div><h2>Conheça seus números.<br>Entenda seus resultados.</h2><p>Consulte a versão disponível e as informações de instalação nos canais oficiais do projeto.</p><a class="btn primary" href="https://github.com/codmstats1-sys/Codm-Stats/releases" target="_blank" rel="noopener">ACESSAR VERSÕES OFICIAIS</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© RIVAL — Competitive Performance</span><span>Projeto independente para acompanhamento estatístico de COD Mobile.</span></div></footer>
+</body></html>
