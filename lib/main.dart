@@ -125,6 +125,60 @@ class CodmStartupScreen extends StatelessWidget {
               isAntiAlias: true,
             ),
           ),
+          // Sharpen only the three existing card pictograms. The original
+          // card frames, labels, logo and overall composition remain untouched.
+          for (final item in const [
+            (center: .27, icon: Icons.speed_outlined),
+            (center: .50, icon: Icons.bar_chart_rounded),
+            (center: .73, icon: Icons.verified_user_outlined),
+          ])
+            Positioned(
+              left: w * item.center - w * .048,
+              top: h * .548,
+              width: w * .096,
+              height: h * .045,
+              child: ColoredBox(
+                color: const Color(0xFF04131B),
+                child: Center(
+                  child: Icon(
+                    item.icon,
+                    size: w * .052,
+                    color: const Color(0xFF73E8FF),
+                    shadows: const [
+                      Shadow(color: Color(0xFF00CFFF), blurRadius: 7),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          // Restore the loading label as crisp live text over the faded
+          // raster lettering; its position follows the original artwork.
+          Positioned(
+            left: w * .29,
+            right: w * .29,
+            top: h * .731,
+            height: h * .032,
+            child: const ColoredBox(
+              color: Color(0xFF010609),
+              child: Center(
+                child: Text(
+                  'CARREGANDO...',
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Color(0xFFB8F7FF),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 3.0,
+                    shadows: [
+                      Shadow(color: Color(0xFF00DFFF), blurRadius: 11),
+                      Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
           // Cover the sample percentage embedded in the artwork and render
           // exactly one live value in that same lower loading zone.
           Positioned(
