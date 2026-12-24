@@ -133,7 +133,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .075,
                 right: w * .075,
-                top: h * .385,
+                top: h * .335,
                 child: Column(
                   children: [
                     FittedBox(
@@ -156,7 +156,7 @@ class CodmStartupScreen extends StatelessWidget {
                           'RIVAL',
                           style: TextStyle(
                             color: _silver,
-                            fontSize: compact ? 98 : 116,
+                            fontSize: compact ? 92 : 110,
                             fontWeight: FontWeight.w900,
                             fontStyle: FontStyle.italic,
                             letterSpacing: -4,
@@ -191,7 +191,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .135,
                 right: w * .135,
-                top: h * .585,
+                top: h * .505,
                 child: Row(
                   children: const [
                     Expanded(child: _RivalMetricCard(
@@ -214,7 +214,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .13,
                 right: w * .13,
-                top: h * .805,
+                top: h * .715,
                 child: Column(
                   children: [
                     Text(
@@ -266,7 +266,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .12,
                 right: w * .12,
-                bottom: h * .035,
+                bottom: h * .075,
                 child: Column(
                   children: [
                     Text(
@@ -311,7 +311,7 @@ class _RivalArcMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 82,
+    height: 90,
     width: double.infinity,
     child: CustomPaint(painter: _RivalArcPainter(phase)),
   );
@@ -327,7 +327,7 @@ class _RivalMetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 1.12,
+    aspectRatio: 1.06,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 9),
       decoration: BoxDecoration(
@@ -342,7 +342,7 @@ class _RivalMetricCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Icon(icon, color: const Color(0xFF69DFF7), size: 35),
+          Icon(icon, color: const Color(0xFF69DFF7), size: 32),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(label, style: const TextStyle(
@@ -368,7 +368,7 @@ class _RivalReferenceProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: 9,
+    height: 10,
     padding: const EdgeInsets.all(1.2),
     decoration: BoxDecoration(
       color: const Color(0xFF07121A),
@@ -438,14 +438,14 @@ class _RivalLoadingArtwork extends CustomPainter {
 
     // Approved artwork: near-black textured background, without a visible grid.
     final texture = Paint()
-      ..color = const Color(0xFF78909B).withValues(alpha: .028)
+      ..color = const Color(0xFF78909B).withValues(alpha: .045)
       ..strokeWidth = .45;
-    for (var i = 0; i < 260; i++) {
+    for (var i = 0; i < 900; i++) {
       final x = (i * 37.0) % w;
       final y = (i * 83.0) % h;
       canvas.drawLine(
         Offset(x, y),
-        Offset(x + w * .018, y - h * .012),
+        Offset(x + w * .026, y - h * .018),
         texture,
       );
     }
@@ -461,7 +461,7 @@ class _RivalLoadingArtwork extends CustomPainter {
     canvas.drawLine(Offset(w * .485, h * .085), Offset(w * .515, h * .085), details);
 
     final dots = Paint()..color = const Color(0xFF8BC6D8).withValues(alpha: .30);
-    for (var i = 0; i < 110; i++) {
+    for (var i = 0; i < 180; i++) {
       final x = (i * 73.0 + 19) % w;
       final y = (i * 137.0 + 41) % h;
       canvas.drawCircle(Offset(x, y), i % 7 == 0 ? 1.0 : .55, dots);
@@ -487,12 +487,12 @@ class _RivalArcPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final path = Path()
       ..moveTo(size.width * .02, size.height * .08)
-      ..quadraticBezierTo(size.width * .5, size.height * 1.35,
+      ..quadraticBezierTo(size.width * .5, size.height * 1.18,
           size.width * .98, size.height * .08);
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF00DFFF).withValues(alpha: .25 + phase * .25)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 9
+      ..strokeWidth = 11
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7));
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF59E8FF)
