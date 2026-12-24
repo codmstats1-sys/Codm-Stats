@@ -142,87 +142,88 @@ class CodmStartupScreen extends StatelessWidget {
               const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
-                    center: Alignment(0, .48),
-                    radius: 1.05,
-                    colors: [Color(0xFF06283D), Color(0xFF031321), Color(0xFF01070D)],
-                    stops: [0, .58, 1],
+                    center: Alignment(0, -.08),
+                    radius: 1.1,
+                    colors: [Color(0xFF09263A), Color(0xFF041522), Color(0xFF010912)],
+                    stops: [0, .52, 1],
                   ),
                 ),
               ),
-              CustomPaint(painter: _RivalTechGridPainter(rings.value)),
+              CustomPaint(painter: _RivalElitePainter(rings.value)),
               SafeArea(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: compact ? 24 : 34,
-                    vertical: compact ? 20 : 30,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: compact ? 26 : 38,
+                    vertical: compact ? 24 : 34),
                   child: Column(
                     children: [
                       const Spacer(flex: 3),
-                      ShaderMask(
-                        shaderCallback: (bounds) => const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [Color(0xFFB8F8FF), Color(0xFF00B9E8), Color(0xFF00E8FF)],
-                        ).createShader(bounds),
-                        child: Text('R',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: compact ? 116 : 142,
-                            fontWeight: FontWeight.w900,
-                            fontStyle: FontStyle.italic,
-                            height: .88,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: compact ? 8 : 14),
-                      Text('RIVAL',
-                        style: TextStyle(
-                          color: const Color(0xFFF4FBFF),
-                          fontSize: compact ? 48 : 58,
-                          fontWeight: FontWeight.w900,
-                          fontStyle: FontStyle.italic,
-                          letterSpacing: 2.5,
-                          height: .95,
-                        ),
-                      ),
-                      SizedBox(height: compact ? 12 : 18),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Container(width: 22, height: 3, color: _cyan),
-                          const SizedBox(width: 10),
-                          Flexible(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text('COMPETITIVE PERFORMANCE',
-                                style: TextStyle(
-                                  color: const Color(0xFFE4F8FF),
-                                  fontSize: compact ? 11 : 13,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: compact ? 2.0 : 2.7,
-                                ),
+                          Expanded(child: Container(height: 1,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(colors: [
+                                Colors.transparent, _cyan.withValues(alpha: .85),
+                              ]),
+                            ),
+                          )),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 15),
+                            child: Text('RIVAL',
+                              style: TextStyle(
+                                color: const Color(0xFFF4FBFF),
+                                fontSize: compact ? 48 : 60,
+                                fontWeight: FontWeight.w900,
+                                fontStyle: FontStyle.italic,
+                                letterSpacing: compact ? 3.0 : 4.0,
+                                height: 1,
+                                shadows: [
+                                  Shadow(color: _cyan.withValues(alpha: .42), blurRadius: 22),
+                                ],
                               ),
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          Container(width: 22, height: 3, color: _cyan),
+                          Expanded(child: Container(height: 1,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(colors: [
+                                _cyan.withValues(alpha: .85), Colors.transparent,
+                              ]),
+                            ),
+                          )),
                         ],
+                      ),
+                      SizedBox(height: compact ? 13 : 18),
+                      Text('COMPETITIVE PERFORMANCE',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: const Color(0xFFB9EAF5),
+                          fontSize: compact ? 10 : 12,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: compact ? 2.2 : 3.0,
+                        ),
+                      ),
+                      SizedBox(height: compact ? 20 : 28),
+                      Container(
+                        width: compact ? 76 : 92,
+                        height: 2,
+                        decoration: BoxDecoration(
+                          color: _cyan,
+                          boxShadow: [BoxShadow(color: _cyan.withValues(alpha: .7), blurRadius: 14)],
+                        ),
                       ),
                       const Spacer(flex: 2),
                       Text('$percent%',
                         style: TextStyle(
-                          color: const Color(0xFFF1FBFF),
-                          fontSize: compact ? 62 : 76,
+                          color: const Color(0xFFF3FBFF),
+                          fontSize: compact ? 66 : 82,
                           fontWeight: FontWeight.w900,
                           fontStyle: FontStyle.italic,
-                          letterSpacing: -2,
+                          letterSpacing: -2.5,
                           height: 1,
                         ),
                       ),
-                      SizedBox(height: compact ? 24 : 34),
+                      SizedBox(height: compact ? 24 : 32),
                       _RivalStripedProgress(value: value),
-                      const Spacer(flex: 2),
+                      const Spacer(flex: 3),
                     ],
                   ),
                 ),
@@ -235,82 +236,58 @@ class CodmStartupScreen extends StatelessWidget {
   );
 }
 
-class _RivalTechGridPainter extends CustomPainter {
-  _RivalTechGridPainter(this.phase);
+class _RivalElitePainter extends CustomPainter {
+  _RivalElitePainter(this.phase);
   final double phase;
 
   @override
   void paint(Canvas canvas, Size size) {
     final cyan = const Color(0xFF00D9F5);
-    final glow = Paint()
-      ..shader = RadialGradient(
-        colors: [cyan.withValues(alpha: .34), cyan.withValues(alpha: .04), Colors.transparent],
-        stops: const [0, .35, 1],
-      ).createShader(Rect.fromCenter(
-        center: Offset(size.width / 2, size.height * .72),
-        width: size.width * .95,
-        height: size.height * .38,
-      ));
-    canvas.drawRect(Offset.zero & size, glow);
+    final alpha = .48 + .18 * math.sin(phase * math.pi * 2);
+    final line = Paint()
+      ..color = cyan.withValues(alpha: alpha)
+      ..strokeWidth = 1.4
+      ..style = PaintingStyle.stroke;
 
-    final horizon = size.height * .66;
-    final gridPaint = Paint()
-      ..color = cyan.withValues(alpha: .48)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.15;
-    final centerX = size.width / 2;
-    canvas.drawLine(Offset(0, horizon), Offset(size.width, horizon), gridPaint);
-
-    for (int i = -7; i <= 7; i++) {
-      final bottomX = centerX + i * size.width * .115;
-      canvas.drawLine(Offset(centerX + i * 2.0, horizon),
-        Offset(bottomX, size.height * 1.02), gridPaint);
+    final centerY = size.height * .39;
+    final sideLength = size.width * .19;
+    for (final side in [-1.0, 1.0]) {
+      final x = side < 0 ? size.width * .075 : size.width * .925;
+      final direction = side < 0 ? 1.0 : -1.0;
+      final path = Path()
+        ..moveTo(x, centerY - 48)
+        ..lineTo(x, centerY + 48)
+        ..lineTo(x + direction * sideLength, centerY + 48);
+      canvas.drawPath(path, line);
+      canvas.drawLine(
+        Offset(x, centerY - 48),
+        Offset(x + direction * sideLength * .58, centerY - 48),
+        line,
+      );
+      final accent = Paint()
+        ..color = cyan.withValues(alpha: .22)
+        ..strokeWidth = 3
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
+      canvas.drawLine(Offset(x, centerY - 48), Offset(x, centerY + 48), accent);
+      canvas.drawCircle(Offset(x + direction * sideLength, centerY + 48), 2.5,
+        Paint()..color = cyan.withValues(alpha: .9));
     }
-    for (int row = 1; row <= 9; row++) {
-      final t = row / 9;
-      final y = horizon + (size.height - horizon) * t * t;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
-    }
 
-    final frame = Path()
-      ..moveTo(size.width * .08, 0)
-      ..lineTo(size.width * .92, 0)
-      ..lineTo(size.width * .985, size.height * .055)
-      ..lineTo(size.width * .985, size.height * .22)
-      ..moveTo(size.width * .985, size.height * .78)
-      ..lineTo(size.width * .985, size.height * .945)
-      ..lineTo(size.width * .92, size.height)
-      ..lineTo(size.width * .08, size.height)
-      ..lineTo(size.width * .015, size.height * .945)
-      ..lineTo(size.width * .015, size.height * .78)
-      ..moveTo(size.width * .015, size.height * .22)
-      ..lineTo(size.width * .015, size.height * .055)
-      ..lineTo(size.width * .08, 0);
-    final framePaint = Paint()
-      ..color = cyan.withValues(alpha: .88)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.4;
-    canvas.drawPath(frame, framePaint);
-
-    final innerFrame = Paint()
-      ..color = cyan.withValues(alpha: .24)
-      ..style = PaintingStyle.stroke
+    final top = Paint()
+      ..color = cyan.withValues(alpha: .18)
       ..strokeWidth = 1;
-    final inset = Path()
-      ..moveTo(size.width * .095, size.height * .018)
-      ..lineTo(size.width * .905, size.height * .018)
-      ..lineTo(size.width * .968, size.height * .07)
-      ..lineTo(size.width * .968, size.height * .93)
-      ..lineTo(size.width * .905, size.height * .982)
-      ..lineTo(size.width * .095, size.height * .982)
-      ..lineTo(size.width * .032, size.height * .93)
-      ..lineTo(size.width * .032, size.height * .07)
-      ..close();
-    canvas.drawPath(inset, innerFrame);
+    canvas.drawLine(Offset(size.width * .12, size.height * .12),
+      Offset(size.width * .32, size.height * .12), top);
+    canvas.drawLine(Offset(size.width * .68, size.height * .12),
+      Offset(size.width * .88, size.height * .12), top);
+    canvas.drawLine(Offset(size.width * .12, size.height * .88),
+      Offset(size.width * .32, size.height * .88), top);
+    canvas.drawLine(Offset(size.width * .68, size.height * .88),
+      Offset(size.width * .88, size.height * .88), top);
   }
 
   @override
-  bool shouldRepaint(covariant _RivalTechGridPainter old) => old.phase != phase;
+  bool shouldRepaint(covariant _RivalElitePainter old) => old.phase != phase;
 }
 
 class _RivalStripedProgress extends StatelessWidget {
