@@ -119,14 +119,14 @@ class CodmStartupScreen extends StatelessWidget {
           // paints live loading data over its intentionally cleared dynamic zones.
           Positioned.fill(
             child: Image.asset(
-              'assets/rival_loading_reference.jpg',
+              'assets/rival_loading_reference.webp',
               fit: BoxFit.fill,
               filterQuality: FilterQuality.high,
             ),
           ),
           // Live percentage replaces the sample percentage from the reference.
           Positioned(
-            left: 0, right: 0, top: h * .797,
+            left: 0, right: 0, top: h * .772,
             child: Text(
               '${(p * 100).round()}%',
               textAlign: TextAlign.center,
@@ -143,7 +143,7 @@ class CodmStartupScreen extends StatelessWidget {
           ),
           // Replace the sample fill with the real animated progress value.
           Positioned(
-            left: w * .14, right: w * .14, top: h * .836,
+            left: w * .14, right: w * .14, top: h * .807,
             child: Container(
               height: 10,
               padding: const EdgeInsets.all(1.2),
@@ -177,57 +177,6 @@ class CodmStartupScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          // Clear the static metadata strip and render the installed app version.
-          Positioned(
-            left: w * .13, right: w * .13, top: h * .862,
-            child: Container(
-              height: h * .034,
-              color: const Color(0xFF030609).withValues(alpha: .88),
-              child: Row(
-                children: [
-                  Text('v$version', style: TextStyle(
-                    color: const Color(0xFF7898AA),
-                    fontSize: w * .021,
-                    fontWeight: FontWeight.w500,
-                  )),
-                  const Spacer(),
-                  Row(children: List.generate(11, (i) => Container(
-                    width: 3.2, height: 3.2,
-                    margin: const EdgeInsets.symmetric(horizontal: 2.5),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: i == 5 ? const Color(0xFF00DFFF) : const Color(0xFF31566A),
-                      boxShadow: i == 5 ? const [
-                        BoxShadow(color: Color(0xFF00DFFF), blurRadius: 6),
-                      ] : null,
-                    ),
-                  ))),
-                ],
-              ),
-            ),
-          ),
-          // Footer uses the exact approved name, without slash or server details.
-          Positioned(
-            left: w * .12, right: w * .12, top: h * .942,
-            child: Container(
-              height: h * .025,
-              color: const Color(0xFF020407).withValues(alpha: .92),
-              alignment: Alignment.center,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  'RIVAL COMPETITIVE PERFORMANCE',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: const Color(0xFF7898AA),
-                    fontSize: w * .018,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 2.1,
                   ),
                 ),
               ),
