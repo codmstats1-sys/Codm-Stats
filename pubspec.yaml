@@ -31,7 +31,7 @@ flutter:
     - assets/profile_avatars/
     - assets/maps/unknown-map.jpg.b64
     - assets/RIVAL_header_banner_final.webp
-    - assets/rival_loading_reference.jpg
+    - assets/rival_loading_reference.webp
     - index.html
 
 flutter_launcher_icons:
