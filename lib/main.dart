@@ -123,7 +123,6 @@ class CodmStartupScreen extends StatelessWidget {
   final Animation<double> rings;
   final String status;
 
-  static const _cyan = Color(0xFF00DFFF);
   static const _silver = Color(0xFFE5E9ED);
 
   @override
