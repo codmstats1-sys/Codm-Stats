@@ -145,12 +145,11 @@ class CodmStartupScreen extends StatelessWidget {
           // The reference artwork supplies every static element and the exact
           // approved layout. Only the sample percentage and bar fill are live.
           Positioned(
-            left: w * .405,
-            right: w * .405,
-            // The new reference has an empty space between CARREGANDO...
-            // and the track; place the live percentage in that open area.
-            // Keep the live value below CARREGANDO and above the track.
-            top: h * .731,
+            left: w * .36,
+            right: w * .36,
+            // Center the live value in the clear gap below CARREGANDO...
+            // and above the progress track in the 841x1870 reference.
+            top: h * .758,
             height: h * .024,
             child: Center(
               child: Text(
