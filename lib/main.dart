@@ -149,8 +149,9 @@ class CodmStartupScreen extends StatelessWidget {
             right: w * .405,
             // The new reference has an empty space between CARREGANDO...
             // and the track; place the live percentage in that open area.
-            top: h * .708,
-            height: h * .026,
+            // Keep the live value below CARREGANDO and above the track.
+            top: h * .731,
+            height: h * .024,
             child: Center(
               child: Text(
                 '${(p * 100).round()}%',
@@ -173,16 +174,18 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(
             left: w * .151,
             right: w * .151,
-            top: h * .744,
-            height: h * .0065,
+            // Match the center of the artwork's empty rounded track.
+            top: h * .785,
+            height: h * .008,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: FractionallySizedBox(
                   widthFactor: p,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
+                  child: SizedBox.expand(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
                       gradient: const LinearGradient(
                         colors: [
                           Color(0xFF00AFCF),
@@ -198,6 +201,7 @@ class CodmStartupScreen extends StatelessWidget {
                           blurRadius: 8,
                         ),
                       ],
+                    ),
                     ),
                   ),
                 ),
