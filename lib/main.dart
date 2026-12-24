@@ -239,64 +239,6 @@ class CodmStartupScreen extends StatelessWidget {
   );
 }
 
-class _RivalMetricCard extends StatelessWidget {
-  const _RivalMetricCard({required this.width,required this.height,required this.icon,required this.label});
-  final double width,height; final IconData icon; final String label;
-  @override
-  Widget build(BuildContext context)=>SizedBox(width:width,height:height,child:Container(
-    decoration:BoxDecoration(color:const Color(0xD003111B),borderRadius:BorderRadius.circular(7),border:Border.all(color:const Color(0xFF285D70),width:.85),boxShadow:const[BoxShadow(color:Color(0x4400CFFF),blurRadius:10),BoxShadow(color:Color(0xAA000000),blurRadius:7)]),
-    child:CustomPaint(painter:_RivalCardEdgePainter(),child:Padding(padding:const EdgeInsets.symmetric(horizontal:3,vertical:5),child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-      Icon(icon,color:const Color(0xFF73DDF4),size:height*.40),SizedBox(height:height*.08),
-      FittedBox(fit:BoxFit.scaleDown,child:Text(label,maxLines:1,style:TextStyle(color:const Color(0xFFE5F7FC),fontSize:height*.135,letterSpacing:.75,fontWeight:FontWeight.w700))),
-    ]))),
-  ));
-}
-class _RivalCardEdgePainter extends CustomPainter {
-  @override void paint(Canvas canvas,Size size){
-    final p=Paint()..style=PaintingStyle.stroke..strokeWidth=.7..color=const Color(0x667BCDE0);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(4,4,size.width-8,size.height-8),const Radius.circular(5)),p);
-    final dot=Paint()..color=const Color(0xFF67DDF5);
-    for(final x in [7.0,size.width-7]){for(final y in [7.0,size.height-7]){canvas.drawCircle(Offset(x,y),1.1,dot);}}
-  }
-  @override bool shouldRepaint(covariant _RivalCardEdgePainter oldDelegate)=>false;
-}
-class _RivalReferenceProgress extends StatelessWidget {
-  const _RivalReferenceProgress({required this.value,required this.pulse});
-  final double value,pulse;
-  @override Widget build(BuildContext context)=>Container(height:9,padding:const EdgeInsets.all(1.1),decoration:BoxDecoration(color:const Color(0xFF07121A),borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0xFF426A7C),width:.9),boxShadow:[BoxShadow(color:const Color(0xFF00DFFF).withValues(alpha:.22+pulse*.22),blurRadius:10)]),child:ClipRRect(borderRadius:BorderRadius.circular(20),child:Align(alignment:Alignment.centerLeft,child:FractionallySizedBox(widthFactor:value,child:SizedBox.expand(child:DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(colors:[Color(0xFF07516A),Color(0xFF00BFEA),Color(0xFFB5F6FF)]))))))));
-}
-class _RivalLoadingArtwork extends CustomPainter {
-  _RivalLoadingArtwork(this.phase); final double phase;
-  @override void paint(Canvas canvas,Size size){
-    final w=size.width,h=size.height,rect=Offset.zero&size;
-    canvas.drawRect(rect,Paint()..shader=const RadialGradient(center:Alignment(0,.10),radius:1.12,colors:[Color(0xFF092033),Color(0xFF030B12),Color(0xFF010305)],stops:[0,.48,1]).createShader(rect));
-    canvas.drawRect(rect,Paint()..shader=RadialGradient(center:const Alignment(0,.05),radius:.8,colors:[Color(0xFF00A9D5).withValues(alpha:.13+phase*.05),Colors.transparent]).createShader(Rect.fromCircle(center:Offset(w*.5,h*.36),radius:w*.62)));
-    final grain=Paint()..color=const Color(0xFF7EA5B4).withValues(alpha:.045)..strokeWidth=.45;
-    for(var i=0;i<1250;i++){final x=(i*37.0)%w,y=(i*83.0)%h;canvas.drawLine(Offset(x,y),Offset(x+w*.025,y-h*.012),grain);}
-    final trace=Paint()..color=const Color(0xFF24718A).withValues(alpha:.28)..style=PaintingStyle.stroke..strokeWidth=.8;
-    for(var i=0;i<8;i++){final y=h*(.10+i*.105);final l=Path()..moveTo(0,y)..lineTo(w*(.08+(i%3)*.035),y)..lineTo(w*(.12+(i%3)*.035),y+h*.018)..lineTo(w*.22,y+h*.018);canvas.drawPath(l,trace);final r=Path()..moveTo(w,y+h*.025)..lineTo(w*.91,y+h*.025)..lineTo(w*.87,y+h*.005)..lineTo(w*.78,y+h*.005);canvas.drawPath(r,trace);}
-    final circuit=Paint()..color=const Color(0xFF5CB6D0).withValues(alpha:.24)..strokeWidth=.8;
-    for(var i=0;i<26;i++){final x=(i*71.0+19)%w,y=(i*139.0+47)%h,len=w*(.018+(i%4)*.009);canvas.drawLine(Offset(x,y),Offset(x+len,y),circuit);canvas.drawLine(Offset(x+len,y),Offset(x+len,y+h*.009),circuit);canvas.drawCircle(Offset(x,y),1,circuit);}
-    final dots=Paint()..color=const Color(0xFF9DD7E7).withValues(alpha:.27);
-    for(var i=0;i<190;i++){final x=(i*73.0+19)%w,y=(i*137.0+41)%h;canvas.drawCircle(Offset(x,y),i%7==0?1:.55,dots);}
-    final cross=Paint()..color=const Color(0xFF6AB7CC).withValues(alpha:.34)..strokeWidth=.8;
-    for(var i=0;i<20;i++){final x=(i*97.0+29)%w,y=(i*173.0+73)%h;canvas.drawLine(Offset(x-3,y),Offset(x+3,y),cross);canvas.drawLine(Offset(x,y-3),Offset(x,y+3),cross);}
-    canvas.drawRect(Rect.fromLTWH(w*.15,h*.94,w*.7,2),Paint()..shader=const LinearGradient(colors:[Colors.transparent,Color(0x4400CFFF),Colors.transparent]).createShader(Rect.fromLTWH(w*.15,h*.94,w*.7,2)));
-  }
-  @override bool shouldRepaint(covariant _RivalLoadingArtwork oldDelegate)=>oldDelegate.phase!=phase;
-}
-class _RivalArcPainter extends CustomPainter {
-  _RivalArcPainter(this.phase); final double phase;
-  @override void paint(Canvas canvas,Size size){
-    final path=Path()..moveTo(size.width*.03,size.height*.05)..quadraticBezierTo(size.width*.5,size.height*1.02,size.width*.97,size.height*.05);
-    canvas.drawPath(path,Paint()..color=const Color(0xFF00DFFF).withValues(alpha:.28+phase*.22)..style=PaintingStyle.stroke..strokeWidth=10..maskFilter=const MaskFilter.blur(BlurStyle.normal,7));
-    canvas.drawPath(path,Paint()..color=const Color(0xFF74EDFF)..style=PaintingStyle.stroke..strokeWidth=2.5);
-    final stripe=Paint()..shader=const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Color(0xFF35E7FF),Color(0xFF008FBF)]).createShader(Offset.zero&size);
-    for(var i=0;i<4;i++){final x=size.width*(.405+i*.047);final p=Path()..moveTo(x,size.height*.70)..lineTo(x+14,size.height*.12)..lineTo(x+24,size.height*.12)..lineTo(x+10,size.height*.70)..close();canvas.drawPath(p,stripe);}
-  }
-  @override bool shouldRepaint(covariant _RivalArcPainter oldDelegate)=>oldDelegate.phase!=phase;
-}
-
 class CodmStatsApp extends StatelessWidget {
   const CodmStatsApp({super.key, required this.preferences});
   final SharedPreferences preferences;
