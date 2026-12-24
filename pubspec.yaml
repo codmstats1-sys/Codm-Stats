@@ -16,6 +16,7 @@ dependencies:
   file_picker: ^10.3.10
   public_file_saver: ^1.2.2
   url_launcher: ^6.3.2
+  package_info_plus: ^8.3.1
 
 dev_dependencies:
   flutter_test:
