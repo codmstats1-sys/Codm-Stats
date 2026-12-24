@@ -160,18 +160,35 @@ class CodmStartupScreen extends StatelessWidget {
             top: h * .758,
             height: h * .024,
             child: Center(
-              child: Text(
-                '${(p * 100).round()}%',
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${(p * 100).round()}',
+                      style: const TextStyle(
+                        color: Color(0xFFDDE2E8),
+                        shadows: [
+                          Shadow(color: Color(0x667F8C9B), blurRadius: 3),
+                        ],
+                      ),
+                    ),
+                    const TextSpan(
+                      text: '%',
+                      style: TextStyle(
+                        color: Color(0xFF00E7F5),
+                        shadows: [
+                          Shadow(color: Color(0xFF00DFFF), blurRadius: 8),
+                          Shadow(color: Color(0xFF00BFEA), blurRadius: 3),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
                 maxLines: 1,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: const Color(0xFF00E7F5),
                   fontSize: w * .036,
                   fontWeight: FontWeight.w800,
-                  shadows: const [
-                    Shadow(color: Color(0xFF00DFFF), blurRadius: 12),
-                    Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
-                  ],
                 ),
               ),
             ),
