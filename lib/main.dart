@@ -137,17 +137,14 @@ class CodmStartupScreen extends StatelessWidget {
               top: h * .548,
               width: w * .096,
               height: h * .045,
-              child: ColoredBox(
-                color: const Color(0xFF04131B),
-                child: Center(
-                  child: Icon(
-                    item.icon,
-                    size: w * .052,
-                    color: const Color(0xFF73E8FF),
-                    shadows: const [
-                      Shadow(color: Color(0xFF00CFFF), blurRadius: 7),
-                    ],
-                  ),
+              child: Center(
+                child: Icon(
+                  item.icon,
+                  size: w * .052,
+                  color: const Color(0xFF73E8FF),
+                  shadows: const [
+                    Shadow(color: Color(0xFF00CFFF), blurRadius: 7),
+                  ],
                 ),
               ),
             ),
@@ -158,23 +155,20 @@ class CodmStartupScreen extends StatelessWidget {
             right: w * .29,
             top: h * .731,
             height: h * .032,
-            child: const ColoredBox(
-              color: Color(0xFF010609),
-              child: Center(
-                child: Text(
-                  'CARREGANDO...',
-                  maxLines: 1,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Color(0xFFB8F7FF),
-                    fontSize: 17,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 3.0,
-                    shadows: [
-                      Shadow(color: Color(0xFF00DFFF), blurRadius: 11),
-                      Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
-                    ],
-                  ),
+            child: const Center(
+              child: Text(
+                'CARREGANDO...',
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Color(0xFFB8F7FF),
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 3.0,
+                  shadows: [
+                    Shadow(color: Color(0xFF00DFFF), blurRadius: 11),
+                    Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
+                  ],
                 ),
               ),
             ),
