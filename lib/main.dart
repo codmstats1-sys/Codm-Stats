@@ -147,7 +147,7 @@ class CodmStartupScreen extends StatelessWidget {
             Row(children:List.generate(11,(i)=>Container(width:3.2,height:3.2,margin:const EdgeInsets.symmetric(horizontal:2.5),decoration:BoxDecoration(shape:BoxShape.circle,color:i==5?const Color(0xFF00DFFF):const Color(0xFF31566A),boxShadow:i==5?const[BoxShadow(color:Color(0xFF00DFFF),blurRadius:6)]:null)))),
           ])),
           Positioned(left:w*.12,right:w*.12,bottom:h*.075,child:Column(children:[
-            Text('RIVAL  /  COMPETITIVE PERFORMANCE',textAlign:TextAlign.center,style:TextStyle(color:const Color(0xFF66869A),fontSize:w*.018,fontWeight:FontWeight.w600,letterSpacing:2.1)),
+            Text('RIVAL COMPETITIVE PERFORMANCE',textAlign:TextAlign.center,style:TextStyle(color:const Color(0xFF66869A),fontSize:w*.018,fontWeight:FontWeight.w600,letterSpacing:2.1)),
             const SizedBox(height:14),
             Container(height:1,decoration:const BoxDecoration(gradient:LinearGradient(colors:[Colors.transparent,Color(0xFF07516A),Color(0xFF00DFFF),Color(0xFF07516A),Colors.transparent]))),
           ])),
