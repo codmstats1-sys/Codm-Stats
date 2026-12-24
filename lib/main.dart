@@ -150,6 +150,12 @@ class CodmStartupScreen extends StatelessWidget {
               isAntiAlias: true,
             ),
           ),
+          // Rebuild only the approved cyan arc and slashes as vector artwork.
+          // The painter aligns to the 841x1870 reference canvas and leaves
+          // every other pixel of the loading artwork untouched.
+          const Positioned.fill(
+            child: CustomPaint(painter: _LoadingAccentPainter()),
+          ),
           // The reference artwork supplies every static element and the exact
           // approved layout. Only the sample percentage and bar fill are live.
           Positioned(
@@ -235,6 +241,115 @@ class CodmStartupScreen extends StatelessWidget {
       }),
     ),
   );
+}
+
+
+class _LoadingAccentPainter extends CustomPainter {
+  const _LoadingAccentPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const referenceWidth = 841.0;
+    const referenceHeight = 1870.0;
+    final scale = (size.width / referenceWidth)
+        .clamp(0.0, size.height / referenceHeight);
+    final dx = (size.width - referenceWidth * scale) / 2;
+    final dy = (size.height - referenceHeight * scale) / 2;
+
+    canvas.save();
+    canvas.translate(dx, dy);
+    canvas.scale(scale);
+
+    final arc = Path()
+      ..moveTo(40, 865)
+      ..quadraticBezierTo(420.5, 1050, 801, 865);
+
+    // Erase the old rasterized accent only, using a dark underlay that blends
+    // into the original black artwork.
+    canvas.drawPath(
+      arc,
+      Paint()
+        ..color = const Color(0xFF010305)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 43
+        ..strokeCap = StrokeCap.round
+        ..isAntiAlias = true,
+    );
+
+    final slashes = <Path>[
+      Path()..moveTo(326, 930)..lineTo(348, 909)..lineTo(373, 909)..lineTo(351, 930)..close(),
+      Path()..moveTo(365, 930)..lineTo(391, 900)..lineTo(421, 900)..lineTo(394, 930)..close(),
+      Path()..moveTo(409, 930)..lineTo(436, 900)..lineTo(466, 900)..lineTo(439, 930)..close(),
+      Path()..moveTo(453, 930)..lineTo(480, 900)..lineTo(510, 900)..lineTo(483, 930)..close(),
+    ];
+
+    final erase = Paint()
+      ..color = const Color(0xFF010305)
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+    for (final slash in slashes) {
+      canvas.drawPath(slash, erase);
+    }
+
+    // Soft outer bloom, tighter cyan halo, then a crisp antialiased core.
+    canvas.drawPath(
+      arc,
+      Paint()
+        ..color = const Color(0xFF00DFFF).withValues(alpha: .42)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 17
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12)
+        ..isAntiAlias = true,
+    );
+    canvas.drawPath(
+      arc,
+      Paint()
+        ..color = const Color(0xFF00E7F5).withValues(alpha: .78)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 7
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4)
+        ..isAntiAlias = true,
+    );
+    canvas.drawPath(
+      arc,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Color(0xFF00AFCF), Color(0xFF00EFFF), Color(0xFF8AF7FF)],
+        ).createShader(const Rect.fromLTWH(40, 865, 761, 100))
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.2
+        ..strokeCap = StrokeCap.round
+        ..isAntiAlias = true,
+    );
+
+    for (final slash in slashes) {
+      canvas.drawPath(
+        slash,
+        Paint()
+          ..color = const Color(0xFF00DFFF).withValues(alpha: .65)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8)
+          ..isAntiAlias = true,
+      );
+      canvas.drawPath(
+        slash,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF00EFFF), Color(0xFF00BBD9), Color(0xFF75F5FF)],
+          ).createShader(slash.getBounds())
+          ..style = PaintingStyle.fill
+          ..isAntiAlias = true,
+      );
+    }
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _LoadingAccentPainter oldDelegate) => false;
 }
 
 class CodmStatsApp extends StatelessWidget {
