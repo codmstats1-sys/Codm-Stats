@@ -62,14 +62,23 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   Future<void> _initialize() async {
     final preferencesFuture = SharedPreferences.getInstance();
     final packageInfoFuture = PackageInfo.fromPlatform();
-    await Future.wait<void>([
-      preferencesFuture.then<void>((value) { _preferences = value; }),
-      packageInfoFuture.then<void>((value) { _appVersion = value.version; }),
-      Future<void>.delayed(const Duration(milliseconds: 3600)),
-    ]);
+    // Report completed initialization milestones instead of running a timer
+    // that can reach 100% before the app is actually ready.
+    await preferencesFuture.then<void>((value) {
+      _preferences = value;
+    });
     if (!mounted) return;
-    if (_progress.value < 1) await _progress.animateTo(1,
-      duration: const Duration(milliseconds: 180));
+    await _progress.animateTo(.45,
+      duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
+    await packageInfoFuture.then<void>((value) {
+      _appVersion = value.version;
+    });
+    if (!mounted) return;
+    await _progress.animateTo(.82,
+      duration: const Duration(milliseconds: 260), curve: Curves.easeOut);
+    if (!mounted) return;
+    await _progress.animateTo(1,
+      duration: const Duration(milliseconds: 180), curve: Curves.easeOut);
     if (!mounted) return;
     setState(() => _ready = true);
   }
@@ -115,8 +124,6 @@ class CodmStartupScreen extends StatelessWidget {
         final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
         return Stack(fit: StackFit.expand, children: [
-          // The supplied reference artwork is the actual visual layer; Flutter only
-          // paints live loading data over its intentionally cleared dynamic zones.
           Positioned.fill(
             child: Image.asset(
               'assets/rival_loading_reference.webp',
@@ -125,71 +132,60 @@ class CodmStartupScreen extends StatelessWidget {
               isAntiAlias: true,
             ),
           ),
-          // The approved source artwork already contains CARREGANDO...
-          // Keep its original lettering; do not paint a second text layer.
-          // Cover the sample percentage embedded in the artwork and render
-          // exactly one live value in that same lower loading zone.
+          // The reference artwork supplies every static element and the exact
+          // approved layout. Only the sample percentage and bar fill are live.
           Positioned(
-            left: w * .385, right: w * .385, top: h * .755,
-            height: h * .043,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xFF010609),
-                borderRadius: BorderRadius.circular(5),
-                boxShadow: const [BoxShadow(color: Color(0xFF010609), blurRadius: 7, spreadRadius: 3)],
-              ),
-              child: Center(
-                child: Text(
-                  '${(p * 100).round()}%',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: const Color(0xFF8DEEFF),
-                    fontSize: w * .047,
-                    fontWeight: FontWeight.w600,
-                    shadows: const [
-                      Shadow(color: Color(0xFF00DFFF), blurRadius: 13),
-                      Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
-                    ],
-                  ),
+            left: w * .405,
+            right: w * .405,
+            top: h * .742,
+            height: h * .034,
+            child: Center(
+              child: Text(
+                '${(p * 100).round()}%',
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: const Color(0xFF00E7F5),
+                  fontSize: w * .036,
+                  fontWeight: FontWeight.w800,
+                  shadows: const [
+                    Shadow(color: Color(0xFF00DFFF), blurRadius: 12),
+                    Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
+                  ],
                 ),
               ),
             ),
           ),
-          // Replace the sample fill with the real animated progress value.
+          // Fill only the original track's inner channel; the artwork retains
+          // its exact border, glow, rounded ends and placement.
           Positioned(
-            left: w * .14, right: w * .14, top: h * .807,
-            child: Container(
-              height: 10,
-              padding: const EdgeInsets.all(1.2),
-              decoration: BoxDecoration(
-                color: const Color(0xFF020A10),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFF426A7C), width: .9),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF00DFFF).withValues(alpha: .25 + rings.value * .2),
-                    blurRadius: 9,
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: FractionallySizedBox(
-                    widthFactor: p,
-                    child: const SizedBox.expand(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Color(0xFF07516A),
-                              Color(0xFF00BFEA),
-                              Color(0xFFB5F6FF),
-                            ],
-                          ),
-                        ),
+            left: w * .151,
+            right: w * .151,
+            top: h * .785,
+            height: h * .0085,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FractionallySizedBox(
+                  widthFactor: p,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xFF00AFCF),
+                          Color(0xFF00E7F5),
+                          Color(0xFFB5F6FF),
+                        ],
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF00DFFF).withValues(
+                            alpha: .42 + rings.value * .2,
+                          ),
+                          blurRadius: 8,
+                        ),
+                      ],
                     ),
                   ),
                 ),
