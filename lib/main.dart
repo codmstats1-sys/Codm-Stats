@@ -23,6 +23,12 @@ import 'package:public_file_saver/public_file_saver.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  await SystemChrome.setSystemUIChangeCallback((systemOverlaysAreVisible) async {
+    if (systemOverlaysAreVisible) {
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    }
+  });
   runApp(const CodmStartupGate());
 }
 
@@ -133,19 +139,34 @@ class CodmStartupScreen extends StatelessWidget {
                   children: [
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text(
-                        'RIVAL',
-                        style: TextStyle(
-                          color: _silver,
-                          fontSize: compact ? 76 : 88,
-                          fontWeight: FontWeight.w900,
-                          fontStyle: FontStyle.italic,
-                          letterSpacing: -4,
-                          height: .95,
-                          shadows: const [
-                            Shadow(color: Color(0xFF9AA7B1), blurRadius: 2),
-                            Shadow(color: Color(0x9900DFFF), blurRadius: 18),
+                      child: ShaderMask(
+                        blendMode: BlendMode.srcIn,
+                        shaderCallback: (bounds) => const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0xFFFFFFFF),
+                            Color(0xFFBFC5CC),
+                            Color(0xFFF7F8FA),
+                            Color(0xFF858D97),
+                            Color(0xFFE8EBEF),
                           ],
+                          stops: [0, .22, .48, .72, 1],
+                        ).createShader(bounds),
+                        child: Text(
+                          'RIVAL',
+                          style: TextStyle(
+                            color: _silver,
+                            fontSize: compact ? 76 : 88,
+                            fontWeight: FontWeight.w900,
+                            fontStyle: FontStyle.italic,
+                            letterSpacing: -4,
+                            height: .95,
+                            shadows: const [
+                              Shadow(color: Color(0xFF9AA7B1), blurRadius: 2),
+                              Shadow(color: Color(0x6600DFFF), blurRadius: 12),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -412,29 +433,31 @@ class _RivalLoadingArtwork extends CustomPainter {
       ));
     canvas.drawRect(rect, glow);
 
-    final grid = Paint()
-      ..color = const Color(0xFF31566A).withValues(alpha: .12)
-      ..strokeWidth = .6;
-    for (var i = 0; i < 16; i++) {
-      final y = h * (i / 16);
-      canvas.drawLine(Offset(0, y), Offset(w, y), grid);
+    // Approved artwork: near-black textured background, without a visible grid.
+    final texture = Paint()
+      ..color = const Color(0xFF527080).withValues(alpha: .035)
+      ..strokeWidth = .55;
+    for (var i = 0; i < 34; i++) {
+      final x = (i * 97.0) % w;
+      final y = (i * 173.0) % h;
+      canvas.drawLine(Offset(x, y), Offset(x + w * .12, y - h * .08), texture);
     }
-    canvas.drawLine(Offset(w * .5, h * .08), Offset(w * .5, h * .34), grid);
-    canvas.drawLine(Offset(w * .14, h * .34), Offset(w * .86, h * .34), grid);
 
-    final corners = Paint()
-      ..color = const Color(0xFF4D8298).withValues(alpha: .45)
-      ..strokeWidth = 1;
-    canvas.drawLine(Offset(0, h * .02), Offset(w * .12, h * .02), corners);
-    canvas.drawLine(Offset(w * .88, h * .02), Offset(w, h * .02), corners);
-    canvas.drawLine(Offset(0, h * .98), Offset(w * .14, h * .98), corners);
-    canvas.drawLine(Offset(w * .86, h * .98), Offset(w, h * .98), corners);
+    final details = Paint()
+      ..color = const Color(0xFF6B9BAD).withValues(alpha: .32)
+      ..strokeWidth = .8;
+    canvas.drawLine(Offset(w * .02, h * .02), Offset(w * .10, h * .02), details);
+    canvas.drawLine(Offset(w * .90, h * .025), Offset(w * .98, h * .025), details);
+    canvas.drawLine(Offset(w * .28, h * .018), Offset(w * .34, h * .018), details);
+    canvas.drawLine(Offset(w * .66, h * .98), Offset(w * .73, h * .98), details);
+    canvas.drawLine(Offset(w * .5, h * .075), Offset(w * .5, h * .095), details);
+    canvas.drawLine(Offset(w * .485, h * .085), Offset(w * .515, h * .085), details);
 
-    final dots = Paint()..color = const Color(0xFF6ADCF4).withValues(alpha: .42);
-    for (var i = 0; i < 30; i++) {
-      final x = (i * 73.0) % w;
-      final y = (i * 137.0) % h;
-      canvas.drawCircle(Offset(x, y), i % 5 == 0 ? 1.1 : .55, dots);
+    final dots = Paint()..color = const Color(0xFF8BC6D8).withValues(alpha: .30);
+    for (var i = 0; i < 44; i++) {
+      final x = (i * 73.0 + 19) % w;
+      final y = (i * 137.0 + 41) % h;
+      canvas.drawCircle(Offset(x, y), i % 7 == 0 ? 1.0 : .55, dots);
     }
 
     final footerGlow = Paint()
@@ -456,9 +479,9 @@ class _RivalArcPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final path = Path()
-      ..moveTo(size.width * .02, size.height * .15)
-      ..quadraticBezierTo(size.width * .5, size.height * 1.55,
-          size.width * .98, size.height * .15);
+      ..moveTo(size.width * .02, size.height * .08)
+      ..quadraticBezierTo(size.width * .5, size.height * 1.92,
+          size.width * .98, size.height * .08);
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF00DFFF).withValues(alpha: .25 + phase * .25)
       ..style = PaintingStyle.stroke
@@ -468,14 +491,19 @@ class _RivalArcPainter extends CustomPainter {
       ..color = const Color(0xFF59E8FF)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6);
-    final stripePaint = Paint()..color = const Color(0xFF00DFFF);
+    final stripePaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFF18DFFF), Color(0xFF00A9D5)],
+      ).createShader(Offset.zero & size);
     for (var i = 0; i < 4; i++) {
-      final x = size.width * (.43 + i * .045);
+      final x = size.width * (.405 + i * .047);
       final p = Path()
-        ..moveTo(x, size.height * .56)
-        ..lineTo(x + 12, size.height * .12)
-        ..lineTo(x + 23, size.height * .12)
-        ..lineTo(x + 11, size.height * .56)
+        ..moveTo(x, size.height * .88)
+        ..lineTo(x + 18, size.height * .18)
+        ..lineTo(x + 31, size.height * .18)
+        ..lineTo(x + 13, size.height * .88)
         ..close();
       canvas.drawPath(p, stripePaint);
     }
