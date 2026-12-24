@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show kDebugMode;
 
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:file_picker/file_picker.dart';
@@ -44,45 +45,28 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   )..repeat();
   SharedPreferences? _preferences;
   bool _ready = false;
-  String _status = 'INICIALIZANDO';
+  String _appVersion = '1.0.0';
 
   @override
   void initState() {
     super.initState();
     _progress.forward();
-    _updateStatus();
     _initialize();
   }
 
   Future<void> _initialize() async {
     final preferencesFuture = SharedPreferences.getInstance();
+    final packageInfoFuture = PackageInfo.fromPlatform();
     await Future.wait<void>([
       preferencesFuture.then<void>((value) { _preferences = value; }),
+      packageInfoFuture.then<void>((value) { _appVersion = value.version; }),
       Future<void>.delayed(const Duration(milliseconds: 3600)),
     ]);
     if (!mounted) return;
     if (_progress.value < 1) await _progress.animateTo(1,
       duration: const Duration(milliseconds: 180));
     if (!mounted) return;
-    setState(() {
-      _status = 'SISTEMA PRONTO';
-      _ready = true;
-    });
-  }
-
-  void _updateStatus() {
-    Future<void>.delayed(const Duration(milliseconds: 900), () {
-      if (!mounted || _ready) return;
-      setState(() => _status = 'CARREGANDO RECURSOS');
-    });
-    Future<void>.delayed(const Duration(milliseconds: 1800), () {
-      if (!mounted || _ready) return;
-      setState(() => _status = 'CONFIGURANDO');
-    });
-    Future<void>.delayed(const Duration(milliseconds: 2950), () {
-      if (!mounted || _ready) return;
-      setState(() => _status = 'FINALIZANDO');
-    });
+    setState(() => _ready = true);
   }
 
   @override
@@ -105,7 +89,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       home: CodmStartupScreen(
         progress: _progress,
         rings: _rings,
-        status: _status,
+        version: _appVersion,
       ),
     );
   }
@@ -116,12 +100,12 @@ class CodmStartupScreen extends StatelessWidget {
     super.key,
     required this.progress,
     required this.rings,
-    required this.status,
+    required this.version,
   });
 
   final Animation<double> progress;
   final Animation<double> rings;
-  final String status;
+  final String version;
 
   static const _silver = Color(0xFFE5E9ED);
 
@@ -192,20 +176,17 @@ class CodmStartupScreen extends StatelessWidget {
                   children: const [
                     Expanded(child: _RivalMetricCard(
                       icon: Icons.speed_rounded,
-                      value: '240 FPS',
                       label: 'PERFORMANCE',
                     )),
                     SizedBox(width: 10),
                     Expanded(child: _RivalMetricCard(
                       icon: Icons.bar_chart_rounded,
-                      value: '12 ms',
-                      label: 'DATA',
+                      label: 'DADOS',
                     )),
                     SizedBox(width: 10),
                     Expanded(child: _RivalMetricCard(
                       icon: Icons.verified_user_outlined,
-                      value: '99,8%',
-                      label: 'ACCURACY',
+                      label: 'PRECISÃO',
                     )),
                   ],
                 ),
@@ -217,7 +198,7 @@ class CodmStartupScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      status == 'SISTEMA PRONTO' ? 'PRONTO' : 'CARREGANDO...',
+                      'CARREGANDO...',
                       style: TextStyle(
                         color: const Color(0xFFB8D5E2),
                         fontSize: w * .026,
@@ -239,6 +220,26 @@ class CodmStartupScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     _RivalReferenceProgress(value: p, pulse: rings.value),
+                    const SizedBox(height: 18),
+                    Row(
+                      children: [
+                        Text('v$version', style: TextStyle(
+                          color: const Color(0xFF7898AA),
+                          fontSize: w * .020,
+                          fontWeight: FontWeight.w500,
+                        )),
+                        const Spacer(),
+                        Row(children: List.generate(11, (index) => Container(
+                          width: 4, height: 4,
+                          margin: const EdgeInsets.symmetric(horizontal: 3),
+                          decoration: BoxDecoration(
+                            color: index == 5 ? const Color(0xFF00DFFF) : const Color(0xFF31566A),
+                            shape: BoxShape.circle,
+                            boxShadow: index == 5 ? const [BoxShadow(color: Color(0xFF00DFFF), blurRadius: 6)] : null,
+                          ),
+                        ))),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -299,16 +300,14 @@ class _RivalArcMark extends StatelessWidget {
 class _RivalMetricCard extends StatelessWidget {
   const _RivalMetricCard({
     required this.icon,
-    required this.value,
     required this.label,
   });
   final IconData icon;
-  final String value;
   final String label;
 
   @override
   Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: .82,
+    aspectRatio: 1.03,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 9),
       decoration: BoxDecoration(
@@ -323,20 +322,12 @@ class _RivalMetricCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Icon(icon, color: const Color(0xFF64DDF5), size: 30),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(value, style: const TextStyle(
-              color: Color(0xFFBCEEFF),
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            )),
-          ),
+          Icon(icon, color: const Color(0xFF64DDF5), size: 34),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(label, style: const TextStyle(
-              color: Color(0xFF6F9EB0),
-              fontSize: 7,
+              color: Color(0xFFE5F7FC),
+              fontSize: 10,
               letterSpacing: 1.1,
               fontWeight: FontWeight.w700,
             )),
