@@ -60,25 +60,35 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   }
 
   Future<void> _initialize() async {
+    final startedAt = DateTime.now();
     final preferencesFuture = SharedPreferences.getInstance();
     final packageInfoFuture = PackageInfo.fromPlatform();
-    // Report completed initialization milestones instead of running a timer
-    // that can reach 100% before the app is actually ready.
-    await preferencesFuture.then<void>((value) {
-      _preferences = value;
-    });
+
+    // Keep the branded startup visible long enough to be perceived. Progress
+    // advances through real initialization milestones, with a short minimum
+    // presentation time to avoid an almost instantaneous flash on fast devices.
+    await _progress.animateTo(.18,
+      duration: const Duration(milliseconds: 420), curve: Curves.easeOut);
+    final preferences = await preferencesFuture;
+    _preferences = preferences;
     if (!mounted) return;
-    await _progress.animateTo(.45,
-      duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
-    await packageInfoFuture.then<void>((value) {
-      _appVersion = value.version;
-    });
+
+    await _progress.animateTo(.48,
+      duration: const Duration(milliseconds: 620), curve: Curves.easeInOut);
+    final packageInfo = await packageInfoFuture;
+    _appVersion = packageInfo.version;
     if (!mounted) return;
-    await _progress.animateTo(.82,
-      duration: const Duration(milliseconds: 260), curve: Curves.easeOut);
+
+    await _progress.animateTo(.86,
+      duration: const Duration(milliseconds: 760), curve: Curves.easeInOut);
+    final elapsed = DateTime.now().difference(startedAt);
+    const minimumSplash = Duration(milliseconds: 2800);
+    if (elapsed < minimumSplash) {
+      await Future<void>.delayed(minimumSplash - elapsed);
+    }
     if (!mounted) return;
     await _progress.animateTo(1,
-      duration: const Duration(milliseconds: 180), curve: Curves.easeOut);
+      duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
     if (!mounted) return;
     setState(() => _ready = true);
   }
@@ -137,8 +147,10 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(
             left: w * .405,
             right: w * .405,
-            top: h * .742,
-            height: h * .034,
+            // The reference has its original sample number below the label.
+            // Place the live value over that sample, not over CARREGANDO...
+            top: h * .785,
+            height: h * .030,
             child: Center(
               child: Text(
                 '${(p * 100).round()}%',
