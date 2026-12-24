@@ -107,50 +107,132 @@ class CodmStartupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF010407),
+    backgroundColor: const Color(0xFF010305),
     body: AnimatedBuilder(
       animation: Listenable.merge([progress, rings]),
       builder: (context, _) => LayoutBuilder(builder: (context, c) {
-        final w=c.maxWidth, h=c.maxHeight, p=progress.value.clamp(0.0,1.0);
-        final compact=h<760, cw=w*.218, ch=(h*.094).clamp(66.0,84.0);
-        return Stack(fit:StackFit.expand, children:[
-          CustomPaint(painter:_RivalLoadingArtwork(rings.value)),
-          Positioned(left:w*.045,right:w*.045,top:h*.375,child:Column(mainAxisSize:MainAxisSize.min,children:[
-            FittedBox(fit:BoxFit.scaleDown,child:Stack(alignment:Alignment.center,children:[
-              Text('RIVAL',style:TextStyle(fontSize:compact?70:82,fontWeight:FontWeight.w900,fontStyle:FontStyle.italic,letterSpacing:-2.2,height:.86,foreground:Paint()..style=PaintingStyle.stroke..strokeWidth=1.25..color=const Color(0xFFE9F1F5))),
-              ShaderMask(blendMode:BlendMode.srcIn,shaderCallback:(b)=>const LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[Colors.white,Color(0xFFB8C1C9),Color(0xFFF5F7F9),Color(0xFF737E89),Color(0xFFE8EDF1)],stops:[0,.22,.48,.73,1]).createShader(b),
-                child:Text('RIVAL',style:TextStyle(color:Colors.white,fontSize:compact?70:82,fontWeight:FontWeight.w900,fontStyle:FontStyle.italic,letterSpacing:-2.2,height:.86,shadows:const[Shadow(color:Color(0xFF9CC9D8),blurRadius:3),Shadow(color:Color(0x9900CFFF),blurRadius:15)]))),
-            ])),
-            SizedBox(height:compact?4:6),
-            FittedBox(fit:BoxFit.scaleDown,child:Text('COMPETITIVE PERFORMANCE',style:TextStyle(color:const Color(0xFFF0F5F7),fontSize:compact?13:15,fontStyle:FontStyle.italic,fontWeight:FontWeight.w500,letterSpacing:2.4))),
-            SizedBox(height:compact?3:5),
-            SizedBox(height:compact?48:58,width:w*.86,child:CustomPaint(painter:_RivalArcPainter(rings.value))),
-          ])),
-          Positioned(left:w*.13,right:w*.13,top:h*.548,child:Container(height:1,decoration:const BoxDecoration(gradient:LinearGradient(colors:[Colors.transparent,Color(0xFF527D8D),Color(0xFFBCEAF4),Color(0xFF527D8D),Colors.transparent])))),
-          Positioned(top:h*.568,left:(w-(cw*3+w*.035*2))/2,child:Row(children:[
-            _RivalMetricCard(width:cw,height:ch,icon:Icons.speed_outlined,label:'PERFORMANCE'),
-            SizedBox(width:w*.035),
-            _RivalMetricCard(width:cw,height:ch,icon:Icons.bar_chart_outlined,label:'DADOS'),
-            SizedBox(width:w*.035),
-            _RivalMetricCard(width:cw,height:ch,icon:Icons.verified_user_outlined,label:'PRECISÃO'),
-          ])),
-          Positioned(left:w*.14,right:w*.14,top:h*.785,child:Column(children:[
-            Text('CARREGANDO...',style:TextStyle(color:const Color(0xFFD9F1F7),fontSize:w*.024,letterSpacing:3.4,fontWeight:FontWeight.w600)),
-            SizedBox(height:compact?7:10),
-            Text('${(p*100).round()}%',style:TextStyle(color:const Color(0xFF8DEEFF),fontSize:w*.048,fontWeight:FontWeight.w600,shadows:const[Shadow(color:Color(0xFF00DFFF),blurRadius:13)])),
-            SizedBox(height:compact?8:11),
-            _RivalReferenceProgress(value:p,pulse:rings.value),
-          ])),
-          Positioned(left:w*.16,right:w*.16,top:h*.875,child:Row(children:[
-            Text('v$version',style:TextStyle(color:const Color(0xFF7898AA),fontSize:w*.021)),
-            const Spacer(),
-            Row(children:List.generate(11,(i)=>Container(width:3.2,height:3.2,margin:const EdgeInsets.symmetric(horizontal:2.5),decoration:BoxDecoration(shape:BoxShape.circle,color:i==5?const Color(0xFF00DFFF):const Color(0xFF31566A),boxShadow:i==5?const[BoxShadow(color:Color(0xFF00DFFF),blurRadius:6)]:null)))),
-          ])),
-          Positioned(left:w*.12,right:w*.12,bottom:h*.045,child:Column(children:[
-            Text('RIVAL COMPETITIVE PERFORMANCE',textAlign:TextAlign.center,style:TextStyle(color:const Color(0xFF66869A),fontSize:w*.018,fontWeight:FontWeight.w600,letterSpacing:2.1)),
-            const SizedBox(height:14),
-            Container(height:1,decoration:const BoxDecoration(gradient:LinearGradient(colors:[Colors.transparent,Color(0xFF07516A),Color(0xFF00DFFF),Color(0xFF07516A),Colors.transparent]))),
-          ])),
+        final w = c.maxWidth;
+        final h = c.maxHeight;
+        final p = progress.value.clamp(0.0, 1.0);
+        return Stack(fit: StackFit.expand, children: [
+          // The supplied reference artwork is the actual visual layer; Flutter only
+          // paints live loading data over its intentionally cleared dynamic zones.
+          Positioned.fill(
+            child: Image.asset(
+              'assets/rival_loading_reference.jpg',
+              fit: BoxFit.fill,
+              filterQuality: FilterQuality.high,
+            ),
+          ),
+          // Live percentage replaces the sample percentage from the reference.
+          Positioned(
+            left: 0, right: 0, top: h * .797,
+            child: Text(
+              '\${(p * 100).round()}%',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: const Color(0xFF8DEEFF),
+                fontSize: w * .047,
+                fontWeight: FontWeight.w600,
+                shadows: const [
+                  Shadow(color: Color(0xFF00DFFF), blurRadius: 13),
+                  Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
+                ],
+              ),
+            ),
+          ),
+          // Replace the sample fill with the real animated progress value.
+          Positioned(
+            left: w * .14, right: w * .14, top: h * .836,
+            child: Container(
+              height: 10,
+              padding: const EdgeInsets.all(1.2),
+              decoration: BoxDecoration(
+                color: const Color(0xFF020A10),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFF426A7C), width: .9),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF00DFFF).withValues(alpha: .25 + rings.value * .2),
+                    blurRadius: 9,
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: p,
+                    child: const SizedBox.expand(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Color(0xFF07516A),
+                              Color(0xFF00BFEA),
+                              Color(0xFFB5F6FF),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Clear the static metadata strip and render the installed app version.
+          Positioned(
+            left: w * .13, right: w * .13, top: h * .862,
+            child: Container(
+              height: h * .034,
+              color: const Color(0xFF030609).withValues(alpha: .88),
+              child: Row(
+                children: [
+                  Text('v$version', style: TextStyle(
+                    color: const Color(0xFF7898AA),
+                    fontSize: w * .021,
+                    fontWeight: FontWeight.w500,
+                  )),
+                  const Spacer(),
+                  Row(children: List.generate(11, (i) => Container(
+                    width: 3.2, height: 3.2,
+                    margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: i == 5 ? const Color(0xFF00DFFF) : const Color(0xFF31566A),
+                      boxShadow: i == 5 ? const [
+                        BoxShadow(color: Color(0xFF00DFFF), blurRadius: 6),
+                      ] : null,
+                    ),
+                  ))),
+                ],
+              ),
+            ),
+          ),
+          // Footer uses the exact approved name, without slash or server details.
+          Positioned(
+            left: w * .12, right: w * .12, top: h * .942,
+            child: Container(
+              height: h * .025,
+              color: const Color(0xFF020407).withValues(alpha: .92),
+              alignment: Alignment.center,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'RIVAL COMPETITIVE PERFORMANCE',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: const Color(0xFF7898AA),
+                    fontSize: w * .018,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 2.1,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ]);
       }),
     ),
