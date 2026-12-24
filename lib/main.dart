@@ -133,7 +133,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .075,
                 right: w * .075,
-                top: h * .355,
+                top: h * .305,
                 child: Column(
                   children: [
                     FittedBox(
@@ -156,7 +156,7 @@ class CodmStartupScreen extends StatelessWidget {
                           'RIVAL',
                           style: TextStyle(
                             color: _silver,
-                            fontSize: compact ? 98 : 116,
+                            fontSize: compact ? 88 : 104,
                             fontWeight: FontWeight.w900,
                             fontStyle: FontStyle.italic,
                             letterSpacing: -4,
@@ -183,7 +183,7 @@ class CodmStartupScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(height: compact ? 20 : 26),
+                    SizedBox(height: compact ? 12 : 16),
                     _RivalArcMark(phase: rings.value),
                   ],
                 ),
@@ -191,7 +191,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .135,
                 right: w * .135,
-                top: h * .575,
+                top: h * .535,
                 child: Row(
                   children: const [
                     Expanded(child: _RivalMetricCard(
@@ -311,7 +311,7 @@ class _RivalArcMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 70,
+    height: 82,
     width: double.infinity,
     child: CustomPaint(painter: _RivalArcPainter(phase)),
   );
@@ -327,13 +327,13 @@ class _RivalMetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 1.02,
+    aspectRatio: 1.12,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 9),
       decoration: BoxDecoration(
         color: const Color(0xFF03111B).withValues(alpha: .62),
-        borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: const Color(0xFF1C617A), width: 1),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFF26718A), width: 1.15),
         boxShadow: const [
           BoxShadow(color: Color(0x3300DFFF), blurRadius: 12),
           BoxShadow(color: Color(0xAA000000), blurRadius: 8, spreadRadius: 1),
@@ -342,7 +342,7 @@ class _RivalMetricCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Icon(icon, color: const Color(0xFF64DDF5), size: 39),
+          Icon(icon, color: const Color(0xFF69DFF7), size: 35),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(label, style: const TextStyle(
@@ -368,8 +368,8 @@ class _RivalReferenceProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: 7,
-    padding: const EdgeInsets.all(1),
+    height: 9,
+    padding: const EdgeInsets.all(1.2),
     decoration: BoxDecoration(
       color: const Color(0xFF07121A),
       borderRadius: BorderRadius.circular(20),
@@ -438,9 +438,9 @@ class _RivalLoadingArtwork extends CustomPainter {
 
     // Approved artwork: near-black textured background, without a visible grid.
     final texture = Paint()
-      ..color = const Color(0xFF78909B).withValues(alpha: .025)
+      ..color = const Color(0xFF78909B).withValues(alpha: .075)
       ..strokeWidth = .45;
-    for (var i = 0; i < 170; i++) {
+    for (var i = 0; i < 520; i++) {
       final x = (i * 37.0) % w;
       final y = (i * 83.0) % h;
       canvas.drawLine(
@@ -487,17 +487,17 @@ class _RivalArcPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final path = Path()
       ..moveTo(size.width * .02, size.height * .08)
-      ..quadraticBezierTo(size.width * .5, size.height * 1.92,
+      ..quadraticBezierTo(size.width * .5, size.height * 1.58,
           size.width * .98, size.height * .08);
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF00DFFF).withValues(alpha: .25 + phase * .25)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 7
+      ..strokeWidth = 9
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7));
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF59E8FF)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.1);
+      ..strokeWidth = 2.8);
     final stripePaint = Paint()
       ..shader = const LinearGradient(
         begin: Alignment.topCenter,
