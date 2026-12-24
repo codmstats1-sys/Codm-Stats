@@ -149,8 +149,8 @@ class CodmStartupScreen extends StatelessWidget {
             right: w * .405,
             // The new reference has an empty space between CARREGANDO...
             // and the track; place the live percentage in that open area.
-            top: h * .748,
-            height: h * .028,
+            top: h * .708,
+            height: h * .026,
             child: Center(
               child: Text(
                 '${(p * 100).round()}%',
@@ -173,8 +173,8 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(
             left: w * .151,
             right: w * .151,
-            top: h * .785,
-            height: h * .0085,
+            top: h * .744,
+            height: h * .0065,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: Align(
