@@ -157,7 +157,7 @@ class CodmStartupScreen extends StatelessWidget {
             right: w * .36,
             // Center the live value in the clear gap below CARREGANDO...
             // and above the progress track in the 841x1870 reference.
-            top: h * .758,
+            top: h * .572,
             height: h * .024,
             child: Center(
               child: Text.rich(
@@ -198,7 +198,7 @@ class CodmStartupScreen extends StatelessWidget {
             left: w * .151,
             right: w * .151,
             // Match the center of the artwork's empty rounded track.
-            top: h * .785,
+            top: h * .599,
             height: h * .008,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
