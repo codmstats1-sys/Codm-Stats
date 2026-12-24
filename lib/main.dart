@@ -55,6 +55,8 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   @override
   void initState() {
     super.initState();
+    // Immersive mode is restricted to the startup screen only.
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _progress.forward();
     _initialize();
   }
@@ -89,6 +91,12 @@ class _CodmStartupGateState extends State<CodmStartupGate>
     if (!mounted) return;
     await _progress.animateTo(1,
       duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+    if (!mounted) return;
+    // Restore Android status and navigation bars before showing the main app.
+    await SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: const [SystemUiOverlay.top, SystemUiOverlay.bottom],
+    );
     if (!mounted) return;
     setState(() => _ready = true);
   }
