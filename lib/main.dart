@@ -243,7 +243,7 @@ class _RivalElitePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final cyan = const Color(0xFF00D9F5);
-    final alpha = .48 + .18 * math.sin(phase * math.pi * 2);
+    final alpha = .48 + .18 * phase;
     final line = Paint()
       ..color = cyan.withValues(alpha: alpha)
       ..strokeWidth = 1.4
