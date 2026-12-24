@@ -137,7 +137,7 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(left:w*.14,right:w*.14,top:h*.755,child:Column(children:[
             Text('CARREGANDO...',style:TextStyle(color:const Color(0xFFD9F1F7),fontSize:w*.024,letterSpacing:3.4,fontWeight:FontWeight.w600)),
             SizedBox(height:compact?7:10),
-            Text('\${(p*100).round()}%',style:TextStyle(color:const Color(0xFF8DEEFF),fontSize:w*.048,fontWeight:FontWeight.w600,shadows:const[Shadow(color:Color(0xFF00DFFF),blurRadius:13)])),
+            Text('${(p*100).round()}%',style:TextStyle(color:const Color(0xFF8DEEFF),fontSize:w*.048,fontWeight:FontWeight.w600,shadows:const[Shadow(color:Color(0xFF00DFFF),blurRadius:13)])),
             SizedBox(height:compact?8:11),
             _RivalReferenceProgress(value:p,pulse:rings.value),
           ])),
