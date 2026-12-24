@@ -133,7 +133,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .075,
                 right: w * .075,
-                top: h * .325,
+                top: h * .355,
                 child: Column(
                   children: [
                     FittedBox(
@@ -156,7 +156,7 @@ class CodmStartupScreen extends StatelessWidget {
                           'RIVAL',
                           style: TextStyle(
                             color: _silver,
-                            fontSize: compact ? 84 : 104,
+                            fontSize: compact ? 98 : 116,
                             fontWeight: FontWeight.w900,
                             fontStyle: FontStyle.italic,
                             letterSpacing: -4,
@@ -191,7 +191,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .135,
                 right: w * .135,
-                top: h * .535,
+                top: h * .575,
                 child: Row(
                   children: const [
                     Expanded(child: _RivalMetricCard(
@@ -311,7 +311,7 @@ class _RivalArcMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 58,
+    height: 70,
     width: double.infinity,
     child: CustomPaint(painter: _RivalArcPainter(phase)),
   );
