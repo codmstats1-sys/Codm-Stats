@@ -189,9 +189,28 @@ class CodmStartupScreen extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: w * .135,
-                right: w * .135,
-                top: h * .505,
+                left: w * .13,
+                right: w * .13,
+                top: h * .535,
+                child: Container(
+                  height: 1,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.transparent,
+                        Color(0xFF6A9EAF),
+                        Color(0xFFB7DCE7),
+                        Color(0xFF6A9EAF),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: w * .16,
+                right: w * .16,
+                top: h * .555,
                 child: Row(
                   children: const [
                     Expanded(child: _RivalMetricCard(
@@ -311,7 +330,7 @@ class _RivalArcMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 90,
+    height: 78,
     width: double.infinity,
     child: CustomPaint(painter: _RivalArcPainter(phase)),
   );
@@ -487,7 +506,7 @@ class _RivalArcPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final path = Path()
       ..moveTo(size.width * .02, size.height * .08)
-      ..quadraticBezierTo(size.width * .5, size.height * 1.18,
+      ..quadraticBezierTo(size.width * .5, size.height * 1.02,
           size.width * .98, size.height * .08);
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF00DFFF).withValues(alpha: .25 + phase * .25)
