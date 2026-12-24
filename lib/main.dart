@@ -133,7 +133,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .075,
                 right: w * .075,
-                top: h * .315,
+                top: h * .325,
                 child: Column(
                   children: [
                     FittedBox(
@@ -156,7 +156,7 @@ class CodmStartupScreen extends StatelessWidget {
                           'RIVAL',
                           style: TextStyle(
                             color: _silver,
-                            fontSize: compact ? 76 : 88,
+                            fontSize: compact ? 84 : 104,
                             fontWeight: FontWeight.w900,
                             fontStyle: FontStyle.italic,
                             letterSpacing: -4,
@@ -183,7 +183,7 @@ class CodmStartupScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(height: compact ? 18 : 24),
+                    SizedBox(height: compact ? 20 : 26),
                     _RivalArcMark(phase: rings.value),
                   ],
                 ),
@@ -191,7 +191,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .135,
                 right: w * .135,
-                top: h * .495,
+                top: h * .535,
                 child: Row(
                   children: const [
                     Expanded(child: _RivalMetricCard(
@@ -214,7 +214,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .13,
                 right: w * .13,
-                top: h * .675,
+                top: h * .755,
                 child: Column(
                   children: [
                     Text(
@@ -266,7 +266,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .12,
                 right: w * .12,
-                bottom: h * .12,
+                bottom: h * .055,
                 child: Column(
                   children: [
                     Text(
@@ -311,7 +311,7 @@ class _RivalArcMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 42,
+    height: 58,
     width: double.infinity,
     child: CustomPaint(painter: _RivalArcPainter(phase)),
   );
@@ -327,7 +327,7 @@ class _RivalMetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 1.03,
+    aspectRatio: 1.02,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 9),
       decoration: BoxDecoration(
@@ -342,13 +342,13 @@ class _RivalMetricCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Icon(icon, color: const Color(0xFF64DDF5), size: 34),
+          Icon(icon, color: const Color(0xFF64DDF5), size: 39),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(label, style: const TextStyle(
               color: Color(0xFFE5F7FC),
-              fontSize: 10,
-              letterSpacing: 1.1,
+              fontSize: 11,
+              letterSpacing: 1.2,
               fontWeight: FontWeight.w700,
             )),
           ),
@@ -492,12 +492,12 @@ class _RivalArcPainter extends CustomPainter {
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF00DFFF).withValues(alpha: .25 + phase * .25)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 5
+      ..strokeWidth = 7
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7));
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF59E8FF)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6);
+      ..strokeWidth = 2.1);
     final stripePaint = Paint()
       ..shader = const LinearGradient(
         begin: Alignment.topCenter,
