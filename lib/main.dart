@@ -175,10 +175,9 @@ class CodmStartupScreen extends StatelessWidget {
                     const TextSpan(
                       text: '%',
                       style: TextStyle(
-                        color: Color(0xFF00E7F5),
+                        color: Color(0xFFDDE2E8),
                         shadows: [
-                          Shadow(color: Color(0xFF00DFFF), blurRadius: 8),
-                          Shadow(color: Color(0xFF00BFEA), blurRadius: 3),
+                          Shadow(color: Color(0x667F8C9B), blurRadius: 3),
                         ],
                       ),
                     ),
