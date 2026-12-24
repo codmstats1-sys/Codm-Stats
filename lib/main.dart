@@ -147,10 +147,10 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(
             left: w * .405,
             right: w * .405,
-            // The reference has its original sample number below the label.
-            // Place the live value over that sample, not over CARREGANDO...
-            top: h * .785,
-            height: h * .030,
+            // The new reference has an empty space between CARREGANDO...
+            // and the track; place the live percentage in that open area.
+            top: h * .748,
+            height: h * .028,
             child: Center(
               child: Text(
                 '${(p * 100).round()}%',
