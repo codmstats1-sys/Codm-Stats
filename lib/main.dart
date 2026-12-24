@@ -134,7 +134,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .075,
                 right: w * .075,
-                top: h * .365,
+                top: h * .315,
                 child: Column(
                   children: [
                     FittedBox(
@@ -192,7 +192,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .135,
                 right: w * .135,
-                top: h * .565,
+                top: h * .495,
                 child: Row(
                   children: const [
                     Expanded(child: _RivalMetricCard(
@@ -215,7 +215,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .13,
                 right: w * .13,
-                top: h * .755,
+                top: h * .675,
                 child: Column(
                   children: [
                     Text(
@@ -267,7 +267,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .12,
                 right: w * .12,
-                bottom: h * .055,
+                bottom: h * .12,
                 child: Column(
                   children: [
                     Text(
@@ -388,14 +388,18 @@ class _RivalReferenceProgress extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(
           widthFactor: value,
-          child: DecoratedBox(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xFF07516A),
-                  Color(0xFF00BFEA),
-                  Color(0xFFB5F6FF),
-                ],
+          child: SizedBox.expand(
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [
+                    Color(0xFF07516A),
+                    Color(0xFF00BFEA),
+                    Color(0xFFB5F6FF),
+                  ],
+                ),
               ),
             ),
           ),
@@ -435,12 +439,16 @@ class _RivalLoadingArtwork extends CustomPainter {
 
     // Approved artwork: near-black textured background, without a visible grid.
     final texture = Paint()
-      ..color = const Color(0xFF527080).withValues(alpha: .035)
-      ..strokeWidth = .55;
-    for (var i = 0; i < 34; i++) {
-      final x = (i * 97.0) % w;
-      final y = (i * 173.0) % h;
-      canvas.drawLine(Offset(x, y), Offset(x + w * .12, y - h * .08), texture);
+      ..color = const Color(0xFF78909B).withValues(alpha: .025)
+      ..strokeWidth = .45;
+    for (var i = 0; i < 170; i++) {
+      final x = (i * 37.0) % w;
+      final y = (i * 83.0) % h;
+      canvas.drawLine(
+        Offset(x, y),
+        Offset(x + w * .035, y - h * .022),
+        texture,
+      );
     }
 
     final details = Paint()
