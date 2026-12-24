@@ -125,31 +125,8 @@ class CodmStartupScreen extends StatelessWidget {
               isAntiAlias: true,
             ),
           ),
-          // Align crisp live loading text directly over the original raster label.
-          // Keep the artwork transparent around it; no rectangular patch.
-          Positioned(
-            left: w * .29,
-            right: w * .29,
-            top: h * .746,
-            height: h * .025,
-            child: const Center(
-              child: Text(
-                'CARREGANDO...',
-                maxLines: 1,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0xFFB8F7FF),
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 3.0,
-                  shadows: [
-                    Shadow(color: Color(0xFF00DFFF), blurRadius: 11),
-                    Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          // The approved source artwork already contains CARREGANDO...
+          // Keep its original lettering; do not paint a second text layer.
           // Cover the sample percentage embedded in the artwork and render
           // exactly one live value in that same lower loading zone.
           Positioned(
