@@ -128,7 +128,7 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(
             left: 0, right: 0, top: h * .797,
             child: Text(
-              '\${(p * 100).round()}%',
+              '${(p * 100).round()}%',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: const Color(0xFF8DEEFF),
