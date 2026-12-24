@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -108,229 +107,97 @@ class CodmStartupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF01050A),
+    backgroundColor: const Color(0xFF010305),
     body: AnimatedBuilder(
       animation: Listenable.merge([progress, rings]),
-      builder: (context, _) => LayoutBuilder(builder: (context, constraints) {
+      builder: (context, _) => LayoutBuilder(builder: (context, c) {
+        final w = c.maxWidth;
+        final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
-        final maxW = constraints.maxWidth;
-        final maxH = constraints.maxHeight;
-        final designW = math.min(maxW, maxH * .45);
-        final designH = designW / .45;
-        final glow = .55 + rings.value * .45;
-        return Center(
-          child: SizedBox(
-            width: designW,
-            height: designH,
-            child: Stack(fit: StackFit.expand, children: [
-              const CustomPaint(painter: _RivalStartupBackgroundPainter()),
-              Positioned(
-                top: designH * .105, left: 0, right: 0,
-                child: Column(children: [
-                  ShaderMask(
-                    shaderCallback: (bounds) => const LinearGradient(
-                      begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                      colors: [Color(0xFFF5FEFF), Color(0xFF91C9D9), Color(0xFF397D98)],
-                    ).createShader(bounds),
-                    child: Text('RIVAL', textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white, fontSize: designW * .205,
-                        height: .92, fontWeight: FontWeight.w900,
-                        letterSpacing: designW * .012,
-                        fontStyle: FontStyle.italic,
-                        shadows: const [Shadow(color: Color(0xFF00CFFF), blurRadius: 22)],
-                      )),
-                  ),
-                  SizedBox(height: designH * .012),
-                  Text('C O M P E T I T I V E   P E R F O R M A N C E',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: const Color(0xFF9BC5D3),
-                      fontSize: designW * .021, fontWeight: FontWeight.w700,
-                      letterSpacing: 1.0)),
-                  SizedBox(height: designH * .025),
-                  Container(width: designW * .48, height: 2,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: [
-                        Colors.transparent, Color(0xFF00DFFF), Colors.transparent,
-                      ]),
-                      boxShadow: [BoxShadow(color: const Color(0xFF00DFFF).withValues(alpha: glow), blurRadius: 10)],
-                    )),
-                ]),
-              ),
-              Positioned(
-                top: designH * .425, left: designW * .075, right: designW * .075,
-                child: Row(children: [
-                  _RivalStartupFeatureCard(width: designW * .265, title: 'PERFORMANCE', kind: 0),
-                  const Spacer(),
-                  _RivalStartupFeatureCard(width: designW * .265, title: 'DADOS', kind: 1),
-                  const Spacer(),
-                  _RivalStartupFeatureCard(width: designW * .265, title: 'PRECISÃO', kind: 2),
-                ]),
-              ),
-              Positioned(
-                top: designH * .665, left: designW * .12, right: designW * .12,
-                child: Column(children: [
-                  Text('CARREGANDO...',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: const Color(0xFFE5FAFF), fontSize: designW * .041,
-                      fontWeight: FontWeight.w900, letterSpacing: designW * .009,
-                      shadows: const [
-                        Shadow(color: Color(0xFF00DFFF), blurRadius: 14),
-                        Shadow(color: Color(0xFF00A9D6), blurRadius: 4),
-                      ],
-                    )),
-                  SizedBox(height: designH * .022),
-                  Text('${(p * 100).round()}%',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: const Color(0xFFB9F4FF),
-                      fontSize: designW * .052, fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
-                      shadows: const [Shadow(color: Color(0xFF00DFFF), blurRadius: 16)])),
-                  SizedBox(height: designH * .018),
-                  Container(
-                    height: math.max(8, designW * .018),
-                    padding: const EdgeInsets.all(1.4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF03111B),
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: const Color(0xFF3E8399), width: 1),
-                      boxShadow: [BoxShadow(color: const Color(0xFF00DFFF).withValues(alpha: glow * .55), blurRadius: 12)],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(30),
-                      child: Align(alignment: Alignment.centerLeft,
-                        child: FractionallySizedBox(widthFactor: p,
-                          child: const DecoratedBox(decoration: BoxDecoration(
-                            gradient: LinearGradient(colors: [
-                              Color(0xFF08718D), Color(0xFF00DFFF), Color(0xFFE0FCFF),
-                            ]),
-                          )))),
-                    ),
-                  ),
-                ]),
-              ),
-              Positioned(
-                bottom: designH * .045, left: 0, right: 0,
-                child: Column(children: [
-                  Text('RIVAL', style: TextStyle(color: const Color(0xFF6C9EAF),
-                    fontSize: designW * .026, fontWeight: FontWeight.w900,
-                    letterSpacing: 4)),
-                  SizedBox(height: designH * .006),
-                  Text('COMPETITIVE PERFORMANCE',
-                    style: TextStyle(color: const Color(0xFF52798A),
-                      fontSize: designW * .017, fontWeight: FontWeight.w700,
-                      letterSpacing: 1.4)),
-                  SizedBox(height: designH * .012),
-                  Text(version, style: TextStyle(color: const Color(0xFF63899A),
-                    fontSize: designW * .018, fontWeight: FontWeight.w600)),
-                ]),
-              ),
-            ]),
+        return Stack(fit: StackFit.expand, children: [
+          // The supplied reference artwork is the actual visual layer; Flutter only
+          // paints live loading data over its intentionally cleared dynamic zones.
+          Positioned.fill(
+            child: Image.asset(
+              'assets/rival_loading_reference.webp',
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+              isAntiAlias: true,
+            ),
           ),
-        );
+          // Cover the sample percentage embedded in the artwork and render
+          // exactly one live value in that same lower loading zone.
+          Positioned(
+            left: w * .385, right: w * .385, top: h * .755,
+            height: h * .043,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xFF010609),
+                borderRadius: BorderRadius.circular(5),
+                boxShadow: const [BoxShadow(color: Color(0xFF010609), blurRadius: 7, spreadRadius: 3)],
+              ),
+              child: Center(
+                child: Text(
+                  '${(p * 100).round()}%',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: const Color(0xFF8DEEFF),
+                    fontSize: w * .047,
+                    fontWeight: FontWeight.w600,
+                    shadows: const [
+                      Shadow(color: Color(0xFF00DFFF), blurRadius: 13),
+                      Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Replace the sample fill with the real animated progress value.
+          Positioned(
+            left: w * .14, right: w * .14, top: h * .807,
+            child: Container(
+              height: 10,
+              padding: const EdgeInsets.all(1.2),
+              decoration: BoxDecoration(
+                color: const Color(0xFF020A10),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFF426A7C), width: .9),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF00DFFF).withValues(alpha: .25 + rings.value * .2),
+                    blurRadius: 9,
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: p,
+                    child: const SizedBox.expand(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Color(0xFF07516A),
+                              Color(0xFF00BFEA),
+                              Color(0xFFB5F6FF),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ]);
       }),
     ),
   );
-}
-
-class _RivalStartupFeatureCard extends StatelessWidget {
-  const _RivalStartupFeatureCard({required this.width, required this.title, required this.kind});
-  final double width;
-  final String title;
-  final int kind;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: width, height: width * 1.26,
-    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-    decoration: BoxDecoration(
-      color: const Color(0xCC071521),
-      borderRadius: BorderRadius.circular(9),
-      border: Border.all(color: const Color(0xFF24627A), width: 1),
-      boxShadow: const [BoxShadow(color: Color(0x3300CFFF), blurRadius: 12)],
-    ),
-    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      CustomPaint(size: Size(width * .35, width * .35),
-        painter: _RivalStartupIconPainter(kind: kind)),
-      const SizedBox(height: 10),
-      FittedBox(fit: BoxFit.scaleDown, child: Text(title,
-        style: const TextStyle(color: Color(0xFFD9F7FF),
-          fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: .7))),
-    ]),
-  );
-}
-
-class _RivalStartupIconPainter extends CustomPainter {
-  const _RivalStartupIconPainter({required this.kind});
-  final int kind;
-  static const Color cyan = Color(0xFF75E8FF);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final scale = size.width / 32;
-    canvas.save();
-    canvas.scale(scale);
-    final p = Paint()..color = cyan..style = PaintingStyle.stroke
-      ..strokeWidth = 1.8..strokeCap = StrokeCap.round..strokeJoin = StrokeJoin.round;
-    if (kind == 0) {
-      canvas.drawArc(const Rect.fromLTWH(5, 5, 22, 22), 3.35, 2.72, false, p);
-      canvas.drawLine(const Offset(16, 16), const Offset(23, 9), p);
-      canvas.drawCircle(const Offset(16, 16), 1.7, Paint()..color = cyan);
-      canvas.drawLine(const Offset(7, 24), const Offset(25, 24), p);
-    } else if (kind == 1) {
-      canvas.drawLine(const Offset(6, 26), const Offset(26, 26), p);
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(7, 17, 4, 9), const Radius.circular(1)), p);
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(14, 11, 4, 15), const Radius.circular(1)), p);
-      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(21, 5, 4, 21), const Radius.circular(1)), p);
-    } else {
-      final path = Path()..moveTo(16, 3.5)..lineTo(27, 7.5)..lineTo(26, 17)
-        ..quadraticBezierTo(25, 24, 16, 29)..quadraticBezierTo(7, 24, 6, 17)
-        ..lineTo(5, 7.5)..close();
-      canvas.drawPath(path, p);
-      canvas.drawPath(Path()..moveTo(11, 16)..lineTo(14.5, 19.5)..lineTo(21.5, 12), p);
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _RivalStartupIconPainter oldDelegate) => oldDelegate.kind != kind;
-}
-
-class _RivalStartupBackgroundPainter extends CustomPainter {
-  const _RivalStartupBackgroundPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(rect, Paint()..shader = const RadialGradient(
-      center: Alignment(.0, -.12), radius: .95,
-      colors: [Color(0xFF102B3A), Color(0xFF06111B), Color(0xFF01050A)],
-      stops: [0, .48, 1],
-    ).createShader(rect));
-    final line = Paint()..color = const Color(0xFF16465A).withValues(alpha: .42)
-      ..style = PaintingStyle.stroke..strokeWidth = 1;
-    for (var i = 0; i < 12; i++) {
-      final y = size.height * (.08 + i * .073);
-      final path = Path()..moveTo(0, y)..lineTo(size.width * .12, y)
-        ..lineTo(size.width * .18, y - size.width * .06)
-        ..lineTo(size.width * .82, y - size.width * .06)
-        ..lineTo(size.width * .88, y)..lineTo(size.width, y);
-      canvas.drawPath(path, line);
-    }
-    final glow = Paint()..shader = RadialGradient(
-      colors: [const Color(0xFF00BFEA).withValues(alpha: .12), Colors.transparent],
-    ).createShader(Rect.fromCircle(center: Offset(size.width * .5, size.height * .49), radius: size.width * .58));
-    canvas.drawRect(rect, glow);
-    final border = Paint()..color = const Color(0xFF1A4D60).withValues(alpha: .55)
-      ..style = PaintingStyle.stroke..strokeWidth = 1;
-    canvas.drawRRect(RRect.fromRectAndRadius(
-      Rect.fromLTWH(size.width * .025, size.height * .018, size.width * .95, size.height * .964),
-      const Radius.circular(18)), border);
-  }
-
-  @override
-  bool shouldRepaint(covariant _RivalStartupBackgroundPainter oldDelegate) => false;
 }
 
 class CodmStatsApp extends StatelessWidget {
