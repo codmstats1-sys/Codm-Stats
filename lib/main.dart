@@ -125,23 +125,38 @@ class CodmStartupScreen extends StatelessWidget {
               isAntiAlias: true,
             ),
           ),
-          // Live percentage replaces the sample percentage from the reference.
+          // Opaque cleanup patch hides the baked-in sample percentage;
+          // the single live value is then painted in the exact same visual zone.
           Positioned(
-            left: 0, right: 0, top: h * .772,
-            child: Text(
-              '${(p * 100).round()}%',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: const Color(0xFF8DEEFF),
-                fontSize: w * .047,
-                fontWeight: FontWeight.w600,
-                shadows: const [
-                  Shadow(color: Color(0xFF00DFFF), blurRadius: 13),
-                  Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
-                ],
+            left: w * .385, right: w * .385, top: h * .695,
+            height: h * .043,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xFF010609),
+                borderRadius: BorderRadius.circular(5),
+                boxShadow: const [BoxShadow(color: Color(0xFF010609), blurRadius: 7, spreadRadius: 3)],
+              ),
+              child: Center(
+                child: Text(
+                  '${(p * 100).round()}%',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: const Color(0xFF8DEEFF),
+                    fontSize: w * .047,
+                    fontWeight: FontWeight.w600,
+                    shadows: const [
+                      Shadow(color: Color(0xFF00DFFF), blurRadius: 13),
+                      Shadow(color: Color(0xFF00BFEA), blurRadius: 4),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
+          // Crisp vector icon overlays replace the soft raster pictograms.
+          Positioned(left: w * .245, top: h * .555, child: CustomPaint(size: Size(w * .06, w * .06), painter: _RivalStartupIconPainter(kind: 0))),
+          Positioned(left: w * .470, top: h * .555, child: CustomPaint(size: Size(w * .06, w * .06), painter: _RivalStartupIconPainter(kind: 1))),
+          Positioned(left: w * .695, top: h * .555, child: CustomPaint(size: Size(w * .06, w * .06), painter: _RivalStartupIconPainter(kind: 2))),
           // Replace the sample fill with the real animated progress value.
           Positioned(
             left: w * .14, right: w * .14, top: h * .807,
@@ -187,6 +202,47 @@ class CodmStartupScreen extends StatelessWidget {
       }),
     ),
   );
+}
+
+class _RivalStartupIconPainter extends CustomPainter {
+  const _RivalStartupIconPainter({required this.kind});
+  final int kind;
+  static const Color cyan = Color(0xFF79E8FF);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.width / 32;
+    canvas.save();
+    canvas.scale(scale);
+    final p = Paint()
+      ..color = cyan
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.65
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    if (kind == 0) {
+      canvas.drawArc(const Rect.fromLTWH(5, 5, 22, 22), 3.35, 2.72, false, p);
+      canvas.drawLine(const Offset(16, 16), const Offset(23, 9), p);
+      canvas.drawCircle(const Offset(16, 16), 1.7, Paint()..color = cyan);
+      canvas.drawLine(const Offset(7, 24), const Offset(25, 24), p);
+    } else if (kind == 1) {
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(5, 18, 5, 9), const Radius.circular(0.8)), p);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(13.5, 12, 5, 15), const Radius.circular(0.8)), p);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(22, 5, 5, 22), const Radius.circular(0.8)), p);
+    } else {
+      final path = Path()
+        ..moveTo(16, 3.5)..lineTo(27, 7.5)..lineTo(26, 17)
+        ..quadraticBezierTo(25, 24, 16, 29)
+        ..quadraticBezierTo(7, 24, 6, 17)..lineTo(5, 7.5)..close();
+      canvas.drawPath(path, p);
+      final check = Paint()..color = cyan..style = PaintingStyle.stroke..strokeWidth = 1.8..strokeCap = StrokeCap.round..strokeJoin = StrokeJoin.round;
+      canvas.drawPath(Path()..moveTo(11, 16)..lineTo(14.5, 19.5)..lineTo(21.5, 12), check);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _RivalStartupIconPainter oldDelegate) => oldDelegate.kind != kind;
 }
 
 class CodmStatsApp extends StatelessWidget {
