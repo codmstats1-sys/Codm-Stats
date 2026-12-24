@@ -120,8 +120,9 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned.fill(
             child: Image.asset(
               'assets/rival_loading_reference.webp',
-              fit: BoxFit.fill,
+              fit: BoxFit.contain,
               filterQuality: FilterQuality.high,
+              isAntiAlias: true,
             ),
           ),
           // Live percentage replaces the sample percentage from the reference.
