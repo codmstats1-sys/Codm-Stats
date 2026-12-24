@@ -133,7 +133,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .075,
                 right: w * .075,
-                top: h * .305,
+                top: h * .385,
                 child: Column(
                   children: [
                     FittedBox(
@@ -156,7 +156,7 @@ class CodmStartupScreen extends StatelessWidget {
                           'RIVAL',
                           style: TextStyle(
                             color: _silver,
-                            fontSize: compact ? 88 : 104,
+                            fontSize: compact ? 98 : 116,
                             fontWeight: FontWeight.w900,
                             fontStyle: FontStyle.italic,
                             letterSpacing: -4,
@@ -191,7 +191,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .135,
                 right: w * .135,
-                top: h * .535,
+                top: h * .585,
                 child: Row(
                   children: const [
                     Expanded(child: _RivalMetricCard(
@@ -214,7 +214,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .13,
                 right: w * .13,
-                top: h * .755,
+                top: h * .805,
                 child: Column(
                   children: [
                     Text(
@@ -266,7 +266,7 @@ class CodmStartupScreen extends StatelessWidget {
               Positioned(
                 left: w * .12,
                 right: w * .12,
-                bottom: h * .055,
+                bottom: h * .035,
                 child: Column(
                   children: [
                     Text(
@@ -438,14 +438,14 @@ class _RivalLoadingArtwork extends CustomPainter {
 
     // Approved artwork: near-black textured background, without a visible grid.
     final texture = Paint()
-      ..color = const Color(0xFF78909B).withValues(alpha: .075)
+      ..color = const Color(0xFF78909B).withValues(alpha: .028)
       ..strokeWidth = .45;
-    for (var i = 0; i < 520; i++) {
+    for (var i = 0; i < 260; i++) {
       final x = (i * 37.0) % w;
       final y = (i * 83.0) % h;
       canvas.drawLine(
         Offset(x, y),
-        Offset(x + w * .035, y - h * .022),
+        Offset(x + w * .018, y - h * .012),
         texture,
       );
     }
@@ -461,7 +461,7 @@ class _RivalLoadingArtwork extends CustomPainter {
     canvas.drawLine(Offset(w * .485, h * .085), Offset(w * .515, h * .085), details);
 
     final dots = Paint()..color = const Color(0xFF8BC6D8).withValues(alpha: .30);
-    for (var i = 0; i < 44; i++) {
+    for (var i = 0; i < 110; i++) {
       final x = (i * 73.0 + 19) % w;
       final y = (i * 137.0 + 41) % h;
       canvas.drawCircle(Offset(x, y), i % 7 == 0 ? 1.0 : .55, dots);
@@ -487,7 +487,7 @@ class _RivalArcPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final path = Path()
       ..moveTo(size.width * .02, size.height * .08)
-      ..quadraticBezierTo(size.width * .5, size.height * 1.58,
+      ..quadraticBezierTo(size.width * .5, size.height * 1.35,
           size.width * .98, size.height * .08);
     canvas.drawPath(path, Paint()
       ..color = const Color(0xFF00DFFF).withValues(alpha: .25 + phase * .25)
