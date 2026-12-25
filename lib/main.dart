@@ -56,6 +56,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   Timer? _connectionMonitor;
   String _appVersion = '1.0.0';
   String _offlineLanguage = 'pt';
+  String _startupLanguage = 'pt';
 
   @override
   void initState() {
@@ -118,7 +119,13 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
     final preferences = await SharedPreferences.getInstance();
     _preferences = preferences;
+    final savedLanguage = preferences.getString('idioma');
+    final deviceLanguage = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    _startupLanguage = AppStrings.supported.contains(savedLanguage)
+        ? savedLanguage!
+        : (AppStrings.supported.contains(deviceLanguage) ? deviceLanguage : 'pt');
     if (!mounted) return;
+    setState(() {});
     await _progress.animateTo(.46,
       duration: const Duration(milliseconds: 420), curve: Curves.easeInOut);
 
@@ -388,9 +395,9 @@ class CodmOfflineAccessScreen extends StatelessWidget {
 }
 
 class CodmStartupScreen extends StatelessWidget {
-  const CodmStartupScreen({super.key, required this.progress, required this.rings, required this.version});
+  const CodmStartupScreen({super.key, required this.progress, required this.rings, required this.version, required this.language});
   final Animation<double> progress, rings;
-  final String version;
+  final String version, language;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -401,6 +408,7 @@ class CodmStartupScreen extends StatelessWidget {
         final w = c.maxWidth;
         final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
+        final strings = AppStrings(language);
         final dots = (rings.value * 4).floor() % 4;
         final labelOpacity = .72 + (rings.value * .28);
         return Stack(fit: StackFit.expand, children: [
@@ -423,7 +431,7 @@ class CodmStartupScreen extends StatelessWidget {
               child: Opacity(
                 opacity: labelOpacity,
                 child: Text(
-                  'CARREGANDO${'.' * dots}',
+                  '${strings('loading')}${'.' * dots}',
                   maxLines: 1,
                   textAlign: TextAlign.center,
                   style: TextStyle(
