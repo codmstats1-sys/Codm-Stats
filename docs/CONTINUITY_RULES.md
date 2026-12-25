@@ -172,7 +172,7 @@ Começar com:
 - Próximo passo obrigatório: usuário instalar APK #280 e validar no RedMagic 7 se o retrato está centralizado e sem a faixa de nome, sem distorção ou corte excessivo. Não alterar escala/offset novamente sem evidência visual dessa versão.
 ## 16. GO 269 — Auditoria do painel de faixas do KD de Impacto
 - Referência HTML consultada: última versão oficial disponível na Library, enviada em 07/12/2026 às 23:04 (5.736.429 bytes). O painel `ENTENDA CADA INDICADOR` exibe KD de Impacto em escala decimal: vermelho abaixo de 1,30; amarelo de 1,30 a 1,59; verde a partir de 1,60.
-- Auditoria do Flutter: `CodmStatsCalculator.impactLevel` já classifica os valores brutos de Impacto em <130, 130–159 e >=160, e o perfil exibe a média dividida por 100. A lógica numérica já corresponde ao HTML; o defeito era somente a legenda do `_IndicatorHelp`, que exibia 0–129, 130–159 e 160+ em escala incompatível com o KD mostrado.
+- Auditoria do Flutter: `RivalStatsCalculator.impactLevel` já classifica os valores brutos de Impacto em <130, 130–159 e >=160, e o perfil exibe a média dividida por 100. A lógica numérica já corresponde ao HTML; o defeito era somente a legenda do `_IndicatorHelp`, que exibia 0–129, 130–159 e 160+ em escala incompatível com o KD mostrado.
 - `lib/main.dart`: legenda corrigida para `Abaixo de 1,30`, `1,30–1,59` e `1,60 ou mais`. Nenhuma regra de cálculo, faixa interna, cor ou valor armazenado foi alterado.
 - `test/widget_test.dart`: teste de widget agora abre o painel e valida as três legendas decimais exatas.
 - Commits: `a6ea62dd32d9bdeae078683a9a8e129a44167a3b` (correção) e `490425fba623b3f3a105e77928d01998afce35a5` (teste), branch `flutter-migration`.
@@ -349,7 +349,7 @@ Começar com:
 
 - Vídeo do usuário de 09/12/2026 (12:16) revisado. Foram apontados: animação do troféu ainda aquém do HTML, superfícies brancas/claras indevidas no Perfil e ausência de transição entre abas.
 - `lib/main.dart`: adicionada transição de entrada das telas com fade + deslocamento vertical sutil (320 ms, easeOutCubic), acionada ao trocar aba. Implementada sobre o `IndexedStack` existente para preservar estado das telas e manter os cinco ícones atuais sem redesenhá-los.
-- `lib/theme/codm_theme.dart`: padronizadas superfícies de Card, Dialog, PopupMenu, ExpansionTile e campos de formulário para os tokens escuros do RIVAL; tintas de superfície transparentes para evitar o clareamento Material.
+- `lib/theme/rival_theme.dart`: padronizadas superfícies de Card, Dialog, PopupMenu, ExpansionTile e campos de formulário para os tokens escuros do RIVAL; tintas de superfície transparentes para evitar o clareamento Material.
 - Troféu: WebP animado original já está integrado via `index.html` no GO 277 e mantém pulso 2.8 s; a validação visual do movimento e do brilho permanece pendente no aparelho. Esta etapa não altera avatar nem OCR.
 - Commits: `3746725` (transição) e `6dbcb10` (tema escuro).
 - Aguardar Analyze/testes/build/upload e validar o resultado no aparelho antes de declarar concluído.
@@ -360,7 +360,7 @@ Começar com:
 
 ### Correção GO 278 — compatibilidade do tema com Flutter 3.50
 
-- O Analyze dos runs #350 e #352 apontou dois erros de tipo em `lib/theme/codm_theme.dart`: `CardTheme` e `DialogTheme` não são aceitos pelos campos atuais do `ThemeData`.
+- O Analyze dos runs #350 e #352 apontou dois erros de tipo em `lib/theme/rival_theme.dart`: `CardTheme` e `DialogTheme` não são aceitos pelos campos atuais do `ThemeData`.
 - Corrigidos somente os tipos para `CardThemeData` e `DialogThemeData`, preservando todas as cores, dimensões, margens, elevação e demais propriedades escuras já definidas.
 - Nenhuma alteração em avatares, OCR, cálculos, navegação ou conteúdo das telas.
 - Commit corretivo: `2d54b54db4d24399e683f53b4b5f7042087b4226`.
@@ -642,7 +642,7 @@ Começar com:
 - Divergência 1: HTML acrescenta à lista os mapas que aparecem apenas em partidas incompletas e exibe a quantidade de incompletas. A Análise Flutter deriva os mapas somente de registros completos e não apresenta essa contagem; mapas exclusivamente incompletos deixam de aparecer.
 - Divergência 2: cartão HTML expansível apresenta vitórias, derrotas, taxa de vitória, médias de baixas/mortes/assistências por partida, KD acumulado e gráfico das últimas cinco partidas. O cartão Flutter na aba Análise é estático e mostra KD, gráfico recente e totais de partidas/K/D/A, sem os indicadores detalhados.
 - Divergência 3: ordenação recente do HTML considera a ordem do histórico armazenado (mais recente primeiro). Flutter usa datas para ordenar mapas e seleciona as últimas partidas por data; é necessário confirmar equivalência com a ordenação efetiva do repositório antes de alterar.
-- A função `CodmStatsCalculator.byMap` já consolida por mapa e calcula corretamente K/D sem assistências. Não alterar essa fórmula.
+- A função `RivalStatsCalculator.byMap` já consolida por mapa e calcula corretamente K/D sem assistências. Não alterar essa fórmula.
 - Nenhum código de produção ou OCR foi alterado nesta auditoria. Avatares, Perfil, cabeçalho/banner e navegação ficaram fora do escopo.
 - Próxima etapa proposta: GO 525 — reproduzir na aba Análise os detalhes expansíveis do HTML e incluir mapas com partidas incompletas/contador de incompletas, preservando filtros, pesquisa, paginação, miniaturas e animações existentes. Antes de mexer na ordenação recente, verificar a ordem real de persistência do MatchRepository.
 
@@ -849,7 +849,7 @@ Começar com:
 
 ## GO 540 — Padronização global do separador decimal de KD (15/12/2026)
 - Todos os valores apresentados como KD passam a usar ponto decimal, independentemente do idioma: exemplos `1.50`, `1.69`, `1.70` e `2.57`.
-- Criado `CodmStatsCalculator.formatKd` como formatador central e aplicado aos indicadores do Perfil, KD de Impacto, metas, tendências, partidas recentes, estatísticas por mapa, KD acumulado, análises e melhores/piores partidas.
+- Criado `RivalStatsCalculator.formatKd` como formatador central e aplicado aos indicadores do Perfil, KD de Impacto, metas, tendências, partidas recentes, estatísticas por mapa, KD acumulado, análises e melhores/piores partidas.
 - Os intervalos textuais de KD também exibem ponto decimal. O campo de edição da meta usa exemplo `1.50`.
 - Nenhum cálculo, classificação, cor, valor persistido, OCR, avatar ou componente visual foi alterado. Outros números e percentuais mantêm a formatação anterior.
 - Teste unitário adicionado para garantir ponto decimal e precisão configurável.
@@ -877,7 +877,7 @@ Começar com:
 ## GO 542 — Paridade dos cards de partidas e visualização de prints (16/12/2026)
 - Referência visual obrigatória: captura HTML enviada pelo usuário em 16/12/2026. Na seção ÚLTIMAS PARTIDAS da aba ANÁLISE, os cartões devem preservar o arranjo e a hierarquia da captura: borda/brilho verde para vitória e vermelho para derrota; miniatura à esquerda; resultado em destaque; mapa, modo e placar; baixas, mortes, assistências, KD com ponto decimal, precisão; data e Impacto; ação EDITAR à direita em ciano.
 - A exclusão permanece somente no Histórico/aba PARTIDAS, conforme decisão aprovada. A Análise oferece edição e visualização do print, sem ação de exclusão.
-- Alteração inicial em lib/main.dart: AnalysisScreen recebe callback central onEditMatch; os cinco registros recentes agora usam cartão dedicado com todas as informações aprovadas, ação de edição e cores por resultado. O KD usa CodmStatsCalculator.formatKd.
+- Alteração inicial em lib/main.dart: AnalysisScreen recebe callback central onEditMatch; os cinco registros recentes agora usam cartão dedicado com todas as informações aprovadas, ação de edição e cores por resultado. O KD usa RivalStatsCalculator.formatKd.
 - Adicionada miniatura do print original (printPartida, com fallback printIncompleto) na seção de Análise quando o arquivo está disponível; toque abre visualizador ampliável. Se não houver print acessível, permanece miniatura do mapa.
 - Adicionada prévia clicável do print no editor compartilhado e miniatura clicável nos registros do Histórico, com visualizador ampliável. A edição mantém as referências de print existentes no MatchRecord.
 - Avatares, OCR, cabeçalho/banner, Backups, Sobre e regras de cálculo não foram intencionalmente alterados.
@@ -1629,7 +1629,7 @@ Começar com:
 - Anéis do Perfil: restaurada a paleta original do HTML, reutilizando os tokens gerais existentes: vermelho #C62828, amarelo #FFD600 e verde #00CB53. Removidos os tokens clareados exclusivos do Perfil.
 - Cards do Histórico e de Últimas Partidas: verde de vitória #00E676 com pico #B9FFD4; vermelho de derrota #FF1744 com pico #FF9AA8. Reforçados o glow externo, espessura/contraste da borda animada, brilho do gradiente e feixe móvel. Mantidos o movimento contínuo, o conteúdo, as dimensões e a estrutura dos cards.
 - Não alterar cálculos, faixas de KD/Impacto, OCR, avatares, cabeçalho/banner, navegação ou demais telas.
-- Arquivos: lib/main.dart, lib/theme/codm_theme.dart e test/widget_test.dart.
+- Arquivos: lib/main.dart, lib/theme/rival_theme.dart e test/widget_test.dart.
 - CI/APK pendentes; consolidar em uma única execução final com Analyze, Run tests, NDK, Build release APK e Upload APK aprovados na mesma execução. Validação visual no aparelho permanece separada.
 
 
