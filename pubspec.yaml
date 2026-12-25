@@ -29,7 +29,7 @@ flutter:
   assets:
     - assets/avatars/
     - assets/profile_avatars/
-    - assets/metric_icons/
+    - assets/metric_icons/ # Official metric icon assets are Base64-wrapped PNGs.
     - assets/maps/unknown-map.jpg.b64
     - assets/RIVAL_header_banner_final.webp
     - assets/rival_loading_reference.webp
