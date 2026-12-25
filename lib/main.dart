@@ -443,37 +443,37 @@ class CodmStartupScreen extends StatelessWidget {
               top: artworkTop + 1084.0 * artworkScale,
               width: 191.0 * artworkScale,
               height: 30.0 * artworkScale,
-              child: ColoredBox(
-                color: const Color(0xFF000000),
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      card.label,
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        foreground: Paint()
-                          ..shader = const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Color(0xFFF4F6F8),
-                              Color(0xFFBFC5CC),
-                              Color(0xFFE5E8EC),
-                              Color(0xFF9DA5AE),
-                            ],
-                            stops: [0.0, 0.38, 0.62, 1.0],
-                          ).createShader(Rect.fromLTWH(
-                            0,
-                            0,
-                            191.0 * artworkScale,
-                            30.0 * artworkScale,
-                          )),
-                        fontSize: 18.0 * artworkScale,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: .15 * artworkScale,
-                      ),
+              // No opaque strip: the card background is already black.
+              // Keep the label centered within the card and use a brighter
+              // metallic-silver gradient for clear contrast.
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    card.label,
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      foreground: Paint()
+                        ..shader = const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0xFFFFFFFF),
+                            Color(0xFFD9DEE4),
+                            Color(0xFFF8FAFC),
+                            Color(0xFFC7CED6),
+                          ],
+                          stops: [0.0, 0.34, 0.68, 1.0],
+                        ).createShader(Rect.fromLTWH(
+                          0,
+                          0,
+                          191.0 * artworkScale,
+                          30.0 * artworkScale,
+                        )),
+                      fontSize: 18.0 * artworkScale,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: .2 * artworkScale,
                     ),
                   ),
                 ),
