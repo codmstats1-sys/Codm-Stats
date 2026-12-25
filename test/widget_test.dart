@@ -609,15 +609,13 @@ void main() {
     final deathsStat = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('14 DEATHS')));
     expect(deathsStat.style?.color, Colors.white);
-    final killsIcon = tester.widget<Icon>(find.descendant(
-      of: historyCard, matching: find.byIcon(Icons.bar_chart_rounded)));
-    expect(killsIcon.color, Colors.white);
-    final impactIcon = tester.widget<Icon>(find.descendant(
-      of: historyCard, matching: find.byIcon(Icons.adjust)));
-    expect(impactIcon.color, Colors.white);
-    final deathGlyph = tester.widget<Text>(find.descendant(
-      of: historyCard, matching: find.text('☠')));
-    expect(deathGlyph.style?.color, Colors.white);
+    final metricImages = tester.widgetList<Image>(
+      find.descendant(of: historyCard, matching: find.byType(Image)));
+    expect(metricImages.length, greaterThanOrEqualTo(5),
+      reason: 'O card deve exibir os ícones oficiais das métricas.');
+    expect(metricImages.every((icon) =>
+      icon.color == Colors.white && icon.width == 12), isTrue,
+      reason: 'Os ícones métricos dentro dos cards devem ser brancos e compactos.');
     expect(kdLabel.style?.color, Colors.white);
     expect(kdLabel.style?.fontWeight, FontWeight.w900);
     final kdValue = tester.widget<Text>(find.descendant(
