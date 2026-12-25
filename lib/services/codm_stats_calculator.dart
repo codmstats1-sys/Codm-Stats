@@ -20,8 +20,8 @@ class MapPerformance {
   final double mapKd;
 }
 
-class CodmStatsCalculator {
-  const CodmStatsCalculator._();
+class RivalStatsCalculator {
+  const RivalStatsCalculator._();
 
   /// Formatação única de KD: ponto decimal em todos os idiomas e telas.
   static String formatKd(num value, {int decimals = 2}) =>
