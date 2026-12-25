@@ -63,7 +63,6 @@ class _CodmStartupGateState extends State<CodmStartupGate>
     WidgetsBinding.instance.addObserver(this);
     // Immersive mode is restricted to the startup screen only.
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    _progress.forward();
     _initialize();
   }
 
@@ -113,34 +112,34 @@ class _CodmStartupGateState extends State<CodmStartupGate>
     if (!online) return;
 
     final startedAt = DateTime.now();
-    final preferencesFuture = SharedPreferences.getInstance();
-    final packageInfoFuture = PackageInfo.fromPlatform();
-
-    // Keep the branded startup visible long enough to be perceived. Progress
-    // advances through real initialization milestones, with a short minimum
-    // presentation time to avoid an almost instantaneous flash on fast devices.
+    // Progress is advanced only after real startup milestones complete.
+    // Network validation has already succeeded at this point.
     await _progress.animateTo(.18,
-      duration: const Duration(milliseconds: 420), curve: Curves.easeOut);
-    final preferences = await preferencesFuture;
+      duration: const Duration(milliseconds: 220), curve: Curves.easeOut);
+    final preferences = await SharedPreferences.getInstance();
     _preferences = preferences;
     if (!mounted) return;
+    await _progress.animateTo(.46,
+      duration: const Duration(milliseconds: 420), curve: Curves.easeInOut);
 
-    await _progress.animateTo(.48,
-      duration: const Duration(milliseconds: 620), curve: Curves.easeInOut);
-    final packageInfo = await packageInfoFuture;
+    final packageInfo = await PackageInfo.fromPlatform();
     _appVersion = packageInfo.version;
     if (!mounted) return;
+    await _progress.animateTo(.72,
+      duration: const Duration(milliseconds: 420), curve: Curves.easeInOut);
 
-    await _progress.animateTo(.86,
-      duration: const Duration(milliseconds: 760), curve: Curves.easeInOut);
+    // Hold at 92% while the minimum presentation interval elapses; no
+    // percentage is fabricated after initialization has completed.
+    await _progress.animateTo(.92,
+      duration: const Duration(milliseconds: 380), curve: Curves.easeInOut);
     final elapsed = DateTime.now().difference(startedAt);
-    const minimumSplash = Duration(milliseconds: 2800);
+    const minimumSplash = Duration(milliseconds: 2200);
     if (elapsed < minimumSplash) {
       await Future<void>.delayed(minimumSplash - elapsed);
     }
     if (!mounted) return;
     await _progress.animateTo(1,
-      duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+      duration: const Duration(milliseconds: 260), curve: Curves.easeOutCubic);
     if (!mounted) return;
     // Restore Android status and navigation bars before showing the main app.
     await SystemChrome.setEnabledSystemUIMode(
@@ -395,104 +394,108 @@ class CodmStartupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF010305),
+    backgroundColor: const Color(0xFF000000),
     body: AnimatedBuilder(
       animation: Listenable.merge([progress, rings]),
       builder: (context, _) => LayoutBuilder(builder: (context, c) {
         final w = c.maxWidth;
         final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
+        final dots = (rings.value * 4).floor() % 4;
+        final labelOpacity = .72 + (rings.value * .28);
         return Stack(fit: StackFit.expand, children: [
+          // Exact user-approved loading artwork; no pixels are edited.
           Positioned.fill(
             child: Image.asset(
               'assets/rival_loading_reference.webp',
               fit: BoxFit.contain,
+              alignment: Alignment.center,
               filterQuality: FilterQuality.high,
               isAntiAlias: true,
             ),
           ),
-          // The reference artwork supplies every static element and the exact
-          // approved layout. Only the sample percentage and bar fill are live.
           Positioned(
-            left: w * .36,
-            right: w * .36,
-            // Center the live value in the clear gap below CARREGANDO...
-            // and above the progress track in the 841x1870 reference.
-            top: h * .758,
-            height: h * .024,
+            left: w * .16,
+            right: w * .16,
+            top: h * .704,
+            height: h * .027,
             child: Center(
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: '${(p * 100).round()}',
-                      style: const TextStyle(
-                        color: Color(0xFFDDE2E8),
-                        shadows: [
-                          Shadow(color: Color(0x667F8C9B), blurRadius: 3),
-                        ],
-                      ),
-                    ),
-                    const TextSpan(
-                      text: '%',
-                      style: TextStyle(
-                        color: Color(0xFFDDE2E8),
-                        shadows: [
-                          Shadow(color: Color(0x667F8C9B), blurRadius: 3),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                maxLines: 1,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: w * .036,
-                  fontWeight: FontWeight.w800,
+              child: Opacity(
+                opacity: labelOpacity,
+                child: Text(
+                  'CARREGANDO${'.' * dots}',
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: const Color(0xFFEAFBFF),
+                    fontSize: (w * .034).clamp(16.0, 24.0),
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 2.2,
+                    shadows: const [
+                      Shadow(color: Color(0xAA00DFFF), blurRadius: 9),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-          // Clear the progress fill baked into the reference artwork.
-          // The original track outline and glow remain untouched.
           Positioned(
-            left: w * .155,
-            right: w * .158,
-            top: h * .7973,
-            height: h * .0033,
-            child: const ColoredBox(color: Color(0xFF010305)),
+            left: w * .30,
+            right: w * .30,
+            top: h * .733,
+            height: h * .025,
+            child: Center(
+              child: Text(
+                '${(p * 100).round()}%',
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: const Color(0xFFF4FCFF),
+                  fontSize: (w * .032).clamp(16.0, 23.0),
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.4,
+                  shadows: const [
+                    Shadow(color: Color(0xCC00DFFF), blurRadius: 8),
+                  ],
+                ),
+              ),
+            ),
           ),
-          // Draw the single animated fill inside the original track.
           Positioned(
-            left: w * .155,
-            right: w * .158,
-            top: h * .7973,
-            height: h * .0033,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: FractionallySizedBox(
-                  widthFactor: p,
-                  child: SizedBox.expand(
+            left: w * .205,
+            right: w * .205,
+            top: h * .766,
+            height: (h * .005).clamp(3.0, 6.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0x553A6B76),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0x8844D9E8), width: .7),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: p,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(0xFF00AFCF),
-                          Color(0xFF00E7F5),
-                          Color(0xFFB5F6FF),
+                        gradient: const LinearGradient(
+                          colors: [
+                            Color(0xFF00AFCF),
+                            Color(0xFF00E7F5),
+                            Color(0xFFD8FCFF),
+                          ],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFF00DFFF).withValues(
+                              alpha: .42 + rings.value * .2,
+                            ),
+                            blurRadius: 9,
+                          ),
                         ],
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF00DFFF).withValues(
-                            alpha: .42 + rings.value * .2,
-                          ),
-                          blurRadius: 8,
-                        ),
-                      ],
-                    ),
                     ),
                   ),
                 ),
@@ -504,7 +507,6 @@ class CodmStartupScreen extends StatelessWidget {
     ),
   );
 }
-
 
 class CodmStatsApp extends StatelessWidget {
   const CodmStatsApp({super.key, required this.preferences});
