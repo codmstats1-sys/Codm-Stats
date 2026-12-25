@@ -4632,7 +4632,7 @@ class _AnalysisMapDetailChip extends StatelessWidget {
         runSpacing: 1,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          if (metric != null) _MetricIcon(kind: metric!, white: true, size: 11),
+          if (metric != null) _OfficialMetricIcon(kind: metric!, size: 11),
           Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w900)),
         ],
