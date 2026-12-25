@@ -3186,7 +3186,7 @@ class _RecentResult extends StatelessWidget {
             left: compact ? 2 : 7, right: compact ? 2 : 7,
             bottom: compact ? 4 : 9,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Text(_displayMapName(record?.map),
+              Text(strings.mapDisplayName(record?.map),
                 maxLines: 1, textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: CodmColors.text,
@@ -3803,7 +3803,7 @@ class _ProfileMapCard extends StatelessWidget {
               const SizedBox(width: 9),
               Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(_displayMapName(performance.map), maxLines: 1,
+                  Text(strings.mapDisplayName(performance.map), maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: CodmColors.text,
                       fontSize: 12, fontWeight: FontWeight.w900)),
@@ -3999,7 +3999,7 @@ class ProfileRecentMatches extends StatelessWidget {
                               color: _won(record) ? CodmColors.good :
                                 _lost(record) ? CodmColors.loss : CodmColors.text)),
                           const SizedBox(height: 4),
-                          Text(_displayMapName(record.map) + ' · ' +
+                          Text(strings.mapDisplayName(record.map) + ' · ' +
                             record.mode.toUpperCase() + ' · ' + record.score,
                             maxLines: 2, overflow: TextOverflow.ellipsis,
                             style: const TextStyle(color: CodmColors.text,
@@ -4126,7 +4126,7 @@ Future<void> _showMatchDetails(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          detail(strings('map'), _displayMapName(record.map)),
+          detail(strings('map'), strings.mapDisplayName(record.map)),
           detail(modeLabel, strings.modeName(record.mode)),
           detail(strings('score'), record.score),
           detail('KD', kd),
@@ -4658,7 +4658,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                             )),
                             Positioned(
                               left:12,right:108,top:7,
-                              child:Text(_displayMapName(m.map),maxLines:1,
+                              child:Text(strings.mapDisplayName(m.map),maxLines:1,
                                 overflow:TextOverflow.ellipsis,
                                 style:const TextStyle(color:Color(0xFFF7FBFF),
                                   fontWeight:FontWeight.w900,fontSize:14,letterSpacing:.2,
@@ -5128,7 +5128,7 @@ class _AnalysisMatchCard extends StatelessWidget {
                 style: TextStyle(color: resultColor, fontSize: 15,
                   fontWeight: FontWeight.w900)),
               const SizedBox(height: 3),
-              Text('${_displayMapName(record.map)}  ·  ${strings.modeName(record.mode)}  ·  ${record.score}',
+              Text('${strings.mapDisplayName(record.map)}  ·  ${strings.modeName(record.mode)}  ·  ${record.score}',
                 maxLines: 2, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Color(0xFFE5F4FB),
                   fontSize: 10, height: 1.02, fontWeight: FontWeight.w700)),
