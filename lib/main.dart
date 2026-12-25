@@ -1271,7 +1271,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('EXCLUIR TUDO'),
+            child: Text(widget.strings('deleteAll')),
           ),
         ],
       ),
@@ -1581,7 +1581,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             style: TextButton.styleFrom(foregroundColor: CodmColors.loss,
               visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 7)),
             icon: const Icon(Icons.delete_sweep_outlined, size: 17),
-            label: const Text('EXCLUIR TUDO', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
+            label: Text(s('deleteAll'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
           ),
       ]),
       const SizedBox(height: 8),
@@ -1834,9 +1834,9 @@ class ProfileScreen extends StatelessWidget {
         children: [
           _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
               ranges: [
-                ('0.00–1.39', CodmColors.indicatorBad),
-                ('1.40–1.59', CodmColors.indicatorMedium),
-                (strings.language == 'en' ? '1.60 OR HIGHER' : strings.language == 'es' ? '1.60 O MÁS' : '1.60 OU MAIS', CodmColors.indicatorGood),
+                ('0.00–1.29', CodmColors.indicatorBad),
+                ('1.30–1.49', CodmColors.indicatorMedium),
+                (strings.language == 'en' ? '1.50 OR HIGHER' : strings.language == 'es' ? '1.50 O MÁS' : '1.50 OU MAIS', CodmColors.indicatorGood),
               ]),
           _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
               ranges: [
