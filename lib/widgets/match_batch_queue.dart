@@ -461,7 +461,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
                       decoration: deco(widget.strings('map'), Icons.map_outlined),
                       items: maps.map((v) => DropdownMenuItem(value: v,
-                        child: Text(v,
+                        child: Text(widget.strings.mapDisplayName(v),
                           key: Key('batch-edit-map-item-$v'),
                           style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)))).toList(),
                       onChanged: (v) => setDialogState(() => map.text = v ?? '')),
@@ -729,7 +729,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
               fontSize: 9, fontWeight: FontWeight.w900)),
         ]),
         if (record != null) ...[
-          Text('${(record.map.trim().isEmpty || const ['DESCONHECIDO', 'MAPA DESCONHECIDO', 'UNKNOWN', 'NÃO IDENTIFICADO', 'MAPA NÃO IDENTIFICADO', 'UNIDENTIFIED', 'MAP NOT IDENTIFIED', 'NO IDENTIFICADO'].contains(record.map.trim().toUpperCase())) ? widget.strings('unknownMap') : record.map.toUpperCase()}  ·  ${record.score.isEmpty ? '—' : record.score}',
+          Text('${widget.strings.mapDisplayName(record.map)}  ·  ${record.score.isEmpty ? '—' : record.score}',
             key: Key('matches-batch-map-score-$index'),
             style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
           const SizedBox(height: 5),
