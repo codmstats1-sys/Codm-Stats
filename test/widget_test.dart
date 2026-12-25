@@ -492,8 +492,8 @@ void main() {
     expect(find.descendant(of: analysisCard, matching: find.text('18 KILLS')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('7 DEATHS')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('4 ASSISTS')), findsOneWidget);
-    final analysisDeathIcon = tester.widget<Image>(find.descendant(
-      of: analysisCard, matching: find.byType(Image)).first);
+    final analysisDeathIcon = tester.widget<Image>(
+      find.byKey(const Key('match-death-icon-analysis-analysis-0')));
     expect(analysisDeathIcon.width, 12);
     expect(analysisDeathIcon.color, isNull,
       reason: 'O ícone oficial ciano não deve receber filtro branco.');
