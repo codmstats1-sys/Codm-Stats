@@ -154,6 +154,12 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       final onlineNow = await _hasInternetAccess();
       if (!mounted || onlineNow == _online) return;
       if (!onlineNow) {
+        final prefs = _preferences ?? await SharedPreferences.getInstance();
+        final savedLanguage = prefs.getString('idioma');
+        final deviceLanguage = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+        _offlineLanguage = AppStrings.supported.contains(savedLanguage)
+            ? savedLanguage!
+            : (AppStrings.supported.contains(deviceLanguage) ? deviceLanguage : 'pt');
         await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
       } else {
         await SystemChrome.setEnabledSystemUIMode(
@@ -1839,7 +1845,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                       ),
                     ),
                     items: _maps.map((m) => DropdownMenuItem(value: m,
-                      child: Text(strings.mapDisplayName(m),
+                      child: Text(s.mapDisplayName(m),
                         overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
                     )).toList(),
                     onChanged: (v) { if (v != null) setState(() => _map = v); },
