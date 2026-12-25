@@ -272,7 +272,7 @@ Nunca depender apenas do histórico da conversa.
 
 ## GO 540 — Formatação global de KD (15/12/2026)
 - Regra obrigatória: todo valor exibido como KD usa ponto decimal em PT/EN/ES; nunca converter KD para vírgula.
-- Usar `CodmStatsCalculator.formatKd` para novos locais de exibição de KD.
+- Usar `RivalStatsCalculator.formatKd` para novos locais de exibição de KD.
 - Inclui KD normal, KD de Impacto, meta, tendência, histórico, partidas, mapas, KD acumulado e análises.
 - Não alterar cálculos, classificações, cores, dados armazenados nem a formatação de outros números.
 - Implementação concluída nos commits `c8d6718e2532eb424977b16cbfe60760767588c9`, `6991af05173ba3ca72dd4df84086afe727dd1950`, `af89da37e5c2c6f59c5aa3ca91fc28f0a54d6aaf` e testes finais `1cb3e699631aaf6418d87ba552dca61b7658c904`.
@@ -592,7 +592,7 @@ Nunca depender apenas do histórico da conversa.
 - Cards: paleta atualizada para verde #52D68A / #A0F0B9 e vermelho #F07885 / #FFB0B8. Glow externo, contorno animado e feixe móvel receberam reforço moderado; animação contínua e distinção vitória/derrota preservadas.
 - Anéis do Perfil: novas cores exclusivas #EF5350, #FFE066 e #39D98A. As cores gerais dos demais indicadores permanecem inalteradas.
 - Mantidos dimensões, espessuras, estrutura, textos, miniaturas, controles, cálculos, faixas de classificação, OCR, avatares, cabeçalho/banner e demais telas.
-- Arquivos: lib/main.dart, lib/theme/codm_theme.dart e test/widget_test.dart. Teste automatizado registra a nova paleta dos três anéis.
+- Arquivos: lib/main.dart, lib/theme/rival_theme.dart e test/widget_test.dart. Teste automatizado registra a nova paleta dos três anéis.
 - Commits: tema `5c13b9fb4589485a155ddfe44ae09cb84e651de0`; código `179ada775ba2019fdec1091c7190a0c45650c504`; teste `99d3b6fd406268fb1ea399a2e6c5e721b34959eb`.
 - Aguardar uma única execução final de Analyze, Run tests, Preinstall NDK, Build release APK e Upload APK. Não entregar APK intermediário; validação visual no aparelho permanece separada.
 
@@ -602,7 +602,7 @@ Nunca depender apenas do histórico da conversa.
 - Anéis do Perfil: restaurada a paleta original do HTML, reutilizando os tokens gerais existentes: vermelho #C62828, amarelo #FFD600 e verde #00CB53. Removidos os tokens clareados exclusivos do Perfil.
 - Cards do Histórico e de Últimas Partidas: verde de vitória #00E676 com pico #B9FFD4; vermelho de derrota #FF1744 com pico #FF9AA8. Reforçados o glow externo, espessura/contraste da borda animada, brilho do gradiente e feixe móvel. Mantidos o movimento contínuo, o conteúdo, as dimensões e a estrutura dos cards.
 - Não alterar cálculos, faixas de KD/Impacto, OCR, avatares, cabeçalho/banner, navegação ou demais telas.
-- Arquivos: lib/main.dart, lib/theme/codm_theme.dart e test/widget_test.dart.
+- Arquivos: lib/main.dart, lib/theme/rival_theme.dart e test/widget_test.dart.
 - CI/APK pendentes; consolidar em uma única execução final com Analyze, Run tests, NDK, Build release APK e Upload APK aprovados na mesma execução. Validação visual no aparelho permanece separada.
 
 
@@ -804,3 +804,8 @@ Nunca depender apenas do histórico da conversa.
 - A aba Perfil permanece excluída: as áreas `_ProfileRing`, `_ProfileNumber`, `_ProfileMini` e `ProfileRecentMatches` não foram editadas. A busca confirmou que `ProfileRecentMatches` não reutiliza o card alterado.
 - O componente de ícone usa bytes PNG embutidos em Dart, sem adicionar dependências ou alterar a lista de assets.
 - CI e APK ainda precisam ser verificados; a validação visual no aparelho continua pendente.
+
+
+## Padronização técnica da marca RIVAL — 25/12/2026
+
+A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote Flutter `rival`, classe `RivalStatsCalculator`, classe raiz `RivalApp`, serviço `rival_ocr_service.dart`, calculadora `rival_stats_calculator.dart`, tema `rival_theme.dart` e cache `rival-cache-`. Os registros históricos de execuções e URLs anteriores foram preservados como histórico do repositório.
