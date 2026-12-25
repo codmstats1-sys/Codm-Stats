@@ -350,10 +350,10 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       child: Row(
                         children: [
                           SizedBox(
-                            width: 23,
-                            height: 23,
-                            child: widget.metricIconBuilder?.call(metricKind, 21) ??
-                              Icon(icon, color: const Color(0xFF20D5E5), size: 21),
+                            width: 19,
+                            height: 19,
+                            child: widget.metricIconBuilder?.call(metricKind, 17) ??
+                              Icon(icon, color: const Color(0xFF20D5E5), size: 17),
                           ),
                           const SizedBox(width: 7),
                           Expanded(
@@ -371,7 +371,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                                   return digits.length <= 3 && validShape ? newValue : oldValue;
                                 }),
                               ] : const [],
-                              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
                               decoration: const InputDecoration(
                                 isCollapsed: true,
                                 isDense: true,
@@ -487,13 +487,19 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       isExpanded: true, dropdownColor: const Color(0xFF082536),
                       style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
                       decoration: deco(widget.strings('result'), Icons.emoji_events_outlined),
+                      selectedItemBuilder: (context) => [
+                        Align(alignment: Alignment.centerLeft, child: Text(widget.strings('win'),
+                          style: const TextStyle(color: Color(0xFF20D889), fontSize: 17, fontWeight: FontWeight.w900))),
+                        Align(alignment: Alignment.centerLeft, child: Text(widget.strings('loss'),
+                          style: const TextStyle(color: Color(0xFFFF465F), fontSize: 17, fontWeight: FontWeight.w900))),
+                      ],
                       items: [
                         DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'),
                           key: const Key('batch-edit-result-item-win'),
-                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
+                          style: const TextStyle(color: Color(0xFF20D889), fontSize: 12, fontWeight: FontWeight.w900))),
                         DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'),
                           key: const Key('batch-edit-result-item-loss'),
-                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
+                          style: const TextStyle(color: Color(0xFFFF465F), fontSize: 12, fontWeight: FontWeight.w900))),
                       ],
                       onChanged: (v) => setDialogState(() => outcome = v ?? '')),
                   ]),
