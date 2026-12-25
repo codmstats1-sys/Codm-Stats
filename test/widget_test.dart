@@ -298,9 +298,9 @@ void main() {
     expect(find.text('0.00–1.29'), findsOneWidget);
     expect(find.text('1.30–1.49'), findsOneWidget);
     expect(find.text('1.50 OU MAIS'), findsOneWidget);
-    expect(find.text('0.00–1.29'), findsOneWidget);
-    expect(find.text('1.30–1.49'), findsOneWidget);
-    expect(find.text('1.50 OU MAIS'), findsOneWidget);
+    expect(find.text('0.00–1.39'), findsOneWidget);
+    expect(find.text('1.40–1.59'), findsOneWidget);
+    expect(find.text('1.60 OU MAIS'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     // Guard the official avatar roster: exactly nine approved assets.
@@ -860,12 +860,12 @@ void main() {
     expect(find.textContaining('(BAIXAS + ASSISTÊNCIAS) ÷ MORTES'), findsOneWidget);
     expect(find.textContaining('MÉDIA DOS VALORES DE IMPACTO PREENCHIDOS ÷ 100'), findsOneWidget);
     expect(find.textContaining('VITÓRIAS ÷ PARTIDAS × 100'), findsOneWidget);
-    expect(find.text('0.00–1.39'), findsNWidgets(2));
-    expect(find.text('1.40–1.59'), findsNWidgets(2));
-    expect(find.text('1.60 OU MAIS'), findsNWidgets(2));
-    expect(find.text('0.00–1.39'), findsNWidgets(2));
-    expect(find.text('1.40–1.59'), findsNWidgets(2));
-    expect(find.text('1.60 OU MAIS'), findsNWidgets(2));
+    expect(find.text('0.00–1.29'), findsOneWidget);
+    expect(find.text('1.30–1.49'), findsOneWidget);
+    expect(find.text('1.50 OU MAIS'), findsOneWidget);
+    expect(find.text('0.00–1.39'), findsOneWidget);
+    expect(find.text('1.40–1.59'), findsOneWidget);
+    expect(find.text('1.60 OU MAIS'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
