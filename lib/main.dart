@@ -211,49 +211,73 @@ class CodmOfflineAccessScreen extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF010305),
-    body: SafeArea(
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(28),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.wifi_off_rounded,
-                  color: Color(0xFF00CFFF), size: 58),
-                const SizedBox(height: 20),
-                const Text('INTERNET CONNECTION REQUIRED',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white, fontSize: 20,
-                    fontWeight: FontWeight.w900)),
-                const SizedBox(height: 10),
-                const Text(
-                  'Connect to the internet to access RIVAL. Offline access is disabled.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF91A9B8), fontSize: 13)),
-                const SizedBox(height: 22),
-                FilledButton(
-                  onPressed: checking ? null : onRetry,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF00CFFF),
-                    foregroundColor: const Color(0xFF00131D),
-                    minimumSize: const Size(190, 48)),
-                  child: checking
-                    ? const SizedBox(width: 18, height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('RETRY CONNECTION',
-                        style: TextStyle(fontWeight: FontWeight.w900)),
+  Widget build(BuildContext context) {
+    // Display the exact user-approved artwork edge-to-edge. The transparent
+    // hit target is positioned over the artwork's own RETRY button.
+    return Scaffold(
+      backgroundColor: const Color(0xFF010305),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final screenWidth = constraints.maxWidth;
+          final screenHeight = constraints.maxHeight;
+          const artworkRatio = 1086 / 1448;
+          final artworkWidth = screenWidth < screenHeight * artworkRatio
+              ? screenWidth
+              : screenHeight * artworkRatio;
+          final artworkHeight = artworkWidth / artworkRatio;
+          final left = (screenWidth - artworkWidth) / 2;
+          final top = (screenHeight - artworkHeight) / 2;
+          return Stack(
+            children: [
+              Positioned(
+                left: left,
+                top: top,
+                width: artworkWidth,
+                height: artworkHeight,
+                child: Image.asset(
+                  'assets/rival_offline_screen.webp',
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.high,
+                  gaplessPlayback: true,
                 ),
-              ],
-            ),
-          ),
-        ),
+              ),
+              Positioned(
+                left: left + artworkWidth * .145,
+                top: top + artworkHeight * .773,
+                width: artworkWidth * .71,
+                height: artworkHeight * .086,
+                child: Semantics(
+                  button: true,
+                  label: 'TENTAR NOVAMENTE',
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(24),
+                      onTap: checking ? null : onRetry,
+                      splashColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      child: checking
+                          ? const Center(
+                              child: SizedBox(
+                                width: 26,
+                                height: 26,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.5,
+                                  color: Color(0xFF00DDF4),
+                                ),
+                              ),
+                            )
+                          : const SizedBox.expand(),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
-    ),
-  );
+    );
+  }
 }
 
 class CodmStartupScreen extends StatelessWidget {
