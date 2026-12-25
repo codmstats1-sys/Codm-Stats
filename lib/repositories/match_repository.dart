@@ -222,7 +222,7 @@ class MatchRepository {
     if (avatar != null) data['perfilAvatar'] = avatar;
 
     return {
-      'format': 'codm-stats-backup',
+      'format': 'rival-backup',
       'schemaVersion': 1,
       'exportedAt': DateTime.now().toIso8601String(),
       'data': data,
@@ -329,7 +329,8 @@ class MatchRepository {
     final createdPrintFiles = <File>[];
     try {
       final decoded = jsonDecode(source);
-      if (decoded is! Map || decoded['format'] != 'codm-stats-backup' ||
+      if (decoded is! Map ||
+          !const ['rival-backup', 'codm-stats-backup'].contains(decoded['format']) ||
           decoded['schemaVersion'] != 1 || decoded['data'] is! Map) {
         return false;
       }
