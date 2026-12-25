@@ -610,12 +610,13 @@ void main() {
       of: historyCard, matching: find.text('14 DEATHS')));
     expect(deathsStat.style?.color, Colors.white);
     final metricImages = tester.widgetList<Image>(
-      find.descendant(of: historyCard, matching: find.byType(Image)));
+      find.descendant(of: historyCard, matching: find.byType(Image)))
+      .where((icon) => icon.width == 12 && icon.height == 12)
+      .toList();
     expect(metricImages.length, greaterThanOrEqualTo(5),
-      reason: 'O card deve exibir os ícones oficiais das métricas.');
-    expect(metricImages.every((icon) =>
-      icon.color == Colors.white && icon.width == 12), isTrue,
-      reason: 'Os ícones métricos dentro dos cards devem ser brancos e compactos.');
+      reason: 'O card deve exibir os cinco ícones oficiais das métricas.');
+    expect(metricImages.every((icon) => icon.color == null), isTrue,
+      reason: 'Os ícones oficiais devem preservar o ciano original sem filtro branco.');
     expect(kdLabel.style?.color, Colors.white);
     expect(kdLabel.style?.fontWeight, FontWeight.w900);
     final kdValue = tester.widget<Text>(find.descendant(
