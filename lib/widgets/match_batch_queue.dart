@@ -371,7 +371,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                                   return digits.length <= 3 && validShape ? newValue : oldValue;
                                 }),
                               ] : const [],
-                              style: const TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900),
+                              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
                               decoration: const InputDecoration(
                                 isCollapsed: true,
                                 isDense: true,
