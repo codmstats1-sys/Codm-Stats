@@ -795,3 +795,12 @@ Nunca depender apenas do histórico da conversa.
 - Não foram alterados os títulos, ícones, cores, ordem, estrutura das linhas, lógica de salvamento ou validações.
 - A aba Perfil não foi modificada.
 - Aguardando CI e APK; inspeção visual em aparelho necessária para confirmar a proporção.
+
+
+## Implementação dos cinco ícones universais — 25/12/2026
+- Incorporados no código Flutter os cinco ícones ciano de referência em PNG com transparência, codificados no componente reutilizável `_MetricIcon`: mira (Baixas), pessoa com X (Mortes), aperto de mãos (Assistências), raio (Impacto) e alvo concêntrico (Precisão).
+- Fora dos cards o ícone é exibido no ciano neon original; dentro dos cards o mesmo PNG recebe filtro branco, preservando a transparência e o brilho.
+- Atualizados: campos do Registro Manual; estatísticas dos cards de partidas; estatísticas de análise ofensiva; chips de desempenho por mapa. Os cinco campos do Registro Manual permanecem na disposição existente, com altura compacta.
+- A aba Perfil permanece excluída: as áreas `_ProfileRing`, `_ProfileNumber`, `_ProfileMini` e `ProfileRecentMatches` não foram editadas. A busca confirmou que `ProfileRecentMatches` não reutiliza o card alterado.
+- O componente de ícone usa bytes PNG embutidos em Dart, sem adicionar dependências ou alterar a lista de assets.
+- CI e APK ainda precisam ser verificados; a validação visual no aparelho continua pendente.
