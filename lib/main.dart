@@ -39,7 +39,7 @@ class CodmStartupGate extends StatefulWidget {
 }
 
 class _CodmStartupGateState extends State<CodmStartupGate>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _progress = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 3600),
