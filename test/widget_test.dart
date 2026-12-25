@@ -151,7 +151,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('section-title-bar-matches')), findsOneWidget);
@@ -198,7 +198,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     final mainContentFade = tester.widget<FadeTransition>(
@@ -428,7 +428,7 @@ void main() {
     });
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
@@ -554,7 +554,7 @@ void main() {
     }];
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -688,7 +688,7 @@ void main() {
     }];
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -743,7 +743,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -767,7 +767,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -796,7 +796,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -815,7 +815,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -843,7 +843,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -864,7 +864,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -903,7 +903,7 @@ void main() {
     }];
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -1284,7 +1284,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('BACKUPS'));
