@@ -1150,14 +1150,22 @@ class _OfficialMetricIcon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Image.memory(
-    base64Decode(_officialMetricPng[kind]!),
-    width: size,
-    height: size,
-    fit: BoxFit.contain,
-    filterQuality: FilterQuality.high,
-    gaplessPlayback: true,
-  );
+  Widget build(BuildContext context) {
+    // O PNG de Impacto no pacote Base64 legado está truncado. Até substituir
+    // o arquivo binário pela fonte íntegra, reutiliza o ícone vetorial/PNG
+    // legado já validado, sem interromper a renderização dos demais quatro.
+    if (kind == _MetricIconKind.impact) {
+      return _MetricIcon(kind: kind, size: size);
+    }
+    return Image.memory(
+      base64Decode(_officialMetricPng[kind]!),
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.high,
+      gaplessPlayback: true,
+    );
+  }
 }
 
 class MatchEntryScreen extends StatefulWidget {
