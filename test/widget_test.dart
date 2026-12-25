@@ -1142,7 +1142,7 @@ void main() {
       find.byKey(const Key('batch-edit-score')));
     expect(scoreField.style?.color, Colors.white);
     expect(scoreField.style?.fontWeight, FontWeight.w900);
-    expect(scoreField.style?.fontSize, 14);
+    expect(scoreField.style?.fontSize, 20);
     await tester.tap(find.byKey(const Key('batch-edit-cancel')));
     await tester.pumpAndSettle();
 
