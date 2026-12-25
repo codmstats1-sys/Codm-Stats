@@ -4615,12 +4615,16 @@ class _AnalysisMapDetailChip extends StatelessWidget {
       border: Border.all(color: CodmColors.line),
       borderRadius: BorderRadius.circular(7)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(mainAxisSize: MainAxisSize.min, children: [
-        if (metric != null) _MetricIcon(kind: metric!, white: true, size: 11),
-        if (metric != null) const SizedBox(width: 3),
-        Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w900))),
-      ]),
+      Wrap(
+        spacing: 3,
+        runSpacing: 1,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (metric != null) _MetricIcon(kind: metric!, white: true, size: 11),
+          Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w900)),
+        ],
+      ),
       Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
         style: const TextStyle(color: CodmColors.muted, fontSize: 7)),
     ]));
