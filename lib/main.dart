@@ -50,18 +50,58 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   )..repeat();
   SharedPreferences? _preferences;
   bool _ready = false;
+  bool _online = false;
+  bool _connectionChecked = false;
+  bool _checkingConnection = false;
+  Timer? _connectionMonitor;
   String _appVersion = '1.0.0';
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Immersive mode is restricted to the startup screen only.
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _progress.forward();
     _initialize();
   }
 
+  Future<bool> _hasInternetAccess() async {
+    for (final uri in <Uri>[
+      Uri.parse('https://www.google.com/generate_204'),
+      Uri.parse('https://www.cloudflare.com/cdn-cgi/trace'),
+    ]) {
+      final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
+      try {
+        final request = await client.getUrl(uri).timeout(const Duration(seconds: 5));
+        request.followRedirects = true;
+        final response = await request.close().timeout(const Duration(seconds: 5));
+        await response.drain<void>();
+        if (response.statusCode >= 200 && response.statusCode < 400) {
+          client.close(force: true);
+          return true;
+        }
+      } catch (_) {
+        // Try the second independent endpoint before blocking access.
+      } finally {
+        client.close(force: true);
+      }
+    }
+    return false;
+  }
+
   Future<void> _initialize() async {
+    if (_checkingConnection) return;
+    setState(() => _checkingConnection = true);
+    final online = await _hasInternetAccess();
+    if (!mounted) return;
+    setState(() {
+      _online = online;
+      _connectionChecked = true;
+      _checkingConnection = false;
+    });
+    if (!online) return;
+
     final startedAt = DateTime.now();
     final preferencesFuture = SharedPreferences.getInstance();
     final packageInfoFuture = PackageInfo.fromPlatform();
@@ -99,10 +139,24 @@ class _CodmStartupGateState extends State<CodmStartupGate>
     );
     if (!mounted) return;
     setState(() => _ready = true);
+    _connectionMonitor?.cancel();
+    _connectionMonitor = Timer.periodic(const Duration(seconds: 30), (_) async {
+      final onlineNow = await _hasInternetAccess();
+      if (mounted && onlineNow != _online) setState(() => _online = onlineNow);
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _initialize();
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _connectionMonitor?.cancel();
     _progress.dispose();
     _rings.dispose();
     super.dispose();
@@ -111,8 +165,30 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   @override
   Widget build(BuildContext context) {
     final preferences = _preferences;
+    if (_ready && !_online) {
+      return MaterialApp(
+        title: 'RIVAL',
+        debugShowCheckedModeBanner: false,
+        theme: CodmTheme.dark,
+        home: CodmOfflineAccessScreen(
+          checking: _checkingConnection,
+          onRetry: _initialize,
+        ),
+      );
+    }
     if (_ready && preferences != null) {
       return CodmStatsApp(preferences: preferences);
+    }
+    if (_connectionChecked && !_online) {
+      return MaterialApp(
+        title: 'RIVAL',
+        debugShowCheckedModeBanner: false,
+        theme: CodmTheme.dark,
+        home: CodmOfflineAccessScreen(
+          checking: _checkingConnection,
+          onRetry: _initialize,
+        ),
+      );
     }
     return MaterialApp(
       title: 'RIVAL',
@@ -125,6 +201,59 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       ),
     );
   }
+}
+
+class CodmOfflineAccessScreen extends StatelessWidget {
+  const CodmOfflineAccessScreen({
+    super.key, required this.checking, required this.onRetry,
+  });
+  final bool checking;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFF010305),
+    body: SafeArea(
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(28),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.wifi_off_rounded,
+                  color: Color(0xFF00CFFF), size: 58),
+                const SizedBox(height: 20),
+                const Text('INTERNET CONNECTION REQUIRED',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white, fontSize: 20,
+                    fontWeight: FontWeight.w900)),
+                const SizedBox(height: 10),
+                const Text(
+                  'Connect to the internet to access RIVAL. Offline access is disabled.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Color(0xFF91A9B8), fontSize: 13)),
+                const SizedBox(height: 22),
+                FilledButton(
+                  onPressed: checking ? null : onRetry,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF00CFFF),
+                    foregroundColor: const Color(0xFF00131D),
+                    minimumSize: const Size(190, 48)),
+                  child: checking
+                    ? const SizedBox(width: 18, height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Text('RETRY CONNECTION',
+                        style: TextStyle(fontWeight: FontWeight.w900)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class CodmStartupScreen extends StatelessWidget {
