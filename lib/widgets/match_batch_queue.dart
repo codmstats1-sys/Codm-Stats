@@ -334,7 +334,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
           );
           Widget compactMetric(TextEditingController c, String label, IconData icon, String metricKind, {bool decimal = false}) {
             return SizedBox(
-              height: 72,
+              height: 68,
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -350,12 +350,12 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       child: Row(
                         children: [
                           SizedBox(
-                            width: 29,
-                            height: 29,
-                            child: widget.metricIconBuilder?.call(metricKind, 27) ??
-                              Icon(icon, color: const Color(0xFF20D5E5), size: 27),
+                            width: 23,
+                            height: 23,
+                            child: widget.metricIconBuilder?.call(metricKind, 21) ??
+                              Icon(icon, color: const Color(0xFF20D5E5), size: 21),
                           ),
-                          const SizedBox(width: 9),
+                          const SizedBox(width: 7),
                           Expanded(
                             child: TextField(
                               controller: c,
@@ -402,7 +402,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                           label.toUpperCase(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: muted, fontSize: 11, fontWeight: FontWeight.w800),
+                          style: const TextStyle(color: muted, fontSize: 9, fontWeight: FontWeight.w800),
                         ),
                       ),
                     ),
