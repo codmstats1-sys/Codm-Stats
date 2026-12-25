@@ -239,6 +239,17 @@ class AppStrings {
     },
   };
 
+  String mapDisplayName(String? value) {
+    final normalized = (value ?? '').trim().toUpperCase();
+    const unknownAliases = {
+      '', 'DESCONHECIDO', 'MAPA DESCONHECIDO', 'UNKNOWN',
+      'MAPA NÃO IDENTIFICADO', 'NÃO IDENTIFICADO',
+      'MAP NOT IDENTIFIED', 'UNIDENTIFIED', 'MAPA NO IDENTIFICADO',
+      'NO IDENTIFICADO', 'DESCONOCIDO',
+    };
+    return unknownAliases.contains(normalized) ? call('unknownMap') : normalized;
+  }
+
   String modeName(String value) {
     final normalized = value.trim().toUpperCase();
     const names = <String, Map<String, String>>{
