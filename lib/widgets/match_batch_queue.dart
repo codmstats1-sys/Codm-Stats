@@ -330,63 +330,82 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15),
               borderSide: const BorderSide(color: cyan, width: 1.8)),
           );
-          Widget stat(TextEditingController c, String label, IconData icon, String metricKind) => Container(
-            padding: const EdgeInsets.fromLTRB(7, 10, 7, 5),
-            decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: const Color(0xFF28798A), width: 1.2)),
-            child: Column(children: [
-              widget.metricIconBuilder?.call(metricKind, 22) ??
-                Icon(icon, color: const Color(0xFF35C8DC), size: 22),
-              const SizedBox(height: 4),
-              Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
-              TextField(controller: c, textAlign: TextAlign.center, keyboardType: TextInputType.number,
-                style: const TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900),
-                decoration: const InputDecoration(isDense: true, border: InputBorder.none,
-                  contentPadding: EdgeInsets.only(top: 3))),
-            ]),
-          );
-          Widget metric(TextEditingController c, String label, IconData icon, String metricKind) => Container(
-            padding: const EdgeInsets.fromLTRB(10, 8, 8, 5),
-            decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: cyan, width: 1.2)),
-            child: Row(children: [
-              widget.metricIconBuilder?.call(metricKind, 24) ??
-                Icon(icon, color: const Color(0xFF35C8DC), size: 24),
-              const SizedBox(width: 9),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(label.toUpperCase(), style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: SizedBox(
-                    width: 104,
-                    height: 48,
-                    child: TextField(controller: c, textAlignVertical: TextAlignVertical.center,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      inputFormatters: [
-                        TextInputFormatter.withFunction((oldValue, newValue) {
-                          final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
-                          final validShape = RegExp(r'^\d*(?:[.,]\d*)?$').hasMatch(newValue.text);
-                          return digits.length <= 3 && validShape ? newValue : oldValue;
-                        }),
-                      ],
-                      style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
-                      decoration: InputDecoration(
-                        isDense: false, filled: true, fillColor: const Color(0xFF0B2230),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFF1B5269), width: 1.1)),
-                        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFF1B5269), width: 1.1)),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: cyan, width: 1.6)),
+          Widget compactMetric(TextEditingController c, String label, IconData icon, String metricKind, {bool decimal = false}) {
+            return SizedBox(
+              height: 72,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(
+                    top: 7,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF102536),
+                        borderRadius: BorderRadius.circular(17),
+                        border: Border.all(color: const Color(0xFF28566B), width: 1.25),
+                      ),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 29,
+                            height: 29,
+                            child: widget.metricIconBuilder?.call(metricKind, 27) ??
+                              Icon(icon, color: const Color(0xFF20D5E5), size: 27),
+                          ),
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: TextField(
+                              controller: c,
+                              textAlign: TextAlign.start,
+                              textAlignVertical: TextAlignVertical.center,
+                              keyboardType: decimal
+                                ? const TextInputType.numberWithOptions(decimal: true)
+                                : TextInputType.number,
+                              inputFormatters: decimal ? [
+                                TextInputFormatter.withFunction((oldValue, newValue) {
+                                  final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+                                  final validShape = RegExp(r'^\\d*(?:[.,]\\d*)?$').hasMatch(newValue.text);
+                                  return digits.length <= 3 && validShape ? newValue : oldValue;
+                                }),
+                              ] : const [],
+                              style: const TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900),
+                              decoration: const InputDecoration(
+                                isDense: true,
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.zero,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                ),
-              ])),
-            ]),
-          );
+                  Positioned(
+                    top: 0,
+                    left: 12,
+                    right: 12,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7),
+                        color: panel,
+                        child: Text(
+                          label.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: muted, fontSize: 11, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+          Widget stat(TextEditingController c, String label, IconData icon, String metricKind) =>
+            compactMetric(c, label, icon, metricKind);
+          Widget metric(TextEditingController c, String label, IconData icon, String metricKind) =>
+            compactMetric(c, label, icon, metricKind, decimal: metricKind == 'accuracy');
           return Dialog(
             backgroundColor: Colors.transparent,
             insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
