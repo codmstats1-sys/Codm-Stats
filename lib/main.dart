@@ -1107,6 +1107,34 @@ class _CodmBottomNavigation extends StatelessWidget {
       );
 }
 
+enum _MetricIconKind { kills, deaths, assists, impact, accuracy }
+
+class _MetricIcon extends StatelessWidget {
+  const _MetricIcon({required this.kind, this.white = false, this.size = 16});
+  final _MetricIconKind kind;
+  final bool white;
+  final double size;
+
+  static const _png = <_MetricIconKind, String>{
+    _MetricIconKind.kills: 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFNElEQVR42q2XS2xUZRiGn38unZYi4VbuGsGgSBDUREFXsKIGEWNCdCMaDBGjUTeuXJSNK0KiSQ3RlRs3asQEL7DCnRtIsFCQEnuhM3POmTOde6/Tc14Xc+Z0Sju9CH/SzZmv73f7v/f9fsNyj2SA+t+sXwBhjJYDZ5bpOBI48Rex8ZcaSGzJjo3xAA+AIW0BNpNgDWCoUiKKDSQDO5CiSwlk4QC6VM/YI6X1JHiVKkeI8AxiGxHiCEML0/hksOklo8tMcQFjhoNAIk0rtmALpCjGeNxUC+s5SYQPibGHdmACqDDJNAZhSDBNgjbagXFgggEM55nma7aasRBryecHRQG4ox3kdIGcREXCko2r78joTZI6SVpl0vKw9BGWjpLReVIapiRRkHB1mX49FVZiiZet5jynvWTUS1nC1hi2uikGYADD2oetCpZ8LB0Kv+f1OLbOYqlEWcJVH3k9Owt7Aee1KDPaia0+ihKWkrg6FtpcVRwpSlYvYquCLR9Hh5GiSPHQLq1OHPVTkrDVh6MnFq6EZJAipLSCjC5RlHB0j6L2NziOhFkM6wApVUjJZ0SdYYY1nFiQyPM46qciYetXBtQa2jTtu61PyMknqxK2XguA43OqNKjd5FUkJzGsA3NKXP+flA7jqkBeHiM6NX8r6hENajNJ/Rv0vTvMfP5qGQo6Tk7vhID3Z1avhKVzVCTSukFeq+fa1gHSOk1eIqkMST0ZtuX/nlrLDLZ2kFKaEYmM3mr0WQf3a7NKJyuAFv5gK3cDojJN+1b7Hl1gmgzXiHGeQWL8ziqgymGQCbSjoafD2oatu8HNP87DPrZepyRh6To3tbbOtDF+DNjQYwMxNjJKlQhbcHUInwQeBp8ptvIXME7ECC2iHX8SZTv7SbAa4WOYxONRKlSJso01bABynGnsv6WDuBpjSFNY8nAkHIm0PCrysXUWgCuKLUpirt6mrCpWgOFIpOQzrClclbFnpmYGLIrfoOzjgIcwmDDf4jIKXsanALSGvY5gmCYBGOIzGhQLDSYp0MIkceIYPibOVSZoqREKVYboBeCQmW6+XQSC02F+IanbRFiFB0SZYpq9JPgWnyrjlOupxhqE2QbSrGQ3Y0yy1vQ8wPgZjLkz69s97aCNVsYZpIpb/1zTasmwiSw+f9MKGI4EMxwLR205Y2iMQtquYRja6KQd8OnhGtkgSH/25cnqBDkJS1lKevqBiagrIKK8tpNUmoKEpXfn0nE9u6LWkdStQPu/maHThuzrtlcVJ6PPcfUF19U+LxXXadzSOcoSad2mqHXz2oYR2TpFXh5ZVcjqjTl6ULcb0HO4mgo0/2BTMXLUiasCBXm4er/5XlArd5Q+JXD0c6DjKRy9HAbR1SDHSb1EWiUsVXFmyXEkFKGCXsDRQBDkxYXluJGWU3oMRz0BdaZmLSQKFpJhHQg3IkedcxYSV0exNURJwlEveW1f2mpW3wtS2oWr64E0j+LoKzLaGdo52oetMpb8sAU1x7uw1Y2tUUoSGfUyoj3NSm+aVsIYn9t6nA6+xHCMBFDCJs5v+FwC2vHoBtqAz4hgE+MVqnSykg6qgLhIlU/ZZPoXW8+b83qfErj6AEe3yEtMSRQl0ppgSFMMqYqlKiWJSYmcREY3cHWaK2pd2jK62BwD9GgjWb2HpZ9w9A+GimQ0iqsKtkawdQNL35PVCVJaH17sroV7bpZEqzNPM4JlczNlOmjlEaL4TFCkBZctxr2vgos+zR724zQSYD7Ex2kjv4PXQM9m1tP8DCzvktXOf7d34v/MxvwuAAAAAElFTkSuQmCC',
+    _MetricIconKind.deaths: 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEiUlEQVR42rWX24tVdRTHP79zzngfsQy0QiqswOwiJAZS+FBSD0VCEPVU1IuBT0VvwRRUhIV/gAVBEIWXHrIgkNKIisQQIsMSGXXmXPY+l7mrcznn08PZZzvjzJk53n6w2fC7rPv6rrUC17I0AK2vtRqEIDd9aQbNtDnLXi253FUyzxJCHYDY+wncSZ0ciylzidOEMJZYhxtvjX2JdrHbKHmAsgVipayUHCb2V4Z85WbYPKQmL/gWkRe5kDLOU/Q8RSe5oNSUmnvJuyxxVbiRmr9OxQaxEnuYos9xzvUUvIvYJ4j9krwNRpSKn0wL1usMOIDI9eQtMaBEfoUum/N+wd2UbFBynNhtM2hcowBN7Uu+w6hS9D9GXAPAcbvSjNAcPWb420WU/IWLSsG9nQiQWyDXG2iOiK10ITn20x2iJBsmZ2BAc2+CkgeRxwlsouJKQhhGQ7usmN88IUgfK4G1jBOoc3Jev2ogSy/jANwKdLcotXuysH+WMQVMkQUCixe8P8GKBCMnmGIKgHfbX8/Mq71mWM0odc7ShcDWxJSzNfqTDCFIlq0sQeQsa6jSY4b38PqCMPY1akpklSG3pmf7zCZB2LxX8TEiYwaVyF0AHDF3PVkQ0EDkCor+xqgSeYqK22fdrbmNov8wrJQ8wTlvaQbf/CxCR1gQQoPITeT4hsXcwxAXyXKIKY6TQRbxCBM8z0q6uUSRpexgeTiWvr0BFbBp4n43UfUINaWhTCrjyb+qDHmUgo9eDQCFDpnPrPU1n2OCp5B1ZFhCgzyL+JE+DrEpjM2omjNxZVaVXAiIMimhkg+RYwuXuI9RlpBjKRm+oI/v2TwNlI7bdQVIzWQ+DyjNDr6m2Z9k0P30O8ygMpGYXGXYP+gxh2bRQK+rLjNM3rdccdwuIld02m4106fqB1QcS8tv3rNU/J6ynzPiZ8Q+O80tu5j0BJGvpq5rxc4pb6PmAWr+TsUN7WOkqXkW7aLspwwljCN/JvZlRr2dnisetgQe8FumlNgLVN2Znve7mrKHGVTGNBV6zvattRn5NgNKQam6h7Ldc/aFmkkFqriByJNESuw4ZXdyxjVU/ImKJt3T+2kVbVv7z/sgkXHa3Vw+z7UtRK39ohspeZqaUnKAYiJQTYndPSu+5hQg9iNGlYJnOO261C2dYsWQ9xN7jH7r5J2i4CSxHyawnb2SeWZa8WlQtps628kgcJD7Qh9HmZ3Tc639iXa95IEBskiDSTI0kH5eDHWgTQq2tC/5MH2OUFbK7kBD2hN2kjm9rqLsD9SUvBP0O0BRqXqJsm/M6DHnFKDgMxStc96xjiG15dNeV1Hxu0T4ps+LbiHyv6SRHU+zYxbNlv+KvkRFOecIhTRfw4ICHDFHxa8ZTKK96p60DFfdSNl/KStVJ6n69HSeLUlafullKUMs5wxTRB0XqzvJEriDxdTJ8DGrw5scTfrJ1eEkF3kB+YtFDDGZdEn72/lx0M0Meu9VDqow4N3kfZqeZCBp7e9LsWUtBR/ojFhrIrr2yXnuGOtoWGm1Wdc2NWfbMuiZe6r+H7GJdwuWjGnuAAAAAElFTkSuQmCC',
+    _MetricIconKind.assists: 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFbklEQVR42u2XW4hdZxXHf98+ZyZJkybp0HilSYsVa9IL2haLoUV8qPpQCsWKVAWLmKoP9fYgoeAEqfdKRUVE7EOsICTiS8ViwI4P3krSWkgrTUjMTGbOZZ99bnM9M+fMOT8fzj63SdKkor7ogsPZfPv71lrfWv//WmvD/2WjaGDKLBpd8X7NpL8IDRfZE6HZi767rPLLGd4ok0YcGVq/jNHsBRtfYYzr+CBwihBOoYEQvOBkd61N3WtYYg8RY2Sps4szhNBJdWYIoU3V3QTuYCfPAqtD50du1PU69gFaStU/kvNaNOKEY0yZ5YgZpswyacSM11DwIIknSVyjrCRWSPwNRe9Hu5cruJWiv0Wl6IERW8AgPEfM8JHQJvb7ZHiUNQJZXiWiBGQJiETpqRZNJtjJzTSBFn+nzQqBPUywi0WgyZ/I8AodbqXNXYwhcJhd4WE06kVpkIIH6YZtnBtpAYHTdHg7Y9xEB4iAJm06BCBiO7DMiwQO0uRFlmmynWuZ537aPMJm9rOV/awAy/yDdfawmbcxZZYQ1kcj0MvzeScY52/IDprs52oiGuzo7mGJLHfS5hBbeAttjrGFT7ItFC7Ax3knuJp30eCtjFNgkTk28RwwziK38o6QG8VWj3J57yC2Q8W/jCC5++4eyp5iRUn8JWW3p0zYxKRRSsOxizIDoOLvqSkl7x6xOQKKoh+npcQ+la53U5T4EBWXWFFKPoFmGSbXn92ygfMh/e861dX9I9aVnJ8ettk18IdUXYd9ZAA5CUAU1ql6N/Az2ozT4Mvs4kkgQiD2XuRhIq4jNkeHXxDCM336dQ31XDtJAGTfiE1CWjw0IvYZlpSa7+/fqOxPWVPm/FJ/7ZybqTpJyQ5NpeIqq0pFKfiV/g2Hi1Xee5hXEn/Xp7KGQS7O+AZizxJb57w39o2V/DkNO8z4CJqh6C2U/BVrSmydnJ+n4M3M+TkSF1lQSj42lI6uA9PeQGyFkjNM++YBDnobZr2NxCYlj/Oy2/ogLHgfdTsUbZL4V4ouoFL2JSruHwFawfsoW2dJiX0cDGkPiMh5FYnPU7HFjLcPcDCVAi32wzSVooeHGlJI0/Apap4iZ5uSM5T9LrFvGgFqT2I/QMUSK0rVbwGpDQNFn6KpFHxwaL2fo2/Sts2sXwTgZcdHesSUO5l2L3UnLmBP4u1U/FB/veb7KJtnVan6ZN/JvF+nZZu83xicHyj5Hm0l9jhVbxl4uJGz6cHTbkIjzrmZeZ+nYZuCj/b3zPseKk6zohQ9SuzT5F1kXSn51WEHumisupvEZ1lTar5K7G0jIdYwQO4GZ4oeoGqLslL0C0PpeC+xOSrKvFJ2msRDxG4bbdW9hxNeRZzSruw5Eu+8wIluUXkjdR+j5Lv7xhI/Q9UmZTuUhpwo+zQLtpn1EKUU/ZcYMKL+jUr+kIZS9RxF7+o70UtXxY+iUvMM1TRSPScqrlJUCn6Nog9RME/JNnn3pnrGLj2kmBYkzVL2CVaVsvmh+t09XHMnOY/SUCqepuK+vo6iPyaxQ01paQrE76DZPqZeU4bzXPLbNJSaeQppdTyR1vaqO4g9xoKSeJK870yR/gMWlDmfI/YnVP3EAMRXOhNq4EhaSmMfZzmddmZTqr3k1jTkByjbpqwUnCP21xTskLjMQhryK5gLX9uJblgnWVQSa+R9IH2/hZxHqSlzHqdshRVl3hmKfizdM37J9vy6Ru4upQ6yqORtUfQwBY+ls8FZCl5P4k3E3stZd//rt76cE4mfpe4sDWVRqfoC8ylLLjbgXoGE1/F9EAihQ8Hrkb1ErNHgBW4I9aFK2e34vbH8P/DVlLlk/fgvfrpFaafM/Pvy/L8s/wQOUC08StOkgAAAAABJRU5ErkJggg==',
+    _MetricIconKind.impact: 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD9ElEQVR42r2WXYhUdRjGf2dmFl3XMAQ/6EOj7OMiK5BugqC0G8ughIwgs6DLLroIAwu8sC/LIgi86cKrwA8IM+qmYG9EiFZIKqqNVRp3z5lzZnZmd11rdmZnfl3M7HGyXTWb2ffucM75v+/zPs//fd6AboUGQGbuiSBosqgRzFvQIsReM61kBiRuY9zXKHrP4iTXIE1ecj9lm/yllBym4m297UQreYZBc8Qe4E8lcoxRf2RKid3e/i7bW+SJB7iolCwQ+wKxv5BY4ax396YDc8iPmqXgB0wrRSsU3Uzep6kpkccvFdkT5EDB95lWxi0SuQ2A0CPMKGO+3P32dyJPfI9pJbZM6OMA/OEdhMbEjvO7G9r/ZLqbvIV8PxeUcUskbk2vYuhOZpTIz9Ecmk079r/omEuuGcJ28sQK532i/b4PDSh6mJoSu/OKM+OyyF3DeA0IgiaRb7Oc3dQoA7u4NfiKIfsIgjoFb6fJFkqUaDJC2XXMkAWkCiwjR5Vx1geV60EeEPkWU0riBKM+2X6fS0VW8kUuKmNWiSwTOUHkBKGTRE4x6iQTniH2ocu1kbsG5PsY4A3qVKjzErcEX6I5gmA2PajJGZqcJMdqsjTbdiQBGWCaOutYyn3U2QWcmsc5/oU8SwCMuY9JJXGSvE+lyOeLo/aTdyXnvJGyKxh2FT84QOSzlIwo2yDxuatfzzlUoXuZUsadJEzHal8qyE5BXa7wueeSj5FYYloJfYejZlNa50U+52wF32RCKZmkQ+bqogkIgCH7AEh8mJIhF5XYDxcay0FHC7PsCBoUfZ6AQ8wyTY13qXMcuYEMs/S1v82QZZYZvuNXdgSNDhBZgqBB3gfp5xgDrGeag+R5lU002ouKLMBhi5fYT6kro84QeYGCEtpgzCaRDSKbnLdGwSoTvp4iG2xrI/JeYoepKomH+NolVzKlS4J6hlZldQ5SZTVLWJOuV5fYzpCjRpO1DLCBGhsBOE2OR4M6iXchh7mROylzjJhX2EoNzfzHFc0Mp+xn2CUMupRBl3LKfoZcxpDLCP2iLaztKbIx1xE5RFWJPcGIK67Pjm2LaaExes4HSKwSOcI51wKQ92YSTzKjxH5L3pX/oLUrMXdYwT00lNBPAJhyFbHfMKMknqToTd11ws42tgbLEBWl4BZ+cjmxJ6gqBU9Tdj1AKsguFpBpK3wzE0rB7xl2FZGftS3453QT7iryzvvdKuBjZm0Su5vYj6grRX+j4MbeLqAAI66h6DCxZQoeYVIpmid0U++Sdx6cuJXYBmetECvjhh322qPknZzG3k/FuL2ChxTc0hvBXYmG8z5C2T2UU84zLFosZLmLGi0/z3YT+d8F9heBAdtFYQAAAABJRU5ErkJggg==',
+    _MetricIconKind.accuracy: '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',
+  };
+
+  @override
+  Widget build(BuildContext context) => Image.memory(
+    base64Decode(_png[kind]!),
+    width: size,
+    height: size,
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.high,
+    color: white ? Colors.white : null,
+    colorBlendMode: white ? BlendMode.srcIn : null,
+  );
+}
+
 class MatchEntryScreen extends StatefulWidget {
   const MatchEntryScreen({
     super.key,
@@ -1385,13 +1413,14 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        if (label == widget.strings('deaths'))
-          const Text('☠', style: TextStyle(color: Color(0xFFFF416C), fontSize: 18, height: 1))
-        else
-          Icon(label == widget.strings('kills') ? Icons.my_location
-            : label == widget.strings('assists') ? Icons.handshake
-            : label == widget.strings('impact') ? Icons.bar_chart : Icons.gps_fixed,
-            color: accent, size: 15),
+        _MetricIcon(
+          kind: label == widget.strings('kills') ? _MetricIconKind.kills
+            : label == widget.strings('deaths') ? _MetricIconKind.deaths
+            : label == widget.strings('assists') ? _MetricIconKind.assists
+            : label == widget.strings('impact') ? _MetricIconKind.impact
+            : _MetricIconKind.accuracy,
+          size: 18,
+        ),
         const SizedBox(width: 6),
         Expanded(child: Text(label,
           maxLines: 2,
@@ -3609,11 +3638,11 @@ class _ProfileMapCard extends StatelessWidget {
                     _MapDetailChip(label: strings('winRate'), value: '$rate%',
                       color: color),
                     _MapDetailChip(label: strings('totalKills'),
-                      value: average((r) => r.kills).toStringAsFixed(1)),
+                      value: average((r) => r.kills).toStringAsFixed(1), metric: _MetricIconKind.kills),
                     _MapDetailChip(label: strings('totalDeaths'),
-                      value: average((r) => r.deaths).toStringAsFixed(1)),
+                      value: average((r) => r.deaths).toStringAsFixed(1), metric: _MetricIconKind.deaths),
                     _MapDetailChip(label: strings('totalAssists'),
-                      value: average((r) => r.assists).toStringAsFixed(1)),
+                      value: average((r) => r.assists).toStringAsFixed(1), metric: _MetricIconKind.assists),
                   ]),
                   const SizedBox(height: 9),
                   Text(strings('lastMatchesKd'),
@@ -3652,10 +3681,11 @@ class _ProfileMapCard extends StatelessWidget {
 
 class _MapDetailChip extends StatelessWidget {
   const _MapDetailChip({required this.label, required this.value,
-    this.color = CodmColors.text});
+    this.color = CodmColors.text, this.metric});
   final String label;
   final String value;
   final Color color;
+  final _MetricIconKind? metric;
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
@@ -3663,8 +3693,12 @@ class _MapDetailChip extends StatelessWidget {
       border: Border.all(color: CodmColors.line),
       borderRadius: BorderRadius.circular(7)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(value, style: TextStyle(color: color, fontSize: 11,
-        fontWeight: FontWeight.w900)),
+      Row(mainAxisSize: MainAxisSize.min, children: [
+        if (metric != null) _MetricIcon(kind: metric!, white: true, size: 11),
+        if (metric != null) const SizedBox(width: 3),
+        Text(value, style: TextStyle(color: color, fontSize: 11,
+          fontWeight: FontWeight.w900)),
+      ]),
       Text(label.toUpperCase(), style: const TextStyle(
         color: CodmColors.muted, fontSize: 7)),
     ]));
@@ -4269,9 +4303,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         else ...[
           Wrap(spacing:18,runSpacing:12,children:[
             _stat(_t('Partidas válidas','Valid matches','Partidas válidas'),byKd.length.toString()),
-            _stat(_t('BAIXAS','KILLS','BAJAS'),'$totalK',_t('Média ${_f(totalK/byKd.length)}/jogo','Avg. ${_f(totalK/byKd.length)}/match','Prom. ${_f(totalK/byKd.length)}/partida')),
-            _stat(_t('ASSISTÊNCIAS','ASSISTS','ASISTENCIAS'),'$totalA',_t('Média ${_f(totalA/byKd.length)}/jogo','Avg. ${_f(totalA/byKd.length)}/match','Prom. ${_f(totalA/byKd.length)}/partida')),
-            _stat(_t('MORTES','DEATHS','MUERTES'),'$totalD',_t('Média ${_f(totalD/byKd.length)}/jogo','Avg. ${_f(totalD/byKd.length)}/match','Prom. ${_f(totalD/byKd.length)}/partida')),
+            _stat(_t('BAIXAS','KILLS','BAJAS'),'$totalK',_t('Média ${_f(totalK/byKd.length)}/jogo','Avg. ${_f(totalK/byKd.length)}/match','Prom. ${_f(totalK/byKd.length)}/partida'),_MetricIconKind.kills),
+            _stat(_t('ASSISTÊNCIAS','ASSISTS','ASISTENCIAS'),'$totalA',_t('Média ${_f(totalA/byKd.length)}/jogo','Avg. ${_f(totalA/byKd.length)}/match','Prom. ${_f(totalA/byKd.length)}/partida'),_MetricIconKind.assists),
+            _stat(_t('MORTES','DEATHS','MUERTES'),'$totalD',_t('Média ${_f(totalD/byKd.length)}/jogo','Avg. ${_f(totalD/byKd.length)}/match','Prom. ${_f(totalD/byKd.length)}/partida'),_MetricIconKind.deaths),
             _stat(_t('KD de participação','Contribution K/D','K/D de participación'),CodmStatsCalculator.formatKd(contributionKd)),
           ]),
           const SizedBox(height:12),
@@ -4465,9 +4499,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                           _MapDetailChip(label:strings('wins'),value:wins.toString(),color:CodmColors.good),
                           _MapDetailChip(label:strings('losses'),value:losses.toString(),color:CodmColors.loss),
                           _MapDetailChip(label:strings('winRate'),value:'$winRate%'),
-                          _MapDetailChip(label:strings('totalKills'),value:avg((r)=>r.kills).toStringAsFixed(1)),
-                          _MapDetailChip(label:strings('totalDeaths'),value:avg((r)=>r.deaths).toStringAsFixed(1)),
-                          _MapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1)),
+                          _MapDetailChip(label:strings('totalKills'),value:avg((r)=>r.kills).toStringAsFixed(1),metric:_MetricIconKind.kills),
+                          _MapDetailChip(label:strings('totalDeaths'),value:avg((r)=>r.deaths).toStringAsFixed(1),metric:_MetricIconKind.deaths),
+                          _MapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1),metric:_MetricIconKind.assists),
                         ]),
                         const SizedBox(height: 8),
                         Text('${strings('accumulatedKd')}: ${CodmStatsCalculator.formatKd(m.mapKd)}',
@@ -4521,7 +4555,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   }
 
   Widget _group(Key key,String title,String desc,Widget child,{bool initiallyExpanded=true})=>_Panel(padding:EdgeInsets.zero,child:Material(color:Colors.transparent,child:ExpansionTile(key:key,initiallyExpanded:initiallyExpanded,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:CodmColors.muted,iconColor:CodmColors.accent,title:Text(title,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:CodmColors.muted,fontSize:10)),children:[child])));
-  Widget _stat(String label,String value,[String? sub])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
+  Widget _stat(String label,String value,[String? sub, _MetricIconKind? metric])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[if(metric!=null)_MetricIcon(kind:metric,white:true,size:13),if(metric!=null)const SizedBox(width:4),Flexible(child:Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)))]),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
   Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${strings.outcomeName(r.outcome)}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
 }
 
@@ -4758,16 +4792,18 @@ class _AnalysisMatchCard extends StatelessWidget {
     ],
   );
 
-  Widget _deathStat() => Row(
+  Widget _metricStat(_MetricIconKind kind, String value) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Text('☠', style: TextStyle(color: Colors.white,
-        fontSize: 10, height: 1)),
+      _MetricIcon(kind: kind, white: true, size: 12),
       const SizedBox(width: 5),
-      Text('${record.deaths} DEATHS', style: const TextStyle(
-        color: Colors.white, fontSize: 10, height: 1.02)),
+      Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.02))),
     ],
   );
+
+  Widget _deathStat() => _metricStat(
+    _MetricIconKind.deaths, '${record.deaths} DEATHS');
 
   Widget _kdHighlight(String kd) => Row(
     mainAxisSize: MainAxisSize.min,
@@ -4786,7 +4822,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _impactStat() => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Icon(Icons.adjust, size: 10, color: Colors.white),
+      const _MetricIcon(kind: _MetricIconKind.impact, white: true, size: 12),
       const SizedBox(width: 3),
       Flexible(child: Text('${strings('impact').toUpperCase()} ${record.impact ?? 0}',
         maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -4840,14 +4876,14 @@ class _AnalysisMatchCard extends StatelessWidget {
                   fontSize: 10, height: 1.02, fontWeight: FontWeight.w700)),
               const SizedBox(height: 3),
               Wrap(spacing: 6, runSpacing: 2, children: [
-                _stat(Icons.bar_chart_rounded, '${record.kills} KILLS'),
+                _metricStat(_MetricIconKind.kills, '${record.kills} KILLS'),
                 _deathStat(),
-                _stat(Icons.groups_rounded, '${record.assists} ASSISTS'),
+                _metricStat(_MetricIconKind.assists, '${record.assists} ASSISTS'),
               ]),
               const SizedBox(height: 2),
               _kdHighlight(kd),
               const SizedBox(height: 2),
-              _stat(Icons.gps_fixed, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
+              _metricStat(_MetricIconKind.accuracy, '${(record.accuracy ?? 0).toStringAsFixed(1)}%'),
               const SizedBox(height: 3),
               Wrap(spacing: 6, runSpacing: 2, children: [
                 _stat(Icons.calendar_month, _date(record.date)),
