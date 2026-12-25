@@ -413,7 +413,7 @@ class CodmOcrService {
       final png = await cropImage.toByteData(format: ui.ImageByteFormat.png);
       if (png == null) return null;
 
-      tempDir = await Directory.systemTemp.createTemp('codm_ocr_region_');
+      tempDir = await Directory.systemTemp.createTemp('rival_ocr_region_');
       final cropFile = File('${tempDir.path}/region.png');
       await cropFile.writeAsBytes(png.buffer.asUint8List(), flush: true);
 
