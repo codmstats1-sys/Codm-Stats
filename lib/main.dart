@@ -1135,6 +1135,51 @@ class _MetricIcon extends StatelessWidget {
   );
 }
 
+
+class _OfficialMetricIcon extends StatefulWidget {
+  const _OfficialMetricIcon({required this.kind, this.size = 16});
+  final _MetricIconKind kind;
+  final double size;
+
+  @override
+  State<_OfficialMetricIcon> createState() => _OfficialMetricIconState();
+}
+
+class _OfficialMetricIconState extends State<_OfficialMetricIcon> {
+  late Future<List<int>> _imageBytes;
+
+  @override
+  void initState() {
+    super.initState();
+    _imageBytes = _loadImage();
+  }
+
+  Future<List<int>> _loadImage() async {
+    final encoded = await rootBundle.loadString(
+      'assets/metric_icons/${widget.kind.name}.png.b64',
+    );
+    return base64Decode(encoded.trim());
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<int>>(
+    future: _imageBytes,
+    builder: (context, snapshot) {
+      if (!snapshot.hasData) {
+        return SizedBox(width: widget.size, height: widget.size);
+      }
+      return Image.memory(
+        snapshot.data!,
+        width: widget.size,
+        height: widget.size,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.high,
+        gaplessPlayback: true,
+      );
+    },
+  );
+}
+
 class MatchEntryScreen extends StatefulWidget {
   const MatchEntryScreen({
     super.key,
@@ -1413,7 +1458,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        _MetricIcon(
+        _OfficialMetricIcon(
           kind: label == widget.strings('kills') ? _MetricIconKind.kills
             : label == widget.strings('deaths') ? _MetricIconKind.deaths
             : label == widget.strings('assists') ? _MetricIconKind.assists
@@ -4555,7 +4600,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   }
 
   Widget _group(Key key,String title,String desc,Widget child,{bool initiallyExpanded=true})=>_Panel(padding:EdgeInsets.zero,child:Material(color:Colors.transparent,child:ExpansionTile(key:key,initiallyExpanded:initiallyExpanded,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:CodmColors.muted,iconColor:CodmColors.accent,title:Text(title,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:CodmColors.muted,fontSize:10)),children:[child])));
-  Widget _stat(String label,String value,[String? sub, _MetricIconKind? metric])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[if(metric!=null)_MetricIcon(kind:metric,white:true,size:13),if(metric!=null)const SizedBox(width:4),Flexible(child:Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)))]),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
+  Widget _stat(String label,String value,[String? sub, _MetricIconKind? metric])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[if(metric!=null)_OfficialMetricIcon(kind:metric,size:13),if(metric!=null)const SizedBox(width:4),Flexible(child:Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)))]),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
   Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${strings.outcomeName(r.outcome)}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
 }
 
@@ -4798,7 +4843,7 @@ class _AnalysisMatchCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.max,
       children: [
         SizedBox(width: 12, height: 12,
-          child: _MetricIcon(kind: kind, white: true, size: 12)),
+          child: _OfficialMetricIcon(kind: kind, size: 12)),
         const SizedBox(width: 5),
         Flexible(child: Text(value, maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -4827,7 +4872,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _impactStat() => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const _MetricIcon(kind: _MetricIconKind.impact, white: true, size: 12),
+      const _OfficialMetricIcon(kind: _MetricIconKind.impact, size: 12),
       const SizedBox(width: 3),
       Flexible(child: Text('${strings('impact').toUpperCase()} ${record.impact ?? 0}',
         maxLines: 1, overflow: TextOverflow.ellipsis,
