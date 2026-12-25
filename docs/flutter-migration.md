@@ -1,4 +1,4 @@
-# CODM STATS — plano de migração Flutter
+# RIVAL — plano de migração Flutter
 
 ## Fonte oficial
 
