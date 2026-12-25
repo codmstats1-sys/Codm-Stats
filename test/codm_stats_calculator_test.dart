@@ -1,60 +1,60 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:codm_stats/models/match_record.dart';
-import 'package:codm_stats/services/codm_stats_calculator.dart';
+import 'package:rival/models/match_record.dart';
+import 'package:rival/services/rival_stats_calculator.dart';
 
 void main() {
   group('Formatação de KD', () {
     test('mantém ponto decimal em qualquer idioma e precisão', () {
-      expect(CodmStatsCalculator.formatKd(1.5), '1.50');
-      expect(CodmStatsCalculator.formatKd(1.69), '1.69');
-      expect(CodmStatsCalculator.formatKd(2.57), '2.57');
-      expect(CodmStatsCalculator.formatKd(1.5, decimals: 1), '1.5');
-      expect(CodmStatsCalculator.formatKd(-0.25), '-0.25');
+      expect(RivalStatsCalculator.formatKd(1.5), '1.50');
+      expect(RivalStatsCalculator.formatKd(1.69), '1.69');
+      expect(RivalStatsCalculator.formatKd(2.57), '2.57');
+      expect(RivalStatsCalculator.formatKd(1.5, decimals: 1), '1.5');
+      expect(RivalStatsCalculator.formatKd(-0.25), '-0.25');
     });
   });
 
   group('KD normal', () {
     test('uses kills plus assists divided by deaths', () {
       expect(
-        CodmStatsCalculator.normalKd(kills: 20, assists: 10, deaths: 10),
+        RivalStatsCalculator.normalKd(kills: 20, assists: 10, deaths: 10),
         3.0,
       );
     });
 
     test('uses a minimum denominator of one when deaths are zero', () {
       expect(
-        CodmStatsCalculator.normalKd(kills: 20, assists: 10, deaths: 0),
+        RivalStatsCalculator.normalKd(kills: 20, assists: 10, deaths: 0),
         30.0,
       );
     });
 
     test('applies the approved profile ranges', () {
-      expect(CodmStatsCalculator.kdLevel(1.29), IndicatorLevel.bad);
-      expect(CodmStatsCalculator.kdLevel(1.30), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.kdLevel(1.49), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.kdLevel(1.50), IndicatorLevel.good);
-      expect(CodmStatsCalculator.kdLevel(null), IndicatorLevel.noData);
+      expect(RivalStatsCalculator.kdLevel(1.29), IndicatorLevel.bad);
+      expect(RivalStatsCalculator.kdLevel(1.30), IndicatorLevel.medium);
+      expect(RivalStatsCalculator.kdLevel(1.49), IndicatorLevel.medium);
+      expect(RivalStatsCalculator.kdLevel(1.50), IndicatorLevel.good);
+      expect(RivalStatsCalculator.kdLevel(null), IndicatorLevel.noData);
     });
   });
 
   test('formats impact KD with the decimal after the first digit', () {
-    expect(CodmStatsCalculator.impactKd(180).toStringAsFixed(2), '1.80');
-    expect(CodmStatsCalculator.impactKd(183).toStringAsFixed(2), '1.83');
+    expect(RivalStatsCalculator.impactKd(180).toStringAsFixed(2), '1.80');
+    expect(RivalStatsCalculator.impactKd(183).toStringAsFixed(2), '1.83');
   });
 
   group('Impact', () {
     test('applies the approved ranges', () {
       // KD de Impacto exibido: 0,00–1,39 vermelho; 1,40–1,59 amarelo; 1,60+ verde.
       // A função recebe o Impacto bruto antes da divisão por 100.
-      expect(CodmStatsCalculator.impactLevel(0), IndicatorLevel.noData);
-      expect(CodmStatsCalculator.impactLevel(139.99), IndicatorLevel.bad);
-      expect(CodmStatsCalculator.impactLevel(140), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(159.99), IndicatorLevel.medium);
-      expect(CodmStatsCalculator.impactLevel(160), IndicatorLevel.good);
-      expect(CodmStatsCalculator.impactLevel(200), IndicatorLevel.good);
-      expect(CodmStatsCalculator.impactLevel(201), IndicatorLevel.good);
-      expect(CodmStatsCalculator.impactLevel(250), IndicatorLevel.good);
-      expect(CodmStatsCalculator.impactLevel(null), IndicatorLevel.noData);
+      expect(RivalStatsCalculator.impactLevel(0), IndicatorLevel.noData);
+      expect(RivalStatsCalculator.impactLevel(139.99), IndicatorLevel.bad);
+      expect(RivalStatsCalculator.impactLevel(140), IndicatorLevel.medium);
+      expect(RivalStatsCalculator.impactLevel(159.99), IndicatorLevel.medium);
+      expect(RivalStatsCalculator.impactLevel(160), IndicatorLevel.good);
+      expect(RivalStatsCalculator.impactLevel(200), IndicatorLevel.good);
+      expect(RivalStatsCalculator.impactLevel(201), IndicatorLevel.good);
+      expect(RivalStatsCalculator.impactLevel(250), IndicatorLevel.good);
+      expect(RivalStatsCalculator.impactLevel(null), IndicatorLevel.noData);
     });
   });
 
@@ -72,7 +72,7 @@ void main() {
       ),
     ];
 
-    final result = CodmStatsCalculator.byMap(records);
+    final result = RivalStatsCalculator.byMap(records);
     expect(result, hasLength(1));
     expect(result.single.map, 'RAID');
     expect(result.single.matches, 2);
@@ -84,12 +84,12 @@ void main() {
   });
 
   test('matches HTML averaging and win-rate rounding rules', () {
-    expect(CodmStatsCalculator.averageImpact([null, 0, 150, 250]), 200);
-    expect(CodmStatsCalculator.averageAccuracy([null, 50, 101]), 76);
-    expect(CodmStatsCalculator.averageAccuracy([null, -1]), 0);
-    expect(CodmStatsCalculator.roundedWinRate(wins: 1, total: 2), 50);
-    expect(CodmStatsCalculator.roundedWinRate(wins: 2, total: 3), 67);
-    expect(CodmStatsCalculator.roundedWinRate(wins: 0, total: 0), 0);
+    expect(RivalStatsCalculator.averageImpact([null, 0, 150, 250]), 200);
+    expect(RivalStatsCalculator.averageAccuracy([null, 50, 101]), 76);
+    expect(RivalStatsCalculator.averageAccuracy([null, -1]), 0);
+    expect(RivalStatsCalculator.roundedWinRate(wins: 1, total: 2), 50);
+    expect(RivalStatsCalculator.roundedWinRate(wins: 2, total: 3), 67);
+    expect(RivalStatsCalculator.roundedWinRate(wins: 0, total: 0), 0);
   });
 
   test('serializes and restores a match record', () {
