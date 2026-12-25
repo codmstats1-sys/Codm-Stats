@@ -27,6 +27,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/rival_offline_screen.webp
     - assets/avatars/
     - assets/profile_avatars/
     - assets/metric_icons/ # Official metric icon assets are Base64-wrapped PNGs.
