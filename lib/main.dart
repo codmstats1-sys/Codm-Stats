@@ -2980,7 +2980,12 @@ class _RecentResult extends StatelessWidget {
               future: _MapArtwork.imageFor(record!.map),
               builder: (context, snapshot) => snapshot.data == null
                 ? const ColoredBox(color: CodmColors.panel)
-                : Image.memory(snapshot.data!, fit: BoxFit.cover),
+                : Image.memory(
+                    snapshot.data!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) =>
+                      const ColoredBox(color: CodmColors.panel),
+                  ),
             )
           else
             const ColoredBox(color: CodmColors.panel),
