@@ -21,16 +21,6 @@ import 'widgets/match_batch_queue.dart' show MatchBatchQueue;
 import 'theme/codm_theme.dart';
 import 'package:public_file_saver/public_file_saver.dart';
 
-String _displayMapName(String? value) {
-  final normalized = (value ?? '').trim().toUpperCase();
-  const unknownAliases = {
-    '', 'DESCONHECIDO', 'MAPA DESCONHECIDO', 'UNKNOWN',
-    'MAPA NÃO IDENTIFICADO', 'NÃO IDENTIFICADO',
-    'MAP NOT IDENTIFIED', 'MAPA NO IDENTIFICADO', 'DESCONOCIDO',
-  };
-  return unknownAliases.contains(normalized) ? 'NÃO IDENTIFICADO' : normalized;
-}
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Keep Android status bar and navigation controls visible throughout the app.
