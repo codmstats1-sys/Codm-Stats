@@ -29,17 +29,17 @@ Future<void> main() async {
     SystemUiMode.manual,
     overlays: const [SystemUiOverlay.top, SystemUiOverlay.bottom],
   );
-  runApp(const CodmStartupGate());
+  runApp(const RivalStartupGate());
 }
 
-class CodmStartupGate extends StatefulWidget {
-  const CodmStartupGate({super.key});
+class RivalStartupGate extends StatefulWidget {
+  const RivalStartupGate({super.key});
 
   @override
-  State<CodmStartupGate> createState() => _CodmStartupGateState();
+  State<RivalStartupGate> createState() => _RivalStartupGateState();
 }
 
-class _CodmStartupGateState extends State<CodmStartupGate>
+class _RivalStartupGateState extends State<RivalStartupGate>
     with TickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _progress = AnimationController(
     vsync: this,
@@ -201,8 +201,8 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       return MaterialApp(
         title: 'RIVAL',
         debugShowCheckedModeBanner: false,
-        theme: CodmTheme.dark,
-        home: CodmOfflineAccessScreen(
+        theme: RivalTheme.dark,
+        home: RivalOfflineAccessScreen(
           checking: _checkingConnection,
           onRetry: _initialize,
           language: _offlineLanguage,
@@ -216,8 +216,8 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       return MaterialApp(
         title: 'RIVAL',
         debugShowCheckedModeBanner: false,
-        theme: CodmTheme.dark,
-        home: CodmOfflineAccessScreen(
+        theme: RivalTheme.dark,
+        home: RivalOfflineAccessScreen(
           checking: _checkingConnection,
           onRetry: _initialize,
           language: _offlineLanguage,
@@ -227,8 +227,8 @@ class _CodmStartupGateState extends State<CodmStartupGate>
     return MaterialApp(
       title: 'RIVAL',
       debugShowCheckedModeBanner: false,
-      theme: CodmTheme.dark,
-      home: CodmStartupScreen(
+      theme: RivalTheme.dark,
+      home: RivalStartupScreen(
         progress: _progress,
         rings: _rings,
         version: _appVersion,
@@ -238,8 +238,8 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   }
 }
 
-class CodmOfflineAccessScreen extends StatelessWidget {
-  const CodmOfflineAccessScreen({
+class RivalOfflineAccessScreen extends StatelessWidget {
+  const RivalOfflineAccessScreen({
     super.key, required this.checking, required this.onRetry, required this.language,
   });
   final bool checking;
@@ -396,8 +396,8 @@ class CodmOfflineAccessScreen extends StatelessWidget {
   }
 }
 
-class CodmStartupScreen extends StatelessWidget {
-  const CodmStartupScreen({super.key, required this.progress, required this.rings, required this.version, required this.language});
+class RivalStartupScreen extends StatelessWidget {
+  const RivalStartupScreen({super.key, required this.progress, required this.rings, required this.version, required this.language});
   final Animation<double> progress, rings;
   final String version, language;
 
@@ -631,32 +631,32 @@ class RivalApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
         title: 'RIVAL',
         debugShowCheckedModeBanner: false,
-        theme: CodmTheme.dark,
-        home: CodmHomePage(repository: MatchRepository(preferences)),
+        theme: RivalTheme.dark,
+        home: RivalHomePage(repository: MatchRepository(preferences)),
       );
 }
 
-enum CodmSection {
+enum RivalSection {
   matches('Partidas', Icons.sports_esports_outlined),
   profile('Perfil', Icons.person_outline),
   analysis('Análise', Icons.analytics_outlined),
   backups('Backups', Icons.backup_outlined),
   about('Sobre', Icons.info_outline);
 
-  const CodmSection(this.fallback, this.icon);
+  const RivalSection(this.fallback, this.icon);
   final String fallback;
   final IconData icon;
 }
 
-class CodmHomePage extends StatefulWidget {
-  const CodmHomePage({super.key, required this.repository});
+class RivalHomePage extends StatefulWidget {
+  const RivalHomePage({super.key, required this.repository});
   final MatchRepository repository;
 
   @override
-  State<CodmHomePage> createState() => _CodmHomePageState();
+  State<RivalHomePage> createState() => _RivalHomePageState();
 }
 
-class _CodmHomePageState extends State<CodmHomePage>
+class _RivalHomePageState extends State<RivalHomePage>
     with SingleTickerProviderStateMixin {
   int _selectedIndex = 0;
   int _profileIntroVersion = 0;
@@ -833,7 +833,7 @@ class _CodmHomePageState extends State<CodmHomePage>
             SliverToBoxAdapter(
               child: SizedBox(
                 height: headerHeight,
-                child: _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
+                child: _RivalHeader(language: _language, onLanguageChanged: _setLanguage),
               ),
             ),
           ],
@@ -846,7 +846,7 @@ class _CodmHomePageState extends State<CodmHomePage>
           ),
         ),
       ),
-      bottomNavigationBar: _CodmBottomNavigation(
+      bottomNavigationBar: _RivalBottomNavigation(
         selectedIndex: _selectedIndex,
         labels: labels,
         onSelected: (index) {
@@ -929,7 +929,7 @@ class _TrophyPulseState extends State<_TrophyPulse>
         final bytes = snapshot.data;
         if (bytes == null) {
           return Icon(Icons.emoji_events_outlined,
-            color: CodmColors.accent, size: widget.size);
+            color: RivalColors.accent, size: widget.size);
         }
         return Image.memory(bytes, width: widget.size, height: widget.size,
           fit: BoxFit.contain, gaplessPlayback: true);
@@ -1171,8 +1171,8 @@ class _InstagramGlyphPainter extends CustomPainter {
       oldDelegate.color != color;
 }
 
-class _CodmHeader extends StatelessWidget {
-  const _CodmHeader({required this.language, required this.onLanguageChanged});
+class _RivalHeader extends StatelessWidget {
+  const _RivalHeader({required this.language, required this.onLanguageChanged});
   final String language;
   final ValueChanged<String> onLanguageChanged;
 
@@ -1342,7 +1342,7 @@ class _CodmHeader extends StatelessWidget {
             ),
             const SizedBox(width: 7),
             _HeaderControlPulse(
-              color: CodmColors.accent,
+              color: RivalColors.accent,
               child: Material(
                 color: const Color(0xDD071522),
                 borderRadius: BorderRadius.circular(9),
@@ -1354,10 +1354,10 @@ class _CodmHeader extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(9),
-                      border: Border.all(color: CodmColors.line),
+                      border: Border.all(color: RivalColors.line),
                     ),
                     child: Text(language.toUpperCase(), style: const TextStyle(
-                      color: CodmColors.text,
+                      color: RivalColors.text,
                       fontSize: 10,
                       fontWeight: FontWeight.w900,
                     )),
@@ -1424,8 +1424,8 @@ class _HeaderControlPulseState extends State<_HeaderControlPulse>
   );
 }
 
-class _CodmBottomNavigation extends StatelessWidget {
-  const _CodmBottomNavigation({
+class _RivalBottomNavigation extends StatelessWidget {
+  const _RivalBottomNavigation({
     required this.selectedIndex, required this.labels, required this.onSelected,
   });
   final int selectedIndex;
@@ -1436,11 +1436,11 @@ class _CodmBottomNavigation extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         height: 74,
         decoration: const BoxDecoration(
-          color: CodmColors.background,
-          border: Border(top: BorderSide(color: CodmColors.line)),
+          color: RivalColors.background,
+          border: Border(top: BorderSide(color: RivalColors.line)),
         ),
         child: Row(children: [
-          for (var i = 0; i < CodmSection.values.length; i++)
+          for (var i = 0; i < RivalSection.values.length; i++)
             Expanded(child: InkWell(
               onTap: () => onSelected(i),
               // Remove somente o retângulo de feedback ao tocar; preserva
@@ -1451,10 +1451,10 @@ class _CodmBottomNavigation extends StatelessWidget {
               focusColor: Colors.transparent,
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(
-                  CodmSection.values[i].icon,
+                  RivalSection.values[i].icon,
                   key: ValueKey('nav-icon-$i'),
                   size: 22,
-                  color: selectedIndex == i ? CodmColors.accent : CodmColors.text,
+                  color: selectedIndex == i ? RivalColors.accent : RivalColors.text,
                 ),
                 const SizedBox(height: 4),
                 AnimatedDefaultTextStyle(
@@ -1462,7 +1462,7 @@ class _CodmBottomNavigation extends StatelessWidget {
                   curve: Curves.easeOut,
                   style: TextStyle(fontSize: selectedIndex == i ? 9.5 : 9,
                     fontWeight: FontWeight.w700,
-                    color: selectedIndex == i ? CodmColors.accent : CodmColors.text),
+                    color: selectedIndex == i ? RivalColors.accent : RivalColors.text),
                   child: Text(labels[i], maxLines: 1, overflow: TextOverflow.ellipsis),
                 ),
                 const SizedBox(height: 3),
@@ -1471,7 +1471,7 @@ class _CodmBottomNavigation extends StatelessWidget {
                   curve: Curves.easeOutCubic,
                   width: selectedIndex == i ? 18 : 0, height: 2,
                   decoration: BoxDecoration(
-                    color: CodmColors.accent,
+                    color: RivalColors.accent,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -1617,7 +1617,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: CodmColors.panel,
+        backgroundColor: RivalColors.panel,
         title: Text(widget.strings('confirmDelete')),
         content: Text(widget.strings('deleteWarning')),
         actions: [
@@ -1628,7 +1628,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             child: Text(widget.strings('cancel')),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
+            style: FilledButton.styleFrom(backgroundColor: RivalColors.loss),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(widget.strings('delete')),
           ),
@@ -1657,7 +1657,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: CodmColors.panel,
+        backgroundColor: RivalColors.panel,
         title: Text(widget.strings('confirmDelete')),
         content: Text(confirmationText),
         actions: [
@@ -1673,7 +1673,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           FilledButton(
             key: const Key('history-month-delete-confirm'),
             style: FilledButton.styleFrom(
-              backgroundColor: CodmColors.loss,
+              backgroundColor: RivalColors.loss,
               foregroundColor: Colors.white,
               textStyle: const TextStyle(fontWeight: FontWeight.w900),
             ),
@@ -1710,7 +1710,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: CodmColors.panel,
+        backgroundColor: RivalColors.panel,
         title: Text(widget.strings('deleteAllTitle')),
         content: Text(widget.strings('deleteAllWarning')),
         actions: [
@@ -1721,7 +1721,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             child: Text(widget.strings('cancel')),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
+            style: FilledButton.styleFrom(backgroundColor: RivalColors.loss),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(widget.strings('deleteAll')),
           ),
@@ -1785,7 +1785,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Icon(icon, color: CodmColors.accent, size: 19),
+        Icon(icon, color: RivalColors.accent, size: 19),
         const SizedBox(width: 7),
         Expanded(child: Text(title,
           softWrap: true,
@@ -1793,7 +1793,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             fontSize: 11, height: 1.15, fontWeight: FontWeight.w900))),
       ]),
       const SizedBox(height: 5),
-      const Divider(color: CodmColors.accent, thickness: 1, height: 1),
+      const Divider(color: RivalColors.accent, thickness: 1, height: 1),
       const SizedBox(height: 7),
       child,
     ]),
@@ -1813,7 +1813,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: CodmColors.line.withValues(alpha:.9)),
+            borderSide: BorderSide(color: RivalColors.line.withValues(alpha:.9)),
           ),
         ),
       ),
@@ -1844,7 +1844,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           maxLines: 2,
           softWrap: true,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: CodmColors.muted,
+          style: const TextStyle(color: RivalColors.muted,
             fontSize: 8, height: 1.05, fontWeight: FontWeight.w800))),
       ]),
       SizedBox(
@@ -1896,7 +1896,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             style: TextStyle(color: selected ? color : Colors.white,
               fontSize: 11, fontWeight: FontWeight.w900))),
           Icon(selected ? Icons.check_circle : Icons.radio_button_unchecked,
-            color: selected ? color : CodmColors.muted, size: 16),
+            color: selected ? color : RivalColors.muted, size: 16),
         ]),
       ),
     );
@@ -1928,14 +1928,14 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       Padding(
         padding: const EdgeInsets.only(bottom: 8, top: 1),
         child: Row(children: [
-          const Icon(Icons.assignment_add, color: CodmColors.accent, size: 24),
+          const Icon(Icons.assignment_add, color: RivalColors.accent, size: 24),
           const SizedBox(width: 9),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(s('manualEntryTitle'), style: const TextStyle(
               color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900,
             )),
             Text(s('manualEntrySubtitle'), style: const TextStyle(
-              color: CodmColors.muted, fontSize: 11, fontWeight: FontWeight.w600,
+              color: RivalColors.muted, fontSize: 11, fontWeight: FontWeight.w600,
             )),
           ])),
         ]),
@@ -1985,13 +1985,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                     key: const Key('manual-entry-map'),
                     isExpanded: true,
                     initialValue: _map.isEmpty ? null : _map,
-                    dropdownColor: CodmColors.panel2,
+                    dropdownColor: RivalColors.panel2,
                     decoration: InputDecoration(
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: CodmColors.line.withValues(alpha:.9)),
+                        borderSide: BorderSide(color: RivalColors.line.withValues(alpha:.9)),
                       ),
                     ),
                     items: _maps.map((m) => DropdownMenuItem(value: m,
@@ -2014,15 +2014,15 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             Expanded(child: _manualMetricField(_deaths, s('deaths'), const Color(0xFFFF416C),
               key: const Key('manual-entry-deaths'))),
             const SizedBox(width: 8),
-            Expanded(child: _manualMetricField(_assists, s('assists'), CodmColors.accent,
+            Expanded(child: _manualMetricField(_assists, s('assists'), RivalColors.accent,
               key: const Key('manual-entry-assists'))),
           ])),
           const SizedBox(height: 10),
           _manualGroup(Icons.track_changes, s('matchStatistics'), Row(children: [
-            Expanded(child: _manualMetricField(_impact, s('impact'), CodmColors.accent,
+            Expanded(child: _manualMetricField(_impact, s('impact'), RivalColors.accent,
               key: const Key('manual-entry-impact'))),
             const SizedBox(width: 7),
-            Expanded(child: _manualMetricField(_accuracy, s('accuracy'), CodmColors.accent,
+            Expanded(child: _manualMetricField(_accuracy, s('accuracy'), RivalColors.accent,
               hint: '20.9', key: const Key('manual-entry-accuracy'))),
           ])),
           const SizedBox(height: 10),
@@ -2042,11 +2042,11 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               textStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
             ),
             onPressed: _save,
-            icon: const Icon(Icons.save_outlined, color: CodmColors.accent, size: 19),
+            icon: const Icon(Icons.save_outlined, color: RivalColors.accent, size: 19),
             label: Text(s('save')),
           )),
           const SizedBox(height: 8),
-          Text(s('required'), style: const TextStyle(color: CodmColors.muted, fontSize: 10)),
+          Text(s('required'), style: const TextStyle(color: RivalColors.muted, fontSize: 10)),
         ],
       )),
       const SizedBox(height: 18),
@@ -2056,7 +2056,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           TextButton.icon(
             key: const Key('history-delete-all'),
             onPressed: _deleteAllHistory,
-            style: TextButton.styleFrom(foregroundColor: CodmColors.loss,
+            style: TextButton.styleFrom(foregroundColor: RivalColors.loss,
               visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 7)),
             icon: const Icon(Icons.delete_sweep_outlined, size: 17),
             label: Text(s('deleteAll'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
@@ -2067,17 +2067,17 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         Padding(padding: const EdgeInsets.only(bottom: 9), child: TextField(
           key: const Key('history-search'), controller: _historySearchController,
           onChanged: (_) => setState(() => _historyVisibleCounts.clear()),
-          style: const TextStyle(color: CodmColors.text, fontSize: 12),
+          style: const TextStyle(color: RivalColors.text, fontSize: 12),
           decoration: InputDecoration(
             hintText: s.language == 'en' ? 'SEARCH MAP, MODE OR RESULT' : s.language == 'es' ? 'BUSCAR MAPA, MODO O RESULTADO' : 'BUSCAR MAPA, MODO OU RESULTADO',
-            prefixIcon: const Icon(Icons.search, color: CodmColors.accent, size: 18), isDense: true, filled: true, fillColor: CodmColors.panel,
+            prefixIcon: const Icon(Icons.search, color: RivalColors.accent, size: 18), isDense: true, filled: true, fillColor: RivalColors.panel,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: CodmColors.line)),
-            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: CodmColors.line)),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: RivalColors.line)),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: RivalColors.line)),
           ),
         )),
       if (widget.records.isEmpty)
-        _Panel(child: Text(s('noMatches'), style: const TextStyle(color: CodmColors.muted)))
+        _Panel(child: Text(s('noMatches'), style: const TextStyle(color: RivalColors.muted)))
       else ..._buildHistoryGroups(context, s),
     ]);
   }
@@ -2099,7 +2099,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     if (groups.isEmpty) {
       return [_Panel(child: Text(
         s.language == 'en' ? 'NO MATCHES FOUND' : s.language == 'es' ? 'NO SE ENCONTRARON PARTIDAS' : 'NENHUMA PARTIDA ENCONTRADA',
-        style: const TextStyle(color: CodmColors.muted)))];
+        style: const TextStyle(color: RivalColors.muted)))];
     }
     return [
       for (var groupIndex = 0; groupIndex < monthKeys.length; groupIndex++)
@@ -2114,11 +2114,11 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                 initiallyExpanded: groupIndex == 0,
                 tilePadding: const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
                 childrenPadding: const EdgeInsets.fromLTRB(13, 0, 13, 14),
-                leading: const Icon(Icons.calendar_month, color: CodmColors.accent, size: 17),
+                leading: const Icon(Icons.calendar_month, color: RivalColors.accent, size: 17),
                 title: Text(_historyMonthLabel(monthKeys[groupIndex], s.language),
-                  style: const TextStyle(color: CodmColors.text, fontSize: 11, fontWeight: FontWeight.w900)),
+                  style: const TextStyle(color: RivalColors.text, fontSize: 11, fontWeight: FontWeight.w900)),
                 subtitle: Text('${groups[monthKeys[groupIndex]]!.length} ${s('matches').toLowerCase()}',
-                  style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                  style: const TextStyle(color: RivalColors.muted, fontSize: 9)),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -2130,10 +2130,10 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                         _deleteHistoryMonth(monthKeys[groupIndex]);
                       },
                       icon: Icons.delete_rounded,
-                      color: CodmColors.loss,
+                      color: RivalColors.loss,
                     ),
                     const SizedBox(width: 5),
-                    const Icon(Icons.expand_more, color: CodmColors.muted, size: 20),
+                    const Icon(Icons.expand_more, color: RivalColors.muted, size: 20),
                   ],
                 ),
                 children: [
@@ -2157,7 +2157,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                       onPressed: () => setState(() => _historyVisibleCounts[monthKeys[groupIndex]] = (_historyVisibleCounts[monthKeys[groupIndex]] ?? 30) + 30),
                       icon: const Icon(Icons.expand_more, size: 17),
                       label: Text(s.language == 'en' ? 'LOAD 30 MORE' : s.language == 'es' ? 'CARGAR 30 MÁS' : 'CARREGAR MAIS 30'),
-                      style: OutlinedButton.styleFrom(foregroundColor: CodmColors.accent, side: const BorderSide(color: CodmColors.line)),
+                      style: OutlinedButton.styleFrom(foregroundColor: RivalColors.accent, side: const BorderSide(color: RivalColors.line)),
                     )),
                 ],
               ),
@@ -2208,14 +2208,14 @@ class ProfileScreen extends StatelessWidget {
     // O HTML inclui toda Precisão finita não negativa, sem teto adicional de 100.
     final accuracy = RivalStatsCalculator.averageAccuracy(valid.map((r) => r.accuracy));
     final kdColor = _indicatorColor(RivalStatsCalculator.kdLevel(kd));
-    final impactColor = impacts.isEmpty ? CodmColors.ringTrack
+    final impactColor = impacts.isEmpty ? RivalColors.ringTrack
         : _indicatorColor(RivalStatsCalculator.impactLevel(impactAvg));
     // Taxa de vitórias: abaixo de 50% = vermelho; exatamente 50% = amarelo; acima de 50% = verde.
     final winRateColor = roundedRate < 50
-        ? CodmColors.indicatorBad
+        ? RivalColors.indicatorBad
         : roundedRate == 50
-            ? CodmColors.indicatorMedium
-            : CodmColors.indicatorGood;
+            ? RivalColors.indicatorMedium
+            : RivalColors.indicatorGood;
     return LayoutBuilder(
       builder: (context, constraints) {
         // Nunca reduzir a escala do Perfil para fazê-lo caber.
@@ -2252,9 +2252,9 @@ class ProfileScreen extends StatelessWidget {
             ]),
           const SizedBox(height: 7),
           Row(key: const Key('profile-main-metrics-row'), children: [
-            Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: CodmColors.good, led: true)),
+            Expanded(child: _ProfileNumber(value: wins.toString(), label: strings('wins'), color: RivalColors.good, led: true)),
             const SizedBox(width: 5),
-            Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: CodmColors.loss, led: true)),
+            Expanded(child: _ProfileNumber(value: losses.toString(), label: strings('losses'), color: RivalColors.loss, led: true)),
             const SizedBox(width: 5),
             Expanded(child: _ProfileNumber(value: kills.toString(), label: strings('totalKills'))),
             const SizedBox(width: 5),
@@ -2275,8 +2275,8 @@ class ProfileScreen extends StatelessWidget {
         visualDensity: const VisualDensity(horizontal: 0, vertical: -2),
         tilePadding: const EdgeInsets.symmetric(horizontal: 9),
         childrenPadding: const EdgeInsets.fromLTRB(9, 2, 9, 8),
-        iconColor: CodmColors.accent,
-        collapsedIconColor: CodmColors.accent,
+        iconColor: RivalColors.accent,
+        collapsedIconColor: RivalColors.accent,
         backgroundColor: const Color(0xFF081A28),
         collapsedBackgroundColor: const Color(0xFF081A28),
         shape: RoundedRectangleBorder(
@@ -2312,15 +2312,15 @@ class ProfileScreen extends StatelessWidget {
         children: [
           _IndicatorHelp(title: strings('kd'), description: strings('normalKdHelp'),
               ranges: [
-                ('0.00–1.29', CodmColors.indicatorBad),
-                ('1.30–1.49', CodmColors.indicatorMedium),
-                (strings.language == 'en' ? '1.50 OR HIGHER' : strings.language == 'es' ? '1.50 O MÁS' : '1.50 OU MAIS', CodmColors.indicatorGood),
+                ('0.00–1.29', RivalColors.indicatorBad),
+                ('1.30–1.49', RivalColors.indicatorMedium),
+                (strings.language == 'en' ? '1.50 OR HIGHER' : strings.language == 'es' ? '1.50 O MÁS' : '1.50 OU MAIS', RivalColors.indicatorGood),
               ]),
           _IndicatorHelp(title: strings('impactKd'), description: strings('impactKdHelp'),
               ranges: [
-                ('0.00–1.39', CodmColors.indicatorBad),
-                ('1.40–1.59', CodmColors.indicatorMedium),
-                (strings.language == 'en' ? '1.60 OR HIGHER' : strings.language == 'es' ? '1.60 O MÁS' : '1.60 OU MAIS', CodmColors.indicatorGood),
+                ('0.00–1.39', RivalColors.indicatorBad),
+                ('1.40–1.59', RivalColors.indicatorMedium),
+                (strings.language == 'en' ? '1.60 OR HIGHER' : strings.language == 'es' ? '1.60 O MÁS' : '1.60 OU MAIS', RivalColors.indicatorGood),
               ]),
           _IndicatorHelp(title: strings('wins'), description: strings('winRateHelp'), ranges: const []),
         ],
@@ -2498,7 +2498,7 @@ class _CompetitivePanel extends StatelessWidget {
   Future<void> _editGoal(BuildContext context) async {
     final controller = TextEditingController(text: RivalStatsCalculator.formatKd(kdGoal));
     final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
-      backgroundColor: CodmColors.panel, title: Text(strings('editKdGoal')),
+      backgroundColor: RivalColors.panel, title: Text(strings('editKdGoal')),
       content: TextField(controller: controller, autofocus: true,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         decoration: const InputDecoration(hintText: '1.50')),
@@ -2561,8 +2561,8 @@ class _CompetitivePanel extends StatelessWidget {
     final trend = !hasTrend ? '—' :
         delta > .05 ? strings('upTrend') :
         delta < -.05 ? strings('downTrend') : strings('stableTrend');
-    final trendColor = delta > .05 ? CodmColors.accent :
-        delta < -.05 ? CodmColors.loss : CodmColors.muted;
+    final trendColor = delta > .05 ? RivalColors.accent :
+        delta < -.05 ? RivalColors.loss : RivalColors.muted;
     final goalComplete = records.isNotEmpty && overall >= kdGoal;
     final goalNote = records.isEmpty ? strings('goalEmpty') :
         goalComplete ? strings('goalAchieved') :
@@ -2586,7 +2586,7 @@ class _CompetitivePanel extends StatelessWidget {
         SizedBox(width: compact ? 6 : 10),
         Expanded(child: Text(strings('premiumTitle'),
             style: TextStyle(fontSize: compact ? 13 : 15, fontWeight: FontWeight.w900,
-                letterSpacing: .55, color: CodmColors.text))),
+                letterSpacing: .55, color: RivalColors.text))),
         Material(
           color: Colors.transparent,
           child: InkWell(
@@ -2622,11 +2622,11 @@ class _CompetitivePanel extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 begin: Alignment.topLeft, end: Alignment.bottomRight,
-                colors: [CodmColors.panel2, CodmColors.panel, CodmColors.panel2]),
+                colors: [RivalColors.panel2, RivalColors.panel, RivalColors.panel2]),
               borderRadius: BorderRadius.circular(compact ? 13 : 20),
-              border: Border.all(color: CodmColors.accent, width: compact ? 1.15 : 1.6),
+              border: Border.all(color: RivalColors.accent, width: compact ? 1.15 : 1.6),
               boxShadow: [
-                BoxShadow(color: CodmColors.accent.withValues(alpha: .12),
+                BoxShadow(color: RivalColors.accent.withValues(alpha: .12),
                   blurRadius: compact ? 12 : 20, spreadRadius: .35),
                 const BoxShadow(color: Color(0xAA000000), blurRadius: 12,
                   offset: Offset(0, 5)),
@@ -2635,22 +2635,22 @@ class _CompetitivePanel extends StatelessWidget {
               Positioned(left: compact ? 34 : 46, right: compact ? 34 : 46, top: 0,
                 child: Container(height: 1.4,
                   decoration: const BoxDecoration(gradient: LinearGradient(colors: [
-                    Color(0x0000DFFF), CodmColors.accent, Color(0x0000DFFF)])))),
+                    Color(0x0000DFFF), RivalColors.accent, Color(0x0000DFFF)])))),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Container(width: compact ? 28 : 38, height: compact ? 28 : 38,
                     decoration: BoxDecoration(
-                      color: CodmColors.panel,
+                      color: RivalColors.panel,
                       borderRadius: BorderRadius.circular(compact ? 7 : 10),
-                      border: Border.all(color: CodmColors.accent.withValues(alpha: .82)),
-                      boxShadow: [BoxShadow(color: CodmColors.accent.withValues(alpha: .2),
+                      border: Border.all(color: RivalColors.accent.withValues(alpha: .82)),
+                      boxShadow: [BoxShadow(color: RivalColors.accent.withValues(alpha: .2),
                         blurRadius: 9)]),
                     child: Icon(Icons.bar_chart_rounded,
-                      color: CodmColors.accent, size: compact ? 20 : 27)),
+                      color: RivalColors.accent, size: compact ? 20 : 27)),
                   SizedBox(width: compact ? 8 : 12),
                   Expanded(child: Text(strings('lastFive').toUpperCase(),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: CodmColors.text,
+                    style: const TextStyle(color: RivalColors.text,
                       fontSize: 17, letterSpacing: .8, fontWeight: FontWeight.w900).copyWith(
                         fontSize: compact ? 11 : 17, letterSpacing: compact ? .35 : .8))),
 
@@ -2692,7 +2692,7 @@ class _CompetitivePanel extends StatelessWidget {
                     Text(recent.isEmpty ? '—' : RivalStatsCalculator.formatKd(recentKd),
                       style: TextStyle(fontSize: compact ? 18 : 23,
                         height: 1.05, fontWeight: FontWeight.w900,
-                        color: CodmColors.text)),
+                        color: RivalColors.text)),
                     if (hasComparison)
                       Text('${delta > 0 ? '+' : ''}${RivalStatsCalculator.formatKd(delta.abs())}',
                         style: TextStyle(fontSize: compact ? 9 : 11,
@@ -2705,7 +2705,7 @@ class _CompetitivePanel extends StatelessWidget {
                 recent.isEmpty ? strings('noMatches')
                   : '${recent.length}${strings('recentAvailable')}',
                 textAlign: TextAlign.end,
-                style: TextStyle(color: CodmColors.muted,
+                style: TextStyle(color: RivalColors.muted,
                   fontSize: compact ? 8 : 10, height: 1.35))),
             ]),
           ),
@@ -2727,7 +2727,7 @@ class _CompetitivePanel extends StatelessWidget {
       SizedBox(height: compact ? 5 : 10),
       Container(key: const Key('competitive-goal-card'),
         padding: EdgeInsets.all(compact ? 7 : 13),
-        decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(compact ? 12 : 19),
+        decoration: BoxDecoration(color: RivalColors.panel2, borderRadius: BorderRadius.circular(compact ? 12 : 19),
             border: Border.all(color: const Color(0xC700DFFF)),
             gradient: const LinearGradient(colors: [Color(0xFF0B2030), Color(0xFF071522)])),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -2735,19 +2735,19 @@ class _CompetitivePanel extends StatelessWidget {
             Expanded(child: Row(children: [
               const Text('🎯', style: TextStyle(fontSize: 15)), const SizedBox(width: 7),
               Expanded(child: Text(strings('competitiveGoal'), style: TextStyle(
-                  color: CodmColors.accent, fontWeight: FontWeight.w900, fontSize: compact ? 10 : 13, letterSpacing: .2))),
+                  color: RivalColors.accent, fontWeight: FontWeight.w900, fontSize: compact ? 10 : 13, letterSpacing: .2))),
             ])),
             TextButton(onPressed: () => _editGoal(context),
               style: TextButton.styleFrom(minimumSize: Size.zero,
                 padding: EdgeInsets.symmetric(horizontal: compact ? 7 : 12, vertical: compact ? 4 : 7),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999),
-                    side: const BorderSide(color: CodmColors.line))),
+                    side: const BorderSide(color: RivalColors.line))),
               child: Text(strings('editGoal').toUpperCase(), style: TextStyle(
-                  fontSize: compact ? 8 : 10, fontWeight: FontWeight.w800, color: CodmColors.text))),
+                  fontSize: compact ? 8 : 10, fontWeight: FontWeight.w800, color: RivalColors.text))),
           ]),
           SizedBox(height: compact ? 4 : 10),
-          RichText(text: TextSpan(style: TextStyle(color: CodmColors.text,
+          RichText(text: TextSpan(style: TextStyle(color: RivalColors.text,
               fontSize: compact ? 11 : 14, fontWeight: FontWeight.w700),
             children: [TextSpan(text: strings('goalPrefix')), TextSpan(text: RivalStatsCalculator.formatKd(kdGoal))])),
           SizedBox(height: compact ? 4 : 12),
@@ -2764,15 +2764,15 @@ class _CompetitivePanel extends StatelessWidget {
           SizedBox(height: compact ? 5 : 12),
           ClipRRect(borderRadius: BorderRadius.circular(20),
             child: LinearProgressIndicator(minHeight: compact ? 5 : 8, value: progress / 100,
-              backgroundColor: CodmColors.line,
-              valueColor: const AlwaysStoppedAnimation(CodmColors.accent))),
+              backgroundColor: RivalColors.line,
+              valueColor: const AlwaysStoppedAnimation(RivalColors.accent))),
           SizedBox(height: compact ? 4 : 10),
-          Text(goalNote, style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 11, height: 1.25)),
+          Text(goalNote, style: TextStyle(color: RivalColors.muted, fontSize: compact ? 8 : 11, height: 1.25)),
         ]),
       ),
       SizedBox(height: compact ? 4 : 10),
       Text(strings('premiumFootnote'), style: TextStyle(
-          color: CodmColors.muted, fontSize: compact ? 10 : 10, height: compact ? 1.2 : 1.45)),
+          color: RivalColors.muted, fontSize: compact ? 10 : 10, height: compact ? 1.2 : 1.45)),
     ]));
   }
 }
@@ -2784,7 +2784,7 @@ class _PremiumLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(value.toUpperCase(),
       style: TextStyle(fontSize: compact ? 8 : 10, letterSpacing: compact ? .2 : .65,
-          color: CodmColors.muted, height: compact ? 1.2 : 1.35));
+          color: RivalColors.muted, height: compact ? 1.2 : 1.35));
 }
 
 class _GoalValue extends StatelessWidget {
@@ -2796,13 +2796,13 @@ class _GoalValue extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.only(right: compact ? 4 : 8),
     decoration: BoxDecoration(border: Border(
-      right: BorderSide(color: showDivider ? CodmColors.line : Colors.transparent, width: .6))),
+      right: BorderSide(color: showDivider ? RivalColors.line : Colors.transparent, width: .6))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label.toUpperCase(), style: TextStyle(color: CodmColors.muted,
+      Text(label.toUpperCase(), style: TextStyle(color: RivalColors.muted,
           fontSize: compact ? 8 : 10, fontWeight: FontWeight.w700)),
       SizedBox(height: compact ? 2 : 4),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: valueColor ?? CodmColors.text,
+          style: TextStyle(color: valueColor ?? RivalColors.text,
               fontSize: compact ? 16 : 24, height: 1.1, fontWeight: FontWeight.w900)),
     ]),
   );
@@ -2836,7 +2836,7 @@ class _GoalProgressRing extends StatelessWidget {
                 value: 1,
                 strokeWidth: 5.6,
                 backgroundColor: Colors.transparent,
-                valueColor: AlwaysStoppedAnimation(CodmColors.goalTrack),
+                valueColor: AlwaysStoppedAnimation(RivalColors.goalTrack),
               )),
               SizedBox.expand(child: CircularProgressIndicator(
                 key: const Key('goal-ring-progress'),
@@ -2844,7 +2844,7 @@ class _GoalProgressRing extends StatelessWidget {
                 strokeWidth: 5.6,
                 strokeCap: StrokeCap.round,
                 backgroundColor: Colors.transparent,
-                valueColor: const AlwaysStoppedAnimation(CodmColors.accent),
+                valueColor: const AlwaysStoppedAnimation(RivalColors.accent),
               )),
               Text(label, style: TextStyle(
                 color: const Color(0xFFFFFFFF),
@@ -2898,15 +2898,15 @@ class _PremiumMetric extends StatelessWidget {
       border: Border.all(color: const Color(0xB315506A))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(label.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, letterSpacing: .45,
+        style: TextStyle(color: RivalColors.muted, fontSize: compact ? 8 : 10, letterSpacing: .45,
           height: 1.2, fontWeight: FontWeight.w700)),
       SizedBox(height: compact ? 4 : 8),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: valueColor ?? CodmColors.text, fontSize: compact ? 16 : 19,
+        style: TextStyle(color: valueColor ?? RivalColors.text, fontSize: compact ? 16 : 19,
           height: 1.2, fontWeight: FontWeight.w900)),
       SizedBox(height: compact ? 3 : 5),
       Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: CodmColors.muted, fontSize: compact ? 8 : 10, height: 1.2)),
+        style: TextStyle(color: RivalColors.muted, fontSize: compact ? 8 : 10, height: 1.2)),
     ]),
   );
 }
@@ -3349,8 +3349,8 @@ class _RecentResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final empty = record == null;
-    final color = empty ? CodmColors.accent
-        : won ? CodmColors.accent
+    final color = empty ? RivalColors.accent
+        : won ? RivalColors.accent
         : lost ? const Color(0xFFFF3158) : const Color(0xFF9AA7A0);
     final height = compact ? 54.0 : 96.0;
     final result = empty ? '—' : won ? strings('winShort') : lost ? strings('lossShort') : '•';
@@ -3360,7 +3360,7 @@ class _RecentResult extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter, end: Alignment.bottomCenter,
           colors: empty
-            ? const [CodmColors.panel2, CodmColors.panel]
+            ? const [RivalColors.panel2, RivalColors.panel]
             : const [Color(0xFF071522), Color(0xFF030A11)],
         ),
         borderRadius: BorderRadius.circular(compact ? 9 : 15),
@@ -3379,16 +3379,16 @@ class _RecentResult extends StatelessWidget {
             FutureBuilder<Uint8List?>(
               future: _MapArtwork.imageFor(record!.map),
               builder: (context, snapshot) => snapshot.data == null
-                ? const ColoredBox(color: CodmColors.panel)
+                ? const ColoredBox(color: RivalColors.panel)
                 : Image.memory(
                     snapshot.data!,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) =>
-                      const ColoredBox(color: CodmColors.panel),
+                      const ColoredBox(color: RivalColors.panel),
                   ),
             )
           else
-            const ColoredBox(color: CodmColors.panel),
+            const ColoredBox(color: RivalColors.panel),
           if (!empty)
             const DecoratedBox(decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -3408,7 +3408,7 @@ class _RecentResult extends StatelessWidget {
               width: compact ? 18 : 34, height: compact ? 19 : 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: empty ? CodmColors.panel2 : const Color(0xE908100B),
+                color: empty ? RivalColors.panel2 : const Color(0xE908100B),
                 borderRadius: BorderRadius.circular(compact ? 5 : 8),
                 border: Border.all(color: color.withValues(alpha: empty ? .55 : 1),
                   width: compact ? 1 : 1.35),
@@ -3417,7 +3417,7 @@ class _RecentResult extends StatelessWidget {
                     blurRadius: compact ? 5 : 10)],
               ),
               child: Text(result, style: TextStyle(
-                color: empty ? CodmColors.muted : color,
+                color: empty ? RivalColors.muted : color,
                 fontSize: compact ? 11 : 21,
                 height: 1, fontWeight: FontWeight.w900,
               )),
@@ -3430,7 +3430,7 @@ class _RecentResult extends StatelessWidget {
               Text(strings.mapDisplayName(record?.map),
                 maxLines: 1, textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: CodmColors.text,
+                style: TextStyle(color: RivalColors.text,
                   fontSize: compact ? 7.2 : 13, height: 1.05,
                   letterSpacing: compact ? 0 : .45,
                   fontWeight: FontWeight.w900,
@@ -3440,7 +3440,7 @@ class _RecentResult extends StatelessWidget {
               Text(record?.score ?? '—',
                 maxLines: 1, textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: CodmColors.text,
+                style: const TextStyle(color: RivalColors.text,
                   fontSize: 15, height: 1, letterSpacing: .2,
                   fontWeight: FontWeight.w900).copyWith(
                     fontSize: compact ? 8.2 : 15,
@@ -3474,7 +3474,7 @@ class _AvatarButtonClipper extends CustomClipper<Path> {
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
 
-const _codmAvatars = <(int, String)>[
+const _rivalAvatars = <(int, String)>[
   (1, 'Urban Tracker'), (2, 'Artery'), (3, 'Manta Ray'),
   (4, 'Vivian Harris'), (5, 'Kestrel'), (6, 'Alias'),
   (7, 'Outrider'), (8, 'Scylla'), (9, 'Siren'),
@@ -3493,7 +3493,7 @@ class _ProfileHero extends StatelessWidget {
   Future<void> _editName(BuildContext context) async {
     final controller = TextEditingController(text: name);
     final value = await showDialog<String>(context: context, builder: (dialogContext) => AlertDialog(
-      backgroundColor: CodmColors.panel, title: Text(strings('editName')),
+      backgroundColor: RivalColors.panel, title: Text(strings('editName')),
       content: TextField(controller: controller, maxLength: 24, autofocus: true),
       actions: [
         FilledButton(
@@ -3520,7 +3520,7 @@ class _ProfileHero extends StatelessWidget {
     if (value != null) onNameChanged(value);
   }
   Future<void> _chooseAvatar(BuildContext context) async {
-    // Molduras por identidade visual de cada arte, na ordem de _codmAvatars.
+    // Molduras por identidade visual de cada arte, na ordem de _rivalAvatars.
     // Urban Tracker usa bronze metálico inclusive quando selecionada; nunca verde.
     const rarityColors = <Color>[
       Color(0xFFC58A4A), Color(0xFFFF315B), Color(0xFF00DFFF),
@@ -3547,7 +3547,7 @@ class _ProfileHero extends StatelessWidget {
                         fontWeight: FontWeight.w900, letterSpacing: .35),
                       children: [
                         TextSpan(text: split < 0 ? '' : title.substring(0, split + 1),
-                          style: const TextStyle(color: CodmColors.text)),
+                          style: const TextStyle(color: RivalColors.text)),
                         TextSpan(text: split < 0 ? title : title.substring(split + 1),
                           style: const TextStyle(color: Color(0xFF00F52B))),
                       ],
@@ -3555,7 +3555,7 @@ class _ProfileHero extends StatelessWidget {
                   }),
                   const SizedBox(height: 3),
                   Text(strings('avatarSubtitle'), style: const TextStyle(
-                    color: CodmColors.muted, fontSize: 9, fontWeight: FontWeight.w800,
+                    color: RivalColors.muted, fontSize: 9, fontWeight: FontWeight.w800,
                     letterSpacing: .25)),
                 ])),
               Material(
@@ -3577,12 +3577,12 @@ class _ProfileHero extends StatelessWidget {
             Expanded(child: GridView.builder(
               key: const Key('avatar-selection-grid'),
               padding: const EdgeInsets.only(bottom: 8),
-              itemCount: _codmAvatars.length,
+              itemCount: _rivalAvatars.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3, mainAxisSpacing: 9, crossAxisSpacing: 8,
                 childAspectRatio: .92),
               itemBuilder: (context, index) {
-                final avatar = _codmAvatars[index];
+                final avatar = _rivalAvatars[index];
                 final selected = avatarId == avatar.$1;
                 final color = avatar.$1 == 1
                     ? rarityColors[index] // Urban Tracker nunca recebe borda verde, nem selecionada.
@@ -3592,7 +3592,7 @@ class _ProfileHero extends StatelessWidget {
                   side: BorderSide(color: color, width: selected ? 2.2 : 1.25));
                 return Material(
                   key: Key('avatar-option-${avatar.$1}'),
-                  color: CodmColors.panel2,
+                  color: RivalColors.panel2,
                   shape: shape,
                   elevation: selected ? 9 : 1,
                   shadowColor: color.withValues(alpha: selected ? .85 : .18),
@@ -3646,9 +3646,9 @@ class _ProfileHero extends StatelessWidget {
     final avatarSize = narrow ? 40.0 : 44.0;
     return Container(
     padding: EdgeInsets.symmetric(horizontal: narrow ? 9 : 11, vertical: narrow ? 7 : 8),
-    decoration: BoxDecoration(color: CodmColors.panel,
-      gradient: LinearGradient(colors: [CodmColors.accent.withValues(alpha: .16), CodmColors.panel.withValues(alpha: .15)]),
-      border: Border.all(color: CodmColors.line.withValues(alpha: .65)),
+    decoration: BoxDecoration(color: RivalColors.panel,
+      gradient: LinearGradient(colors: [RivalColors.accent.withValues(alpha: .16), RivalColors.panel.withValues(alpha: .15)]),
+      border: Border.all(color: RivalColors.line.withValues(alpha: .65)),
       borderRadius: const BorderRadius.only(topLeft: Radius.circular(17), topRight: Radius.circular(7), bottomRight: Radius.circular(17), bottomLeft: Radius.circular(7))),
     child: Row(children: [
       InkWell(onTap: () => _chooseAvatar(context), borderRadius: BorderRadius.circular(32),
@@ -3659,7 +3659,7 @@ class _ProfileHero extends StatelessWidget {
             height: avatarSize,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: CodmColors.accent, width: 2),
+              border: Border.all(color: RivalColors.accent, width: 2),
             ),
             child: ClipOval(
               child: Image.asset(
@@ -3667,27 +3667,27 @@ class _ProfileHero extends StatelessWidget {
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
                 errorBuilder: (_, __, ___) =>
-                    const Icon(Icons.person, color: CodmColors.accent),
+                    const Icon(Icons.person, color: RivalColors.accent),
               ),
             ),
           ),
           Positioned(right: -1, bottom: -1, child: Container(width: 15, height: 15,
-            decoration: BoxDecoration(color: CodmColors.accent, shape: BoxShape.circle),
-            child: const Icon(Icons.add, size: 10, color: CodmColors.background))),
+            decoration: BoxDecoration(color: RivalColors.accent, shape: BoxShape.circle),
+            child: const Icon(Icons.add, size: 10, color: RivalColors.background))),
         ])),
       const SizedBox(width: 10),
       Expanded(child: Text(name.trim().isEmpty ? strings('player') : name.trim().toUpperCase(),
         maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: CodmColors.text, fontSize: narrow ? 15 : 16, height: 1.15, fontWeight: FontWeight.w900))),
+        style: TextStyle(color: RivalColors.text, fontSize: narrow ? 15 : 16, height: 1.15, fontWeight: FontWeight.w900))),
       const SizedBox(width: 10),
       InkWell(onTap: () => _editName(context), borderRadius: BorderRadius.circular(10),
         child: Container(height: narrow ? 24 : 25,
           padding: EdgeInsets.symmetric(horizontal: narrow ? 6 : 7, vertical: 3),
           alignment: Alignment.center,
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: .06),
-            border: Border.all(color: CodmColors.line), borderRadius: const BorderRadius.only(topLeft: Radius.circular(6), topRight: Radius.circular(2), bottomRight: Radius.circular(6), bottomLeft: Radius.circular(2))),
+            border: Border.all(color: RivalColors.line), borderRadius: const BorderRadius.only(topLeft: Radius.circular(6), topRight: Radius.circular(2), bottomRight: Radius.circular(6), bottomLeft: Radius.circular(2))),
           child: Text(strings('editProfile').toUpperCase(),
-            style: TextStyle(color: CodmColors.text, fontSize: narrow ? 7.5 : 8, fontWeight: FontWeight.w800)))),
+            style: TextStyle(color: RivalColors.text, fontSize: narrow ? 7.5 : 8, fontWeight: FontWeight.w800)))),
     ]),
   );
   }
@@ -3796,7 +3796,7 @@ class _ProfileRing extends StatelessWidget {
         SizedBox(
           height: 19,
           child: FittedBox(fit: BoxFit.scaleDown, child: Text(label.toUpperCase(),
-            maxLines: 1, style: const TextStyle(color: CodmColors.text, fontSize: 9,
+            maxLines: 1, style: const TextStyle(color: RivalColors.text, fontSize: 9,
               fontWeight: FontWeight.w900, letterSpacing: .15))),
         ),
         const SizedBox(height: 3),
@@ -3813,12 +3813,12 @@ class _ProfileRing extends StatelessWidget {
               Positioned.fill(child: IgnorePointer(child: CustomPaint(
                 key: Key('profile-ring-glow-$ringId'),
                 painter: _ProfileRingGlowPainter(
-                  progress: progress, color: color, trackColor: CodmColors.ringTrack),
+                  progress: progress, color: color, trackColor: RivalColors.ringTrack),
               ))),
               SizedBox.expand(child: CircularProgressIndicator(
                 value: 1, strokeWidth: 5,
                 backgroundColor: Colors.transparent,
-                valueColor: const AlwaysStoppedAnimation(CodmColors.ringTrack))),
+                valueColor: const AlwaysStoppedAnimation(RivalColors.ringTrack))),
               SizedBox.expand(child: CircularProgressIndicator(
                 value: progress, strokeWidth: 5, strokeCap: StrokeCap.round,
                 backgroundColor: Colors.transparent,
@@ -3827,14 +3827,14 @@ class _ProfileRing extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   FittedBox(fit: BoxFit.scaleDown, child: Text(display,
-                    style: const TextStyle(color: CodmColors.text, fontSize: 15,
+                    style: const TextStyle(color: RivalColors.text, fontSize: 15,
                       height: 1, fontWeight: FontWeight.w900))),
                   Container(height: 2, width: 34, margin: const EdgeInsets.symmetric(vertical: 4),
-                    decoration: BoxDecoration(color: CodmColors.accent,
+                    decoration: BoxDecoration(color: RivalColors.accent,
                       borderRadius: BorderRadius.circular(4),
-                      boxShadow: [BoxShadow(color: CodmColors.accent.withValues(alpha: .55),
+                      boxShadow: [BoxShadow(color: RivalColors.accent.withValues(alpha: .55),
                         blurRadius: 5)])),
-                  Icon(icon, size: 13, color: CodmColors.text),
+                  Icon(icon, size: 13, color: RivalColors.text),
                 ],
               )),
             ]),
@@ -3886,8 +3886,8 @@ class _ProfileNumber extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 3),
-    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(10),
-      border: Border.all(color: CodmColors.line)),
+    decoration: BoxDecoration(color: RivalColors.panel2, borderRadius: BorderRadius.circular(10),
+      border: Border.all(color: RivalColors.line)),
     child: Column(children: [
       AnimatedSwitcher(
         duration: const Duration(milliseconds: 320),
@@ -3900,7 +3900,7 @@ class _ProfileNumber extends StatelessWidget {
         child: Text(value, key: ValueKey(value), maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 14, height: 1.05, fontWeight: FontWeight.w900,
-            color: color ?? CodmColors.text,
+            color: color ?? RivalColors.text,
             shadows: led && color != null ? [
               Shadow(color: color!.withValues(alpha: .75), blurRadius: 7),
               Shadow(color: color!.withValues(alpha: .38), blurRadius: 13),
@@ -3908,7 +3908,7 @@ class _ProfileNumber extends StatelessWidget {
       ),
       const SizedBox(height: 3),
       Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 8, height: 1.1, color: CodmColors.muted)),
+        style: const TextStyle(fontSize: 8, height: 1.1, color: RivalColors.muted)),
     ]),
   );
 }
@@ -3918,14 +3918,14 @@ class _ProfileMini extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 3),
-    decoration: BoxDecoration(color: CodmColors.panel2, borderRadius: BorderRadius.circular(9),
-      border: Border.all(color: CodmColors.line)),
+    decoration: BoxDecoration(color: RivalColors.panel2, borderRadius: BorderRadius.circular(9),
+      border: Border.all(color: RivalColors.line)),
     child: Column(children: [
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: CodmColors.text)),
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: RivalColors.text)),
       const SizedBox(height: 1),
       Text(label.toUpperCase(), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 8, color: CodmColors.muted)),
+        style: const TextStyle(fontSize: 8, color: RivalColors.muted)),
     ]),
   );
 }
@@ -3933,9 +3933,9 @@ class _ProfileMini extends StatelessWidget {
 class _IndicatorHelp extends StatelessWidget {
   const _IndicatorHelp({required this.title,required this.description,required this.ranges}); final String title; final String description; final List<(String,Color)> ranges;
   @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Text(title.toUpperCase(),style:const TextStyle(color:CodmColors.text,fontSize:11,fontWeight:FontWeight.w900)),const SizedBox(height:4),
-    Text(description,style:const TextStyle(color:CodmColors.muted,fontSize:9.5,height:1.35)),
-    if(ranges.isNotEmpty)...[const SizedBox(height:5),Wrap(spacing:5,runSpacing:4,children:[for(final range in ranges)Container(padding:const EdgeInsets.symmetric(horizontal:6,vertical:3),decoration:BoxDecoration(color:CodmColors.panel2,borderRadius:BorderRadius.circular(7)),child:Row(mainAxisSize:MainAxisSize.min,children:[Container(width:7,height:7,decoration:BoxDecoration(color:range.$2,shape:BoxShape.circle)),const SizedBox(width:5),Text(range.$1,style:const TextStyle(color:CodmColors.text,fontSize:9))]))])],
+    Text(title.toUpperCase(),style:const TextStyle(color:RivalColors.text,fontSize:11,fontWeight:FontWeight.w900)),const SizedBox(height:4),
+    Text(description,style:const TextStyle(color:RivalColors.muted,fontSize:9.5,height:1.35)),
+    if(ranges.isNotEmpty)...[const SizedBox(height:5),Wrap(spacing:5,runSpacing:4,children:[for(final range in ranges)Container(padding:const EdgeInsets.symmetric(horizontal:6,vertical:3),decoration:BoxDecoration(color:RivalColors.panel2,borderRadius:BorderRadius.circular(7)),child:Row(mainAxisSize:MainAxisSize.min,children:[Container(width:7,height:7,decoration:BoxDecoration(color:range.$2,shape:BoxShape.circle)),const SizedBox(width:5),Text(range.$1,style:const TextStyle(color:RivalColors.text,fontSize:9))]))])],
   ]));
 }
 class ProfileMapSection extends StatefulWidget {
@@ -3964,22 +3964,22 @@ class _ProfileMapSectionState extends State<ProfileMapSection> {
     return _Panel(padding: const EdgeInsets.all(9), child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          const Icon(Icons.query_stats, color: CodmColors.accent, size: 17),
+          const Icon(Icons.query_stats, color: RivalColors.accent, size: 17),
           const SizedBox(width: 7),
           Expanded(child: Text(widget.strings('maps'),
-            style: const TextStyle(color: CodmColors.text, fontSize: 13,
+            style: const TextStyle(color: RivalColors.text, fontSize: 13,
               fontWeight: FontWeight.w900))),
           if (performance.length > 3)
             TextButton(key: const Key('profile-maps-toggle'),
               onPressed: () => setState(() => _showAll = !_showAll),
               child: Text(_showAll ? widget.strings('showLess') :
                 widget.strings('showAll'), style: const TextStyle(fontSize: 10,
-                  fontWeight: FontWeight.w900, color: CodmColors.accent))),
+                  fontWeight: FontWeight.w900, color: RivalColors.accent))),
         ]),
         if (performance.isEmpty)
           Padding(padding: const EdgeInsets.symmetric(vertical: 18),
             child: Text(widget.strings('noMapData'), textAlign: TextAlign.center,
-              style: const TextStyle(color: CodmColors.muted, fontSize: 11))),
+              style: const TextStyle(color: RivalColors.muted, fontSize: 11))),
         for (final map in visible)
           _ProfileMapCard(key: ValueKey('profile-map-' + map.map),
             strings: widget.strings, performance: map,
@@ -4009,16 +4009,16 @@ class _ProfileMapCard extends StatelessWidget {
     final wins = records.where(_won).length;
     final losses = records.length - wins;
     final rate = records.isEmpty ? 0 : (wins / records.length * 100).round();
-    final color = rate < 50 ? CodmColors.indicatorBad :
-      rate < 60 ? CodmColors.indicatorMedium : CodmColors.indicatorGood;
+    final color = rate < 50 ? RivalColors.indicatorBad :
+      rate < 60 ? RivalColors.indicatorMedium : RivalColors.indicatorGood;
     final kd = performance.mapKd;
-    final kdColor = kd < 1.30 ? CodmColors.indicatorBad :
-      kd < 1.60 ? CodmColors.indicatorMedium : CodmColors.indicatorGood;
+    final kdColor = kd < 1.30 ? RivalColors.indicatorBad :
+      kd < 1.60 ? RivalColors.indicatorMedium : RivalColors.indicatorGood;
     double average(int Function(MatchRecord) get) => records.isEmpty ? 0 :
       records.fold<int>(0, (sum, r) => sum + get(r)) / records.length;
     final lastFive = records.take(5).toList().reversed.toList();
     return Padding(padding: const EdgeInsets.only(top: 7),
-      child: _HudIntro(child: Container(decoration: BoxDecoration(color: CodmColors.panel2,
+      child: _HudIntro(child: Container(decoration: BoxDecoration(color: RivalColors.panel2,
         border: Border.all(color: color.withValues(alpha: .7)),
         borderRadius: BorderRadius.circular(11),
         boxShadow: [BoxShadow(color: color.withValues(alpha: .08), blurRadius: 8)]),
@@ -4031,27 +4031,27 @@ class _ProfileMapCard extends StatelessWidget {
                   future: _MapArtwork.imageFor(performance.map),
                   builder: (context, snapshot) => SizedBox(width: 92, height: 86,
                     child: snapshot.data == null
-                      ? const ColoredBox(color: CodmColors.panel,
-                        child: Icon(Icons.map_outlined, color: CodmColors.muted))
+                      ? const ColoredBox(color: RivalColors.panel,
+                        child: Icon(Icons.map_outlined, color: RivalColors.muted))
                       : Image.memory(
                           snapshot.data!,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
-                            const ColoredBox(color: CodmColors.panel,
+                            const ColoredBox(color: RivalColors.panel,
                               child: Icon(Icons.map_outlined,
-                                color: CodmColors.muted)),
+                                color: RivalColors.muted)),
                         )))),
               const SizedBox(width: 9),
               Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(strings.mapDisplayName(performance.map), maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: CodmColors.text,
+                    style: const TextStyle(color: RivalColors.text,
                       fontSize: 12, fontWeight: FontWeight.w900)),
                   const SizedBox(height: 4),
                   Text(performance.matches.toString() + ' ' +
                     strings('matches').toLowerCase(),
-                    style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                    style: const TextStyle(color: RivalColors.muted, fontSize: 9)),
                   const SizedBox(height: 4),
                   Text('KD ' + RivalStatsCalculator.formatKd(kd),
                     style: TextStyle(color: kdColor, fontSize: 12,
@@ -4073,21 +4073,21 @@ class _ProfileMapCard extends StatelessWidget {
                       fontSize: 10, fontWeight: FontWeight.w900)),
                   ])),
               Icon(expanded ? Icons.keyboard_arrow_up :
-                Icons.keyboard_arrow_down, color: CodmColors.accent, size: 19),
+                Icons.keyboard_arrow_down, color: RivalColors.accent, size: 19),
               const SizedBox(width: 5),
             ]))),
           if (expanded)
             Container(width: double.infinity,
               padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
               decoration: BoxDecoration(border: Border(top:
-                BorderSide(color: CodmColors.line.withValues(alpha: .8)))),
+                BorderSide(color: RivalColors.line.withValues(alpha: .8)))),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Wrap(spacing: 6, runSpacing: 6, children: [
                     _MapDetailChip(label: strings('wins'), value: wins.toString(),
-                      color: CodmColors.good),
+                      color: RivalColors.good),
                     _MapDetailChip(label: strings('losses'), value: losses.toString(),
-                      color: CodmColors.loss),
+                      color: RivalColors.loss),
                     _MapDetailChip(label: strings('winRate'), value: '$rate%',
                       color: color),
                     _MapDetailChip(label: strings('totalKills'),
@@ -4099,7 +4099,7 @@ class _ProfileMapCard extends StatelessWidget {
                   ]),
                   const SizedBox(height: 9),
                   Text(strings('lastMatchesKd'),
-                    style: const TextStyle(color: CodmColors.muted,
+                    style: const TextStyle(color: RivalColors.muted,
                       fontSize: 9, fontWeight: FontWeight.w900)),
                   const SizedBox(height: 6),
                   Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -4109,14 +4109,14 @@ class _ProfileMapCard extends StatelessWidget {
                         child: Column(children: [
                           Text(RivalStatsCalculator.mapKd(kills: record.kills,
                             deaths: record.deaths).toStringAsFixed(1),
-                            style: const TextStyle(color: CodmColors.text,
+                            style: const TextStyle(color: RivalColors.text,
                               fontSize: 8, fontWeight: FontWeight.w800)),
                           const SizedBox(height: 3),
                           Container(height: 12 + RivalStatsCalculator.mapKd(
                             kills: record.kills, deaths: record.deaths)
                             .clamp(0.0, 4.0) * 10,
                             decoration: BoxDecoration(
-                              color: _won(record) ? CodmColors.good : CodmColors.loss,
+                              color: _won(record) ? RivalColors.good : RivalColors.loss,
                               borderRadius: BorderRadius.circular(3))),
                         ]))),
                   ]),
@@ -4126,7 +4126,7 @@ class _ProfileMapCard extends StatelessWidget {
                     strings('totalKills') + ' · ' +
                     performance.deaths.toString() + ' ' +
                     strings('totalDeaths'),
-                    style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                    style: const TextStyle(color: RivalColors.muted, fontSize: 9)),
                 ])),
         ]))));
   }
@@ -4134,7 +4134,7 @@ class _ProfileMapCard extends StatelessWidget {
 
 class _MapDetailChip extends StatelessWidget {
   const _MapDetailChip({required this.label, required this.value,
-    this.color = CodmColors.text, this.metric});
+    this.color = RivalColors.text, this.metric});
   final String label;
   final String value;
   final Color color;
@@ -4142,8 +4142,8 @@ class _MapDetailChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
-    decoration: BoxDecoration(color: CodmColors.panel,
-      border: Border.all(color: CodmColors.line),
+    decoration: BoxDecoration(color: RivalColors.panel,
+      border: Border.all(color: RivalColors.line),
       borderRadius: BorderRadius.circular(7)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(mainAxisSize: MainAxisSize.min, children: [
@@ -4153,7 +4153,7 @@ class _MapDetailChip extends StatelessWidget {
           fontWeight: FontWeight.w900)),
       ]),
       Text(label.toUpperCase(), style: const TextStyle(
-        color: CodmColors.muted, fontSize: 7)),
+        color: RivalColors.muted, fontSize: 7)),
     ]));
 }
 
@@ -4175,7 +4175,7 @@ class ProfileRecentMatches extends StatelessWidget {
   Future<void> _delete(BuildContext context, MatchRecord record) async {
     final confirmed = await showDialog<bool>(context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: CodmColors.panel,
+        backgroundColor: RivalColors.panel,
         title: Text(strings('confirmDelete')),
         content: Text(strings('deleteWarning')),
         actions: [
@@ -4185,7 +4185,7 @@ class ProfileRecentMatches extends StatelessWidget {
             onPressed: () => Navigator.pop(dialogContext, false),
             child: Text(strings('cancel')),
           ),
-          FilledButton(style: FilledButton.styleFrom(backgroundColor: CodmColors.loss),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: RivalColors.loss),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(strings('delete'))),
         ],
@@ -4200,24 +4200,24 @@ class ProfileRecentMatches extends StatelessWidget {
     return _Panel(padding: const EdgeInsets.all(9), child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          const Icon(Icons.history, color: CodmColors.accent, size: 17),
+          const Icon(Icons.history, color: RivalColors.accent, size: 17),
           const SizedBox(width: 7),
           Expanded(child: Text(strings('recentMatches'),
-            style: const TextStyle(color: CodmColors.text, fontSize: 13,
+            style: const TextStyle(color: RivalColors.text, fontSize: 13,
               fontWeight: FontWeight.w900))),
         ]),
         if (latest.isEmpty)
           Padding(padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(strings('noRecentMatches'), textAlign: TextAlign.center,
-              style: const TextStyle(color: CodmColors.muted, fontSize: 11))),
+              style: const TextStyle(color: RivalColors.muted, fontSize: 11))),
         for (final record in visibleLatest)
           Padding(padding: const EdgeInsets.only(top: 8),
             child: _HudIntro(child: Container(decoration: BoxDecoration(
-              color: CodmColors.panel2,
+              color: RivalColors.panel2,
               border: Border.all(color: _won(record)
-                ? CodmColors.good.withValues(alpha: .8)
-                : _lost(record) ? CodmColors.loss.withValues(alpha: .8)
-                  : CodmColors.line),
+                ? RivalColors.good.withValues(alpha: .8)
+                : _lost(record) ? RivalColors.loss.withValues(alpha: .8)
+                  : RivalColors.line),
               borderRadius: BorderRadius.circular(11)),
               child: Column(children: [
                 Padding(padding: const EdgeInsets.all(8),
@@ -4229,21 +4229,21 @@ class ProfileRecentMatches extends StatelessWidget {
                           builder: (context, snapshot) => SizedBox(
                             width: 68, height: 94,
                             child: snapshot.data == null
-                              ? const ColoredBox(color: CodmColors.panel,
-                                child: Icon(Icons.map_outlined, color: CodmColors.muted))
+                              ? const ColoredBox(color: RivalColors.panel,
+                                child: Icon(Icons.map_outlined, color: RivalColors.muted))
                               : Image.memory(snapshot.data!, fit: BoxFit.cover)))),
                       const SizedBox(width: 9),
                       Expanded(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(strings.outcomeName(record.outcome),
                             style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900,
-                              color: _won(record) ? CodmColors.good :
-                                _lost(record) ? CodmColors.loss : CodmColors.text)),
+                              color: _won(record) ? RivalColors.good :
+                                _lost(record) ? RivalColors.loss : RivalColors.text)),
                           const SizedBox(height: 4),
                           Text(strings.mapDisplayName(record.map) + ' · ' +
                             record.mode.toUpperCase() + ' · ' + record.score,
                             maxLines: 2, overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: CodmColors.text,
+                            style: const TextStyle(color: RivalColors.text,
                               fontSize: 10, fontWeight: FontWeight.w800)),
                           const SizedBox(height: 6),
                           Wrap(spacing: 9, runSpacing: 4, children: [
@@ -4256,12 +4256,12 @@ class ProfileRecentMatches extends StatelessWidget {
                           const SizedBox(height: 6),
                           Wrap(spacing: 10, runSpacing: 3, children: [
                             Text(_profileDate(record.date),
-                              style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                              style: const TextStyle(color: RivalColors.muted, fontSize: 9)),
                             Text(strings.mapAddedLabel(record.mapAddedAt ?? record.date),
                               key: Key('recent-map-added-${record.id}'),
-                              style: const TextStyle(color: CodmColors.muted, fontSize: 8)),
+                              style: const TextStyle(color: RivalColors.muted, fontSize: 8)),
                             Text(strings('impact') + ': ' + (record.impact ?? 0).toString(),
-                              style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
+                              style: const TextStyle(color: RivalColors.muted, fontSize: 9)),
                           ]),
                         ])),
                     ])),
@@ -4273,8 +4273,8 @@ class ProfileRecentMatches extends StatelessWidget {
                       icon: const Icon(Icons.edit_outlined, size: 14),
                       label: Text(strings('edit')),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: CodmColors.accent,
-                        side: BorderSide(color: CodmColors.accent.withValues(alpha: .65)),
+                        foregroundColor: RivalColors.accent,
+                        side: BorderSide(color: RivalColors.accent.withValues(alpha: .65)),
                         padding: const EdgeInsets.symmetric(vertical: 7),
                         textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)))),
                     const SizedBox(width: 7),
@@ -4284,8 +4284,8 @@ class ProfileRecentMatches extends StatelessWidget {
                       icon: const Icon(Icons.delete_outline, size: 14),
                       label: Text(strings('delete')),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: CodmColors.loss,
-                        side: BorderSide(color: CodmColors.loss.withValues(alpha: .65)),
+                        foregroundColor: RivalColors.loss,
+                        side: BorderSide(color: RivalColors.loss.withValues(alpha: .65)),
                         padding: const EdgeInsets.symmetric(vertical: 7),
                         textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)))),
                   ])),
@@ -4301,7 +4301,7 @@ class _RecentStat extends StatelessWidget {
   final String value;
   @override
   Widget build(BuildContext context) => Text('$label $value',
-    style: const TextStyle(color: CodmColors.text, fontSize: 9,
+    style: const TextStyle(color: RivalColors.text, fontSize: 9,
       fontWeight: FontWeight.w800));
 }
 
@@ -4350,9 +4350,9 @@ Future<void> _showMatchDetails(
     padding: const EdgeInsets.symmetric(vertical: 4),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(width: 112, child: Text(label,
-        style: const TextStyle(color: CodmColors.muted, fontSize: 11))),
+        style: const TextStyle(color: RivalColors.muted, fontSize: 11))),
       Expanded(child: Text(value,
-        style: const TextStyle(color: CodmColors.text, fontSize: 11,
+        style: const TextStyle(color: RivalColors.text, fontSize: 11,
           fontWeight: FontWeight.w800))),
     ]),
   );
@@ -4360,9 +4360,9 @@ Future<void> _showMatchDetails(
     context: context,
     builder: (dialogContext) => AlertDialog(
       key: const Key('analysis-match-view-dialog'),
-      backgroundColor: CodmColors.panel,
+      backgroundColor: RivalColors.panel,
       title: Text(title, style: const TextStyle(
-        color: CodmColors.text, fontWeight: FontWeight.w900, fontSize: 14)),
+        color: RivalColors.text, fontWeight: FontWeight.w900, fontSize: 14)),
       content: SingleChildScrollView(child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -4445,7 +4445,7 @@ Future<MatchRecord?> _showProfileMatchEditor(
   await showDialog<void>(context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (dialogContext, setDialogState) => Dialog(
-        backgroundColor: CodmColors.panel,
+        backgroundColor: RivalColors.panel,
         insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 22),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: ConstrainedBox(
@@ -4506,7 +4506,7 @@ Future<MatchRecord?> _showProfileMatchEditor(
                     Expanded(child: DropdownButtonFormField<String>(
                       key: const Key('edit-match-map'), initialValue: map,
                       isExpanded: true, decoration: decoration(strings('map')),
-                      dropdownColor: CodmColors.panel2,
+                      dropdownColor: RivalColors.panel2,
                       items: maps.map((m) => DropdownMenuItem(value: m,
                         child: Text(strings.mapDisplayName(m), maxLines: 1, overflow: TextOverflow.ellipsis,
                           style: const TextStyle(color: Colors.white,
@@ -4559,7 +4559,7 @@ Future<MatchRecord?> _showProfileMatchEditor(
                     Expanded(child: DropdownButtonFormField<String>(
                       key: const Key('edit-match-result'), initialValue: outcome,
                       isExpanded: true, decoration: decoration(strings('result')),
-                      dropdownColor: CodmColors.panel2,
+                      dropdownColor: RivalColors.panel2,
                       items: [
                         DropdownMenuItem(value: 'VITÓRIA',
                           child: Text(strings('win'), style: const TextStyle(
@@ -4729,40 +4729,40 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     return ListView(padding:const EdgeInsets.all(14),children:[
       _SectionTitle(strings('analysis'), sectionKey: 'analysis'),const SizedBox(height:12),
       _group(const Key('analysis-overview'),_t('1. VISÃO GERAL','1. OVERVIEW','1. VISIÓN GENERAL'),_t('Resumo do desempenho e índice competitivo.','Performance summary and competitive index.','Resumen del rendimiento e índice competitivo.'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text(_t('ÍNDICE DE DESEMPENHO COMPETITIVO','COMPETITIVE PERFORMANCE INDEX','ÍNDICE DE RENDIMIENTO COMPETITIVO'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
+        Text(_t('ÍNDICE DE DESEMPENHO COMPETITIVO','COMPETITIVE PERFORMANCE INDEX','ÍNDICE DE RENDIMIENTO COMPETITIVO'),style:const TextStyle(color:RivalColors.text,fontWeight:FontWeight.w900)),
         const SizedBox(height:5),
-        Text(_t('Indicador experimental de 0 a 100, calculado somente com métricas disponíveis no histórico.','Experimental 0–100 indicator, calculated only from metrics available in your history.','Indicador experimental de 0 a 100, calculado solo con métricas disponibles en el historial.'),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+        Text(_t('Indicador experimental de 0 a 100, calculado somente com métricas disponíveis no histórico.','Experimental 0–100 indicator, calculated only from metrics available in your history.','Indicador experimental de 0 a 100, calculado solo con métricas disponibles en el historial.'),style:const TextStyle(color:RivalColors.muted,fontSize:11)),
         const SizedBox(height:10),
         _Panel(child:index==null
-          ?Text(_t('Registre partidas com dados válidos para calcular o índice.','Record matches with valid data to calculate the index.','Registra partidas con datos válidos para calcular el índice.'),key:const Key('analysis-index-empty'),style:const TextStyle(color:CodmColors.muted))
+          ?Text(_t('Registre partidas com dados válidos para calcular o índice.','Record matches with valid data to calculate the index.','Registra partidas con datos válidos para calcular el índice.'),key:const Key('analysis-index-empty'),style:const TextStyle(color:RivalColors.muted))
           :Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
             Row(children:[
               Column(children:[
-                Text(_t('ÍNDICE EXPERIMENTAL','EXPERIMENTAL INDEX','ÍNDICE EXPERIMENTAL'),style:const TextStyle(color:CodmColors.muted,fontSize:9)),
-                Text(_f(index,1),style:const TextStyle(color:CodmColors.accent,fontSize:34,fontWeight:FontWeight.w900)),
-                Text(_t('DE 100','OUT OF 100','DE 100'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+                Text(_t('ÍNDICE EXPERIMENTAL','EXPERIMENTAL INDEX','ÍNDICE EXPERIMENTAL'),style:const TextStyle(color:RivalColors.muted,fontSize:9)),
+                Text(_f(index,1),style:const TextStyle(color:RivalColors.accent,fontSize:34,fontWeight:FontWeight.w900)),
+                Text(_t('DE 100','OUT OF 100','DE 100'),style:const TextStyle(color:RivalColors.muted,fontSize:10)),
               ]),
               const SizedBox(width:18),
               Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-                Text(index>=75?_t('Desempenho forte','Strong performance','Rendimiento alto'):index>=55?_t('Desempenho intermediário','Intermediate performance','Rendimiento intermedio'):_t('Desempenho em desenvolvimento','Developing performance','Rendimiento en desarrollo'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
-                Text(_t('Calculado com ${components.length} de 5 componentes possíveis.','Calculated from ${components.length} of 5 possible components.','Calculado con ${components.length} de 5 componentes posibles.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
-                Text(_t('Amostra: ${all.length} partida(s) no histórico.','Sample: ${all.length} match(es) in history.','Muestra: ${all.length} partida(s) en el historial.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+                Text(index>=75?_t('Desempenho forte','Strong performance','Rendimiento alto'):index>=55?_t('Desempenho intermediário','Intermediate performance','Rendimiento intermedio'):_t('Desempenho em desenvolvimento','Developing performance','Rendimiento en desarrollo'),style:const TextStyle(color:RivalColors.text,fontWeight:FontWeight.w900)),
+                Text(_t('Calculado com ${components.length} de 5 componentes possíveis.','Calculated from ${components.length} of 5 possible components.','Calculado con ${components.length} de 5 componentes posibles.'),style:const TextStyle(color:RivalColors.muted,fontSize:10)),
+                Text(_t('Amostra: ${all.length} partida(s) no histórico.','Sample: ${all.length} match(es) in history.','Muestra: ${all.length} partida(s) en el historial.'),style:const TextStyle(color:RivalColors.muted,fontSize:10)),
               ])),
             ]),
             const SizedBox(height:10),
             ...components.map((c)=>_MetricLine(c.key,'${_f(c.value,1)} ${_t('pontos','points','puntos')}')),
             const SizedBox(height:8),
-            Text(_t('Metodologia: média simples dos componentes disponíveis, com pesos iguais. KD é normalizado por referência de 2,00; Impacto por referência de 200; Precisão e taxa de vitórias usam escala de 0 a 100. Consistência exige pelo menos 3 KDs válidos: 100 − (coeficiente de variação × 1,25), limitada entre 0 e 100.','Method: simple average of available equally weighted components. K/D is normalized against 2.00; Impact against 200; Accuracy and win rate use a 0–100 scale. Consistency requires at least 3 valid K/D values: 100 − (coefficient of variation × 1.25), bounded from 0 to 100.','Método: promedio simple de componentes disponibles con el mismo peso. K/D se normaliza con referencia 2,00; Impacto con 200; Precisión y victorias usan escala de 0 a 100. La consistencia requiere al menos 3 K/D válidos: 100 − (coeficiente de variación × 1,25), limitada entre 0 y 100.'),style:const TextStyle(color:CodmColors.muted,fontSize:10,height:1.4)),
-            Text(_t('Este índice é experimental, não é uma classificação oficial do CODM e não altera o KD normal. Componentes indisponíveis são excluídos.','This index is experimental, not an official CODM rating, and does not change normal K/D. Unavailable components are excluded.','Este índice es experimental, no es una clasificación oficial de CODM y no modifica el K/D normal. Se excluyen componentes no disponibles.'),style:const TextStyle(color:CodmColors.muted,fontSize:10,height:1.4)),
+            Text(_t('Metodologia: média simples dos componentes disponíveis, com pesos iguais. KD é normalizado por referência de 2,00; Impacto por referência de 200; Precisão e taxa de vitórias usam escala de 0 a 100. Consistência exige pelo menos 3 KDs válidos: 100 − (coeficiente de variação × 1,25), limitada entre 0 e 100.','Method: simple average of available equally weighted components. K/D is normalized against 2.00; Impact against 200; Accuracy and win rate use a 0–100 scale. Consistency requires at least 3 valid K/D values: 100 − (coefficient of variation × 1.25), bounded from 0 to 100.','Método: promedio simple de componentes disponibles con el mismo peso. K/D se normaliza con referencia 2,00; Impacto con 200; Precisión y victorias usan escala de 0 a 100. La consistencia requiere al menos 3 K/D válidos: 100 − (coeficiente de variación × 1,25), limitada entre 0 y 100.'),style:const TextStyle(color:RivalColors.muted,fontSize:10,height:1.4)),
+            Text(_t('Este índice é experimental, não é uma classificação oficial do CODM e não altera o KD normal. Componentes indisponíveis são excluídos.','This index is experimental, not an official CODM rating, and does not change normal K/D. Unavailable components are excluded.','Este índice es experimental, no es una clasificación oficial de CODM y no modifica el K/D normal. Se excluyen componentes no disponibles.'),style:const TextStyle(color:RivalColors.muted,fontSize:10,height:1.4)),
           ])),
       ]),initiallyExpanded:false),
       const SizedBox(height:10),
       _group(const Key('analysis-individual'),_t('2. DESEMPENHO INDIVIDUAL','2. INDIVIDUAL PERFORMANCE','2. RENDIMIENTO INDIVIDUAL'),_t('Participação no combate e partidas que merecem atenção.','Combat contribution and matches worth reviewing.','Participación en combate y partidas que merecen atención.'),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text(_t('PARTICIPAÇÃO NO COMBATE','COMBAT CONTRIBUTION','PARTICIPACIÓN EN COMBATE'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
+        Text(_t('PARTICIPAÇÃO NO COMBATE','COMBAT CONTRIBUTION','PARTICIPACIÓN EN COMBATE'),style:const TextStyle(color:RivalColors.text,fontWeight:FontWeight.w900)),
         const SizedBox(height:5),
-        Text(_t('Mostra como baixas e assistências compõem sua participação ofensiva e como as mortes se relacionam com essas ações.','Shows how kills and assists make up your offensive contribution and how deaths relate to those actions.','Muestra cómo bajas y asistencias componen tu participación ofensiva y cómo las muertes se relacionan con esas acciones.'),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+        Text(_t('Mostra como baixas e assistências compõem sua participação ofensiva e como as mortes se relacionam com essas ações.','Shows how kills and assists make up your offensive contribution and how deaths relate to those actions.','Muestra cómo bajas y asistencias componen tu participación ofensiva y cómo las muertes se relacionan con esas acciones.'),style:const TextStyle(color:RivalColors.muted,fontSize:11)),
         const SizedBox(height:10),
-        if(byKd.isEmpty)Text(_t('Não há partidas com baixas, mortes e assistências válidas.','No matches have valid kills, deaths and assists.','No hay partidas con bajas, muertes y asistencias válidas.'),style:const TextStyle(color:CodmColors.muted))
+        if(byKd.isEmpty)Text(_t('Não há partidas com baixas, mortes e assistências válidas.','No matches have valid kills, deaths and assists.','No hay partidas con bajas, muertes y asistencias válidas.'),style:const TextStyle(color:RivalColors.muted))
         else ...[
           Wrap(spacing:18,runSpacing:12,children:[
             _stat(_t('Partidas válidas','Valid matches','Partidas válidas'),byKd.length.toString()),
@@ -4772,22 +4772,22 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             _stat(_t('KD de participação','Contribution K/D','K/D de participación'),RivalStatsCalculator.formatKd(contributionKd)),
           ]),
           const SizedBox(height:12),
-          Text(_t('COMPOSIÇÃO DAS AÇÕES OFENSIVAS','OFFENSIVE ACTIONS BREAKDOWN','COMPOSICIÓN DE ACCIONES OFENSIVAS'),style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),
+          Text(_t('COMPOSIÇÃO DAS AÇÕES OFENSIVAS','OFFENSIVE ACTIONS BREAKDOWN','COMPOSICIÓN DE ACCIONES OFENSIVAS'),style:const TextStyle(color:RivalColors.muted,fontSize:10,fontWeight:FontWeight.w800)),
           const SizedBox(height:6),
-          Row(children:[Expanded(flex:killPct.round().clamp(1,100).toInt(),child:Container(height:11,color:CodmColors.accent)),Expanded(flex:assistPct.round().clamp(1,100).toInt(),child:Container(height:11,color:const Color(0xFF4B9BD8)))]),
-          Text('${killPct.round()}% ${_t('baixas','kills','bajas')} / ${assistPct.round()}% ${_t('assistências','assists','asistencias')}',style:const TextStyle(color:CodmColors.text,fontSize:11,fontWeight:FontWeight.w700)),
+          Row(children:[Expanded(flex:killPct.round().clamp(1,100).toInt(),child:Container(height:11,color:RivalColors.accent)),Expanded(flex:assistPct.round().clamp(1,100).toInt(),child:Container(height:11,color:const Color(0xFF4B9BD8)))]),
+          Text('${killPct.round()}% ${_t('baixas','kills','bajas')} / ${assistPct.round()}% ${_t('assistências','assists','asistencias')}',style:const TextStyle(color:RivalColors.text,fontSize:11,fontWeight:FontWeight.w700)),
           const SizedBox(height:8),
           _stat(_t('Mortes por ação ofensiva','Deaths per offensive action','Muertes por acción ofensiva'),_f(deathsPerAction)),
           const SizedBox(height:8),
-          Text(interpretation,style:const TextStyle(color:CodmColors.muted,fontSize:11,height:1.4)),
-          Text(_t('KD de participação = (baixas + assistências) ÷ mortes. Métrica descritiva, não oficial do CODM. Usa os registros válidos disponíveis no histórico local.','Contribution K/D = (kills + assists) ÷ deaths. Descriptive, not an official CODM metric. Uses valid records in local history.','K/D de participación = (bajas + asistencias) ÷ muertes. Métrica descriptiva, no oficial de CODM. Usa registros válidos del historial local.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+          Text(interpretation,style:const TextStyle(color:RivalColors.muted,fontSize:11,height:1.4)),
+          Text(_t('KD de participação = (baixas + assistências) ÷ mortes. Métrica descritiva, não oficial do CODM. Usa os registros válidos disponíveis no histórico local.','Contribution K/D = (kills + assists) ÷ deaths. Descriptive, not an official CODM metric. Uses valid records in local history.','K/D de participación = (bajas + asistencias) ÷ muertes. Métrica descriptiva, no oficial de CODM. Usa registros válidos del historial local.'),style:const TextStyle(color:RivalColors.muted,fontSize:10)),
         ],
         const SizedBox(height:16),
-        Text(_t('PARTIDAS DE DESTAQUE E ALERTA','HIGHLIGHT AND ALERT MATCHES','PARTIDAS DESTACADAS Y DE ALERTA'),style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900)),
+        Text(_t('PARTIDAS DE DESTAQUE E ALERTA','HIGHLIGHT AND ALERT MATCHES','PARTIDAS DESTACADAS Y DE ALERTA'),style:const TextStyle(color:RivalColors.text,fontWeight:FontWeight.w900)),
         const SizedBox(height:5),
-        Text(_t('Encontra suas melhores e piores partidas registradas, separando KD e Impacto para não misturar indicadores diferentes.','Finds your best and worst recorded matches, keeping K/D and Impact separate.','Encuentra tus mejores y peores partidas registradas, separando K/D e Impacto.'),style:const TextStyle(color:CodmColors.muted,fontSize:11)),
+        Text(_t('Encontra suas melhores e piores partidas registradas, separando KD e Impacto para não misturar indicadores diferentes.','Finds your best and worst recorded matches, keeping K/D and Impact separate.','Encuentra tus mejores y peores partidas registradas, separando K/D e Impacto.'),style:const TextStyle(color:RivalColors.muted,fontSize:11)),
         const SizedBox(height:10),
-        if(kdRows.isEmpty&&impactRows.isEmpty)Text(_t('Não há partidas com KD ou Impacto numérico suficiente para esta análise.','There are no matches with enough numeric K/D or Impact data.','No hay partidas con datos numéricos suficientes de K/D o Impacto.'),style:const TextStyle(color:CodmColors.muted))
+        if(kdRows.isEmpty&&impactRows.isEmpty)Text(_t('Não há partidas com KD ou Impacto numérico suficiente para esta análise.','There are no matches with enough numeric K/D or Impact data.','No hay partidas con datos numéricos suficientes de K/D o Impacto.'),style:const TextStyle(color:RivalColors.muted))
         else GridView.count(key:const Key('analysis-highlights-grid'),crossAxisCount:2,shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisSpacing:8,mainAxisSpacing:8,childAspectRatio:1.55,children:[
           _HudIntro(child:_highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:RivalStatsCalculator.formatKd(kdRows.first.v))),
           _HudIntro(child:_highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:RivalStatsCalculator.formatKd(kdRows.last.v))),
@@ -4795,18 +4795,18 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           _HudIntro(child:_highlight(_t('Menor Impacto','Lowest Impact','Impacto más bajo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString())),
         ]),
         const SizedBox(height:8),
-        Text(_t('Partidas válidas: ${all.length} registros lidos · KD calculável: ${byKd.length} · Impacto preenchido: ${impacts.length}. KD = (baixas + assistências) ÷ mortes.','Valid matches: ${all.length} records · Calculable K/D: ${byKd.length} · Impact entered: ${impacts.length}. K/D = (kills + assists) ÷ deaths.','Partidas válidas: ${all.length} registros · K/D calculable: ${byKd.length} · Impacto registrado: ${impacts.length}. K/D = (bajas + asistencias) ÷ muertes.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
-        Text(_t('Empates podem resultar em mais de uma partida com o mesmo valor; a tela destaca uma delas. Menor KD ou Impacto não significa necessariamente pior atuação: considere mapa, modo, função e contexto.','Ties may produce multiple matches with the same value; one is highlighted. Lower K/D or Impact does not necessarily mean worse performance: consider map, mode, role and context.','Los empates pueden producir varias partidas con el mismo valor; se destaca una. Un K/D o Impacto menor no significa necesariamente peor rendimiento: considera mapa, modo, función y contexto.'),style:const TextStyle(color:CodmColors.muted,fontSize:10)),
+        Text(_t('Partidas válidas: ${all.length} registros lidos · KD calculável: ${byKd.length} · Impacto preenchido: ${impacts.length}. KD = (baixas + assistências) ÷ mortes.','Valid matches: ${all.length} records · Calculable K/D: ${byKd.length} · Impact entered: ${impacts.length}. K/D = (kills + assists) ÷ deaths.','Partidas válidas: ${all.length} registros · K/D calculable: ${byKd.length} · Impacto registrado: ${impacts.length}. K/D = (bajas + asistencias) ÷ muertes.'),style:const TextStyle(color:RivalColors.muted,fontSize:10)),
+        Text(_t('Empates podem resultar em mais de uma partida com o mesmo valor; a tela destaca uma delas. Menor KD ou Impacto não significa necessariamente pior atuação: considere mapa, modo, função e contexto.','Ties may produce multiple matches with the same value; one is highlighted. Lower K/D or Impact does not necessarily mean worse performance: consider map, mode, role and context.','Los empates pueden producir varias partidas con el mismo valor; se destaca una. Un K/D o Impacto menor no significa necesariamente peor rendimiento: considera mapa, modo, función y contexto.'),style:const TextStyle(color:RivalColors.muted,fontSize:10)),
       ]),initiallyExpanded:false),
       const SizedBox(height:10),
       _HudIntro(
         duration:const Duration(milliseconds:480),
-        child:_group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),allMapPerformance.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:CodmColors.muted)):Column(children:[
+        child:_group(const Key('analysis-maps'),strings('maps'),_t('Estatísticas consolidadas por mapa, sem separar por modo.','Consolidated statistics by map, regardless of mode.','Estadísticas consolidadas por mapa, sin separar por modo.'),allMapPerformance.isEmpty?Text(strings('noMapData'),style:const TextStyle(color:RivalColors.muted)):Column(children:[
         if(allMapPerformance.length>3)Align(alignment:Alignment.centerRight,child:TextButton(
           key:const Key('analysis-maps-toggle'),
           onPressed:()=>setState(() {_showAllMaps=!_showAllMaps;_mapPage=0;_mapQuery='';_mapSort='recent';}),
           child:Text(_showAllMaps?_t('VER MENOS','SHOW LESS','VER MENOS'):_t('VER TODOS','VIEW ALL','VER TODOS'),
-            style:const TextStyle(color:CodmColors.accent,fontWeight:FontWeight.w900,fontSize:11,letterSpacing:.6)),
+            style:const TextStyle(color:RivalColors.accent,fontWeight:FontWeight.w900,fontSize:11,letterSpacing:.6)),
         )),
         if(_showAllMaps)Padding(
           padding:const EdgeInsets.only(bottom:10),
@@ -4814,23 +4814,23 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             TextField(
               key:const Key('analysis-map-search'),
               onChanged:(value)=>setState(() {_mapQuery=value;_mapPage=0;}),
-              style:const TextStyle(color:CodmColors.text,fontSize:12),
+              style:const TextStyle(color:RivalColors.text,fontSize:12),
               decoration:InputDecoration(
                 hintText:_t('PESQUISAR MAPA','SEARCH MAP','BUSCAR MAPA'),
-                prefixIcon:const Icon(Icons.search,color:CodmColors.muted,size:18),
-                isDense:true,filled:true,fillColor:CodmColors.panel2,
-                border:OutlineInputBorder(borderRadius:BorderRadius.circular(10),borderSide:BorderSide(color:CodmColors.line)),
-                enabledBorder:OutlineInputBorder(borderRadius:BorderRadius.circular(10),borderSide:BorderSide(color:CodmColors.line)),
+                prefixIcon:const Icon(Icons.search,color:RivalColors.muted,size:18),
+                isDense:true,filled:true,fillColor:RivalColors.panel2,
+                border:OutlineInputBorder(borderRadius:BorderRadius.circular(10),borderSide:BorderSide(color:RivalColors.line)),
+                enabledBorder:OutlineInputBorder(borderRadius:BorderRadius.circular(10),borderSide:BorderSide(color:RivalColors.line)),
               ),
             ),
             const SizedBox(height:8),
             DropdownButtonFormField<String>(
               key:const Key('analysis-map-sort'),
               initialValue:_mapSort,
-              dropdownColor:CodmColors.panel2,
+              dropdownColor:RivalColors.panel2,
               decoration:InputDecoration(
                 labelText:_t('ORDENAR MAPAS','SORT MAPS','ORDENAR MAPAS'),
-                isDense:true,filled:true,fillColor:CodmColors.panel2,
+                isDense:true,filled:true,fillColor:RivalColors.panel2,
                 border:OutlineInputBorder(borderRadius:BorderRadius.circular(10)),
               ),
               items:[
@@ -4844,7 +4844,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             const SizedBox(height:7),
             Align(alignment:Alignment.centerLeft,child:Text(
               _t('${searchedMaps.length} mapas encontrados','${searchedMaps.length} maps found','${searchedMaps.length} mapas encontrados'),
-              style:const TextStyle(color:CodmColors.muted,fontSize:10))),
+              style:const TextStyle(color:RivalColors.muted,fontSize:10))),
           ]),
         ),
         LayoutBuilder(builder:(context,constraints){
@@ -4887,8 +4887,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                               future:_MapArtwork.imageFor(m.map),
                               builder:(context,snapshot)=>snapshot.data==null
                                 ?const ColoredBox(color:Color(0xFF071521),
-                                    child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30))
-                                :Image.memory(snapshot.data!,fit:BoxFit.cover,errorBuilder:(context,error,stackTrace)=>const ColoredBox(color:Color(0xFF071521),child:Icon(Icons.map_outlined,color:CodmColors.muted,size:30))),
+                                    child:Icon(Icons.map_outlined,color:RivalColors.muted,size:30))
+                                :Image.memory(snapshot.data!,fit:BoxFit.cover,errorBuilder:(context,error,stackTrace)=>const ColoredBox(color:Color(0xFF071521),child:Icon(Icons.map_outlined,color:RivalColors.muted,size:30))),
                             ),
                             const DecoratedBox(decoration:BoxDecoration(
                               gradient:LinearGradient(
@@ -4948,19 +4948,19 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                       padding:const EdgeInsets.only(top:3),
                       child:Text('$incompleteCount ${strings('incompleteMatches')}',
                         key:Key('analysis-map-incomplete-${m.map}'),
-                        style:const TextStyle(color:CodmColors.indicatorMedium,fontSize:8)),
+                        style:const TextStyle(color:RivalColors.indicatorMedium,fontSize:8)),
                     ),
                     if(expanded)Container(
                       key:Key('analysis-map-details-${m.map}'),
                       width:double.infinity,margin:const EdgeInsets.only(top:5),
                       padding:const EdgeInsets.all(8),
-                      decoration:BoxDecoration(color:CodmColors.panel2,
+                      decoration:BoxDecoration(color:RivalColors.panel2,
                         borderRadius:BorderRadius.circular(9),
-                        border:Border.all(color:CodmColors.line)),
+                        border:Border.all(color:RivalColors.line)),
                       child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                         Wrap(spacing:5,runSpacing:5,children:[
-                          _AnalysisMapDetailChip(label:strings('wins'),value:wins.toString(),color:CodmColors.good),
-                          _AnalysisMapDetailChip(label:strings('losses'),value:losses.toString(),color:CodmColors.loss),
+                          _AnalysisMapDetailChip(label:strings('wins'),value:wins.toString(),color:RivalColors.good),
+                          _AnalysisMapDetailChip(label:strings('losses'),value:losses.toString(),color:RivalColors.loss),
                           _AnalysisMapDetailChip(label:strings('winRate'),value:'$winRate%'),
                           _AnalysisMapDetailChip(label:strings('totalKills'),value:avg((r)=>r.kills).toStringAsFixed(1),metric:_MetricIconKind.kills),
                           _AnalysisMapDetailChip(label:strings('totalDeaths'),value:avg((r)=>r.deaths).toStringAsFixed(1),metric:_MetricIconKind.deaths),
@@ -4968,7 +4968,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                         ]),
                         const SizedBox(height: 8),
                         Text('${strings('accumulatedKd')}: ${RivalStatsCalculator.formatKd(m.mapKd)}',
-                          style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
+                          style:const TextStyle(color:RivalColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
                         if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
                       ]),
                     ),
@@ -4989,7 +4989,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             Expanded(child:Text(
               '${_mapPage*12+1}–${(_mapPage*12+pagedMaps.length)} ${_t('de','of','de')} ${searchedMaps.length}',
               textAlign:TextAlign.center,
-              style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800))),
+              style:const TextStyle(color:RivalColors.muted,fontSize:10,fontWeight:FontWeight.w800))),
             TextButton(
               key:const Key('analysis-maps-next'),
               onPressed:(_mapPage+1)<mapPageCount?()=>setState(()=>_mapPage++):null,
@@ -4999,11 +4999,11 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         ),
         if(_showAllMaps&&searchedMaps.isEmpty)Padding(
           padding:const EdgeInsets.all(12),
-          child:Text(_t('Nenhum mapa encontrado.','No maps found.','No se encontraron mapas.'),style:const TextStyle(color:CodmColors.muted))),
+          child:Text(_t('Nenhum mapa encontrado.','No maps found.','No se encontraron mapas.'),style:const TextStyle(color:RivalColors.muted))),
       ])),
       ),
       const SizedBox(height:10),
-      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:CodmColors.muted)):Column(children:recent.take(5).toList().asMap().entries.map((entry){
+      _group(const Key('analysis-recent-matches'),_t('ÚLTIMAS PARTIDAS','RECENT MATCHES','ÚLTIMAS PARTIDAS'),_t('Registros completos mais recentes do histórico.','Most recent complete records in your history.','Registros completos más recientes del historial.'),recent.isEmpty?Text(strings('noRecentMatches'),style:const TextStyle(color:RivalColors.muted)):Column(children:recent.take(5).toList().asMap().entries.map((entry){
         final r=entry.value;
         return _AnalysisMatchCard(
           key:Key('analysis-card-${r.id}'),
@@ -5017,14 +5017,14 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     ]);
   }
 
-  Widget _group(Key key,String title,String desc,Widget child,{bool initiallyExpanded=true})=>_Panel(padding:EdgeInsets.zero,child:Material(color:Colors.transparent,child:ExpansionTile(key:key,initiallyExpanded:initiallyExpanded,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:CodmColors.muted,iconColor:CodmColors.accent,title:Text(title,style:const TextStyle(color:CodmColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:CodmColors.muted,fontSize:10)),children:[child])));
-  Widget _stat(String label,String value,[String? sub, _MetricIconKind? metric])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[if(metric!=null)_OfficialMetricIcon(kind:metric,size:13,white:true),if(metric!=null)const SizedBox(width:4),Flexible(child:Text(label,style:const TextStyle(color:CodmColors.muted,fontSize:10)))]),Text(value,style:const TextStyle(color:CodmColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
-  Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:CodmColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${strings.outcomeName(r.outcome)}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:CodmColors.muted,fontSize:9))]));
+  Widget _group(Key key,String title,String desc,Widget child,{bool initiallyExpanded=true})=>_Panel(padding:EdgeInsets.zero,child:Material(color:Colors.transparent,child:ExpansionTile(key:key,initiallyExpanded:initiallyExpanded,tilePadding:const EdgeInsets.symmetric(horizontal:13,vertical:3),childrenPadding:const EdgeInsets.fromLTRB(13,0,13,14),collapsedIconColor:RivalColors.muted,iconColor:RivalColors.accent,title:Text(title,style:const TextStyle(color:RivalColors.text,fontWeight:FontWeight.w900,fontSize:13)),subtitle:Text(desc,style:const TextStyle(color:RivalColors.muted,fontSize:10)),children:[child])));
+  Widget _stat(String label,String value,[String? sub, _MetricIconKind? metric])=>SizedBox(width:140,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[if(metric!=null)_OfficialMetricIcon(kind:metric,size:13,white:true),if(metric!=null)const SizedBox(width:4),Flexible(child:Text(label,style:const TextStyle(color:RivalColors.muted,fontSize:10)))]),Text(value,style:const TextStyle(color:RivalColors.text,fontSize:19,fontWeight:FontWeight.w900)),if(sub!=null)Text(sub,style:const TextStyle(color:RivalColors.muted,fontSize:9))]));
+  Widget _highlight(String title,MatchRecord? r,String? value)=>_Panel(padding:const EdgeInsets.all(9),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:RivalColors.muted,fontSize:10,fontWeight:FontWeight.w800)),Text(value??'—',style:const TextStyle(color:RivalColors.accent,fontSize:20,fontWeight:FontWeight.w900)),Text(r?.map??_t('Sem dados válidos.','No valid data.','Sin datos válidos.'),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:RivalColors.text,fontSize:10,fontWeight:FontWeight.w800)),if(r!=null)Text('${r.date.day.toString().padLeft(2,'0')}/${r.date.month.toString().padLeft(2,'0')}/${r.date.year} · ${strings.outcomeName(r.outcome)}',maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:RivalColors.muted,fontSize:9))]));
 }
 
 class _AnalysisMapDetailChip extends StatelessWidget {
   const _AnalysisMapDetailChip({required this.label, required this.value,
-    this.color = CodmColors.text, this.metric});
+    this.color = RivalColors.text, this.metric});
   final String label;
   final String value;
   final Color color;
@@ -5033,8 +5033,8 @@ class _AnalysisMapDetailChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
-    decoration: BoxDecoration(color: CodmColors.panel,
-      border: Border.all(color: CodmColors.line),
+    decoration: BoxDecoration(color: RivalColors.panel,
+      border: Border.all(color: RivalColors.line),
       borderRadius: BorderRadius.circular(7)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Wrap(
@@ -5048,7 +5048,7 @@ class _AnalysisMapDetailChip extends StatelessWidget {
         ],
       ),
       Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: CodmColors.muted, fontSize: 7)),
+        style: const TextStyle(color: RivalColors.muted, fontSize: 7)),
     ]));
 }
 
@@ -5154,7 +5154,7 @@ class _MatchCardContinuousNeonState extends State<_MatchCardContinuousNeon>
 
   @override
   Widget build(BuildContext context) {
-    final base = !widget.enabled ? CodmColors.medium
+    final base = !widget.enabled ? RivalColors.medium
         : widget.won ? matchCardVictoryBaseColor : matchCardDefeatBaseColor;
     final peak = widget.won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor;
     return AnimatedBuilder(
@@ -5576,7 +5576,7 @@ class _BackupScreenState extends State<BackupScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(widget.strings('backupHint'),
-            style: const TextStyle(color: CodmColors.muted, height: 1.5)),
+            style: const TextStyle(color: RivalColors.muted, height: 1.5)),
           const SizedBox(height: 14),
           Row(children: [
             Expanded(child: FilledButton(
@@ -5619,7 +5619,7 @@ class AboutScreen extends StatelessWidget {
     final maxHeight = MediaQuery.sizeOf(context).height * .28;
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
-      color: CodmColors.panel,
+      color: RivalColors.panel,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: const BorderSide(color: Color(0xFF1B5269), width: 1),
@@ -5668,12 +5668,12 @@ class AboutScreen extends StatelessWidget {
         spans.add(TextSpan(text: value.substring(cursor, match.start)));
       }
       spans.add(TextSpan(text: match.group(1), style: const TextStyle(
-        color: CodmColors.text, fontWeight: FontWeight.w900)));
+        color: RivalColors.text, fontWeight: FontWeight.w900)));
       cursor = match.end;
     }
     if (cursor < value.length) spans.add(TextSpan(text: value.substring(cursor)));
     return Text.rich(TextSpan(children: spans), style: const TextStyle(
-      color: CodmColors.muted, fontSize: 12, height: 1.5));
+      color: RivalColors.muted, fontSize: 12, height: 1.5));
   }
 
   @override
@@ -5733,8 +5733,8 @@ class _Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity, padding: padding,
-    decoration: BoxDecoration(color: CodmColors.panel,
-      border: Border.all(color: CodmColors.line.withValues(alpha:.65)),
+    decoration: BoxDecoration(color: RivalColors.panel,
+      border: Border.all(color: RivalColors.line.withValues(alpha:.65)),
       borderRadius: BorderRadius.circular(radius)),
     child: child);
 }
@@ -5745,15 +5745,15 @@ class _FieldLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 5, top: 7),
-    child: Text(value, style: const TextStyle(color: CodmColors.muted,
+    child: Text(value, style: const TextStyle(color: RivalColors.muted,
       fontSize: 10, fontWeight: FontWeight.w800)));
 }
 
 Color _indicatorColor(IndicatorLevel level) => switch (level) {
-  IndicatorLevel.bad => CodmColors.indicatorBad,
-  IndicatorLevel.medium => CodmColors.indicatorMedium,
-  IndicatorLevel.good => CodmColors.indicatorGood,
-  IndicatorLevel.noData => CodmColors.noData,
+  IndicatorLevel.bad => RivalColors.indicatorBad,
+  IndicatorLevel.medium => RivalColors.indicatorMedium,
+  IndicatorLevel.good => RivalColors.indicatorGood,
+  IndicatorLevel.noData => RivalColors.noData,
 };
 
 
@@ -5764,10 +5764,10 @@ class _MetricLine extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 5),
     child: Row(children: [
-      Expanded(child: Text(label, style: const TextStyle(color: CodmColors.muted, fontSize: 11),
+      Expanded(child: Text(label, style: const TextStyle(color: RivalColors.muted, fontSize: 11),
         softWrap: true)),
       const SizedBox(width: 8),
       Flexible(child: Text(value, textAlign: TextAlign.end,
-        style: const TextStyle(color: CodmColors.text, fontWeight: FontWeight.w800))),
+        style: const TextStyle(color: RivalColors.text, fontWeight: FontWeight.w800))),
     ]));
 }
