@@ -417,7 +417,7 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned.fill(
             child: Image.asset(
               'assets/rival_loading_reference.webp',
-              fit: BoxFit.contain,
+              fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
               isAntiAlias: true,
