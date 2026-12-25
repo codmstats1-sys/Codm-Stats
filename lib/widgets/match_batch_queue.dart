@@ -432,9 +432,11 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       decoration: deco(widget.strings('result'), Icons.emoji_events_outlined),
                       items: [
                         DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'),
-                          key: const Key('batch-edit-result-item-win'))),
+                          key: const Key('batch-edit-result-item-win'),
+                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
                         DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'),
-                          key: const Key('batch-edit-result-item-loss'))),
+                          key: const Key('batch-edit-result-item-loss'),
+                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
                       ],
                       onChanged: (v) => setDialogState(() => outcome = v ?? '')),
                   ]),
