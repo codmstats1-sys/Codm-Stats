@@ -1146,7 +1146,7 @@ class _OfficialMetricIcon extends StatefulWidget {
 }
 
 class _OfficialMetricIconState extends State<_OfficialMetricIcon> {
-  late Future<List<int>> _imageBytes;
+  late Future<Uint8List> _imageBytes;
 
   @override
   void initState() {
@@ -1154,7 +1154,7 @@ class _OfficialMetricIconState extends State<_OfficialMetricIcon> {
     _imageBytes = _loadImage();
   }
 
-  Future<List<int>> _loadImage() async {
+  Future<Uint8List> _loadImage() async {
     final encoded = await rootBundle.loadString(
       'assets/metric_icons/${widget.kind.name}.png.b64',
     );
@@ -1162,7 +1162,7 @@ class _OfficialMetricIconState extends State<_OfficialMetricIcon> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<int>>(
+  Widget build(BuildContext context) => FutureBuilder<Uint8List>(
     future: _imageBytes,
     builder: (context, snapshot) {
       if (!snapshot.hasData) {
