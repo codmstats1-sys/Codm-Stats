@@ -213,6 +213,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
         home: CodmOfflineAccessScreen(
           checking: _checkingConnection,
           onRetry: _initialize,
+          language: _offlineLanguage,
         ),
       );
     }
@@ -1845,7 +1846,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
                       ),
                     ),
                     items: _maps.map((m) => DropdownMenuItem(value: m,
-                      child: Text(s.mapDisplayName(m),
+                      child: Text(widget.strings.mapDisplayName(m),
                         overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
                     )).toList(),
                     onChanged: (v) { if (v != null) setState(() => _map = v); },
