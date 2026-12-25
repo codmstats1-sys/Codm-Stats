@@ -3178,12 +3178,17 @@ class _MapArtwork {
       );
       final unknownImage = base64Decode(unknownEncoded.trim());
       for (final alias in [
+        'NÃO IDENTIFICADO',
+        'NAO IDENTIFICADO',
+        'UNIDENTIFIED',
+        'NO IDENTIFICADO',
         'MAPA NÃO IDENTIFICADO',
+        'MAPA NAO IDENTIFICADO',
+        'MAPA NO IDENTIFICADO',
         'DESCONHECIDO',
+        'DESCONOCIDO',
         'UNKNOWN',
         'MAP NOT IDENTIFIED',
-        'MAPA NO IDENTIFICADO',
-        'DESCONOCIDO',
       ]) {
         images[alias] = unknownImage;
       }
