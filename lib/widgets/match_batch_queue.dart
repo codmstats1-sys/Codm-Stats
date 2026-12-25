@@ -497,30 +497,6 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     }
   }
 
-  Widget _editField(TextEditingController controller, String label, {
-    bool numeric = false, bool emphasis = false, Key? key,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: TextField(
-        key: key,
-        controller: controller,
-        keyboardType: numeric ? const TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: emphasis ? 14 : 13,
-          fontWeight: emphasis ? FontWeight.w900 : FontWeight.normal,
-        ),
-        decoration: InputDecoration(
-          labelText: label,
-          labelStyle: const TextStyle(color: Color(0xFF8AA4B5), fontSize: 11),
-          enabledBorder: const UnderlineInputBorder(
-            borderSide: BorderSide(color: Color(0xFF24546A))),
-        ),
-      ),
-    );
-  }
-
   Future<void> _deleteItem(_BatchImage item) async {
     if (_processing || _saving) return;
     final confirmed = await showDialog<bool>(
