@@ -55,6 +55,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
   bool _checkingConnection = false;
   Timer? _connectionMonitor;
   String _appVersion = '1.0.0';
+  String _offlineLanguage = 'pt';
 
   @override
   void initState() {
@@ -95,6 +96,15 @@ class _CodmStartupGateState extends State<CodmStartupGate>
     setState(() => _checkingConnection = true);
     final online = await _hasInternetAccess();
     if (!mounted) return;
+    if (!online) {
+      final prefs = _preferences ?? await SharedPreferences.getInstance();
+      final savedLanguage = prefs.getString('idioma');
+      final deviceLanguage = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      _offlineLanguage = AppStrings.supported.contains(savedLanguage)
+          ? savedLanguage!
+          : (AppStrings.supported.contains(deviceLanguage) ? deviceLanguage : 'pt');
+      await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    }
     setState(() {
       _online = online;
       _connectionChecked = true;
@@ -142,7 +152,16 @@ class _CodmStartupGateState extends State<CodmStartupGate>
     _connectionMonitor?.cancel();
     _connectionMonitor = Timer.periodic(const Duration(seconds: 30), (_) async {
       final onlineNow = await _hasInternetAccess();
-      if (mounted && onlineNow != _online) setState(() => _online = onlineNow);
+      if (!mounted || onlineNow == _online) return;
+      if (!onlineNow) {
+        await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+      } else {
+        await SystemChrome.setEnabledSystemUIMode(
+          SystemUiMode.manual,
+          overlays: const [SystemUiOverlay.top, SystemUiOverlay.bottom],
+        );
+      }
+      if (mounted) setState(() => _online = onlineNow);
     });
   }
 
@@ -173,6 +192,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
         home: CodmOfflineAccessScreen(
           checking: _checkingConnection,
           onRetry: _initialize,
+          language: _offlineLanguage,
         ),
       );
     }
@@ -205,15 +225,17 @@ class _CodmStartupGateState extends State<CodmStartupGate>
 
 class CodmOfflineAccessScreen extends StatelessWidget {
   const CodmOfflineAccessScreen({
-    super.key, required this.checking, required this.onRetry,
+    super.key, required this.checking, required this.onRetry, required this.language,
   });
   final bool checking;
   final VoidCallback onRetry;
+  final String language;
 
   @override
   Widget build(BuildContext context) {
-    // Display the exact user-approved artwork edge-to-edge. The transparent
-    // hit target is positioned over the artwork's own RETRY button.
+    // Keep the approved artwork file untouched. Localized copy is layered
+    // over the Portuguese lettering so the underlying composition remains exact.
+    final strings = AppStrings(language);
     return Scaffold(
       backgroundColor: const Color(0xFF010305),
       body: LayoutBuilder(
@@ -241,6 +263,51 @@ class CodmOfflineAccessScreen extends StatelessWidget {
                   gaplessPlayback: true,
                 ),
               ),
+              // Mask only the original Portuguese glyph areas; the artwork asset itself is unchanged.
+              Positioned(
+                left: left + artworkWidth * .13,
+                top: top + artworkHeight * .505,
+                width: artworkWidth * .74,
+                height: artworkHeight * .105,
+                child: ColoredBox(
+                  color: const Color(0xFF02090D),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Text(strings('offlineHeading1'), textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 30, height: 1.0,
+                        fontWeight: FontWeight.w900, fontStyle: FontStyle.italic)),
+                    Text(strings('offlineHeading2'), textAlign: TextAlign.center,
+                      style: const TextStyle(color: Color(0xFF00DDF4), fontSize: 30, height: 1.0,
+                        fontWeight: FontWeight.w900, fontStyle: FontStyle.italic)),
+                  ]),
+                ),
+              ),
+              Positioned(
+                left: left + artworkWidth * .145,
+                top: top + artworkHeight * .642,
+                width: artworkWidth * .71,
+                height: artworkHeight * .095,
+                child: ColoredBox(
+                  color: const Color(0xFF02090D),
+                  child: Center(child: Text(strings('offlineMessage'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white, fontSize: 18,
+                      height: 1.28, fontWeight: FontWeight.w500))),
+                ),
+              ),
+              Positioned(
+                left: left + artworkWidth * .355,
+                top: top + artworkHeight * .79,
+                width: artworkWidth * .50,
+                height: artworkHeight * .055,
+                child: ColoredBox(
+                  color: const Color(0xFF02090D),
+                  child: Center(child: Text(strings('offlineRetry'),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: const TextStyle(color: Colors.white, fontSize: 22,
+                      fontWeight: FontWeight.w900, fontStyle: FontStyle.italic))),
+                ),
+              ),
               Positioned(
                 left: left + artworkWidth * .145,
                 top: top + artworkHeight * .773,
@@ -248,7 +315,7 @@ class CodmOfflineAccessScreen extends StatelessWidget {
                 height: artworkHeight * .086,
                 child: Semantics(
                   button: true,
-                  label: 'TENTAR NOVAMENTE',
+                  label: strings('offlineRetry'),
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
