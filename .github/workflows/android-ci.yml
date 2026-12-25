@@ -63,6 +63,29 @@ jobs:
           PY
           echo "The exact approved RIVAL offline screen is verified and installed for this build."
 
+      - name: Install the exact user-approved RIVAL loading screen
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/bd0ff0e1-1238-47eb-a580-0544d9451133.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZjY2NzEyNzIxODIwM2FmNiIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODM4NTI2Nn0.N_xn_QBI4AnUJqfwC0fYeIKBe0clGhqlEGYj371HY1w' -o assets/rival_loading_reference.webp
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib
+          p = Path('assets/rival_loading_reference.webp')
+          data = p.read_bytes()
+          expected = '0ab9f56f279b34d242591691b0f20f0d60e32d5feb54fe33361d92bea644b4cd'
+          actual = hashlib.sha256(data).hexdigest()
+          if actual != expected:
+              raise SystemExit(f'RIVAL loading artwork hash mismatch: {actual}')
+          image = Image.open(p)
+          if image.format != 'WEBP' or image.size != (841, 1870):
+              raise SystemExit(f'Unexpected loading artwork properties: {image.format} {image.size}')
+          print(f'Exact approved RIVAL loading artwork verified: {image.size}, SHA-256 {actual}')
+          PY
+          echo "The exact approved RIVAL loading screen is verified and installed for this build."
+
       - name: Restore the approved RIVAL banner image
         shell: bash
         run: |
