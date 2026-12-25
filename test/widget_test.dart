@@ -477,6 +477,9 @@ void main() {
       scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('analysis-recent-matches')), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('analysis-card-analysis-0')));
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     final analysisCard = find.byKey(const Key('analysis-card-analysis-0'));
     final analysisCardSpacing = tester.widget<Padding>(
@@ -492,7 +495,8 @@ void main() {
     final analysisDeathIcon = tester.widget<Image>(find.descendant(
       of: analysisCard, matching: find.byType(Image)).first);
     expect(analysisDeathIcon.width, 12);
-    expect(analysisDeathIcon.color, Colors.white);
+    expect(analysisDeathIcon.color, isNull,
+      reason: 'O ícone oficial ciano não deve receber filtro branco.');
     expect(find.descendant(of: analysisCard, matching: find.text('K/D')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('3.14')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
@@ -560,6 +564,11 @@ void main() {
 
     final historyCard = find.byKey(const Key('history-card-history-card-1'));
     expect(historyCard, findsOneWidget);
+    await tester.ensureVisible(historyCard);
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('history-map-history-card-1')), findsOneWidget);
     final historyThumb = find.byKey(const Key('history-map-history-card-1'));
     expect(tester.getSize(historyThumb).width, 64);
@@ -578,8 +587,8 @@ void main() {
       of: historyCard, matching: find.byType(Image)).first);
     expect(deathIcon.width, 12,
       reason: 'O ícone de mortes oficial deve manter tamanho compacto no card.');
-    expect(deathIcon.color, Colors.white,
-      reason: 'Os ícones métricos dentro dos cards devem ser brancos.');
+    expect(deathIcon.color, isNull,
+      reason: 'O ícone oficial ciano não deve receber filtro branco.');
     final resultLabel = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('VITÓRIA')));
     expect(resultLabel.style?.fontSize, 15);
