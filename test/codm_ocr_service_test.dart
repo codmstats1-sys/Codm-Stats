@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:codm_stats/services/codm_ocr_service.dart';
+import 'package:rival/services/rival_ocr_service.dart';
 
 void main() {
   group('CODM OCR map detection', () {
