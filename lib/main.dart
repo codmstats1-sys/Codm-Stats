@@ -1425,7 +1425,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         Expanded(child: Text(label,
           maxLines: 2,
           softWrap: true,
-          overflow: TextOverflow.visible,
+          overflow: TextOverflow.ellipsis,
           style: const TextStyle(color: CodmColors.muted,
             fontSize: 8, height: 1.05, fontWeight: FontWeight.w800))),
       ]),
@@ -4797,8 +4797,8 @@ class _AnalysisMatchCard extends StatelessWidget {
     children: [
       _MetricIcon(kind: kind, white: true, size: 12),
       const SizedBox(width: 5),
-      Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.02))),
+      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.02)),
     ],
   );
 
