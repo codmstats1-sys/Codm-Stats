@@ -411,11 +411,11 @@ class CodmStartupScreen extends StatelessWidget {
         final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
         final strings = AppStrings(language);
-        // Coordinates are mapped from the exact 841x1870 approved artwork,
+        // Coordinates are mapped from the exact 941x1672 approved artwork,
         // accounting for BoxFit.cover cropping on different device ratios.
-        final artworkScale = math.max(w / 841.0, h / 1870.0).toDouble();
-        final artworkLeft = (w - 841.0 * artworkScale) / 2;
-        final artworkTop = (h - 1870.0 * artworkScale) / 2;
+        final artworkScale = math.max(w / 941.0, h / 1672.0).toDouble();
+        final artworkLeft = (w - 941.0 * artworkScale) / 2;
+        final artworkTop = (h - 1672.0 * artworkScale) / 2;
         final dots = (rings.value * 4).floor() % 4;
         final labelOpacity = .72 + (rings.value * .28);
         return Stack(fit: StackFit.expand, children: [
@@ -432,15 +432,15 @@ class CodmStartupScreen extends StatelessWidget {
           // Localized labels cover only the three baked-in words; icons,
           // card frames, glow and the rest of the approved artwork stay intact.
           for (final card in [
-            (x: 132.0, label: strings('startupPerformance')),
-            (x: 337.0, label: strings('startupData')),
-            (x: 542.0, label: strings('startupAccuracy')),
+            (x: 147.0, label: strings('startupPerformance')),
+            (x: 369.0, label: strings('startupData')),
+            (x: 590.0, label: strings('startupAccuracy')),
           ])
             Positioned(
               left: artworkLeft + card.x * artworkScale,
-              top: artworkTop + 1138.0 * artworkScale,
-              width: 158.0 * artworkScale,
-              height: 32.0 * artworkScale,
+              top: artworkTop + 1088.0 * artworkScale,
+              width: 191.0 * artworkScale,
+              height: 30.0 * artworkScale,
               child: ColoredBox(
                 color: const Color(0xFF000000),
                 child: Center(
@@ -452,7 +452,7 @@ class CodmStartupScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: const Color(0xFFF4F7FA),
-                        fontSize: 19.0 * artworkScale,
+                        fontSize: 18.0 * artworkScale,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .15 * artworkScale,
                       ),
@@ -462,10 +462,10 @@ class CodmStartupScreen extends StatelessWidget {
               ),
             ),
           Positioned(
-            left: w * .16,
-            right: w * .16,
-            top: h * .704,
-            height: h * .027,
+            left: artworkLeft + 170.0 * artworkScale,
+            width: 601.0 * artworkScale,
+            top: artworkTop + 1190.0 * artworkScale,
+            height: 34.0 * artworkScale,
             child: Center(
               child: Opacity(
                 opacity: labelOpacity,
@@ -487,10 +487,10 @@ class CodmStartupScreen extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: w * .30,
-            right: w * .30,
-            top: h * .733,
-            height: h * .025,
+            left: artworkLeft + 330.0 * artworkScale,
+            width: 281.0 * artworkScale,
+            top: artworkTop + 1238.0 * artworkScale,
+            height: 32.0 * artworkScale,
             child: Center(
               child: Text(
                 '${(p * 100).round()}%',
@@ -498,7 +498,7 @@ class CodmStartupScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: const Color(0xFFD5D9DE),
-                  fontSize: (w * .032).clamp(16.0, 23.0),
+                  fontSize: 22.0 * artworkScale,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 1.4,
                   shadows: const [
@@ -509,10 +509,10 @@ class CodmStartupScreen extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: w * .205,
-            right: w * .205,
-            top: h * .766,
-            height: (h * .005).clamp(3.0, 6.0),
+            left: artworkLeft + 132.0 * artworkScale,
+            width: 677.0 * artworkScale,
+            top: artworkTop + 1290.0 * artworkScale,
+            height: 9.0 * artworkScale,
             child: Container(
               decoration: BoxDecoration(
                 color: const Color(0xFF252A30),
