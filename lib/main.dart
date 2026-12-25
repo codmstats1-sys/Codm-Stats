@@ -526,12 +526,21 @@ class CodmStartupScreen extends StatelessWidget {
               ),
             ),
           ),
+          // Erase the legacy version baked into the previous raster artwork.
+          // The replacement below is always read from PackageInfo.version.
+          Positioned(
+            left: artworkLeft + 145.0 * artworkScale,
+            top: artworkTop + 1355.0 * artworkScale,
+            width: 105.0 * artworkScale,
+            height: 48.0 * artworkScale,
+            child: const ColoredBox(color: Color(0xFF000000)),
+          ),
           // App version is dynamic PackageInfo metadata, never a build/run number.
           // It shares the lower information row with the artwork's centered dot indicator.
           Positioned(
-            left: artworkLeft + 112.0 * artworkScale,
-            width: 180.0 * artworkScale,
-            top: artworkTop + 1370.0 * artworkScale,
+            left: artworkLeft + 160.0 * artworkScale,
+            width: 130.0 * artworkScale,
+            top: artworkTop + 1358.0 * artworkScale,
             height: 42.0 * artworkScale,
             child: Align(
               alignment: Alignment.centerLeft,
