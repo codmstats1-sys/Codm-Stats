@@ -483,30 +483,50 @@ class CodmStartupScreen extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: FractionallySizedBox(
-                    widthFactor: p,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [
-                            Color(0xFF00AFCF),
-                            Color(0xFF00E7F5),
-                            Color(0xFFD8FCFF),
-                          ],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF00DFFF).withValues(
-                              alpha: .42 + rings.value * .2,
-                            ),
-                            blurRadius: 9,
+                child: LayoutBuilder(
+                  builder: (context, barConstraints) {
+                    final fillWidth = barConstraints.maxWidth * p;
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // Solid visible track behind the animated fill.
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Color(0x553A6B76),
                           ),
-                        ],
-                      ),
-                    ),
-                  ),
+                        ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: SizedBox(
+                            width: fillWidth,
+                            height: barConstraints.maxHeight,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                  colors: [
+                                    Color(0xFF00AFCF),
+                                    Color(0xFF00E7F5),
+                                    Color(0xFFD8FCFF),
+                                  ],
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(0xFF00DFFF).withValues(
+                                      alpha: .72 + rings.value * .2,
+                                    ),
+                                    blurRadius: 10,
+                                    spreadRadius: 1,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
