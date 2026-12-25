@@ -779,3 +779,11 @@ Nunca depender apenas do histórico da conversa.
 - CI #1111: Analyze aprovado; Run tests ainda falhou porque alguns alvos de teste não estavam montados no viewport e a rolagem anterior não havia sido aplicada em todos os trechos corretos.
 - Correção: adicionar rolagem explícita antes das verificações de campos do Registro Manual e antes de tocar nos botões de análise em testes da fila. Somente `test/widget_test.dart` foi alterado; nenhuma mudança de produção, interface, animação ou OCR.
 - Commit corretivo: 654df9810ddfd44c8dcc7cbe989d06920ecb7796. Aguardando nova CI completa.
+
+
+## GO — Padronização dimensional dos campos do registro manual
+- Mantida a organização original: Baixas, Mortes e Assistências na primeira linha; Impacto e Precisão na segunda.
+- Impacto e Precisão passam a ter a mesma largura individual dos campos da primeira linha, centralizados nas respectivas metades da segunda linha. A disposição de duas colunas permanece.
+- A altura interna dos cinco campos já era compartilhada pelo mesmo componente (`_manualMetricField`, campo de 46 px); não foi alterada.
+- Aba Perfil, cálculos, OCR, avatares, banner, navegação e dados do registro permanecem fora do escopo e inalterados.
+- Aguardando validação CI e geração do APK; validação visual no aparelho é separada.
