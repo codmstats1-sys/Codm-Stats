@@ -809,3 +809,13 @@ Nunca depender apenas do histórico da conversa.
 ## Padronização técnica da marca RIVAL — 25/12/2026
 
 A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote Flutter `rival`, classe `RivalStatsCalculator`, classe raiz `RivalApp`, serviço `rival_ocr_service.dart`, calculadora `rival_stats_calculator.dart`, tema `rival_theme.dart` e cache `rival-cache-`. Os registros históricos de execuções e URLs anteriores foram preservados como histórico do repositório.
+
+
+## Atualização — limpeza da marca e backups (25/12/2026)
+- Repositório oficial: https://github.com/codmstats1-sys/RIVAL. Branch de trabalho: `rival-base-1283-clean`.
+- Novos backups Flutter são exportados com `rival-backup`; a restauração mantém suporte ao formato legado `codm-stats-backup` para preservar compatibilidade.
+- Teste de exportação atualizado para exigir `rival-backup`; fixture de restauração legada mantida.
+- CI #1477 falhou porque uma expectativa de teste ainda exigia `codm-stats-backup`. CI #1478 passou integralmente e gerou `rival-android-release` (45.989.684 bytes), artifact ID `17879953028`, commit `8f799642509488b34fc8ac40af021cbac8ddad56`.
+- Referências antigas em `sw.js` e chaves/formatos do HTML foram identificadas como compatibilidade ou contratos de dados; não remover em substituição global. O HTML ainda contém textos visíveis e metadados CODM STATS e requer uma etapa de migração controlada, separada dos identificadores persistidos.
+- Os documentos históricos ainda contêm URLs de execuções antigas com o slug anterior do repositório. O registro histórico foi preservado; a URL canônica atual deve usar `codmstats1-sys/RIVAL`.
+- A limpeza global de marca ainda não está concluída. Não houve alteração visual, OCR, avatares ou Perfil nesta etapa.
