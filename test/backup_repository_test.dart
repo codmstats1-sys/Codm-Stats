@@ -13,7 +13,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  test('gera backup no formato compatível com o HTML', () async {
+  test('gera backup no formato oficial RIVAL', () async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('matches', jsonEncode([
       {'id':'m1','dateISO':'2026-12-03','date':'2026-12-03','map':'RAID',
@@ -25,7 +25,7 @@ void main() {
     await prefs.setString('notas', '[]');
 
     final backup = await MatchRepository(prefs).createLegacyBackup();
-    expect(backup['format'], 'codm-stats-backup');
+    expect(backup['format'], 'rival-backup');
     expect(backup['schemaVersion'], 1);
     final data = backup['data'] as Map<String, Object?>;
     expect(data['perfilNome'], 'Player');
@@ -68,7 +68,7 @@ void main() {
     expect(repository.getAll(), hasLength(1));
   });
   test('exporta os bytes dos prints no backup portátil', () async {
-    final temp = await Directory.systemTemp.createTemp('codm-export-test-');
+    final temp = await Directory.systemTemp.createTemp('rival-export-test-');
     addTearDown(() async { if (await temp.exists()) await temp.delete(recursive: true); });
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(const MethodChannel('plugins.flutter.io/path_provider'),
