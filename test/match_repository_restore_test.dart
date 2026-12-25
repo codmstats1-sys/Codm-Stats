@@ -137,7 +137,7 @@ void main() {
     expect(await repository.restoreLegacyBackup(
       backupJson(includePrints: false),
     ), isTrue);
-    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     final restoredCard = find.byKey(const Key('history-card-backup-incomplete'));
