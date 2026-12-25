@@ -1156,8 +1156,8 @@ void main() {
     expect(resultValue.style?.color, const Color(0xFF20D889));
     expect(resultValue.style?.fontWeight, FontWeight.w900);
     final resultLossValue = tester.widget<Text>(
-      find.byKey(const Key('batch-edit-result-selected-loss')));
-    expect(resultLossValue.style?.fontSize, 17);
+      find.byKey(const Key('batch-edit-result-item-loss')));
+    expect(resultLossValue.style?.fontSize, 12);
     expect(resultLossValue.style?.color, const Color(0xFFFF465F));
     final scoreField = tester.widget<TextField>(
       find.byKey(const Key('batch-edit-score')));
