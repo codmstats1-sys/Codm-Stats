@@ -5141,9 +5141,10 @@ class _AnalysisMatchCard extends StatelessWidget {
             ],
           )),
           const SizedBox(width: 3),
-          Transform.translate(
-            offset: Offset(0, onView == null && (onEdit != null || onDelete != null) ? -4 : 0),
-            child: SizedBox(width: 34, child: Column(
+          // Keep a fixed action rail on both History and Analysis cards.
+          // The statistics column therefore retains identical width and placement;
+          // only the available actions differ between the two screens.
+          SizedBox(width: 34, child: Column(
             mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: onView != null ? MainAxisAlignment.center : MainAxisAlignment.end,
             children: [
@@ -5174,7 +5175,6 @@ class _AnalysisMatchCard extends StatelessWidget {
               ),
             ],
           )),
-          ),
         ]),
       ),
       ),
