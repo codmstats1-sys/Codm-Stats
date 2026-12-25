@@ -787,3 +787,11 @@ Nunca depender apenas do histórico da conversa.
 - A altura interna dos cinco campos já era compartilhada pelo mesmo componente (`_manualMetricField`, campo de 46 px); não foi alterada.
 - Aba Perfil, cálculos, OCR, avatares, banner, navegação e dados do registro permanecem fora do escopo e inalterados.
 - Aguardando validação CI e geração do APK; validação visual no aparelho é separada.
+
+
+## Correção — dimensões dos campos do registro manual (25/12/2026)
+- Revertida a alteração incorreta que estreitava e centralizava Impacto e Precisão. Restaurada a distribuição original de largura: três campos na primeira linha e dois campos preenchendo a segunda linha.
+- Redução uniforme nos cinco campos do registro manual: altura do campo de entrada de 46 px para 38 px, padding vertical externo de 6 px para 4 px, padding interno vertical de 10 px para 6 px e fonte do valor de 18 px para 16 px.
+- Não foram alterados os títulos, ícones, cores, ordem, estrutura das linhas, lógica de salvamento ou validações.
+- A aba Perfil não foi modificada.
+- Aguardando CI e APK; inspeção visual em aparelho necessária para confirmar a proporção.
