@@ -351,10 +351,23 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
               const SizedBox(width: 9),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(label.toUpperCase(), style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
-                TextField(controller: c, keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
-                  decoration: const InputDecoration(isDense: true, border: InputBorder.none,
-                    contentPadding: EdgeInsets.only(top: 1))),
+                SizedBox(
+                  height: 48,
+                  child: TextField(controller: c, textAlignVertical: TextAlignVertical.center,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                    decoration: InputDecoration(
+                      isDense: false, filled: true, fillColor: const Color(0xFF0B2230),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Color(0xFF1B5269), width: 1.1)),
+                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: Color(0xFF1B5269), width: 1.1)),
+                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(color: cyan, width: 1.6)),
+                    ),
+                  ),
+                ),
               ])),
             ]),
           );
