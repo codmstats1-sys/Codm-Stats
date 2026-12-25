@@ -437,9 +437,9 @@ class CodmStartupScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: const Color(0xFFC7CCD2),
-                    fontSize: (w * .034).clamp(16.0, 24.0),
+                    fontSize: (w * .028).clamp(13.0, 20.0),
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 2.2,
+                    letterSpacing: 1.8,
                     shadows: const [
                       Shadow(color: Color(0x88DDE3EA), blurRadius: 7),
                     ],
