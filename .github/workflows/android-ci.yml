@@ -38,28 +38,20 @@ jobs:
           image.convert('RGB').save('assets/rival_app_icon.png', format='PNG', optimize=False)
           print(f'Exact original icon verified; lossless PNG generated at {image.size}.')
           PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/rival_app_icon.webp assets/rival_app_icon.png
-          if ! git diff --cached --quiet; then
-            git commit -m 'Install exact approved RIVAL app icon artwork'
-            git push origin "HEAD:$GITHUB_REF_NAME"
-          else
-            echo "The exact approved RIVAL app icon is already installed."
-          fi
+          echo "The exact approved RIVAL app icon is verified and installed for this build."
 
       - name: Install the exact user-approved RIVAL offline screen
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p assets
-          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/01e9951e-0aaa-4581-b144-a57ae23598c3.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZDQyYzFiNzMzOTRjMmVjYSIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODM5NjQwM30.vIxVicWjv1KekOXIHpXgdUEQ4OLB2LKZj_9vruyrtlo' -o assets/rival_offline_screen.webp
+          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/e6c49fb4-77f8-4a33-8252-064b53227b4e.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNzk0NzYzNTJhMjg4N2YwYyIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODMzMTIxOH0.Lck9D3FDx-lsMbZDIkOctimBA0m5x87vA4slMjApHJo' -o assets/rival_offline_screen.webp
           python3 - <<'PY'
           from pathlib import Path
           import hashlib
           p = Path('assets/rival_offline_screen.webp')
           data = p.read_bytes()
-          expected = '457f26bfaf0f093a21cbd562dbb56a2cce0ca2f2242f31c03b5e79c95b845e38'
+          expected = '60a3f149ff9b3bf555c729abdc49480fd69aec9678c6d50139131fe5cc3cbfcf'
           actual = hashlib.sha256(data).hexdigest()
           if actual != expected:
               raise SystemExit(f'RIVAL offline artwork hash mismatch: {actual}')
@@ -69,15 +61,7 @@ jobs:
               raise SystemExit(f'Unexpected offline artwork properties: {image.format} {image.size}')
           print(f'Exact approved RIVAL offline artwork verified: {image.size}, SHA-256 {actual}')
           PY
-          git add assets/rival_offline_screen.webp
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Install exact approved RIVAL offline screen artwork'
-            git push origin "HEAD:$GITHUB_REF_NAME"
-          else
-            echo "The exact approved RIVAL offline screen is already installed."
-          fi
+          echo "The exact approved RIVAL offline screen is verified and installed for this build."
 
       - name: Restore the approved RIVAL banner image
         shell: bash
