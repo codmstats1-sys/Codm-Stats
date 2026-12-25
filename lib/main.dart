@@ -1519,10 +1519,11 @@ const Map<_MetricIconKind, String> _officialMetricPng = {
 };
 
 class _OfficialMetricIcon extends StatelessWidget {
-  const _OfficialMetricIcon({required this.kind, this.size = 16, this.white = false});
+  const _OfficialMetricIcon({required this.kind, this.size = 16, this.white = false, this.imageKey});
   final _MetricIconKind kind;
   final double size;
   final bool white;
+  final Key? imageKey;
 
   @override
   Widget build(BuildContext context) {
@@ -1533,6 +1534,7 @@ class _OfficialMetricIcon extends StatelessWidget {
       return _MetricIcon(kind: kind, white: white, size: size);
     }
     final icon = Image.memory(
+      key: imageKey,
       base64Decode(_officialMetricPng[kind]!),
       width: size,
       height: size,
@@ -5289,7 +5291,11 @@ class _AnalysisMatchCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.max,
       children: [
         SizedBox(width: 12, height: 12,
-          child: _OfficialMetricIcon(kind: kind, size: 12, white: true)),
+          child: _OfficialMetricIcon(
+            kind: kind, size: 12, white: true,
+            imageKey: kind == _MetricIconKind.deaths
+                ? Key('match-death-icon-$keyPrefix-${record.id}') : null,
+          )),
         const SizedBox(width: 5),
         Flexible(child: Text(value, maxLines: 1,
           overflow: TextOverflow.ellipsis,
