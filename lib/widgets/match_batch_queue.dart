@@ -314,25 +314,25 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       barrierColor: Colors.black.withValues(alpha: .78),
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) {
-          const cyan = Color(0xFF08C9E2), panel = Color(0xFF062431);
-          const field = Color(0xFF0A2A3A), muted = Color(0xFFA4BAC5);
+          const cyan = Color(0xFF00DCEB), panel = Color(0xFF000F1A);
+          const field = Color(0xFF061C2B), muted = Color(0xFFAABBC6);
           final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(15),
-            side: const BorderSide(color: Color(0xFF3D8296), width: 1.3));
+            side: const BorderSide(color: Color(0xFF28798A), width: 1.3));
           InputDecoration deco(String label, IconData icon) => InputDecoration(
             labelText: label, labelStyle: const TextStyle(color: muted, fontWeight: FontWeight.w800),
-            prefixIcon: Icon(icon, color: const Color(0xFF62D7E8)), filled: true, fillColor: field,
+            prefixIcon: Icon(icon, color: const Color(0xFF35C8DC)), filled: true, fillColor: field,
             contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 17),
             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15),
-              borderSide: const BorderSide(color: Color(0xFF3D8296), width: 1.3)),
+              borderSide: const BorderSide(color: Color(0xFF28798A), width: 1.3)),
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15),
               borderSide: const BorderSide(color: cyan, width: 1.8)),
           );
           Widget stat(TextEditingController c, String label, IconData icon) => Container(
             padding: const EdgeInsets.fromLTRB(7, 10, 7, 5),
             decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: const Color(0xFF3D8296), width: 1.2)),
+              border: Border.all(color: const Color(0xFF28798A), width: 1.2)),
             child: Column(children: [
-              Icon(icon, color: const Color(0xFF62D7E8), size: 22),
+              Icon(icon, color: const Color(0xFF35C8DC), size: 22),
               const SizedBox(height: 4),
               Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
@@ -347,7 +347,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
               border: Border.all(color: cyan, width: 1.2)),
             child: Row(children: [
-              Icon(icon, color: const Color(0xFF62D7E8), size: 24),
+              Icon(icon, color: const Color(0xFF35C8DC), size: 24),
               const SizedBox(width: 9),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(label.toUpperCase(), style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
@@ -364,18 +364,18 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             child: Container(
               constraints: BoxConstraints(maxWidth: 560, maxHeight: MediaQuery.sizeOf(context).height * .92),
               decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: const Color(0xFF35BBD0), width: 1.5),
-                boxShadow: const [BoxShadow(color: Color(0x4435BBD0), blurRadius: 22)]),
+                border: Border.all(color: const Color(0xFF16899D), width: 1.5),
+                boxShadow: const [BoxShadow(color: Color(0x4415AFC4), blurRadius: 22)]),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Padding(padding: const EdgeInsets.fromLTRB(16, 20, 16, 8), child: Column(children: [
                   Text(widget.strings('batchEditTitle').toUpperCase(), textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900)),
                   const SizedBox(height: 13),
                   Row(children: [
-                    const Expanded(child: Divider(color: Color(0xFF287D91), thickness: 1.5)),
+                    const Expanded(child: Divider(color: Color(0xFF176579), thickness: 1.5)),
                     const Padding(padding: EdgeInsets.symmetric(horizontal: 10),
                       child: Icon(Icons.keyboard_double_arrow_down_rounded, color: cyan, size: 25)),
-                    const Expanded(child: Divider(color: Color(0xFF287D91), thickness: 1.5)),
+                    const Expanded(child: Divider(color: Color(0xFF176579), thickness: 1.5)),
                   ]),
                 ])),
                 Flexible(child: SingleChildScrollView(
@@ -384,7 +384,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                     OutlinedButton.icon(
                       key: const Key('batch-edit-date'),
                       style: OutlinedButton.styleFrom(backgroundColor: field, foregroundColor: Colors.white,
-                        side: const BorderSide(color: Color(0xFF3D8296), width: 1.4),
+                        side: const BorderSide(color: Color(0xFF28798A), width: 1.4),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
                       onPressed: () async {
@@ -398,7 +398,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                     const SizedBox(height: 13),
                     DropdownButtonFormField<String>(
                       key: const Key('batch-edit-map'), initialValue: maps.contains(map.text) ? map.text : null,
-                      isExpanded: true, dropdownColor: const Color(0xFF123342),
+                      isExpanded: true, dropdownColor: const Color(0xFF082536),
                       style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
                       decoration: deco(widget.strings('map'), Icons.map_outlined),
                       items: maps.map((v) => DropdownMenuItem(value: v,
@@ -427,7 +427,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                     const SizedBox(height: 13),
                     DropdownButtonFormField<String>(
                       key: const Key('batch-edit-result'), initialValue: outcome.isEmpty ? null : outcome,
-                      isExpanded: true, dropdownColor: const Color(0xFF123342),
+                      isExpanded: true, dropdownColor: const Color(0xFF082536),
                       style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
                       decoration: deco(widget.strings('result'), Icons.emoji_events_outlined),
                       items: [
@@ -855,7 +855,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                                 child: Image.file(
                                   File(item.file.path), fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) => const ColoredBox(
-                                    color: Color(0xFF123342),
+                                    color: Color(0xFF082536),
                                     child: Center(child: Icon(
                                       Icons.image_not_supported_outlined,
                                       color: Color(0xFF7895A8), size: 25,
