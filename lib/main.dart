@@ -17,7 +17,7 @@ import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
 import 'repositories/match_repository.dart';
 import 'services/codm_stats_calculator.dart';
-import 'widgets/match_batch_queue.dart';
+import 'widgets/match_batch_queue.dart' show MatchBatchQueue;
 import 'theme/codm_theme.dart';
 import 'package:public_file_saver/public_file_saver.dart';
 
