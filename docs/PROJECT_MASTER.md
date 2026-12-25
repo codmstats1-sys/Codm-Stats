@@ -1,4 +1,4 @@
-# CODM STATS — Regras de Continuidade para Assistentes
+# RIVAL — Regras de Continuidade para Assistentes
 
 Estas regras acompanham o Documento Mestre (`docs/PROJECT_MASTER.md`) e devem ser consultadas em toda nova conversa de desenvolvimento.
 
@@ -57,8 +57,8 @@ Nunca depender apenas do histórico da conversa.
 
 - Validação final da GO 382: GitHub Actions #392, run ID `48383326409`, commit de código/testes `ca5493b41b121acda9798f28d406dee53164390d`, conclusão `success`. Analyze, Run tests, Build release APK e Upload APK: SUCCESS na mesma execução.
 - A execução anterior #389 (run ID `48382971701`) falhou apenas em expectativas de teste desatualizadas/ambíguas; os testes foram corrigidos e a execução #392 passou integralmente.
-- Artefato: `codm-stats-android-release`, artifact ID `16325102405`, ZIP `CODM_STATS_GO392.zip`, não expirado até 23/12/2026. SHA-256 ZIP: `18f2b2494fa5732206d3be70bc2e874d81776e052f14c6a95bb5dec59219d848`.
-- APK extraído e confirmado em `/mnt/data/codm-stats-go392/app-release.apk`; SHA-256 APK: `bbb304e1227e0afe51563bbe5bd24f56aa870c2430ee4274695bc811273392b0`.
+- Artefato: `rival-android-release`, artifact ID `16325102405`, ZIP `RIVAL_GO392.zip`, não expirado até 23/12/2026. SHA-256 ZIP: `18f2b2494fa5732206d3be70bc2e874d81776e052f14c6a95bb5dec59219d848`.
+- APK extraído e confirmado em `/mnt/data/rival-go392/app-release.apk`; SHA-256 APK: `bbb304e1227e0afe51563bbe5bd24f56aa870c2430ee4274695bc811273392b0`.
 - Link Actions: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/48383326409
 - Validação visual no aparelho: pendente; não presumir aprovação até o usuário conferir o APK.
 
@@ -128,8 +128,8 @@ Nunca depender apenas do histórico da conversa.
 - Preservar ordem, limite oficial de 20 partidas/imagens, inclusão incremental e prevenção de duplicações.
 - Não alterar OCR: reutilizar CodmOcrService sem tocar em regras, zonas, heurísticas ou contrato.
 - CI aprovada: #588 / run ID 48886474132, commit d8ec44ff26e6c1cc548c20372654701d485f1a86; Analyze, Run tests, NDK, Build release APK e Upload APK SUCCESS.
-- Artefato: codm-stats-android-release, artifact ID 16574982835; SHA-256 ZIP 487412208e39fa6cbf8648b9d453459b36f417039c14dd4ee2ba38285c814992.
-- APK extraído: /mnt/data/codm_stats_go522/app-release.apk; SHA-256 APK bc5c253f3ac674de716df5f2a3d070999e58e41989562b5c26dec3fbe4da63f9.
+- Artefato: rival-android-release, artifact ID 16574982835; SHA-256 ZIP 487412208e39fa6cbf8648b9d453459b36f417039c14dd4ee2ba38285c814992.
+- APK extraído: /mnt/data/rival_go522/app-release.apk; SHA-256 APK bc5c253f3ac674de716df5f2a3d070999e58e41989562b5c26dec3fbe4da63f9.
 - A aprovação da CI não substitui a validação no aparelho. Aguardar o usuário instalar e conferir salvamento em lote, persistência após reinício e ausência de duplicações.
 
 
@@ -171,7 +171,7 @@ Nunca depender apenas do histórico da conversa.
 - Regra global de caixa alta implementada no código e coberta por testes nos três idiomas.
 - CI #646 / run ID `49043358245`, commit de código `562a5becab2cbdf43e5a23eb3c86d87cec13b130`: Analyze, testes, NDK, Build Release e Upload APK SUCCESS.
 - Artifact ID `16646565849`; SHA-256 APK `3405e120f56d498bbe582c03d632819930f3936a7102122aa47e3cc11dc092a8`.
-- APK disponibilizado como CODM_STATS_GO531.apk. A validação visual no dispositivo permanece pendente.
+- APK disponibilizado como RIVAL_GO531.apk. A validação visual no dispositivo permanece pendente.
 
 
 ## GO 532 — Leitor único de prints (13/12/2026)
@@ -181,7 +181,7 @@ Nunca depender apenas do histórico da conversa.
 - Cadastro manual de partidas permanece disponível. Nenhuma alteração em avatares, Perfil, cabeçalho/banner, navegação, cálculos ou identidade visual.
 - Teste de widget atualizado para não exigir o leitor individual; testes da fila em lote permanecem.
 - GitHub Actions #652 (run ID `49045715814`), commit final `d2192088b3c9d069b60a17b7720b87f3ef04f814`: SUCCESS integral — Analyze, Run tests, preinstalação do NDK, Build release APK e Upload APK.
-- Artefato `codm-stats-android-release`, ID `16647022195`, ZIP 47.008.406 bytes; SHA-256 ZIP `04e49dff27e8a56d9a813b74a4285aa6c98bb140070606244ca1cc37760e49ec`.
+- Artefato `rival-android-release`, ID `16647022195`, ZIP 47.008.406 bytes; SHA-256 ZIP `04e49dff27e8a56d9a813b74a4285aa6c98bb140070606244ca1cc37760e49ec`.
 - APK GO 532: 91.989.357 bytes; SHA-256 `bc3aa13bfd6f17ccc27b18f62e4b30b45d3fe595d26e8ce0e3639a154f30e9b4`. Integridade do ZIP confirmada. Validação no aparelho permanece pendente.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49045715814.
 
@@ -192,7 +192,7 @@ Nunca depender apenas do histórico da conversa.
 - Teste de widget atualizado para o novo título.
 - Código e testes: commits `814bed94a1db5df97adca4fdb295518308d91f9a` e `8ac502a6712cc462e6b424715f1316b9f8437b5c`.
 - GitHub Actions #655 (run ID `49047128419`), commit `29a9f50e47476a5cba6ef8569fbd89bfd9b5f69e`: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
-- Artefato `codm-stats-android-release`, ID `16647981697`, ZIP 47.008.483 bytes; SHA-256 ZIP `217d5c92008d1b4483e97ae9228af1853e93ec757ec99faf6206951ebd390ec5`.
+- Artefato `rival-android-release`, ID `16647981697`, ZIP 47.008.483 bytes; SHA-256 ZIP `217d5c92008d1b4483e97ae9228af1853e93ec757ec99faf6206951ebd390ec5`.
 - APK GO 533: 91.989.357 bytes; SHA-256 `76eed05d9aea29990c5512dbfc340653d8d29683180bb760db07b46dd3934f6f`; integridade do ZIP confirmada.
 - A execução #656 (run ID `49047132250`), disparada pelo commit documental posterior `c57a95978f6f70aaefaafb7dc888940f7a73cbdc`, passou Analyze, testes e NDK, mas falhou em Build release APK e não gerou artefato. O APK válido desta etapa é o gerado na #655, que aprovou todas as etapas para o commit de código/testes; #656 contém apenas documentação.
 - CI #655: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49047128419. CI #656: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49047132250.
@@ -207,7 +207,7 @@ Nunca depender apenas do histórico da conversa.
 - Teste de widget adicionado para confirmar que o formulário manual mostra o título e inicia com a data atual. Teste da fila OCR ampliado para validar a data atual nos registros lidos.
 - Alterações limitadas a `lib/main.dart`, `lib/i18n/app_strings.dart` e `test/widget_test.dart`. Áreas protegidas e identidade visual preservadas.
 - GitHub Actions #665 (run ID `49048372259`), commit `b46430b9e421cef3d01b47392de29ce1a850fecd`: SUCCESS integral — Analyze, testes, NDK, Build Release APK e Upload APK.
-- GitHub Actions #666 (run ID `49048375888`), commit final `05ba8c8af51509d4059183d05beb42e3e5e0fc2a`: SUCCESS integral — Analyze, testes, NDK, Build Release APK e Upload APK. Artefato `codm-stats-android-release`, ID `16647884976`, ZIP 47.007.534 bytes; SHA-256 ZIP `8846b9c85090336f6d730ae18ebbe6faa06f397722342174195e983488e376a3`.
+- GitHub Actions #666 (run ID `49048375888`), commit final `05ba8c8af51509d4059183d05beb42e3e5e0fc2a`: SUCCESS integral — Analyze, testes, NDK, Build Release APK e Upload APK. Artefato `rival-android-release`, ID `16647884976`, ZIP 47.007.534 bytes; SHA-256 ZIP `8846b9c85090336f6d730ae18ebbe6faa06f397722342174195e983488e376a3`.
 - APK final GO 534 extraído e validado como Android APK: 91.989.357 bytes; SHA-256 `c43ec8552ddcedafc52516218db879732aca7873c25650683f838c5808535a33`. Integridade do ZIP confirmada sem erros.
 - O usuário instalou/conferiu a versão GO 534 e confirmou: “Tudo certo”. Validação visual/funcional no aparelho considerada concluída por confirmação do usuário.
 - Execução final: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49048375888.
@@ -221,7 +221,7 @@ Nunca depender apenas do histórico da conversa.
 - O teste evita rolagem aninhada frágil e confere os textos longos diretamente nas strings oficiais de `AppStrings`; comparação de privacidade alinhada à caixa alta renderizada.
 - Commits de teste: `44347db0d228deb2446e5ed3d903b7eac86a3f04`, `e89ca90f5044123ddfdd0f6156a455db5ec65bdb`, `e18c86d49127533a03f2c215fdbd0b5889631fcb`, `554e7137e476c3358a5acc5e8b662efb3255a6d1`.
 - CI #681 / run ID `49053328489`: SUCCESS integral — Analyze, testes, NDK, Build release APK e Upload APK.
-- Artifact `codm-stats-android-release`, ID `16649948481`; ZIP 47.021.663 bytes; SHA-256 ZIP `7690f1416fd1518f79da78037504be0d7b2077e00fcf571cf7cbcee9485dabb4`; expiração em 27/12/2026.
+- Artifact `rival-android-release`, ID `16649948481`; ZIP 47.021.663 bytes; SHA-256 ZIP `7690f1416fd1518f79da78037504be0d7b2077e00fcf571cf7cbcee9485dabb4`; expiração em 27/12/2026.
 - APK gerado e publicado como artifact. Instalação/conferência visual no dispositivo permanece pendente de confirmação do usuário.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49053328489.
 - Não iniciar nova alteração sem escopo explícito do usuário.
@@ -232,14 +232,14 @@ Nunca depender apenas do histórico da conversa.
 - SOBRE: títulos, indicadores/setas e bordas dos três painéis usam paleta ciano do app; não alterar textos ou estrutura.
 - Commits: `a896941477928fdbcae4efcd1391813dda440728`, `4a8e7cf2481d75b4516ff626cd6e0f27871aa18a`, `202bac59ef91b7bb97e39fa0a026eed4c3ff752b`.
 - CI #686 / run ID `49054654041`: SUCCESS integral — Analyze, Run tests, NDK, Build release APK e Upload APK.
-- Artefato `codm-stats-android-release`, ID `16651077830`, ZIP 47.045.766 bytes, SHA-256 `045a5f18c9c373217417b02e5f25515be933fdb799d847d5e5a240a83118a0a8`; expira 27/12/2026.
+- Artefato `rival-android-release`, ID `16651077830`, ZIP 47.045.766 bytes, SHA-256 `045a5f18c9c373217417b02e5f25515be933fdb799d847d5e5a240a83118a0a8`; expira 27/12/2026.
 - APK: 92.054.817 bytes, SHA-256 `1ecba9ecdc98ea051dbbcfa8c936b8247cd09accbc4a4422c8c510e437815930`.
 - Link CI: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/49054654041.
 - Pendente: usuário validar exportação de JSON no aparelho Android. Não afirmar validação em dispositivo antes da confirmação.
 
 
 ## GO 537 — BACKUPS / SOBRE (13/12/2026)
-- Corrigido export para salvar diretamente em Downloads/CODM STATS usando `PublicFileSaver().save(...)`; mostrar confirmação/erro; manter JSON oficial e restauração.
+- Corrigido export para salvar diretamente em Downloads/RIVAL usando `PublicFileSaver().save(...)`; mostrar confirmação/erro; manter JSON oficial e restauração.
 - Setas da aba SOBRE corrigidas nos dois estados via `iconColor` e `collapsedIconColor` = `CodmColors.accent` (ciano).
 - Commit: `7ca6aad2c52f3a0c1e4f092b7e7f5bc0350ea2aa`.
 - CI #689 / run ID `49056019693`: SUCCESS integral — Analyze, testes, NDK, Build release APK e Upload APK.
@@ -292,7 +292,7 @@ Nunca depender apenas do histórico da conversa.
 ## GO542 — status de execução atualizado (16/12/2026)
 - Commit final: `a7bb02a209c3765ac340951abc10eddfc4d6f4ae`.
 - GitHub Actions #718 / run ID `49829075786`: SUCCESS integral, incluindo Analyze, testes, NDK, Build release APK e Upload APK.
-- Artefato `codm-stats-android-release`, ID `17013594124`; SHA-256 ZIP `1f58e07e001abd68bb55648704131d6720335ca2a0ad64c3a487b29f0e85da5b`; expira em 30/12/2026.
+- Artefato `rival-android-release`, ID `17013594124`; SHA-256 ZIP `1f58e07e001abd68bb55648704131d6720335ca2a0ad64c3a487b29f0e85da5b`; expira em 30/12/2026.
 - CI não substitui validação no dispositivo. Confirmar prévia de prints locais e persistência de edição/exclusão.
 - Preservar como pendência: edição de registros incompletos ainda não reproduz integralmente o comportamento HTML; não declarar paridade total até corrigir e testar.
 
@@ -318,7 +318,7 @@ Nunca depender apenas do histórico da conversa.
 ### GO545 — validação final e APK (18/12/2026)
 - Correção final das chaves de tradução do rótulo de ampliação do print: uma chave por idioma, com PT preservado, EN e ES traduzidos corretamente. Commit final de strings: b8cc7824e051d0f4722561596739d3f094eb8c85.
 - GitHub Actions #736 / run ID 50238192983: SUCCESS integral no commit b8cc7824e051d0f4722561596739d3f094eb8c85. Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK concluídos com sucesso.
-- Artefato codm-stats-android-release, ID 17199854305, ZIP 47.093.609 bytes; SHA-256 ZIP d6a9aa96ea097b55d61253e758b58399e3514a7045add7ac8264aae5a59d4ca3; expira em 01/01/2027.
+- Artefato rival-android-release, ID 17199854305, ZIP 47.093.609 bytes; SHA-256 ZIP d6a9aa96ea097b55d61253e758b58399e3514a7045add7ac8264aae5a59d4ca3; expira em 01/01/2027.
 - APK extraído e conferido: app-release.apk, 92.170.409 bytes; SHA-256 fb73cb0a8d4a4edec914462241a5a6d407cf58f8069b5c3b473afb84deb39658.
 - A falha do Action #735 foi causada por chave duplicada na tabela de traduções; a correção foi consolidada antes do commit final #736. #736 validou o estado final.
 - CI confirma análise estática, testes automatizados, preparação do NDK, compilação Release e upload do APK. Não substitui a validação visual/funcional no aparelho. Aguardar instalação e conferência pelo usuário de modos, miniaturas de mapas e ampliação do print no editor.
@@ -336,7 +336,7 @@ Nunca depender apenas do histórico da conversa.
 ### GO 546 — resultado da validação e artefato
 - Código final validado no commit `c42d5b1fb54d0f4b36ebebcf646086285e1d0db8`.
 - GitHub Actions #746 / run ID `50245340583`: sucesso integral; Analyze, testes, NDK, Build Release e Upload APK aprovados.
-- Artefato: `codm-stats-android-release`, ID `17204480433`; APK `app-release.apk`, 92.203.177 bytes; SHA-256 `0bbdc9f4a146c0d30593b0ffa6ae64a165f5c6a168e6f29a195885c62c0b25a8`.
+- Artefato: `rival-android-release`, ID `17204480433`; APK `app-release.apk`, 92.203.177 bytes; SHA-256 `0bbdc9f4a146c0d30593b0ffa6ae64a165f5c6a168e6f29a195885c62c0b25a8`.
 - CI não substitui teste no aparelho; aguardar confirmação visual/funcional do usuário no RedMagic 7.
 
 
@@ -346,7 +346,7 @@ Nunca depender apenas do histórico da conversa.
 - A idade desde a inclusão do mapa deve aparecer nos cards de partidas recentes e no histórico da Análise, não nos cards de desempenho por mapa.
 - Na revisão manual de prints em lote, o mapa deve ser selecionado por dropdown com a lista reconhecida; não substituir por campo de texto livre. Manter campos de mapa e resultado compactos nos editores.
 - Validação final: GitHub Actions #753 / run ID 50248094375, commit c0da1cad29829ebf6e74ae7b03a2ff56602182ec, sucesso integral em Analyze, testes, NDK, Release APK e Upload.
-- Artefato codm-stats-android-release, ID 17204699076; APK app-release.apk, 92.202.541 bytes. A validação em aparelho permanece pendente.
+- Artefato rival-android-release, ID 17204699076; APK app-release.apk, 92.202.541 bytes. A validação em aparelho permanece pendente.
 
 
 ## GO 548 — Cards de partidas e layout dos campos
@@ -356,7 +356,7 @@ Nunca depender apenas do histórico da conversa.
 - OCR, avatares, cálculos e identidade visual global permanecem protegidos e inalterados.
 - Testes automatizados cobrem K/D/A na Análise, card completo do Histórico e layout dos campos; registro incompleto é identificado como INCOMPLETA.
 - Commit final: `fb5712b28274857364fabaf7814206c2ab4e2fc2`; CI #767 / run ID `50264064926`: Analyze, testes, NDK, Build Release APK e Upload SUCCESS.
-- APK extraído: `/mnt/data/codm_stats_release_767/app-release.apk`, 92.186.389 bytes. SHA-256 ZIP: `ed5923a7ecc5b82f968d789bab072c7bcb32498b083c70778a878014225c3782`; artefato ID `17211558046`.
+- APK extraído: `/mnt/data/rival_release_767/app-release.apk`, 92.186.389 bytes. SHA-256 ZIP: `ed5923a7ecc5b82f968d789bab072c7bcb32498b083c70778a878014225c3782`; artefato ID `17211558046`.
 - A validação no aparelho ainda depende de instalação e confirmação do usuário. Não confundir CI com aprovação visual/funcional.
 
 
@@ -437,7 +437,7 @@ Nunca depender apenas do histórico da conversa.
 - Commit final: `66e1ba55346bb5d4f264dcdb845aef970583dbb5`.
 - GitHub Actions #894 / run ID `50472241707`: SUCCESS integral, incluindo Analyze, testes, NDK, Build release e Upload APK.
 - APK GO570 validado: 92.271.436 bytes; SHA-256 `c1811c9a6d9b02e9979051520b8afe651eaf9cf654e6c30d2f1fcfcc43d3fd28`; artefato ID `17303393084`, ZIP SHA-256 `8f27e92014036c83f8469bc921f30eb1349befdf47745369c91d8b52d7faa3a6`.
-- Link: `sandbox:/mnt/data/codm_stats_go570_894/app-release.apk`.
+- Link: `sandbox:/mnt/data/rival_go570_894/app-release.apk`.
 - Validação visual no RedMagic 7 continua pendente. GO569 havia sido reprovado visualmente pelo usuário; não presumir que GO570 corrigiu sem nova conferência.
 - Preservar OCR, avatares, Perfil, banner e demais áreas protegidas.
 
@@ -445,7 +445,7 @@ Nunca depender apenas do histórico da conversa.
 ## GO572 — Estado de continuidade (19/12/2026)
 - Commit de código: `7e581213d7b9d599b81d0e7755398c3b4bcb8b8a`.
 - GitHub Actions #899 / run ID `50476610741`: SUCCESS integral; Analyze, testes, Android NDK, Build release APK e Upload APK aprovados.
-- APK: `/mnt/data/codm_stats_go572_899/app-release.apk`; SHA-256 `d17cf9f981e1f3d9ad1b6576431630d522bdf8350fb068b2714412bda63a0e34`.
+- APK: `/mnt/data/rival_go572_899/app-release.apk`; SHA-256 `d17cf9f981e1f3d9ad1b6576431630d522bdf8350fb068b2714412bda63a0e34`.
 - Animações reforçadas em Últimas Partidas, Histórico (primeiros oito cards) e cards individuais de Desempenho por Mapas. A validação visual no RedMagic 7 ainda está pendente.
 - Próximo passo: usuário instalar GO572 e avaliar se a entrada HUD agora está claramente perceptível; ajustar somente se houver feedback visual concreto.
 - Não alterar OCR, avatares, Perfil, cabeçalho/banner ou áreas protegidas.
@@ -465,15 +465,15 @@ Nunca depender apenas do histórico da conversa.
 ## GO587 — concluída por CI (19/12/2026)
 - Commit de código/testes: `4849078817f025ee148ff2b1b9ff39d0126b17c3`.
 - GitHub Actions #996 / run ID `50519290791`: Analyze, Run tests, Build release APK e Upload APK = SUCCESS.
-- APK: `/mnt/data/codm_stats_go587/app-release.apk`; SHA-256 `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`; artefato ID `17322591715`.
+- APK: `/mnt/data/rival_go587/app-release.apk`; SHA-256 `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`; artefato ID `17322591715`.
 - Escopo: modal de conferência em lote, ações/data em azul-marinho e branco, texto MAPA/RESULTADO 13 px, espaçamento pós-PLACAR, título META DE KD + botão SALVAR e confirmação de backup.
 - Validação visual no RedMagic 7 ainda depende da instalação pelo usuário.
 
 
 ### GO587 — confirmação final do artefato (19/12/2026)
 - GitHub Actions #996 / run ID `50519290791`, branch `flutter-migration`, commit `4849078817f025ee148ff2b1b9ff39d0126b17c3`: workflow concluído com `success`; Analyze, Run tests, Build release APK e Upload APK aprovados.
-- Artefato `codm-stats-android-release`, ID `17322591715`, não expirado no momento da verificação; ZIP de 47.275.269 bytes.
-- APK extraído e validado: `/mnt/data/codm_stats_apk/app-release.apk`, 92.615.532 bytes; SHA-256 `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`. Arquivo ZIP passou no teste de integridade.
+- Artefato `rival-android-release`, ID `17322591715`, não expirado no momento da verificação; ZIP de 47.275.269 bytes.
+- APK extraído e validado: `/mnt/data/rival_apk/app-release.apk`, 92.615.532 bytes; SHA-256 `98e8fe7ab1737afe444617d0245f8a2cbc76754460506bc952378d5a0c9fa241`. Arquivo ZIP passou no teste de integridade.
 - Link da execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50519290791.
 - APK entregue ao usuário. Validação visual e funcional no RedMagic 7 permanece pendente até instalação e feedback do usuário.
 - Próxima etapa deve aguardar novo comando explícito do usuário; preservar todas as áreas protegidas e decisões aprovadas.
@@ -492,8 +492,8 @@ Nunca depender apenas do histórico da conversa.
 ## GO588 — validação final e artefato (19/12/2026)
 - Ajustes solicitados a partir dos prints da tela Partidas: valores de MAPA e RESULTADO com tipografia reduzida, branca e em negrito; rótulos MAPA/RESULTADO reduzidos; valor do PLACAR branco e em negrito; status `PRONTO PARA CONFERÊNCIA` sem truncamento, com quebra de linha quando necessário. Altura dos controles preservada.
 - GitHub Actions #1004 / run ID `50521090034`, branch `flutter-migration`, commit `be9436edde5984e330532fe2b2e7bfe1b328d457`: workflow concluído com `success`; Analyze, Run tests, Build release APK e Upload APK aprovados.
-- Artefato `codm-stats-android-release`, ID `17323068279`, ZIP de 47.276.650 bytes, não expirado no momento da verificação.
-- ZIP validado sem erros; APK extraído em `/mnt/data/codm_stats_go588/app-release.apk`, 92.615.532 bytes; SHA-256 `f860f4cb22873d9fe5dd05bb486a8d29d730a70f851ba810c9cb754fa3b0713e`.
+- Artefato `rival-android-release`, ID `17323068279`, ZIP de 47.276.650 bytes, não expirado no momento da verificação.
+- ZIP validado sem erros; APK extraído em `/mnt/data/rival_go588/app-release.apk`, 92.615.532 bytes; SHA-256 `f860f4cb22873d9fe5dd05bb486a8d29d730a70f851ba810c9cb754fa3b0713e`.
 - Execução: https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50521090034.
 - APK GO588 entregue. Validação visual no RedMagic 7 permanece pendente de instalação e retorno do usuário.
 
@@ -511,8 +511,8 @@ Nunca depender apenas do histórico da conversa.
 ### GO589 — compilação e artefato confirmados
 - GitHub Actions #1014 concluída com SUCCESS; Analyze, Run tests, Build release APK e Upload APK aprovados.
 - Commit de código validado: `207ffd552b1339fb96f1c9bdde89b0d44a3073ab`.
-- Artifact ID: `17324217524`, nome `codm-stats-android-release`.
-- APK entregue como `CODM-STATS-GO589.apk`; SHA-256 `bf4c02073d91852a9c623fb221a7007d4e66043490d4109335d387fa1b11dffd`.
+- Artifact ID: `17324217524`, nome `rival-android-release`.
+- APK entregue como `RIVAL-GO589.apk`; SHA-256 `bf4c02073d91852a9c623fb221a7007d4e66043490d4109335d387fa1b11dffd`.
 - Workflow: `https://github.com/codmstats1-sys/Codm-Stats/actions/runs/50524031486`.
 - A alteração documental posterior não modifica o binário validado.
 
@@ -753,11 +753,11 @@ Nunca depender apenas do histórico da conversa.
 
 
 ## GO612 — redesign visual do Leitor de Partidas (20/12/2026)
-- Aplicar a referência aprovada pelo usuário: painel navy/ciano sem o nome CODM STATS na área do leitor; ícone de leitura, título central LEITOR DE PARTIDAS, instrução centralizada, zona de seleção com contorno tracejado, botão IMPORTAR CAPTURAS holográfico e painel inferior de quantidade/limite.
+- Aplicar a referência aprovada pelo usuário: painel navy/ciano sem o nome RIVAL na área do leitor; ícone de leitura, título central LEITOR DE PARTIDAS, instrução centralizada, zona de seleção com contorno tracejado, botão IMPORTAR CAPTURAS holográfico e painel inferior de quantidade/limite.
 - Preservar integralmente o movimento contínuo já existente em _BatchHolographicButton (feixe diagonal, scanlines, duração de 3800 ms e animação do ícone); não substituir por efeito estático nem alterar o comportamento do ticker.
 - Seleção múltipla, limite de 20, miniaturas, fila, estados, análise OCR, revisão, edição, exclusão, salvamento, persistência e progresso permanecem inalterados.
-- Adicionadas traduções PT/EN/ES para a instrução de seleção e formatos de arquivo. O nome CODM STATS não deve aparecer dentro da área visual do leitor; cabeçalho global do aplicativo não faz parte desta alteração.
-- Testes devem verificar a nova hierarquia visual, o contador separado, o limite e ausência do nome CODM STATS no widget isolado. Validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK em uma única execução final. A validação visual no RedMagic 7 permanece obrigatória.
+- Adicionadas traduções PT/EN/ES para a instrução de seleção e formatos de arquivo. O nome RIVAL não deve aparecer dentro da área visual do leitor; cabeçalho global do aplicativo não faz parte desta alteração.
+- Testes devem verificar a nova hierarquia visual, o contador separado, o limite e ausência do nome RIVAL no widget isolado. Validar Analyze, Run tests, Preinstall Android NDK, Build release APK e Upload APK em uma única execução final. A validação visual no RedMagic 7 permanece obrigatória.
 
 - GO612 CI #1099: Analyze identificou erros de regressão introduzidos no primeiro corte: duplicidade de chaves de localização, helpers de cartões de resultado removidos acidentalmente e uso inválido de Transform.skewX. Correção limitada à restauração dos helpers originais, ajuste do skew via Matrix4 e normalização das traduções. Não alterar animação nem lógica.
 
