@@ -9,7 +9,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../i18n/app_strings.dart';
 import '../models/match_record.dart';
-import '../services/codm_ocr_service.dart';
+import '../services/rival_ocr_service.dart';
 
 enum _BatchImageStatus { waiting, processing, complete, failed }
 
@@ -18,7 +18,7 @@ class _BatchImage {
   final XFile file;
   final int bytes;
   _BatchImageStatus status = _BatchImageStatus.waiting;
-  CodmOcrResult? result;
+  RivalOcrResult? result;
   MatchRecord? record;
   String? error;
   bool selected = false;
@@ -39,7 +39,7 @@ class MatchBatchQueue extends StatefulWidget {
 
   final AppStrings strings;
   final Future<List<XFile>> Function()? pickImages;
-  final Future<CodmOcrResult> Function(XFile file)? analyzeImage;
+  final Future<RivalOcrResult> Function(XFile file)? analyzeImage;
   final Future<void> Function(MatchRecord record)? onSave;
   final Future<bool> Function(List<MatchRecord> records)? onSaveBatch;
   final Future<String> Function(XFile file, MatchRecord record)? preservePrint;
@@ -53,7 +53,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
   static const int _maxImages = 20;
   static const int _maxBytes = 15 * 1024 * 1024;
   final ImagePicker _picker = ImagePicker();
-  CodmOcrService? _ocr;
+  RivalOcrService? _ocr;
   final List<_BatchImage> _queue = [];
   bool _processing = false;
   bool _saving = false;
@@ -187,7 +187,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
       try {
         final result = widget.analyzeImage != null
             ? await widget.analyzeImage!(item.file)
-            : await (_ocr ??= CodmOcrService()).recognizeFile(item.file.path);
+            : await (_ocr ??= RivalOcrService()).recognizeFile(item.file.path);
         item.result = result;
         item.record = _recordFromResult(item, result);
         item.selected = true;
@@ -211,7 +211,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     });
   }
 
-  MatchRecord _recordFromResult(_BatchImage item, CodmOcrResult result) {
+  MatchRecord _recordFromResult(_BatchImage item, RivalOcrResult result) {
     final map = result.detectedMap ?? '';
     final score = result.detectedScore ?? '';
     final outcome = result.detectedOutcome ?? '';
