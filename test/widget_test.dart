@@ -1148,15 +1148,16 @@ void main() {
     final mapValue = tester.widget<Text>(
       find.byKey(const Key('batch-edit-map-item-RAID')));
     final resultValue = tester.widget<Text>(
-      find.byKey(const Key('batch-edit-result-item-win')));
+      find.byKey(const Key('batch-edit-result-selected-win')));
     expect(mapValue.style?.fontSize, 12);
     expect(mapValue.style?.color, Colors.white);
     expect(mapValue.style?.fontWeight, FontWeight.w900);
-    expect(resultValue.style?.fontSize, 12);
+    expect(resultValue.style?.fontSize, 17);
     expect(resultValue.style?.color, const Color(0xFF20D889));
     expect(resultValue.style?.fontWeight, FontWeight.w900);
     final resultLossValue = tester.widget<Text>(
-      find.byKey(const Key('batch-edit-result-item-loss')));
+      find.byKey(const Key('batch-edit-result-selected-loss')));
+    expect(resultLossValue.style?.fontSize, 17);
     expect(resultLossValue.style?.color, const Color(0xFFFF465F));
     final scoreField = tester.widget<TextField>(
       find.byKey(const Key('batch-edit-score')));
