@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:codm_stats/i18n/app_strings.dart';
-import 'package:codm_stats/widgets/match_batch_queue.dart';
+import 'package:codm_stats/widgets/match_batch_queue.dart' hide Key, Text;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
