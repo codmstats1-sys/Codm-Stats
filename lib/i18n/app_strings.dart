@@ -7,6 +7,7 @@ class AppStrings {
 
   static const _values = <String, Map<String, String>>{
     'pt': {
+      'startupPerformance':'PERFORMANCE','startupData':'DADOS','startupAccuracy':'PRECISÃO',
       'chooseLanguage':'ESCOLHER IDIOMA',
       'backupHint':"Exporte seus registros para um arquivo ou restaure um backup anterior.",
       'backupExport':"EXPORTAR BACKUP",
@@ -84,6 +85,7 @@ class AppStrings {
       'incompleteMatches':'INCOMPLETA(S)',
     },
     'en': {
+      'startupPerformance':'PERFORMANCE','startupData':'DATA','startupAccuracy':'ACCURACY',
       'chooseLanguage':'CHOOSE LANGUAGE',
       'backupHint':"Export your records to a file or restore a previous backup.",
       'backupExport':"EXPORT BACKUP",
@@ -161,6 +163,7 @@ class AppStrings {
       'incompleteMatches':'INCOMPLETE',
     },
     'es': {
+      'startupPerformance':'RENDIMIENTO','startupData':'DATOS','startupAccuracy':'PRECISIÓN',
       'chooseLanguage':'ELEGIR IDIOMA',
       'backupHint':"Exporta tus registros a un archivo o restaura una copia anterior.",
       'backupExport':"EXPORTAR COPIA",
