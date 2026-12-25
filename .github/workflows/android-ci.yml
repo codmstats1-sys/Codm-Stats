@@ -15,6 +15,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract original RIVAL artwork into standalone Flutter assets
+        run: python3 tool/extract_rival_assets.py
+
       - name: Install the exact user-approved RIVAL app icon
         shell: bash
         run: |

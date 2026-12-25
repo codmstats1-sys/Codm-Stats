@@ -877,12 +877,8 @@ class _TrophyPulseState extends State<_TrophyPulse>
   static Future<Uint8List?> _loadOriginalTrophy() =>
       _originalTrophyBytes ??= () async {
         try {
-          final html = await rootBundle.loadString('index.html');
-          final match = RegExp(
-            r'class="premium-trophy-animation"[^>]*src="data:image/webp;base64,([^"]+)"',
-          ).firstMatch(html);
-          if (match == null) return null;
-          return base64Decode(match.group(1)!);
+          final data = await rootBundle.load('assets/trophy_animation.webp');
+          return data.buffer.asUint8List();
         } catch (_) {
           return null;
         }
@@ -3265,30 +3261,29 @@ class _MapArtwork {
       _cache ??= _loadFromOriginalHtml();
 
   static Future<Map<String, Uint8List>> _loadFromOriginalHtml() async {
-    final html = await rootBundle.loadString('index.html');
-    final declaration = html.indexOf('var FOTOS_MAPAS=');
-    if (declaration < 0) return <String, Uint8List>{};
-    final objectStart = html.indexOf('{', declaration);
-    final objectEnd = html.indexOf('};', objectStart);
-    if (objectStart < 0 || objectEnd < 0) return <String, Uint8List>{};
-    final mapSource = html.substring(objectStart, objectEnd + 1);
     final images = <String, Uint8List>{};
-    final pattern = RegExp(
-      r'"([^"]+)"\s*:\s*"data:image/[^;]+;base64,([^"]+)"',
-    );
-    for (final match in pattern.allMatches(mapSource)) {
-      final name = match.group(1);
-      final encoded = match.group(2);
-      if (name == null || encoded == null) continue;
-      try {
-        images[name.toUpperCase()] = base64Decode(encoded);
-      } on FormatException {
-        // Ignora somente uma imagem inválida; as demais continuam disponíveis.
+    try {
+      final manifestSource = await rootBundle.loadString(
+        'assets/maps/maps_manifest.json',
+      );
+      final manifest = jsonDecode(manifestSource) as Map<String, dynamic>;
+      for (final entry in manifest.entries) {
+        final assetPath = entry.value;
+        if (assetPath is! String) continue;
+        try {
+          final data = await rootBundle.load(assetPath);
+          images[entry.key.toUpperCase()] = data.buffer.asUint8List();
+        } on FlutterError {
+          // Uma miniatura ausente não impede o carregamento das demais.
+        }
       }
+    } on FlutterError {
+      // Mantém o fallback visual se o manifesto não estiver disponível.
+    } on FormatException {
+      // Mantém o fallback visual se o manifesto estiver inválido.
     }
 
-    // Usa uma cópia Base64 versionada da arte oficial do HTML. Isso evita
-    // depender da declaração JavaScript externa durante o carregamento nativo.
+    // A miniatura desconhecida permanece como asset independente.
     try {
       final unknownEncoded = await rootBundle.loadString(
         'assets/maps/unknown-map.jpg.b64',

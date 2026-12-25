@@ -1,5 +1,5 @@
 name: codm_stats
-description: RIVAL nativo em Flutter. O index.html permanece como referência oficial.
+description: RIVAL nativo em Flutter com assets independentes.
 publish_to: "none"
 version: 1.0.0+1
 
@@ -31,10 +31,10 @@ flutter:
     - assets/avatars/
     - assets/profile_avatars/
     - assets/metric_icons/ # Official metric icon assets are Base64-wrapped PNGs.
-    - assets/maps/unknown-map.jpg.b64
+    - assets/maps/
+    - assets/trophy_animation.webp
     - assets/RIVAL_header_banner_final.webp
     - assets/rival_loading_reference.webp
-    - index.html
 
 flutter_launcher_icons:
   android: true
