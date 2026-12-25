@@ -34,6 +34,7 @@ class MatchBatchQueue extends StatefulWidget {
     this.onSave,
     this.onSaveBatch,
     this.preservePrint,
+    this.metricIconBuilder,
   });
 
   final AppStrings strings;
@@ -42,6 +43,7 @@ class MatchBatchQueue extends StatefulWidget {
   final Future<void> Function(MatchRecord record)? onSave;
   final Future<bool> Function(List<MatchRecord> records)? onSaveBatch;
   final Future<String> Function(XFile file, MatchRecord record)? preservePrint;
+  final Widget Function(String kind, double size)? metricIconBuilder;
 
   @override
   State<MatchBatchQueue> createState() => _MatchBatchQueueState();
@@ -328,12 +330,13 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15),
               borderSide: const BorderSide(color: cyan, width: 1.8)),
           );
-          Widget stat(TextEditingController c, String label, IconData icon) => Container(
+          Widget stat(TextEditingController c, String label, IconData icon, String metricKind) => Container(
             padding: const EdgeInsets.fromLTRB(7, 10, 7, 5),
             decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
               border: Border.all(color: const Color(0xFF28798A), width: 1.2)),
             child: Column(children: [
-              Icon(icon, color: const Color(0xFF35C8DC), size: 22),
+              widget.metricIconBuilder?.call(metricKind, 22) ??
+                Icon(icon, color: const Color(0xFF35C8DC), size: 22),
               const SizedBox(height: 4),
               Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
@@ -343,12 +346,13 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                   contentPadding: EdgeInsets.only(top: 3))),
             ]),
           );
-          Widget metric(TextEditingController c, String label, IconData icon) => Container(
+          Widget metric(TextEditingController c, String label, IconData icon, String metricKind) => Container(
             padding: const EdgeInsets.fromLTRB(10, 8, 8, 5),
             decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
               border: Border.all(color: cyan, width: 1.2)),
             child: Row(children: [
-              Icon(icon, color: const Color(0xFF35C8DC), size: 24),
+              widget.metricIconBuilder?.call(metricKind, 24) ??
+                Icon(icon, color: const Color(0xFF35C8DC), size: 24),
               const SizedBox(width: 9),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(label.toUpperCase(), style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
@@ -437,17 +441,17 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       decoration: deco(widget.strings('score'), Icons.flag_rounded)),
                     const SizedBox(height: 13),
                     Row(children: [
-                      Expanded(child: stat(kills, widget.strings('kills'), Icons.gps_fixed_rounded)),
+                      Expanded(child: stat(kills, widget.strings('kills'), Icons.gps_fixed_rounded, 'kills')),
                       const SizedBox(width: 8),
-                      Expanded(child: stat(deaths, widget.strings('deaths'), Icons.sentiment_very_dissatisfied_rounded)),
+                      Expanded(child: stat(deaths, widget.strings('deaths'), Icons.sentiment_very_dissatisfied_rounded, 'deaths')),
                       const SizedBox(width: 8),
-                      Expanded(child: stat(assists, widget.strings('assists'), Icons.handshake_rounded)),
+                      Expanded(child: stat(assists, widget.strings('assists'), Icons.handshake_rounded, 'assists')),
                     ]),
                     const SizedBox(height: 12),
                     Row(children: [
-                      Expanded(child: metric(impact, widget.strings('impact'), Icons.bar_chart_rounded)),
+                      Expanded(child: metric(impact, widget.strings('impact'), Icons.bar_chart_rounded, 'impact')),
                       const SizedBox(width: 9),
-                      Expanded(child: metric(accuracy, widget.strings('accuracy'), Icons.track_changes_rounded)),
+                      Expanded(child: metric(accuracy, widget.strings('accuracy'), Icons.track_changes_rounded, 'accuracy')),
                     ]),
                     const SizedBox(height: 13),
                     DropdownButtonFormField<String>(
