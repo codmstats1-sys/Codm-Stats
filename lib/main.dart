@@ -5146,7 +5146,7 @@ class _AnalysisMatchCard extends StatelessWidget {
           // only the available actions differ between the two screens.
           SizedBox(width: 34, child: Column(
             mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: onView != null ? MainAxisAlignment.center : MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (onEdit != null) _MatchActionButton(
                 key: Key('${keyPrefix}-edit-${record.id}'),
