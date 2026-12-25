@@ -1549,21 +1549,15 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             ],
           )),
           const SizedBox(height: 7),
-          _manualGroup(Icons.bar_chart_rounded, s('playerPerformance'), Column(children: [
-            Row(children: [
-              Expanded(child: _manualMetricField(_kills, s('kills'), const Color(0xFF00E676),
-                key: const Key('manual-entry-kills'))),
-              const SizedBox(width: 7),
-              Expanded(child: _manualMetricField(_deaths, s('deaths'), const Color(0xFFFF416C),
-                key: const Key('manual-entry-deaths'))),
-            ]),
-            const SizedBox(height: 7),
-            Row(children: [
-              Expanded(child: _manualMetricField(_assists, s('assists'), CodmColors.accent,
-                key: const Key('manual-entry-assists'))),
-              const SizedBox(width: 7),
-              const Expanded(child: SizedBox()),
-            ]),
+          _manualGroup(Icons.bar_chart_rounded, s('playerPerformance'), Row(children: [
+            Expanded(child: _manualMetricField(_kills, s('kills'), const Color(0xFF00E676),
+              key: const Key('manual-entry-kills'))),
+            const SizedBox(width: 6),
+            Expanded(child: _manualMetricField(_deaths, s('deaths'), const Color(0xFFFF416C),
+              key: const Key('manual-entry-deaths'))),
+            const SizedBox(width: 8),
+            Expanded(child: _manualMetricField(_assists, s('assists'), CodmColors.accent,
+              key: const Key('manual-entry-assists'))),
           ])),
           const SizedBox(height: 10),
           _manualGroup(Icons.track_changes, s('matchStatistics'), Row(children: [
