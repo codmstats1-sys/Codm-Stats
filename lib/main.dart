@@ -1536,6 +1536,17 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
         strings: s,
         onSave: widget.onSave,
         onSaveBatch: widget.onSaveBatch,
+        metricIconBuilder: (kind, size) => _OfficialMetricIcon(
+          kind: switch (kind) {
+            'kills' => _MetricIconKind.kills,
+            'deaths' => _MetricIconKind.deaths,
+            'assists' => _MetricIconKind.assists,
+            'impact' => _MetricIconKind.impact,
+            'accuracy' => _MetricIconKind.accuracy,
+            _ => _MetricIconKind.kills,
+          },
+          size: size,
+        ),
       ),
       Padding(
         padding: const EdgeInsets.only(bottom: 8, top: 1),
@@ -4928,7 +4939,7 @@ class _AnalysisMatchCard extends StatelessWidget {
   Widget _impactStat() => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const _OfficialMetricIcon(kind: _MetricIconKind.impact, size: 12),
+      const _OfficialMetricIcon(kind: _MetricIconKind.impact, size: 12, white: true),
       const SizedBox(width: 3),
       Flexible(child: Text('${strings('impact').toUpperCase()} ${record.impact ?? 0}',
         maxLines: 1, overflow: TextOverflow.ellipsis,
