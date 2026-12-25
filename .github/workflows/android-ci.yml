@@ -15,6 +15,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install the exact user-approved RIVAL app icon
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/1de55618-2aa3-4f73-a9bb-963848785bd8.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNWYxMTM0YmIyZGMzNzQwZiIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODM0ODczMX0.4KT0OSGCgnR9ZsWcnCuLSJSSggjrn-cLDwbyHVZnoz8' -o assets/rival_app_icon.webp
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib
+          source = Path('assets/rival_app_icon.webp')
+          data = source.read_bytes()
+          expected = '11dabe64c0b287a93a52be23ea036ae79523d73b37437912d65cbe8bebab95ed'
+          actual = hashlib.sha256(data).hexdigest()
+          if actual != expected:
+              raise SystemExit(f'Original RIVAL icon hash mismatch: {actual}')
+          image = Image.open(source)
+          if image.format != 'WEBP' or image.size != (1254, 1254):
+              raise SystemExit(f'Unexpected original icon properties: {image.format} {image.size}')
+          image.convert('RGB').save('assets/rival_app_icon.png', format='PNG', optimize=False)
+          print(f'Exact original icon verified; lossless PNG generated at {image.size}.')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/rival_app_icon.webp assets/rival_app_icon.png
+          git commit -m 'Install exact approved RIVAL app icon artwork'
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
       - name: Restore the approved RIVAL banner image
         shell: bash
         run: |
