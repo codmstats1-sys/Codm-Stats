@@ -1422,7 +1422,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           size: 18,
         ),
         const SizedBox(width: 6),
-        Expanded(child: Text(label,
+        Flexible(child: Text(label,
           maxLines: 2,
           softWrap: true,
           overflow: TextOverflow.ellipsis,
@@ -4792,14 +4792,17 @@ class _AnalysisMatchCard extends StatelessWidget {
     ],
   );
 
-  Widget _metricStat(_MetricIconKind kind, String value) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      _MetricIcon(kind: kind, white: true, size: 12),
-      const SizedBox(width: 5),
-      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.02)),
-    ],
+  Widget _metricStat(_MetricIconKind kind, String value) => SizedBox(
+    width: 116,
+    child: Row(
+      children: [
+        _MetricIcon(kind: kind, white: true, size: 12),
+        const SizedBox(width: 5),
+        Expanded(child: Text(value, maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.02))),
+      ],
+    ),
   );
 
   Widget _deathStat() => _metricStat(
