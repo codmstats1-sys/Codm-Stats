@@ -729,7 +729,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
               fontSize: 9, fontWeight: FontWeight.w900)),
         ]),
         if (record != null) ...[
-          Text('${(record.map.isEmpty || record.map.trim().toUpperCase() == 'DESCONHECIDO') ? 'NÃO IDENTIFICADO' : record.map.toUpperCase()}  ·  ${record.score.isEmpty ? '—' : record.score}',
+          Text('${(record.map.trim().isEmpty || const ['DESCONHECIDO', 'MAPA DESCONHECIDO', 'UNKNOWN', 'NÃO IDENTIFICADO', 'MAPA NÃO IDENTIFICADO', 'UNIDENTIFIED', 'MAP NOT IDENTIFIED', 'NO IDENTIFICADO'].contains(record.map.trim().toUpperCase())) ? widget.strings('unknownMap') : record.map.toUpperCase()}  ·  ${record.score.isEmpty ? '—' : record.score}',
             key: Key('matches-batch-map-score-$index'),
             style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
           const SizedBox(height: 5),
