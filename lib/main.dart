@@ -413,7 +413,7 @@ class CodmStartupScreen extends StatelessWidget {
         final strings = AppStrings(language);
         // Coordinates are mapped from the exact 841x1870 approved artwork,
         // accounting for BoxFit.cover cropping on different device ratios.
-        final artworkScale = math.max(w / 841.0, h / 1870.0);
+        final artworkScale = math.max(w / 841.0, h / 1870.0).toDouble();
         final artworkLeft = (w - 841.0 * artworkScale) / 2;
         final artworkTop = (h - 1870.0 * artworkScale) / 2;
         final dots = (rings.value * 4).floor() % 4;
