@@ -85,7 +85,7 @@ class AppStrings {
       'incompleteMatches':'INCOMPLETA(S)',
     },
     'en': {
-      'startupPerformance':'PERFORMANCE','startupData':'DATA','startupAccuracy':'ACCURACY',
+      'startupPerformance':'PERFORMANCE','startupData':'DADOS','startupAccuracy':'ACCURACY',
       'chooseLanguage':'CHOOSE LANGUAGE',
       'backupHint':"Export your records to a file or restore a previous backup.",
       'backupExport':"EXPORT BACKUP",
