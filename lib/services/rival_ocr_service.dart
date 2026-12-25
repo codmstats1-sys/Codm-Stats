@@ -16,8 +16,8 @@ class OcrLine {
   int get centerY => (top + bottom) ~/ 2;
 }
 
-class CodmOcrResult {
-  const CodmOcrResult({
+class RivalOcrResult {
+  const RivalOcrResult({
     required this.fullText,
     required this.lines,
     this.detectedMap,
@@ -46,11 +46,11 @@ class CodmOcrResult {
   final double? accuracy;
 }
 
-class CodmOcrService {
-  CodmOcrService() : _recognizer = TextRecognizer(script: TextRecognitionScript.latin);
+class RivalOcrService {
+  RivalOcrService() : _recognizer = TextRecognizer(script: TextRecognitionScript.latin);
   final TextRecognizer _recognizer;
 
-  Future<CodmOcrResult> recognizeFile(String path) async {
+  Future<RivalOcrResult> recognizeFile(String path) async {
     final file = File(path);
     if (!await file.exists()) throw const FileSystemException('Imagem não encontrada.');
     final bytes = await file.readAsBytes();
@@ -87,7 +87,7 @@ class CodmOcrService {
     final bma = stats['bma'];
     final detectedImpact = impactFromCrop ?? stats['impact'];
     final acc = _readAccuracy(lines, await _imageSize(bytes));
-    return CodmOcrResult(
+    return RivalOcrResult(
       fullText: result.text,
       lines: lines,
       detectedMap: detectedMap,
