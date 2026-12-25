@@ -436,12 +436,12 @@ class CodmStartupScreen extends StatelessWidget {
                   maxLines: 1,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: const Color(0xFFEAFBFF),
+                    color: const Color(0xFFC7CCD2),
                     fontSize: (w * .034).clamp(16.0, 24.0),
                     fontWeight: FontWeight.w800,
                     letterSpacing: 2.2,
                     shadows: const [
-                      Shadow(color: Color(0xAA00DFFF), blurRadius: 9),
+                      Shadow(color: Color(0x88DDE3EA), blurRadius: 7),
                     ],
                   ),
                 ),
@@ -459,12 +459,12 @@ class CodmStartupScreen extends StatelessWidget {
                 maxLines: 1,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: const Color(0xFFF4FCFF),
+                  color: const Color(0xFFD5D9DE),
                   fontSize: (w * .032).clamp(16.0, 23.0),
                   fontWeight: FontWeight.w900,
                   letterSpacing: 1.4,
                   shadows: const [
-                    Shadow(color: Color(0xCC00DFFF), blurRadius: 8),
+                    Shadow(color: Color(0x99E3E7EC), blurRadius: 7),
                   ],
                 ),
               ),
@@ -477,9 +477,9 @@ class CodmStartupScreen extends StatelessWidget {
             height: (h * .005).clamp(3.0, 6.0),
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0x553A6B76),
+                color: const Color(0xFF252A30),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0x8844D9E8), width: .7),
+                border: Border.all(color: const Color(0xFFC4CBD2), width: 1.0),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
