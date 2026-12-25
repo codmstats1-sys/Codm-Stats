@@ -68,19 +68,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p assets
-          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/bd0ff0e1-1238-47eb-a580-0544d9451133.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZjY2NzEyNzIxODIwM2FmNiIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODM4NTI2Nn0.N_xn_QBI4AnUJqfwC0fYeIKBe0clGhqlEGYj371HY1w' -o assets/rival_loading_reference.webp
+          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/f4f89baa-c7e9-4f60-a857-b5f7a95fd18e.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNzU1Yzg1ZjZhOWVkMjA1NCIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODM1Nzg3OH0.YWe4KxjFYTmFU4AJszdzy0EPJ1PNdETgPsR9MhEAzrc' -o assets/rival_loading_reference.webp
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
           import hashlib
           p = Path('assets/rival_loading_reference.webp')
           data = p.read_bytes()
-          expected = '0ab9f56f279b34d242591691b0f20f0d60e32d5feb54fe33361d92bea644b4cd'
+          expected = '81eb9af32fdd6092e763ed2adaefcd5c5026bfd68f994d8a498ebdcfefb777e5'
           actual = hashlib.sha256(data).hexdigest()
           if actual != expected:
               raise SystemExit(f'RIVAL loading artwork hash mismatch: {actual}')
           image = Image.open(p)
-          if image.format != 'WEBP' or image.size != (841, 1870):
+          if image.format != 'WEBP' or image.size != (941, 1672):
               raise SystemExit(f'Unexpected loading artwork properties: {image.format} {image.size}')
           print(f'Exact approved RIVAL loading artwork verified: {image.size}, SHA-256 {actual}')
           PY
