@@ -489,7 +489,10 @@ void main() {
     expect(find.descendant(of: analysisCard, matching: find.text('18 KILLS')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('7 DEATHS')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('4 ASSISTS')), findsOneWidget);
-    expect(find.descendant(of: analysisCard, matching: find.text('☠')), findsOneWidget);
+    final analysisDeathIcon = tester.widget<Image>(find.descendant(
+      of: analysisCard, matching: find.byType(Image)).first);
+    expect(analysisDeathIcon.width, 12);
+    expect(analysisDeathIcon.color, Colors.white);
     expect(find.descendant(of: analysisCard, matching: find.text('K/D')), findsOneWidget);
     expect(find.descendant(of: analysisCard, matching: find.text('3.14')), findsOneWidget);
     expect(find.byKey(const Key('analysis-edit-analysis-0')), findsNothing);
@@ -571,10 +574,12 @@ void main() {
       of: historyCard, matching: find.text('K/D')));
     expect(kdLabel.style?.fontSize, 10,
       reason: 'O rótulo K/D deve seguir o refinamento compacto GO561.');
-    final deathIcon = tester.widget<Text>(find.descendant(
-      of: historyCard, matching: find.text('☠')));
-    expect(deathIcon.style?.fontSize, 10,
-      reason: 'O ícone de mortes não deve dominar o card.');
+    final deathIcon = tester.widget<Image>(find.descendant(
+      of: historyCard, matching: find.byType(Image)).first);
+    expect(deathIcon.width, 12,
+      reason: 'O ícone de mortes oficial deve manter tamanho compacto no card.');
+    expect(deathIcon.color, Colors.white,
+      reason: 'Os ícones métricos dentro dos cards devem ser brancos.');
     final resultLabel = tester.widget<Text>(find.descendant(
       of: historyCard, matching: find.text('VITÓRIA')));
     expect(resultLabel.style?.fontSize, 15);
