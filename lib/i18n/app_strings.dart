@@ -235,6 +235,7 @@ class AppStrings {
       'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS',
       'originalMatchPrint':'CAPTURA ORIGINAL DEL PARTIDO · TOCA PARA AMPLIAR',
       'incompleteMatches':'INCOMPLETA(S)',
+      'deleteAll':'ELIMINAR TODO',
     },
   };
 
