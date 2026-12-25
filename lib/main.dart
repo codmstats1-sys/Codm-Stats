@@ -1777,11 +1777,11 @@ class ProfileScreen extends StatelessWidget {
           Row(key: const Key('profile-rings-row'), mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
-                  value: ((kd ?? 0) / 3).clamp(0.0, 1.0), label: strings('kd'),
+                  value: ((kd ?? 0) / 2).clamp(0.0, 1.0), label: strings('kd'),
                   display: CodmStatsCalculator.formatKd(kd ?? 0), color: kdColor),
               const SizedBox(width: 18),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
-                  value: (impactKd / 3).clamp(0.0, 1.0), label: strings('impactKd'),
+                  value: (impactKd / 2).clamp(0.0, 1.0), label: strings('impactKd'),
                   display: CodmStatsCalculator.formatKd(impactKd), color: impactColor),
               const SizedBox(width: 12),
               _ProfileRing(animationVersion: animationVersion,
