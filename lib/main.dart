@@ -240,84 +240,127 @@ class CodmOfflineAccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Keep the approved artwork file untouched. Localized copy is layered
-    // over the Portuguese lettering so the underlying composition remains exact.
     final strings = AppStrings(language);
     return Scaffold(
       backgroundColor: const Color(0xFF010305),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          final screenWidth = constraints.maxWidth;
-          final screenHeight = constraints.maxHeight;
-          const artworkRatio = 1086 / 1448;
-          final artworkWidth = screenWidth < screenHeight * artworkRatio
-              ? screenWidth
-              : screenHeight * artworkRatio;
-          final artworkHeight = artworkWidth / artworkRatio;
-          final left = (screenWidth - artworkWidth) / 2;
-          final top = (screenHeight - artworkHeight) / 2;
+          final width = constraints.maxWidth;
+          final height = constraints.maxHeight;
+          final headingSize = (width * 0.038).clamp(22.0, 34.0);
+          final messageSize = (width * 0.023).clamp(15.0, 21.0);
+          final retrySize = (width * 0.030).clamp(18.0, 27.0);
+
           return Stack(
+            fit: StackFit.expand,
             children: [
-              Positioned(
-                left: left,
-                top: top,
-                width: artworkWidth,
-                height: artworkHeight,
+              // Fill the complete device viewport. The approved source artwork
+              // remains unchanged; only its display scaling is adapted.
+              Positioned.fill(
                 child: Image.asset(
                   'assets/rival_offline_screen.webp',
-                  fit: BoxFit.fill,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
                   filterQuality: FilterQuality.high,
                   gaplessPlayback: true,
                 ),
               ),
-              // Mask only the original Portuguese glyph areas; the artwork asset itself is unchanged.
               Positioned(
-                left: left + artworkWidth * .13,
-                top: top + artworkHeight * .505,
-                width: artworkWidth * .74,
-                height: artworkHeight * .105,
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text(strings('offlineHeading1'), textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white, fontSize: 30, height: 1.0,
-                      fontWeight: FontWeight.w900, fontStyle: FontStyle.italic)),
-                  Text(strings('offlineHeading2'), textAlign: TextAlign.center,
-                    style: const TextStyle(color: Color(0xFF00DDF4), fontSize: 30, height: 1.0,
-                      fontWeight: FontWeight.w900, fontStyle: FontStyle.italic)),
-                ]),
+                left: width * 0.055,
+                right: width * 0.055,
+                top: height * 0.505,
+                height: height * 0.105,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        strings('offlineHeading1'),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: headingSize,
+                          height: 1.0,
+                          fontWeight: FontWeight.w900,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        strings('offlineHeading2'),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        style: TextStyle(
+                          color: const Color(0xFF00DDF4),
+                          fontSize: headingSize,
+                          height: 1.0,
+                          fontWeight: FontWeight.w900,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               Positioned(
-                left: left + artworkWidth * .145,
-                top: top + artworkHeight * .625,
-                width: artworkWidth * .71,
-                height: artworkHeight * .09,
-                child: Center(child: Text(strings('offlineMessage'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 18,
-                    height: 1.28, fontWeight: FontWeight.w500)),),
+                left: width * 0.075,
+                right: width * 0.075,
+                top: height * 0.615,
+                height: height * 0.105,
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      strings('offlineMessage'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: messageSize,
+                        height: 1.28,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
               ),
               Positioned(
-                left: left + artworkWidth * .355,
-                top: top + artworkHeight * .735,
-                width: artworkWidth * .50,
-                height: artworkHeight * .05,
-                child: Center(child: Text(strings('offlineRetry'),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  style: const TextStyle(color: Colors.white, fontSize: 22,
-                    fontWeight: FontWeight.w900, fontStyle: FontStyle.italic)),),
+                left: width * 0.34,
+                right: width * 0.12,
+                top: height * 0.735,
+                height: height * 0.055,
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      strings('offlineRetry'),
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: retrySize,
+                        fontWeight: FontWeight.w900,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                ),
               ),
               Positioned(
-                left: left + artworkWidth * .145,
-                top: top + artworkHeight * .715,
-                width: artworkWidth * .71,
-                height: artworkHeight * .09,
+                left: width * 0.12,
+                right: width * 0.12,
+                top: height * 0.715,
+                height: height * 0.09,
                 child: Semantics(
                   button: true,
                   label: strings('offlineRetry'),
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(28),
                       onTap: checking ? null : onRetry,
                       splashColor: Colors.transparent,
                       highlightColor: Colors.transparent,
