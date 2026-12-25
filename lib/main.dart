@@ -2828,12 +2828,14 @@ class _MapThumbnail extends StatelessWidget {
     required this.width,
     required this.height,
     this.fillHeight = false,
+    this.fallbackOnDecodeError = false,
   });
 
   final String map;
   final double width;
   final double height;
   final bool fillHeight;
+  final bool fallbackOnDecodeError;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -2858,6 +2860,12 @@ class _MapThumbnail extends StatelessWidget {
               snapshot.data!,
               key: Key('map-thumbnail-image-${map.trim().toUpperCase()}'),
               fit: BoxFit.cover,
+              errorBuilder: fallbackOnDecodeError
+                ? (context, error, stackTrace) => const ColoredBox(
+                    color: Color(0xFF071521),
+                    child: Icon(Icons.map_outlined, color: Colors.white),
+                  )
+                : null,
             ),
       ),
     ),
@@ -4895,6 +4903,7 @@ class _AnalysisMatchCard extends StatelessWidget {
       width: 64,
       height: 92,
       fillHeight: true,
+      fallbackOnDecodeError: true,
     );
     return _CardPressFeedback(child: _HudIntro(
       delay: entryDelay, duration: entryDuration,
