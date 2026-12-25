@@ -411,11 +411,13 @@ class CodmStartupScreen extends StatelessWidget {
         final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
         final strings = AppStrings(language);
-        // Coordinates are mapped from the exact 941x1672 approved artwork,
+        // Coordinates are mapped from the exact 1152x2048 approved artwork,
         // accounting for BoxFit.cover cropping on different device ratios.
-        final artworkScale = math.max(w / 941.0, h / 1672.0).toDouble();
-        final artworkLeft = (w - 941.0 * artworkScale) / 2;
-        final artworkTop = (h - 1672.0 * artworkScale) / 2;
+        // Fit the complete 1152x2048 approved artwork without zoom or crop.
+        // Any unused side area remains black, matching the artwork background.
+        final artworkScale = math.min(w / 1152.0, h / 2048.0).toDouble();
+        final artworkLeft = (w - 1152.0 * artworkScale) / 2;
+        final artworkTop = (h - 2048.0 * artworkScale) / 2;
         final dots = (rings.value * 4).floor() % 4;
         final labelOpacity = .72 + (rings.value * .28);
         return Stack(fit: StackFit.expand, children: [
@@ -423,7 +425,7 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned.fill(
             child: Image.asset(
               'assets/rival_loading_reference.webp',
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
               isAntiAlias: true,
@@ -438,7 +440,7 @@ class CodmStartupScreen extends StatelessWidget {
           ])
             Positioned(
               left: artworkLeft + card.x * artworkScale,
-              top: artworkTop + 1088.0 * artworkScale,
+              top: artworkTop + 1084.0 * artworkScale,
               width: 191.0 * artworkScale,
               height: 30.0 * artworkScale,
               child: ColoredBox(
@@ -480,7 +482,7 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(
             left: artworkLeft + 170.0 * artworkScale,
             width: 601.0 * artworkScale,
-            top: artworkTop + 1190.0 * artworkScale,
+            top: artworkTop + 1180.0 * artworkScale,
             height: 34.0 * artworkScale,
             child: Center(
               child: Opacity(
@@ -505,7 +507,7 @@ class CodmStartupScreen extends StatelessWidget {
           Positioned(
             left: artworkLeft + 330.0 * artworkScale,
             width: 281.0 * artworkScale,
-            top: artworkTop + 1238.0 * artworkScale,
+            top: artworkTop + 1228.0 * artworkScale,
             height: 32.0 * artworkScale,
             child: Center(
               child: Text(
@@ -524,10 +526,31 @@ class CodmStartupScreen extends StatelessWidget {
               ),
             ),
           ),
+          // App version is dynamic PackageInfo metadata, never a build/run number.
+          // It shares the lower information row with the artwork's centered dot indicator.
+          Positioned(
+            left: artworkLeft + 112.0 * artworkScale,
+            width: 180.0 * artworkScale,
+            top: artworkTop + 1370.0 * artworkScale,
+            height: 42.0 * artworkScale,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'v$version',
+                maxLines: 1,
+                style: TextStyle(
+                  color: const Color(0xFFD5D9DE),
+                  fontSize: 24.0 * artworkScale,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: .2 * artworkScale,
+                ),
+              ),
+            ),
+          ),
           Positioned(
             left: artworkLeft + 132.0 * artworkScale,
             width: 677.0 * artworkScale,
-            top: artworkTop + 1290.0 * artworkScale,
+            top: artworkTop + 1280.0 * artworkScale,
             height: 9.0 * artworkScale,
             child: Container(
               decoration: BoxDecoration(
