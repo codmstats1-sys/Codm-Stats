@@ -1225,7 +1225,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
   String _modeForMap(String map) => MatchRecord.modeForMap(map);
 
   Future<void> _editHistoryMatch(MatchRecord record) async {
-    final edited = await _showProfileMatchEditor(context, widget.strings, record);
+    final edited = await _showProfileMatchEditor(
+      context, widget.strings, record, showMetricIcons: true);
     if (edited != null) await widget.onEdit(edited);
   }
 
@@ -3995,7 +3996,8 @@ Future<void> _showMatchDetails(
 }
 
 Future<MatchRecord?> _showProfileMatchEditor(
-  BuildContext context, AppStrings strings, MatchRecord record) async {
+  BuildContext context, AppStrings strings, MatchRecord record,
+  {bool showMetricIcons = false}) async {
   final score = TextEditingController(text: record.score);
   final kills = TextEditingController(text: record.kills.toString());
   final deaths = TextEditingController(text: record.deaths.toString());
@@ -4012,8 +4014,17 @@ Future<MatchRecord?> _showProfileMatchEditor(
   var date = record.date.millisecondsSinceEpoch > 0 ? record.date : DateTime.now();
   MatchRecord? result;
 
-  InputDecoration decoration(String label, {double size = 11}) => InputDecoration(
+  InputDecoration decoration(String label, {
+    double size = 11, _MetricIconKind? metric,
+  }) => InputDecoration(
     labelText: label, isDense: true, filled: true, fillColor: field,
+    prefixIcon: showMetricIcons && metric != null
+        ? Padding(
+            padding: const EdgeInsets.all(12),
+            child: _OfficialMetricIcon(kind: metric, size: 19),
+          )
+        : null,
+    prefixIconConstraints: const BoxConstraints(minWidth: 42, minHeight: 42),
     labelStyle: TextStyle(color: muted, fontSize: size, fontWeight: FontWeight.w800),
     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
     enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(13),
@@ -4115,19 +4126,19 @@ Future<MatchRecord?> _showProfileMatchEditor(
                       controller: kills, keyboardType: TextInputType.number,
                       style: const TextStyle(color: Colors.white,
                         fontSize: 19, fontWeight: FontWeight.w900),
-                      decoration: decoration(strings('kills')))),
+                      decoration: decoration(strings('kills'), metric: _MetricIconKind.kills))),
                     const SizedBox(width: 7),
                     Expanded(child: TextField(key: const Key('edit-match-deaths'),
                       controller: deaths, keyboardType: TextInputType.number,
                       style: const TextStyle(color: Colors.white,
                         fontSize: 19, fontWeight: FontWeight.w900),
-                      decoration: decoration(strings('deaths')))),
+                      decoration: decoration(strings('deaths'), metric: _MetricIconKind.deaths))),
                     const SizedBox(width: 7),
                     Expanded(child: TextField(key: const Key('edit-match-assists'),
                       controller: assists, keyboardType: TextInputType.number,
                       style: const TextStyle(color: Colors.white,
                         fontSize: 19, fontWeight: FontWeight.w900),
-                      decoration: decoration(strings('assists')))),
+                      decoration: decoration(strings('assists'), metric: _MetricIconKind.assists))),
                   ]),
                   const SizedBox(height: 10),
                   Row(children: [
@@ -4135,14 +4146,14 @@ Future<MatchRecord?> _showProfileMatchEditor(
                       controller: impact, keyboardType: TextInputType.number,
                       style: const TextStyle(color: Colors.white,
                         fontSize: 17, fontWeight: FontWeight.w900),
-                      decoration: decoration(strings('impact')))),
+                      decoration: decoration(strings('impact'), metric: _MetricIconKind.impact))),
                     const SizedBox(width: 8),
                     Expanded(child: TextField(key: const Key('edit-match-accuracy'),
                       controller: accuracy,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       style: const TextStyle(color: Colors.white,
                         fontSize: 17, fontWeight: FontWeight.w900),
-                      decoration: decoration(strings('accuracy')))),
+                      decoration: decoration(strings('accuracy'), metric: _MetricIconKind.accuracy))),
                   ]),
                   const SizedBox(height: 10),
                   Row(children: [
