@@ -489,8 +489,10 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       decoration: deco(widget.strings('result'), Icons.emoji_events_outlined),
                       selectedItemBuilder: (context) => [
                         Align(alignment: Alignment.centerLeft, child: Text(widget.strings('win'),
+                          key: const Key('batch-edit-result-selected-win'),
                           style: const TextStyle(color: Color(0xFF20D889), fontSize: 17, fontWeight: FontWeight.w900))),
                         Align(alignment: Alignment.centerLeft, child: Text(widget.strings('loss'),
+                          key: const Key('batch-edit-result-selected-loss'),
                           style: const TextStyle(color: Color(0xFFFF465F), fontSize: 17, fontWeight: FontWeight.w900))),
                       ],
                       items: [
