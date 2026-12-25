@@ -1581,7 +1581,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             style: TextButton.styleFrom(foregroundColor: CodmColors.loss,
               visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 7)),
             icon: const Icon(Icons.delete_sweep_outlined, size: 17),
-            label: const Text('EXCLUIR TUDO', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
+            label: Text(s('deleteAll'), style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
           ),
       ]),
       const SizedBox(height: 8),
