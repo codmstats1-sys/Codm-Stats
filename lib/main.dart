@@ -1377,7 +1377,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
 
   Widget _manualMetricField(TextEditingController controller, String label,
       Color accent, {String? hint, Key? key}) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
     decoration: BoxDecoration(
       color: const Color(0xFF071B2A),
       borderRadius: BorderRadius.circular(12),
@@ -1401,13 +1401,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             fontSize: 8, height: 1.05, fontWeight: FontWeight.w800))),
       ]),
       SizedBox(
-        height: 46,
+        height: 38,
         child: TextField(
           key: key,
           controller: controller,
           textAlignVertical: TextAlignVertical.center,
           keyboardType: const TextInputType.numberWithOptions(decimal:true),
-          style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
+          style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
           decoration: InputDecoration(
             hintText: hint,
             isDense: false,
@@ -1419,7 +1419,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               borderSide: const BorderSide(color: Color(0xFF1B5269), width: 1)),
             focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide(color: accent, width: 1.5)),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           ),
         ),
       ),
@@ -1560,26 +1560,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               key: const Key('manual-entry-assists'))),
           ])),
           const SizedBox(height: 10),
-          _manualGroup(Icons.track_changes, s('matchStatistics'), LayoutBuilder(
-            builder: (context, constraints) {
-              // Match each lower field to the width of a field in the
-              // three-column row above, preserving the two-column placement.
-              final fieldWidth = (constraints.maxWidth - 14) / 3;
-              return Row(children: [
-                Expanded(child: Center(child: SizedBox(
-                  width: fieldWidth,
-                  child: _manualMetricField(_impact, s('impact'), CodmColors.accent,
-                    key: const Key('manual-entry-impact')),
-                ))),
-                const SizedBox(width: 7),
-                Expanded(child: Center(child: SizedBox(
-                  width: fieldWidth,
-                  child: _manualMetricField(_accuracy, s('accuracy'), CodmColors.accent,
-                    hint: '20.9', key: const Key('manual-entry-accuracy')),
-                ))),
-              ]);
-            },
-          )),
+          _manualGroup(Icons.track_changes, s('matchStatistics'), Row(children: [
+            Expanded(child: _manualMetricField(_impact, s('impact'), CodmColors.accent,
+              key: const Key('manual-entry-impact'))),
+            const SizedBox(width: 7),
+            Expanded(child: _manualMetricField(_accuracy, s('accuracy'), CodmColors.accent,
+              hint: '20.9', key: const Key('manual-entry-accuracy'))),
+          ])),
           const SizedBox(height: 10),
           _manualGroup(Icons.flag_rounded, s('result'), Row(children: [
             Expanded(child: _manualOutcomeButton('VITÓRIA', s('win'), true)),
