@@ -79,7 +79,7 @@ As cores semânticas não substituem a paleta global. Não usar tema verde como 
 ## Estado atual
 
 - Estrutura Flutter inicial criada em `lib/`.
-- Tema inicial centralizado em `lib/theme/codm_theme.dart`.
+- Tema inicial centralizado em `lib/theme/rival_theme.dart`..
 - Navegação inicial e teste de widget adicionados.
 - Ainda não há equivalência funcional completa, OCR nativo, banco migrado ou APK validado.
 
