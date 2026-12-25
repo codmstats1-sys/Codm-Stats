@@ -81,6 +81,7 @@ class AppStrings {
       'lastFive':'ÚLTIMAS 5 PARTIDAS','viewAllMatches':'VER TODAS',
       'originalMatchPrint':'PRINT ORIGINAL DA PARTIDA · TOQUE PARA AMPLIAR',
       'incompleteMatches':'INCOMPLETA(S)',
+      'deleteAll':'EXCLUIR TUDO',
     },
     'en': {
       'chooseLanguage':'CHOOSE LANGUAGE',
@@ -157,6 +158,7 @@ class AppStrings {
       'lastFive':'LAST 5 MATCHES','viewAllMatches':'VIEW ALL',
       'originalMatchPrint':'ORIGINAL MATCH SCREENSHOT · TAP TO ENLARGE',
       'incompleteMatches':'INCOMPLETE',
+      'deleteAll':'DELETE ALL',
     },
     'es': {
       'chooseLanguage':'ELEGIR IDIOMA',
