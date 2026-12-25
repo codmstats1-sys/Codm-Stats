@@ -287,9 +287,9 @@ class CodmOfflineAccessScreen extends StatelessWidget {
               ),
               Positioned(
                 left: left + artworkWidth * .145,
-                top: top + artworkHeight * .642,
+                top: top + artworkHeight * .625,
                 width: artworkWidth * .71,
-                height: artworkHeight * .095,
+                height: artworkHeight * .09,
                 child: Center(child: Text(strings('offlineMessage'),
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white, fontSize: 18,
@@ -297,9 +297,9 @@ class CodmOfflineAccessScreen extends StatelessWidget {
               ),
               Positioned(
                 left: left + artworkWidth * .355,
-                top: top + artworkHeight * .79,
+                top: top + artworkHeight * .735,
                 width: artworkWidth * .50,
-                height: artworkHeight * .055,
+                height: artworkHeight * .05,
                 child: Center(child: Text(strings('offlineRetry'),
                   textAlign: TextAlign.center,
                   maxLines: 1,
@@ -308,9 +308,9 @@ class CodmOfflineAccessScreen extends StatelessWidget {
               ),
               Positioned(
                 left: left + artworkWidth * .145,
-                top: top + artworkHeight * .773,
+                top: top + artworkHeight * .715,
                 width: artworkWidth * .71,
-                height: artworkHeight * .086,
+                height: artworkHeight * .09,
                 child: Semantics(
                   button: true,
                   label: strings('offlineRetry'),
