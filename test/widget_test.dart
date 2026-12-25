@@ -624,8 +624,14 @@ void main() {
       .toList();
     expect(metricImages.length, greaterThanOrEqualTo(5),
       reason: 'O card deve exibir os cinco ícones oficiais das métricas.');
-    expect(metricImages.every((icon) => icon.color == null), isTrue,
-      reason: 'Os ícones oficiais devem preservar o ciano original sem filtro branco.');
+    final whiteMetricFilters = tester.widgetList<ColorFiltered>(
+      find.descendant(of: historyCard, matching: find.byType(ColorFiltered)));
+    expect(whiteMetricFilters.length, greaterThanOrEqualTo(4),
+      reason: 'Os ícones de Baixas, Mortes, Assistências e Precisão devem ser brancos nos cards estatísticos.');
+    expect(whiteMetricFilters.every((filter) =>
+      filter.colorFilter == const ColorFilter.mode(Colors.white, BlendMode.srcIn)),
+      isTrue,
+      reason: 'Os filtros dos ícones estatísticos devem aplicar branco puro.');
     expect(kdLabel.style?.color, Colors.white);
     expect(kdLabel.style?.fontWeight, FontWeight.w900);
     final kdValue = tester.widget<Text>(find.descendant(
