@@ -1856,7 +1856,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     return [
       for (var groupIndex = 0; groupIndex < monthKeys.length; groupIndex++)
         _Panel(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+          padding: EdgeInsets.zero,
           child: Material(
             color: Colors.transparent,
             child: Theme(
@@ -1864,8 +1864,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               child: ExpansionTile(
                 key: PageStorageKey<String>('history-month-${monthKeys[groupIndex]}'),
                 initiallyExpanded: groupIndex == 0,
-                tilePadding: const EdgeInsets.symmetric(horizontal: 5),
-                childrenPadding: const EdgeInsets.only(bottom: 5),
+                tilePadding: const EdgeInsets.symmetric(horizontal: 13, vertical: 3),
+                childrenPadding: const EdgeInsets.fromLTRB(13, 0, 13, 5),
                 leading: const Icon(Icons.calendar_month, color: CodmColors.accent, size: 17),
                 title: Text(_historyMonthLabel(monthKeys[groupIndex], s.language),
                   style: const TextStyle(color: CodmColors.text, fontSize: 11, fontWeight: FontWeight.w900)),
