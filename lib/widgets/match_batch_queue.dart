@@ -362,7 +362,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                       inputFormatters: [
                         TextInputFormatter.withFunction((oldValue, newValue) {
                           final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
-                          final validShape = RegExp(r'^\\d*(?:[.,]\\d*)?$').hasMatch(newValue.text);
+                          final validShape = RegExp(r'^\d*(?:[.,]\d*)?$').hasMatch(newValue.text);
                           return digits.length <= 3 && validShape ? newValue : oldValue;
                         }),
                       ],
