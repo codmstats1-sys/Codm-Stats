@@ -4,7 +4,7 @@
 > Última atualização: 2026-12-19 — GO587 (ajustes de modal de revisão, meta KD, espaçamento e confirmação de backup; CI e APK aprovados).
 
 ## 1. Identificação e fonte oficial
-- Repositório: https://github.com/codmstats1-sys/Codm-Stats
+- Repositório: https://github.com/codmstats1-sys/RIVAL
 - Branch de trabalho: `flutter-migration`
 - Aplicativo: RIVAL, migração nativa para Flutter/Android.
 - Fonte oficial do código: repositório GitHub, branch `flutter-migration`.
@@ -1801,3 +1801,12 @@ Começar com:
 - CI #1111: Analyze aprovado; Run tests ainda falhou porque alguns alvos de teste não estavam montados no viewport e a rolagem anterior não havia sido aplicada em todos os trechos corretos.
 - Correção: adicionar rolagem explícita antes das verificações de campos do Registro Manual e antes de tocar nos botões de análise em testes da fila. Somente `test/widget_test.dart` foi alterado; nenhuma mudança de produção, interface, animação ou OCR.
 - Commit corretivo: 654df9810ddfd44c8dcc7cbe989d06920ecb7796. Aguardando nova CI completa.
+
+
+## Continuidade — limpeza RIVAL e backups (25/12/2026)
+- Repositório oficial atual: `codmstats1-sys/RIVAL`; branch: `rival-base-1283-clean`.
+- A exportação Flutter agora cria backups no formato `rival-backup`. A restauração deve continuar aceitando `codm-stats-backup` legado.
+- CI #1477 falhou por expectativa de teste antiga; CI #1478 passou (Analyze, testes, build release e upload). APK `rival-android-release`, artifact ID `17879953028`, tamanho 45.989.684 bytes, commit `8f799642509488b34fc8ac40af021cbac8ddad56`.
+- Não apagar identificadores legados indiscriminadamente: cache antigo em `sw.js`, schemas, chaves locais e formato de backup podem ser necessários para migração/restauração.
+- O HTML ainda apresenta textos/metadados CODM STATS; a substituição deve ser limitada a conteúdo visível e metadados, após mapear strings e dependências. Não executar replace global de `codm_stats`, schemas ou IDs.
+- OCR, avatares, Perfil e identidade visual permanecem protegidos. A limpeza geral de nomenclatura continua pendente.
