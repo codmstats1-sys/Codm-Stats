@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -410,6 +411,11 @@ class CodmStartupScreen extends StatelessWidget {
         final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
         final strings = AppStrings(language);
+        // Coordinates are mapped from the exact 841x1870 approved artwork,
+        // accounting for BoxFit.cover cropping on different device ratios.
+        final artworkScale = math.max(w / 841.0, h / 1870.0);
+        final artworkLeft = (w - 841.0 * artworkScale) / 2;
+        final artworkTop = (h - 1870.0 * artworkScale) / 2;
         final dots = (rings.value * 4).floor() % 4;
         final labelOpacity = .72 + (rings.value * .28);
         return Stack(fit: StackFit.expand, children: [
@@ -423,6 +429,38 @@ class CodmStartupScreen extends StatelessWidget {
               isAntiAlias: true,
             ),
           ),
+          // Localized labels cover only the three baked-in words; icons,
+          // card frames, glow and the rest of the approved artwork stay intact.
+          for (final card in [
+            (x: 132.0, label: strings('startupPerformance')),
+            (x: 337.0, label: strings('startupData')),
+            (x: 542.0, label: strings('startupAccuracy')),
+          ])
+            Positioned(
+              left: artworkLeft + card.x * artworkScale,
+              top: artworkTop + 1138.0 * artworkScale,
+              width: 158.0 * artworkScale,
+              height: 32.0 * artworkScale,
+              child: ColoredBox(
+                color: const Color(0xFF000000),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      card.label,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: const Color(0xFFF4F7FA),
+                        fontSize: 19.0 * artworkScale,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: .15 * artworkScale,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           Positioned(
             left: w * .16,
             right: w * .16,
