@@ -1422,7 +1422,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
           size: 16,
         ),
         const SizedBox(width: 4),
-        SizedBox(width: 60, child: Text(label,
+        Flexible(child: Text(label,
           maxLines: 2,
           softWrap: true,
           overflow: TextOverflow.ellipsis,
