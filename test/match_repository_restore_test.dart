@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:codm_stats/main.dart';
-import 'package:codm_stats/repositories/match_repository.dart';
+import 'package:rival/main.dart';
+import 'package:rival/repositories/match_repository.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -137,7 +137,7 @@ void main() {
     expect(await repository.restoreLegacyBackup(
       backupJson(includePrints: false),
     ), isTrue);
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     final restoredCard = find.byKey(const Key('history-card-backup-incomplete'));
