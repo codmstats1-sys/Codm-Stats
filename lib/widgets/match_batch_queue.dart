@@ -393,7 +393,7 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                         if (picked != null) setDialogState(() => date = picked);
                       },
                       icon: const Icon(Icons.calendar_month_rounded, size: 25),
-                      label: Text('\${date.day.toString().padLeft(2,'0')}/\${date.month.toString().padLeft(2,'0')}/\${date.year}',
+                      label: Text('${date.day.toString().padLeft(2,'0')}/${date.month.toString().padLeft(2,'0')}/${date.year}',
                         style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
                     const SizedBox(height: 13),
                     DropdownButtonFormField<String>(
