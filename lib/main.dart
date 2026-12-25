@@ -1419,10 +1419,10 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             : label == widget.strings('assists') ? _MetricIconKind.assists
             : label == widget.strings('impact') ? _MetricIconKind.impact
             : _MetricIconKind.accuracy,
-          size: 18,
+          size: 16,
         ),
-        const SizedBox(width: 6),
-        SizedBox(width: 64, child: Text(label,
+        const SizedBox(width: 4),
+        SizedBox(width: 60, child: Text(label,
           maxLines: 2,
           softWrap: true,
           overflow: TextOverflow.ellipsis,
@@ -4794,15 +4794,17 @@ class _AnalysisMatchCard extends StatelessWidget {
 
   Widget _metricStat(_MetricIconKind kind, String value) => SizedBox(
     width: 116,
-    child: Row(
+    child: ClipRect(child: Row(
+      mainAxisSize: MainAxisSize.max,
       children: [
-        _MetricIcon(kind: kind, white: true, size: 12),
+        SizedBox(width: 12, height: 12,
+          child: _MetricIcon(kind: kind, white: true, size: 12)),
         const SizedBox(width: 5),
-        Expanded(child: Text(value, maxLines: 1,
+        Flexible(child: Text(value, maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(color: Colors.white, fontSize: 10, height: 1.02))),
       ],
-    ),
+    )),
   );
 
   Widget _deathStat() => _metricStat(
