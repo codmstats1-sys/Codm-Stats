@@ -3640,7 +3640,7 @@ class _ProfileMapCard extends StatelessWidget {
                             const ColoredBox(color: CodmColors.panel,
                               child: Icon(Icons.map_outlined,
                                 color: CodmColors.muted)),
-                        ))),
+                        )))),
               const SizedBox(width: 9),
               Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
