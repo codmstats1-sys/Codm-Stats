@@ -530,9 +530,9 @@ class CodmStartupScreen extends StatelessWidget {
           // The replacement below is always read from PackageInfo.version.
           Positioned(
             left: artworkLeft + 145.0 * artworkScale,
-            top: artworkTop + 1355.0 * artworkScale,
+            top: artworkTop + 1390.0 * artworkScale,
             width: 105.0 * artworkScale,
-            height: 48.0 * artworkScale,
+            height: 38.0 * artworkScale,
             child: const ColoredBox(color: Color(0xFF000000)),
           ),
           // App version is dynamic PackageInfo metadata, never a build/run number.
