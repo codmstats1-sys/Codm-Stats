@@ -1119,15 +1119,15 @@ void main() {
     await tester.tap(find.byTooltip('EDITAR'));
     await tester.pumpAndSettle();
     expect(find.text('CONFERIR E EDITAR PARTIDA'), findsOneWidget);
-    final batchDate = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-date')));
-    final batchCancel = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-cancel')));
+    final batchDate = tester.widget<OutlinedButton>(find.byKey(const Key('batch-edit-date')));
+    final batchCancel = tester.widget<OutlinedButton>(find.byKey(const Key('batch-edit-cancel')));
     final batchApply = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-apply')));
-    expect(batchDate.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(batchDate.style?.backgroundColor?.resolve({}), const Color(0xFF082333));
     expect(batchDate.style?.foregroundColor?.resolve({}), Colors.white);
-    expect(batchCancel.style?.backgroundColor?.resolve({}), const Color(0xFF8F1018));
     expect(batchCancel.style?.foregroundColor?.resolve({}), Colors.white);
-    expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
-    expect(batchApply.style?.foregroundColor?.resolve({}), Colors.white);
+    expect(batchCancel.style?.side?.resolve({})?.color, const Color(0xFF00D9F2));
+    expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF00D9F2));
+    expect(batchApply.style?.foregroundColor?.resolve({}), const Color(0xFF00131D));
     final mapValue = tester.widget<Text>(
       find.byKey(const Key('batch-edit-map-item-RAID')));
     final resultValue = tester.widget<Text>(
