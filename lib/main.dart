@@ -3106,7 +3106,7 @@ class _RecentResult extends StatelessWidget {
     final color = empty ? CodmColors.accent
         : won ? CodmColors.accent
         : lost ? const Color(0xFFFF3158) : const Color(0xFF9AA7A0);
-    final height = compact ? 58.0 : 104.0;
+    final height = compact ? 54.0 : 96.0;
     final result = empty ? '—' : won ? strings('winShort') : lost ? strings('lossShort') : '•';
     return Container(
       height: height,
@@ -8621,7 +8621,7 @@ class _RecentResult extends StatelessWidget {
     final color = empty ? CodmColors.accent
         : won ? CodmColors.accent
         : lost ? const Color(0xFFFF3158) : const Color(0xFF9AA7A0);
-    final height = compact ? 58.0 : 104.0;
+    final height = compact ? 54.0 : 96.0;
     final result = empty ? '—' : won ? strings('winShort') : lost ? strings('lossShort') : '•';
     return Container(
       height: height,
