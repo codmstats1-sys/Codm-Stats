@@ -411,13 +411,14 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
             FilledButton(
               key: const Key('batch-edit-cancel'),
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF0B1D35),
+                backgroundColor: const Color(0xFF8F1018),
                 foregroundColor: Colors.white,
                 textStyle: const TextStyle(fontWeight: FontWeight.w900),
               ),
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(widget.strings('cancel')),
-            ),            FilledButton(
+            ),
+            FilledButton(
               key: const Key('batch-edit-apply'),
               style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFF0B1D35),
