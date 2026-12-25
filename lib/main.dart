@@ -231,6 +231,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
         progress: _progress,
         rings: _rings,
         version: _appVersion,
+         language: _startupLanguage,
       ),
     );
   }
