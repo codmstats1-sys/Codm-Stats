@@ -451,7 +451,23 @@ class CodmStartupScreen extends StatelessWidget {
                       maxLines: 1,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: const Color(0xFFF4F7FA),
+                        foreground: Paint()
+                          ..shader = const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Color(0xFFF4F6F8),
+                              Color(0xFFBFC5CC),
+                              Color(0xFFE5E8EC),
+                              Color(0xFF9DA5AE),
+                            ],
+                            stops: [0.0, 0.38, 0.62, 1.0],
+                          ).createShader(Rect.fromLTWH(
+                            0,
+                            0,
+                            191.0 * artworkScale,
+                            30.0 * artworkScale,
+                          )),
                         fontSize: 18.0 * artworkScale,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .15 * artworkScale,
