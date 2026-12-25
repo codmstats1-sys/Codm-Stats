@@ -1122,11 +1122,11 @@ void main() {
     final batchDate = tester.widget<OutlinedButton>(find.byKey(const Key('batch-edit-date')));
     final batchCancel = tester.widget<OutlinedButton>(find.byKey(const Key('batch-edit-cancel')));
     final batchApply = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-apply')));
-    expect(batchDate.style?.backgroundColor?.resolve({}), const Color(0xFF082333));
+    expect(batchDate.style?.backgroundColor?.resolve({}), const Color(0xFF061C2B));
     expect(batchDate.style?.foregroundColor?.resolve({}), Colors.white);
     expect(batchCancel.style?.foregroundColor?.resolve({}), Colors.white);
-    expect(batchCancel.style?.side?.resolve({})?.color, const Color(0xFF00D9F2));
-    expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF00D9F2));
+    expect(batchCancel.style?.side?.resolve({})?.color, const Color(0xFF00DCEB));
+    expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF00DCEB));
     expect(batchApply.style?.foregroundColor?.resolve({}), const Color(0xFF00131D));
     final mapValue = tester.widget<Text>(
       find.byKey(const Key('batch-edit-map-item-RAID')));
