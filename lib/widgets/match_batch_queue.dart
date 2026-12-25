@@ -322,7 +322,9 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
           final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(15),
             side: const BorderSide(color: Color(0xFF28798A), width: 1.3));
           InputDecoration deco(String label, IconData icon) => InputDecoration(
-            labelText: label, labelStyle: const TextStyle(color: muted, fontWeight: FontWeight.w800),
+            labelText: label,
+            labelStyle: const TextStyle(color: muted, fontSize: 11, fontWeight: FontWeight.w800),
+            floatingLabelStyle: const TextStyle(color: muted, fontSize: 11, fontWeight: FontWeight.w800),
             prefixIcon: Icon(icon, color: const Color(0xFF35C8DC)), filled: true, fillColor: field,
             contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 17),
             enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15),
@@ -371,8 +373,15 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
                               ] : const [],
                               style: const TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900),
                               decoration: const InputDecoration(
+                                isCollapsed: true,
                                 isDense: true,
+                                filled: false,
                                 border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                disabledBorder: InputBorder.none,
+                                errorBorder: InputBorder.none,
+                                focusedErrorBorder: InputBorder.none,
                                 contentPadding: EdgeInsets.zero,
                               ),
                             ),
