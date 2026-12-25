@@ -1560,13 +1560,26 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
               key: const Key('manual-entry-assists'))),
           ])),
           const SizedBox(height: 10),
-          _manualGroup(Icons.track_changes, s('matchStatistics'), Row(children: [
-            Expanded(child: _manualMetricField(_impact, s('impact'), CodmColors.accent,
-              key: const Key('manual-entry-impact'))),
-            const SizedBox(width: 7),
-            Expanded(child: _manualMetricField(_accuracy, s('accuracy'), CodmColors.accent,
-              hint: '20.9', key: const Key('manual-entry-accuracy'))),
-          ])),
+          _manualGroup(Icons.track_changes, s('matchStatistics'), LayoutBuilder(
+            builder: (context, constraints) {
+              // Match each lower field to the width of a field in the
+              // three-column row above, preserving the two-column placement.
+              final fieldWidth = (constraints.maxWidth - 14) / 3;
+              return Row(children: [
+                Expanded(child: Center(child: SizedBox(
+                  width: fieldWidth,
+                  child: _manualMetricField(_impact, s('impact'), CodmColors.accent,
+                    key: const Key('manual-entry-impact')),
+                ))),
+                const SizedBox(width: 7),
+                Expanded(child: Center(child: SizedBox(
+                  width: fieldWidth,
+                  child: _manualMetricField(_accuracy, s('accuracy'), CodmColors.accent,
+                    hint: '20.9', key: const Key('manual-entry-accuracy')),
+                ))),
+              ]);
+            },
+          )),
           const SizedBox(height: 10),
           _manualGroup(Icons.flag_rounded, s('result'), Row(children: [
             Expanded(child: _manualOutcomeButton('VITÓRIA', s('win'), true)),
