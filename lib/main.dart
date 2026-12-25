@@ -1266,8 +1266,8 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: CodmColors.panel,
-        title: Text(widget.strings('confirmDelete')),
-        content: const Text('Isso excluirá permanentemente todas as partidas do histórico. Essa ação não pode ser desfeita.'),
+        title: Text(widget.strings('deleteAllTitle')),
+        content: Text(widget.strings('deleteAllWarning')),
         actions: [
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0B1D35),
@@ -1385,11 +1385,13 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Icon(label == widget.strings('kills') ? Icons.my_location
-          : label == widget.strings('deaths') ? Icons.dangerous
-          : label == widget.strings('assists') ? Icons.handshake
-          : label == widget.strings('impact') ? Icons.bar_chart : Icons.gps_fixed,
-          color: accent, size: 15),
+        if (label == widget.strings('deaths'))
+          const Text('☠', style: TextStyle(color: Color(0xFFFF416C), fontSize: 18, height: 1))
+        else
+          Icon(label == widget.strings('kills') ? Icons.my_location
+            : label == widget.strings('assists') ? Icons.handshake
+            : label == widget.strings('impact') ? Icons.bar_chart : Icons.gps_fixed,
+            color: accent, size: 15),
         const SizedBox(width: 6),
         Expanded(child: Text(label,
           maxLines: 2,
@@ -1547,15 +1549,21 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             ],
           )),
           const SizedBox(height: 7),
-          _manualGroup(Icons.bar_chart_rounded, s('playerPerformance'), Row(children: [
-            Expanded(child: _manualMetricField(_kills, s('kills'), const Color(0xFF00E676),
-              key: const Key('manual-entry-kills'))),
-            const SizedBox(width: 6),
-            Expanded(child: _manualMetricField(_deaths, s('deaths'), const Color(0xFFFF416C),
-              key: const Key('manual-entry-deaths'))),
-            const SizedBox(width: 8),
-            Expanded(child: _manualMetricField(_assists, s('assists'), CodmColors.accent,
-              key: const Key('manual-entry-assists'))),
+          _manualGroup(Icons.bar_chart_rounded, s('playerPerformance'), Column(children: [
+            Row(children: [
+              Expanded(child: _manualMetricField(_kills, s('kills'), const Color(0xFF00E676),
+                key: const Key('manual-entry-kills'))),
+              const SizedBox(width: 7),
+              Expanded(child: _manualMetricField(_deaths, s('deaths'), const Color(0xFFFF416C),
+                key: const Key('manual-entry-deaths'))),
+            ]),
+            const SizedBox(height: 7),
+            Row(children: [
+              Expanded(child: _manualMetricField(_assists, s('assists'), CodmColors.accent,
+                key: const Key('manual-entry-assists'))),
+              const SizedBox(width: 7),
+              const Expanded(child: SizedBox()),
+            ]),
           ])),
           const SizedBox(height: 10),
           _manualGroup(Icons.track_changes, s('matchStatistics'), Row(children: [
