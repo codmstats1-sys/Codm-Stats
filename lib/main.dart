@@ -5514,7 +5514,7 @@ class _BackupScreenState extends State<BackupScreen> {
       }
       final source = utf8.decode(bytes, allowMalformed: false);
       final decoded = jsonDecode(source);
-      if (decoded is! Map || decoded['format'] != 'rival-cache-backup' ||
+      if (decoded is! Map || (decoded['format'] != 'rival-backup' && decoded['format'] != 'codm-stats-backup') ||
           decoded['schemaVersion'] != 1 || decoded['data'] is! Map) {
         throw const FormatException('Invalid backup envelope');
       }
