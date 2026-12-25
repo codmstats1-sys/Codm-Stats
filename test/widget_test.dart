@@ -1,24 +1,24 @@
 import 'dart:io';
 import 'dart:convert';
 import 'dart:typed_data';
-import 'package:codm_stats/i18n/app_strings.dart';
-import 'package:codm_stats/widgets/match_batch_queue.dart';
+import 'package:rival/i18n/app_strings.dart';
+import 'package:rival/widgets/match_batch_queue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:codm_stats/services/codm_ocr_service.dart';
-import 'package:codm_stats/main.dart';
-import 'package:codm_stats/theme/codm_theme.dart';
-import 'package:codm_stats/models/match_record.dart';
-import 'package:codm_stats/repositories/match_repository.dart';
+import 'package:rival/services/rival_ocr_service.dart';
+import 'package:rival/main.dart';
+import 'package:rival/theme/rival_theme.dart';
+import 'package:rival/models/match_record.dart';
+import 'package:rival/repositories/match_repository.dart';
 
 void main() {
   test('anéis do Perfil preservam a paleta original do HTML', () {
-    expect(CodmColors.indicatorBad, const Color(0xFFC62828));
-    expect(CodmColors.indicatorMedium, const Color(0xFFFFD600));
-    expect(CodmColors.indicatorGood, const Color(0xFF00CB53));
+    expect(RivalColors.indicatorBad, const Color(0xFFC62828));
+    expect(RivalColors.indicatorMedium, const Color(0xFFFFD600));
+    expect(RivalColors.indicatorGood, const Color(0xFF00CB53));
   });
 
   test('arte oficial de mapa desconhecido está empacotada e íntegra', () async {
@@ -151,7 +151,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('section-title-bar-matches')), findsOneWidget);
@@ -198,7 +198,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     final mainContentFade = tester.widget<FadeTransition>(
@@ -210,7 +210,7 @@ void main() {
     final appShell = tester.widget<MaterialApp>(find.byType(MaterialApp).first);
     expect(appShell.title, 'RIVAL',
       reason: 'O título nativo do aplicativo deve ser RIVAL.');
-    expect(find.textContaining('CODM STATS'), findsNothing);
+    expect(find.textContaining('RIVAL COMPETITIVE PERFORMANCE'), findsNothing);
     expect(find.text('PARTIDAS'), findsNWidgets(2));
 
     expect(find.text('PERFIL'), findsOneWidget);
@@ -428,7 +428,7 @@ void main() {
     });
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('ANÁLISE'));
     await tester.pumpAndSettle();
@@ -554,7 +554,7 @@ void main() {
     }];
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -688,7 +688,7 @@ void main() {
     }];
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -732,7 +732,7 @@ void main() {
     expect(find.text('CAPTURAS SELECIONADAS'), findsOneWidget);
     expect(find.text('LIMITE DE 20 CAPTURAS POR LOTE DE ANÁLISE.'), findsOneWidget);
     expect(find.byKey(const Key('matches-batch-upload-zone')), findsNothing);
-    expect(find.textContaining('CODM STATS'), findsNothing);
+    expect(find.textContaining('RIVAL COMPETITIVE PERFORMANCE'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -743,7 +743,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -767,7 +767,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav-icon-0')));
     await tester.pumpAndSettle();
@@ -796,7 +796,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -815,7 +815,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -843,7 +843,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -864,7 +864,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -903,7 +903,7 @@ void main() {
     }];
     SharedPreferences.setMockInitialValues({'matches': jsonEncode(records)});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
     await tester.tap(find.text('PERFIL'));
     await tester.pumpAndSettle();
@@ -1003,7 +1003,7 @@ void main() {
               child: MatchBatchQueue(
                 strings: AppStrings(language),
                 pickImages: () async => [image],
-                analyzeImage: (_) async => const CodmOcrResult(
+                analyzeImage: (_) async => const RivalOcrResult(
                   fullText: 'RAID 3:1',
                   lines: [],
                   detectedMap: 'RAID',
@@ -1070,7 +1070,7 @@ void main() {
           child: MatchBatchQueue(
             strings: AppStrings('pt'),
             pickImages: () async => [image],
-            analyzeImage: (_) async => const CodmOcrResult(
+            analyzeImage: (_) async => const RivalOcrResult(
               fullText: 'RAID 3:1',
               lines: [],
               detectedMap: 'RAID',
@@ -1213,7 +1213,7 @@ void main() {
           child: MatchBatchQueue(
             strings: AppStrings('pt'),
             pickImages: () async => images,
-            analyzeImage: (_) async => const CodmOcrResult(
+            analyzeImage: (_) async => const RivalOcrResult(
               fullText: 'TAKEOFF 47:250',
               lines: [],
               detectedMap: 'TAKEOFF',
@@ -1284,7 +1284,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();
-    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpWidget(RivalStatsApp(preferences: preferences));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('BACKUPS'));
