@@ -1,5 +1,5 @@
-# CODM-STATS
-Statistics assistant for competitive Call of Duty mobile players
+# RIVAL
+Competitive statistics assistant
 
 
 ## Continuidade do projeto
