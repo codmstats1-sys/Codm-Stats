@@ -1124,7 +1124,7 @@ void main() {
     final batchApply = tester.widget<FilledButton>(find.byKey(const Key('batch-edit-apply')));
     expect(batchDate.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
     expect(batchDate.style?.foregroundColor?.resolve({}), Colors.white);
-    expect(batchCancel.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
+    expect(batchCancel.style?.backgroundColor?.resolve({}), const Color(0xFF8F1018));
     expect(batchCancel.style?.foregroundColor?.resolve({}), Colors.white);
     expect(batchApply.style?.backgroundColor?.resolve({}), const Color(0xFF0B1D35));
     expect(batchApply.style?.foregroundColor?.resolve({}), Colors.white);
