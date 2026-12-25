@@ -311,154 +311,180 @@ class _MatchBatchQueueState extends State<MatchBatchQueue> with AutomaticKeepAli
     var date = old.date;
     final result = await showDialog<MatchRecord>(
       context: context,
+      barrierColor: Colors.black.withValues(alpha: .78),
       builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          backgroundColor: const Color(0xFF0A2030),
-          title: Text(widget.strings('batchEditTitle'),
-            style: const TextStyle(color: Color(0xFFE5F8FF), fontSize: 15)),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                FilledButton.icon(
-                  key: const Key('batch-edit-date'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF0B1D35),
-                    foregroundColor: Colors.white,
-                    textStyle: const TextStyle(fontWeight: FontWeight.w900),
-                  ),
-                  onPressed: () async {
-                    final picked = await showDatePicker(
-                      context: context, initialDate: date,
-                      firstDate: DateTime(2018), lastDate: DateTime.now(),
-                      builder: (pickerContext, child) => Theme(
-                        data: Theme.of(pickerContext).copyWith(
-                          textButtonTheme: TextButtonThemeData(
-                            style: TextButton.styleFrom(
-                              backgroundColor: const Color(0xFF0B1D35),
-                              foregroundColor: Colors.white,
-                              textStyle: const TextStyle(fontWeight: FontWeight.w900),
-                            ),
-                          ),
-                        ),
-                        child: child!,
-                      ),
-                    );
-                    if (picked != null) setDialogState(() => date = picked);
-                  },
-                  icon: const Icon(Icons.calendar_today, color: Colors.white),
-                  label: Text('${date.day.toString().padLeft(2,'0')}/${date.month.toString().padLeft(2,'0')}/${date.year}'),
-                ),
-                SizedBox(height: 54, child: DropdownButtonFormField<String>(
-                  key: const Key('batch-edit-map'),
-                  initialValue: maps.contains(map.text) ? map.text : null,
-                  isExpanded: true,
-                  style: const TextStyle(color: Colors.white, fontSize: 12,
-                    fontWeight: FontWeight.w900),
-                  dropdownColor: const Color(0xFF102B3D),
-                  decoration: InputDecoration(labelText: widget.strings('map'),
-                    labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
-                    floatingLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
-                  items: maps.map((value) => DropdownMenuItem(
-                    value: value,
-                    child: Text(value == 'DESCONHECIDO'
-                      ? widget.strings('unknownMap') : value,
-                      key: Key('batch-edit-map-item-$value'),
-                      style: const TextStyle(color: Colors.white, fontSize: 12,
-                        fontWeight: FontWeight.w900)),
-                  )).toList(),
-                  onChanged: (value) => setDialogState(() => map.text = value ?? ''),
+        builder: (context, setDialogState) {
+          const cyan = Color(0xFF00D9F2), panel = Color(0xFF061B29);
+          const field = Color(0xFF082333), muted = Color(0xFF9FB6C4);
+          final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(15),
+            side: const BorderSide(color: Color(0xFF39849A), width: 1.3));
+          InputDecoration deco(String label, IconData icon) => InputDecoration(
+            labelText: label, labelStyle: const TextStyle(color: muted, fontWeight: FontWeight.w800),
+            prefixIcon: Icon(icon, color: const Color(0xFF57DDF0)), filled: true, fillColor: field,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 17),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15),
+              borderSide: const BorderSide(color: Color(0xFF39849A), width: 1.3)),
+            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15),
+              borderSide: const BorderSide(color: cyan, width: 1.8)),
+          );
+          Widget stat(TextEditingController c, String label, IconData icon) => Container(
+            padding: const EdgeInsets.fromLTRB(7, 10, 7, 5),
+            decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: const Color(0xFF39849A), width: 1.2)),
+            child: Column(children: [
+              Icon(icon, color: const Color(0xFF57DDF0), size: 22),
+              const SizedBox(height: 4),
+              Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
+              TextField(controller: c, textAlign: TextAlign.center, keyboardType: TextInputType.number,
+                style: const TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900),
+                decoration: const InputDecoration(isDense: true, border: InputBorder.none,
+                  contentPadding: EdgeInsets.only(top: 3))),
+            ]),
+          );
+          Widget metric(TextEditingController c, String label, IconData icon) => Container(
+            padding: const EdgeInsets.fromLTRB(10, 8, 8, 5),
+            decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: cyan, width: 1.2)),
+            child: Row(children: [
+              Icon(icon, color: const Color(0xFF57DDF0), size: 24),
+              const SizedBox(width: 9),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(label.toUpperCase(), style: const TextStyle(color: muted, fontSize: 10, fontWeight: FontWeight.w800)),
+                TextField(controller: c, keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                  decoration: const InputDecoration(isDense: true, border: InputBorder.none,
+                    contentPadding: EdgeInsets.only(top: 1))),
+              ])),
+            ]),
+          );
+          return Dialog(
+            backgroundColor: Colors.transparent,
+            insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+            child: Container(
+              constraints: BoxConstraints(maxWidth: 560, maxHeight: MediaQuery.sizeOf(context).height * .92),
+              decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: const Color(0xFF23BBD5), width: 1.5),
+                boxShadow: const [BoxShadow(color: Color(0x4400D9F2), blurRadius: 22)]),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Padding(padding: const EdgeInsets.fromLTRB(16, 20, 16, 8), child: Column(children: [
+                  Text(widget.strings('batchEditTitle').toUpperCase(), textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 13),
+                  Row(children: [
+                    const Expanded(child: Divider(color: Color(0xFF167D96), thickness: 1.5)),
+                    const Padding(padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: Icon(Icons.keyboard_double_arrow_down_rounded, color: cyan, size: 25)),
+                    const Expanded(child: Divider(color: Color(0xFF167D96), thickness: 1.5)),
+                  ]),
+                ])),
+                Flexible(child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(17, 8, 17, 12),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    OutlinedButton.icon(
+                      key: const Key('batch-edit-date'),
+                      style: OutlinedButton.styleFrom(backgroundColor: field, foregroundColor: Colors.white,
+                        side: const BorderSide(color: Color(0xFF39849A), width: 1.4),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
+                      onPressed: () async {
+                        final picked = await showDatePicker(context: context, initialDate: date,
+                          firstDate: DateTime(2018), lastDate: DateTime.now());
+                        if (picked != null) setDialogState(() => date = picked);
+                      },
+                      icon: const Icon(Icons.calendar_month_rounded, size: 25),
+                      label: Text('\${date.day.toString().padLeft(2,'0')}/\${date.month.toString().padLeft(2,'0')}/\${date.year}',
+                        style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
+                    const SizedBox(height: 13),
+                    DropdownButtonFormField<String>(
+                      key: const Key('batch-edit-map'), initialValue: maps.contains(map.text) ? map.text : null,
+                      isExpanded: true, dropdownColor: const Color(0xFF102B3D),
+                      style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                      decoration: deco(widget.strings('map'), Icons.map_outlined),
+                      items: maps.map((v) => DropdownMenuItem(value: v,
+                        child: Text(v == 'DESCONHECIDO' ? widget.strings('unknownMap') : v))).toList(),
+                      onChanged: (v) => setDialogState(() => map.text = v ?? '')),
+                    const SizedBox(height: 13),
+                    TextField(key: const Key('batch-edit-score'), controller: score,
+                      style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
+                      decoration: deco(widget.strings('score'), Icons.flag_rounded)),
+                    const SizedBox(height: 13),
+                    Row(children: [
+                      Expanded(child: stat(kills, widget.strings('kills'), Icons.gps_fixed_rounded)),
+                      const SizedBox(width: 8),
+                      Expanded(child: stat(deaths, widget.strings('deaths'), Icons.sentiment_very_dissatisfied_rounded)),
+                      const SizedBox(width: 8),
+                      Expanded(child: stat(assists, widget.strings('assists'), Icons.handshake_rounded)),
+                    ]),
+                    const SizedBox(height: 12),
+                    Row(children: [
+                      Expanded(child: metric(impact, widget.strings('impact'), Icons.bar_chart_rounded)),
+                      const SizedBox(width: 9),
+                      Expanded(child: metric(accuracy, widget.strings('accuracy'), Icons.track_changes_rounded)),
+                    ]),
+                    const SizedBox(height: 13),
+                    DropdownButtonFormField<String>(
+                      key: const Key('batch-edit-result'), initialValue: outcome.isEmpty ? null : outcome,
+                      isExpanded: true, dropdownColor: const Color(0xFF102B3D),
+                      style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                      decoration: deco(widget.strings('result'), Icons.emoji_events_outlined),
+                      items: [
+                        DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'),
+                          key: const Key('batch-edit-result-item-win'))),
+                        DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'),
+                          key: const Key('batch-edit-result-item-loss'))),
+                      ],
+                      onChanged: (v) => setDialogState(() => outcome = v ?? '')),
+                  ]),
                 )),
-                _editField(score, widget.strings('score'), key: const Key('batch-edit-score'), emphasis: true),
-                const SizedBox(height: 10),
-                Row(children: [
-                  Expanded(child: _editField(kills, widget.strings('kills'), numeric: true)),
-                  const SizedBox(width: 6),
-                  Expanded(child: _editField(deaths, widget.strings('deaths'), numeric: true)),
-                  const SizedBox(width: 6),
-                  Expanded(child: _editField(assists, widget.strings('assists'), numeric: true)),
-                ]),
-                _editField(impact, widget.strings('impact'), numeric: true),
-                _editField(accuracy, widget.strings('accuracy'), numeric: true),
-                SizedBox(height: 54, child: DropdownButtonFormField<String>(
-                  key: const Key('batch-edit-result'),
-                  initialValue: outcome.isEmpty ? null : outcome,
-                  isExpanded: true,
-                  style: const TextStyle(color: Colors.white, fontSize: 12,
-                    fontWeight: FontWeight.w900),
-                  dropdownColor: const Color(0xFF102B3D),
-                  decoration: InputDecoration(labelText: widget.strings('result'),
-                    labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
-                    floatingLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
-                    isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9)),
-                  items: [
-                    DropdownMenuItem(value: 'VITÓRIA', child: Text(widget.strings('win'),
-                      key: const Key('batch-edit-result-item-win'),
-                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
-                    DropdownMenuItem(value: 'DERROTA', child: Text(widget.strings('loss'),
-                      key: const Key('batch-edit-result-item-loss'),
-                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
-                  ],
-                  onChanged: (value) => setDialogState(() => outcome = value ?? ''),
-                )),
-              ],
+                Padding(padding: const EdgeInsets.fromLTRB(17, 8, 17, 17), child: Row(children: [
+                  Expanded(child: OutlinedButton(
+                    key: const Key('batch-edit-cancel'),
+                    style: OutlinedButton.styleFrom(foregroundColor: Colors.white,
+                      side: const BorderSide(color: cyan, width: 1.5),
+                      padding: const EdgeInsets.symmetric(vertical: 16), shape: shape),
+                    onPressed: () => Navigator.pop(dialogContext),
+                    child: Text(widget.strings('cancel').toUpperCase(),
+                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)))),
+                  const SizedBox(width: 11),
+                  Expanded(child: FilledButton(
+                    key: const Key('batch-edit-apply'),
+                    style: FilledButton.styleFrom(backgroundColor: cyan, foregroundColor: const Color(0xFF00131D),
+                      padding: const EdgeInsets.symmetric(vertical: 16), shape: shape),
+                    onPressed: () {
+                      final normalizedMap = map.text.trim().toUpperCase();
+                      final mode = MatchRecord.modeForMap(normalizedMap);
+                      final parsedKills = int.tryParse(kills.text.trim());
+                      final parsedDeaths = int.tryParse(deaths.text.trim());
+                      final parsedAssists = int.tryParse(assists.text.trim());
+                      final parsedImpact = int.tryParse(impact.text.trim());
+                      final parsedAccuracy = double.tryParse(accuracy.text.trim().replaceAll(',', '.'));
+                      final normalizedScore = score.text.trim();
+                      final missing = <String>[
+                        if (mode.isEmpty) 'map',
+                        if (normalizedScore.isEmpty || (mode.isNotEmpty &&
+                          !MatchRecord.isValidScoreForMap(normalizedMap, normalizedScore))) 'score',
+                        if (parsedKills == null) 'k', if (parsedDeaths == null) 'd',
+                        if (parsedAssists == null) 'a',
+                        if (parsedAccuracy == null || parsedAccuracy < 0 || parsedAccuracy > 100) 'acc',
+                        if (parsedImpact == null || parsedImpact < 0 || parsedImpact > 200) 'impact',
+                        if (outcome.isEmpty) 'o',
+                      ];
+                      Navigator.pop(dialogContext, MatchRecord(
+                        id: old.id, date: date, mode: mode, map: normalizedMap,
+                        score: normalizedScore, kills: parsedKills ?? 0,
+                        deaths: parsedDeaths ?? 0, assists: parsedAssists ?? 0,
+                        impact: parsedImpact, accuracy: parsedAccuracy, outcome: outcome,
+                        missingFields: missing, printPartida: old.printPartida,
+                        printIncompleto: missing.isEmpty ? null : old.printPartida));
+                    },
+                    child: Text(widget.strings('batchApply').toUpperCase(), textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)))),
+                ])),
+              ]),
             ),
-          ),
-          actions: [
-            FilledButton(
-              key: const Key('batch-edit-cancel'),
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF8F1018),
-                foregroundColor: Colors.white,
-                textStyle: const TextStyle(fontWeight: FontWeight.w900),
-              ),
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(widget.strings('cancel')),
-            ),
-            FilledButton(
-              key: const Key('batch-edit-apply'),
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF0B1D35),
-                foregroundColor: Colors.white,
-                textStyle: const TextStyle(fontWeight: FontWeight.w900),
-              ),
-              onPressed: () {
-                final normalizedMap = map.text.trim().toUpperCase();
-                final mode = MatchRecord.modeForMap(normalizedMap);
-                final parsedKills = int.tryParse(kills.text.trim());
-                final parsedDeaths = int.tryParse(deaths.text.trim());
-                final parsedAssists = int.tryParse(assists.text.trim());
-                final parsedImpact = int.tryParse(impact.text.trim());
-                final parsedAccuracy = double.tryParse(accuracy.text.trim().replaceAll(',', '.'));
-                final normalizedScore = score.text.trim();
-                final missing = <String>[
-                  if (mode.isEmpty) 'map',
-                  if (normalizedScore.isEmpty || (mode.isNotEmpty &&
-                      !MatchRecord.isValidScoreForMap(normalizedMap, normalizedScore))) 'score',
-                  if (parsedKills == null) 'k',
-                  if (parsedDeaths == null) 'd',
-                  if (parsedAssists == null) 'a',
-                  if (parsedAccuracy == null || parsedAccuracy < 0 || parsedAccuracy > 100) 'acc',
-                  if (parsedImpact == null || parsedImpact < 0 || parsedImpact > 200) 'impact',
-                  if (outcome.isEmpty) 'o',
-                ];
-                Navigator.pop(dialogContext, MatchRecord(
-                  id: old.id, date: date, mode: mode, map: normalizedMap,
-                  score: normalizedScore, kills: parsedKills ?? 0,
-                  deaths: parsedDeaths ?? 0, assists: parsedAssists ?? 0,
-                  impact: parsedImpact, accuracy: parsedAccuracy,
-                  outcome: outcome, missingFields: missing,
-                  printPartida: old.printPartida,
-                  printIncompleto: missing.isEmpty ? null : old.printPartida,
-                ));
-              },
-              child: Text(widget.strings('batchApply')),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
     map.dispose(); score.dispose(); kills.dispose(); deaths.dispose();
