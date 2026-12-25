@@ -1590,6 +1590,7 @@ class _MatchEntryScreenState extends State<MatchEntryScreen> {
             : label == widget.strings('impact') ? _MetricIconKind.impact
             : _MetricIconKind.accuracy,
           size: 16,
+          white: true,
         ),
         const SizedBox(width: 4),
         Flexible(child: Text(label,
