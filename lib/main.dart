@@ -192,14 +192,21 @@ class CodmStartupScreen extends StatelessWidget {
               ),
             ),
           ),
-          // Fill only the original track's inner channel; the artwork retains
-          // its exact border, glow, rounded ends and placement.
+          // Clear the progress fill baked into the reference artwork.
+          // The original track outline and glow remain untouched.
           Positioned(
-            left: w * .151,
-            right: w * .151,
-            // Match the center of the artwork's empty rounded track.
-            top: h * .785,
-            height: h * .008,
+            left: w * .155,
+            right: w * .158,
+            top: h * .7973,
+            height: h * .0033,
+            child: const ColoredBox(color: Color(0xFF010305)),
+          ),
+          // Draw the single animated fill inside the original track.
+          Positioned(
+            left: w * .155,
+            right: w * .158,
+            top: h * .7973,
+            height: h * .0033,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: Align(
