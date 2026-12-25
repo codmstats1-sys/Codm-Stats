@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'codm-stats-v5';
+const CACHE_NAME = 'rival-cache-v1';
 const APP_ENTRY = new URL('./index.html', self.registration.scope).href;
 
 self.addEventListener('install', event => {
@@ -13,7 +13,7 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key.startsWith('codm-stats-') && key !== CACHE_NAME)
+          .filter(key => key.startsWith('rival-cache-') || key.startsWith('codm-stats-') && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
