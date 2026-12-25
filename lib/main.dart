@@ -17,9 +17,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
 import 'repositories/match_repository.dart';
-import 'services/codm_stats_calculator.dart';
+import 'services/rival_stats_calculator.dart';
 import 'widgets/match_batch_queue.dart' show MatchBatchQueue;
-import 'theme/codm_theme.dart';
+import 'theme/rival_theme.dart';
 import 'package:public_file_saver/public_file_saver.dart';
 
 Future<void> main() async {
@@ -210,7 +210,7 @@ class _CodmStartupGateState extends State<CodmStartupGate>
       );
     }
     if (_ready && preferences != null) {
-      return CodmStatsApp(preferences: preferences);
+      return RivalApp(preferences: preferences);
     }
     if (_connectionChecked && !_online) {
       return MaterialApp(
@@ -623,8 +623,8 @@ class CodmStartupScreen extends StatelessWidget {
   );
 }
 
-class CodmStatsApp extends StatelessWidget {
-  const CodmStatsApp({super.key, required this.preferences});
+class RivalApp extends StatelessWidget {
+  const RivalApp({super.key, required this.preferences});
   final SharedPreferences preferences;
 
   @override
@@ -2198,18 +2198,18 @@ class ProfileScreen extends StatelessWidget {
     final wins = valid.where((r) => const ['WIN', 'VITÓRIA', 'VICTORIA', 'VICTORY']
         .contains(r.outcome.trim().toUpperCase())).length;
     final losses = valid.length - wins;
-    final roundedRate = CodmStatsCalculator.roundedWinRate(wins: wins, total: valid.length);
-    final kd = CodmStatsCalculator.normalKd(kills: kills, assists: assists, deaths: deaths);
+    final roundedRate = RivalStatsCalculator.roundedWinRate(wins: wins, total: valid.length);
+    final kd = RivalStatsCalculator.normalKd(kills: kills, assists: assists, deaths: deaths);
     // O HTML inclui todo Impacto finito positivo, sem teto artificial de 200.
     final impacts = valid.where((r) => r.impact != null && r.impact!.isFinite && r.impact! > 0)
         .map((r) => r.impact!).toList();
-    final impactAvg = CodmStatsCalculator.averageImpact(valid.map((r) => r.impact));
-    final impactKd = CodmStatsCalculator.impactKd(impactAvg);
+    final impactAvg = RivalStatsCalculator.averageImpact(valid.map((r) => r.impact));
+    final impactKd = RivalStatsCalculator.impactKd(impactAvg);
     // O HTML inclui toda Precisão finita não negativa, sem teto adicional de 100.
-    final accuracy = CodmStatsCalculator.averageAccuracy(valid.map((r) => r.accuracy));
-    final kdColor = _indicatorColor(CodmStatsCalculator.kdLevel(kd));
+    final accuracy = RivalStatsCalculator.averageAccuracy(valid.map((r) => r.accuracy));
+    final kdColor = _indicatorColor(RivalStatsCalculator.kdLevel(kd));
     final impactColor = impacts.isEmpty ? CodmColors.ringTrack
-        : _indicatorColor(CodmStatsCalculator.impactLevel(impactAvg));
+        : _indicatorColor(RivalStatsCalculator.impactLevel(impactAvg));
     // Taxa de vitórias: abaixo de 50% = vermelho; exatamente 50% = amarelo; acima de 50% = verde.
     final winRateColor = roundedRate < 50
         ? CodmColors.indicatorBad
@@ -2238,11 +2238,11 @@ class ProfileScreen extends StatelessWidget {
             children: [
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-kd'),
                   value: ((kd ?? 0) / 2).clamp(0.0, 1.0), label: strings('kd'),
-                  display: CodmStatsCalculator.formatKd(kd ?? 0), color: kdColor),
+                  display: RivalStatsCalculator.formatKd(kd ?? 0), color: kdColor),
               const SizedBox(width: 18),
               _ProfileRing(animationVersion: animationVersion, circleKey: const Key('profile-ring-impact'),
                   value: (impactKd / 2).clamp(0.0, 1.0), label: strings('impactKd'),
-                  display: CodmStatsCalculator.formatKd(impactKd), color: impactColor),
+                  display: RivalStatsCalculator.formatKd(impactKd), color: impactColor),
               const SizedBox(width: 12),
               _ProfileRing(animationVersion: animationVersion,
                   circleKey: const Key('profile-ring-win-rate'),
@@ -2496,7 +2496,7 @@ class _CompetitivePanel extends StatelessWidget {
   }
 
   Future<void> _editGoal(BuildContext context) async {
-    final controller = TextEditingController(text: CodmStatsCalculator.formatKd(kdGoal));
+    final controller = TextEditingController(text: RivalStatsCalculator.formatKd(kdGoal));
     final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
       backgroundColor: CodmColors.panel, title: Text(strings('editKdGoal')),
       content: TextField(controller: controller, autofocus: true,
@@ -2566,7 +2566,7 @@ class _CompetitivePanel extends StatelessWidget {
     final goalComplete = records.isNotEmpty && overall >= kdGoal;
     final goalNote = records.isEmpty ? strings('goalEmpty') :
         goalComplete ? strings('goalAchieved') :
-        '${strings('goalGap')} ${CodmStatsCalculator.formatKd(kdGoal - overall)} ${strings('goalReachedSuffix')}';
+        '${strings('goalGap')} ${RivalStatsCalculator.formatKd(kdGoal - overall)} ${strings('goalReachedSuffix')}';
 
     return Container(
       width: double.infinity,
@@ -2689,12 +2689,12 @@ class _CompetitivePanel extends StatelessWidget {
                   _PremiumLabel(strings('recentKd'), compact: compact),
                   SizedBox(height: compact ? 4 : 7),
                   Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 7, children: [
-                    Text(recent.isEmpty ? '—' : CodmStatsCalculator.formatKd(recentKd),
+                    Text(recent.isEmpty ? '—' : RivalStatsCalculator.formatKd(recentKd),
                       style: TextStyle(fontSize: compact ? 18 : 23,
                         height: 1.05, fontWeight: FontWeight.w900,
                         color: CodmColors.text)),
                     if (hasComparison)
-                      Text('${delta > 0 ? '+' : ''}${CodmStatsCalculator.formatKd(delta.abs())}',
+                      Text('${delta > 0 ? '+' : ''}${RivalStatsCalculator.formatKd(delta.abs())}',
                         style: TextStyle(fontSize: compact ? 9 : 11,
                           fontWeight: FontWeight.w800, color: trendColor)),
                   ]),
@@ -2721,7 +2721,7 @@ class _CompetitivePanel extends StatelessWidget {
             bestWin > 0 ? strings('bestWinStreak') : strings('noBestWinStreak'), compact: compact)),
         SizedBox(width: compact ? 5 : 8),
         Expanded(child: _PremiumMetric(strings('trend'), trend,
-            hasTrend ? '${delta > 0 ? '+' : ''}${CodmStatsCalculator.formatKd(delta.abs())} ${strings('deltaComparison')}'
+            hasTrend ? '${delta > 0 ? '+' : ''}${RivalStatsCalculator.formatKd(delta.abs())} ${strings('deltaComparison')}'
                 : strings('recordMore'), valueColor: trendColor, compact: compact)),
       ]),
       SizedBox(height: compact ? 5 : 10),
@@ -2749,14 +2749,14 @@ class _CompetitivePanel extends StatelessWidget {
           SizedBox(height: compact ? 4 : 10),
           RichText(text: TextSpan(style: TextStyle(color: CodmColors.text,
               fontSize: compact ? 11 : 14, fontWeight: FontWeight.w700),
-            children: [TextSpan(text: strings('goalPrefix')), TextSpan(text: CodmStatsCalculator.formatKd(kdGoal))])),
+            children: [TextSpan(text: strings('goalPrefix')), TextSpan(text: RivalStatsCalculator.formatKd(kdGoal))])),
           SizedBox(height: compact ? 4 : 12),
           Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Expanded(child: Row(children: [
-              Expanded(child: _GoalValue(strings('currentKd'), CodmStatsCalculator.formatKd(overall),
+              Expanded(child: _GoalValue(strings('currentKd'), RivalStatsCalculator.formatKd(overall),
                   valueColor: const Color(0xFFFFB4BB), compact: compact)),
               SizedBox(width: compact ? 5 : 10),
-              Expanded(child: _GoalValue(strings('target'), CodmStatsCalculator.formatKd(kdGoal), showDivider: false, compact: compact)),
+              Expanded(child: _GoalValue(strings('target'), RivalStatsCalculator.formatKd(kdGoal), showDivider: false, compact: compact)),
             ])),
             SizedBox(width: compact ? 6 : 12),
             _GoalProgressRing(key: ValueKey('goal-ring-$animationVersion'), progress: progress / 100, label: '$progress%', complete: goalComplete),
@@ -3952,7 +3952,7 @@ class _ProfileMapSectionState extends State<ProfileMapSection> {
   @override
   Widget build(BuildContext context) {
     final complete = widget.records.where((r) => r.isComplete).toList();
-    final performance = CodmStatsCalculator.byMap(complete);
+    final performance = RivalStatsCalculator.byMap(complete);
     final latest = <String, DateTime>{};
     for (final record in widget.records) {
       final prior = latest[record.map];
@@ -4053,7 +4053,7 @@ class _ProfileMapCard extends StatelessWidget {
                     strings('matches').toLowerCase(),
                     style: const TextStyle(color: CodmColors.muted, fontSize: 9)),
                   const SizedBox(height: 4),
-                  Text('KD ' + CodmStatsCalculator.formatKd(kd),
+                  Text('KD ' + RivalStatsCalculator.formatKd(kd),
                     style: TextStyle(color: kdColor, fontSize: 12,
                       fontWeight: FontWeight.w900)),
                   const SizedBox(height: 3),
@@ -4107,12 +4107,12 @@ class _ProfileMapCard extends StatelessWidget {
                       Expanded(child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 3),
                         child: Column(children: [
-                          Text(CodmStatsCalculator.mapKd(kills: record.kills,
+                          Text(RivalStatsCalculator.mapKd(kills: record.kills,
                             deaths: record.deaths).toStringAsFixed(1),
                             style: const TextStyle(color: CodmColors.text,
                               fontSize: 8, fontWeight: FontWeight.w800)),
                           const SizedBox(height: 3),
-                          Container(height: 12 + CodmStatsCalculator.mapKd(
+                          Container(height: 12 + RivalStatsCalculator.mapKd(
                             kills: record.kills, deaths: record.deaths)
                             .clamp(0.0, 4.0) * 10,
                             decoration: BoxDecoration(
@@ -4121,7 +4121,7 @@ class _ProfileMapCard extends StatelessWidget {
                         ]))),
                   ]),
                   const SizedBox(height: 4),
-                  Text('KD ' + CodmStatsCalculator.formatKd(kd) + ' · ' +
+                  Text('KD ' + RivalStatsCalculator.formatKd(kd) + ' · ' +
                     performance.kills.toString() + ' ' +
                     strings('totalKills') + ' · ' +
                     performance.deaths.toString() + ' ' +
@@ -4248,7 +4248,7 @@ class ProfileRecentMatches extends StatelessWidget {
                           const SizedBox(height: 6),
                           Wrap(spacing: 9, runSpacing: 4, children: [
                             _RecentStat(label: 'KD', value:
-                              CodmStatsCalculator.formatKd(CodmStatsCalculator.normalKd(kills: record.kills,
+                              RivalStatsCalculator.formatKd(RivalStatsCalculator.normalKd(kills: record.kills,
                                 assists: record.assists, deaths: record.deaths) ?? 0)),
                             _RecentStat(label: '%', value:
                               (record.accuracy ?? 0).toStringAsFixed(0)),
@@ -4333,8 +4333,8 @@ Future<void> _showStoredMatchPrint(BuildContext context, MatchRecord record) asy
 
 Future<void> _showMatchDetails(
   BuildContext context, AppStrings strings, MatchRecord record) async {
-  final kd = CodmStatsCalculator.formatKd(
-    CodmStatsCalculator.normalKd(
+  final kd = RivalStatsCalculator.formatKd(
+    RivalStatsCalculator.normalKd(
       kills: record.kills, assists: record.assists, deaths: record.deaths) ?? 0);
   final date = '${record.date.day.toString().padLeft(2, '0')}/'
       '${record.date.month.toString().padLeft(2, '0')}/${record.date.year}';
@@ -4689,7 +4689,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     final index=components.isEmpty?null:components.map((e)=>e.value).reduce((a,b)=>a+b)/components.length;
     final kdRows=all.map((r)=>(r:r,v:(r.kills+r.assists)/(r.deaths>0?r.deaths:1))).toList()..sort((a,b)=>b.v.compareTo(a.v));
     final impactRows=all.where((r)=>_pos(r.impact)).toList()..sort((a,b)=>b.impact!.compareTo(a.impact!));
-    final maps=CodmStatsCalculator.byMap(all);
+    final maps=RivalStatsCalculator.byMap(all);
     final recent=[...all]..sort((a,b)=>b.date.compareTo(a.date));
     final storedRecentMapOrder=<String>[];
     for(final record in records){
@@ -4769,7 +4769,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
             _stat(_t('BAIXAS','KILLS','BAJAS'),'$totalK',_t('Média ${_f(totalK/byKd.length)}/jogo','Avg. ${_f(totalK/byKd.length)}/match','Prom. ${_f(totalK/byKd.length)}/partida'),_MetricIconKind.kills),
             _stat(_t('ASSISTÊNCIAS','ASSISTS','ASISTENCIAS'),'$totalA',_t('Média ${_f(totalA/byKd.length)}/jogo','Avg. ${_f(totalA/byKd.length)}/match','Prom. ${_f(totalA/byKd.length)}/partida'),_MetricIconKind.assists),
             _stat(_t('MORTES','DEATHS','MUERTES'),'$totalD',_t('Média ${_f(totalD/byKd.length)}/jogo','Avg. ${_f(totalD/byKd.length)}/match','Prom. ${_f(totalD/byKd.length)}/partida'),_MetricIconKind.deaths),
-            _stat(_t('KD de participação','Contribution K/D','K/D de participación'),CodmStatsCalculator.formatKd(contributionKd)),
+            _stat(_t('KD de participação','Contribution K/D','K/D de participación'),RivalStatsCalculator.formatKd(contributionKd)),
           ]),
           const SizedBox(height:12),
           Text(_t('COMPOSIÇÃO DAS AÇÕES OFENSIVAS','OFFENSIVE ACTIONS BREAKDOWN','COMPOSICIÓN DE ACCIONES OFENSIVAS'),style:const TextStyle(color:CodmColors.muted,fontSize:10,fontWeight:FontWeight.w800)),
@@ -4789,8 +4789,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         const SizedBox(height:10),
         if(kdRows.isEmpty&&impactRows.isEmpty)Text(_t('Não há partidas com KD ou Impacto numérico suficiente para esta análise.','There are no matches with enough numeric K/D or Impact data.','No hay partidas con datos numéricos suficientes de K/D o Impacto.'),style:const TextStyle(color:CodmColors.muted))
         else GridView.count(key:const Key('analysis-highlights-grid'),crossAxisCount:2,shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisSpacing:8,mainAxisSpacing:8,childAspectRatio:1.55,children:[
-          _HudIntro(child:_highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:CodmStatsCalculator.formatKd(kdRows.first.v))),
-          _HudIntro(child:_highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:CodmStatsCalculator.formatKd(kdRows.last.v))),
+          _HudIntro(child:_highlight(_t('Maior KD','Highest K/D','K/D más alto'),kdRows.isEmpty?null:kdRows.first.r,kdRows.isEmpty?null:RivalStatsCalculator.formatKd(kdRows.first.v))),
+          _HudIntro(child:_highlight(_t('Menor KD','Lowest K/D','K/D más bajo'),kdRows.isEmpty?null:kdRows.last.r,kdRows.isEmpty?null:RivalStatsCalculator.formatKd(kdRows.last.v))),
           _HudIntro(child:_highlight(_t('Maior Impacto','Highest Impact','Impacto más alto'),impactRows.isEmpty?null:impactRows.first,impactRows.isEmpty?null:impactRows.first.impact.toString())),
           _HudIntro(child:_highlight(_t('Menor Impacto','Lowest Impact','Impacto más bajo'),impactRows.isEmpty?null:impactRows.last,impactRows.isEmpty?null:impactRows.last.impact.toString())),
         ]),
@@ -4919,7 +4919,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                   ],
                                 )),
                                 const SizedBox(width:5),
-                                Text('KD ${CodmStatsCalculator.formatKd(m.mapKd)}',
+                                Text('KD ${RivalStatsCalculator.formatKd(m.mapKd)}',
                                   style:const TextStyle(color:Color(0xFFEAF8FF),
                                     fontSize:10,fontWeight:FontWeight.w900,
                                     shadows:[Shadow(color:Colors.black,blurRadius:3)])),
@@ -4967,7 +4967,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                           _AnalysisMapDetailChip(label:strings('totalAssists'),value:avg((r)=>r.assists).toStringAsFixed(1),metric:_MetricIconKind.assists),
                         ]),
                         const SizedBox(height: 8),
-                        Text('${strings('accumulatedKd')}: ${CodmStatsCalculator.formatKd(m.mapKd)}',
+                        Text('${strings('accumulatedKd')}: ${RivalStatsCalculator.formatKd(m.mapKd)}',
                           style:const TextStyle(color:CodmColors.accent,fontSize:10,fontWeight:FontWeight.w900)),
                         if(incompleteCount>0)Text('$incompleteCount partida(s) incompleta(s), fora dos cálculos.'),
                       ]),
@@ -5339,7 +5339,7 @@ class _AnalysisMatchCard extends StatelessWidget {
         : won ? strings('win').toUpperCase() : strings('loss').toUpperCase();
     final resultColor = !complete ? Colors.white
         : won ? matchCardVictoryPeakColor : matchCardDefeatPeakColor;
-    final kd = CodmStatsCalculator.formatKd(
+    final kd = RivalStatsCalculator.formatKd(
       (record.kills + record.assists) / (record.deaths > 0 ? record.deaths : 1));
     final thumb = _MapThumbnail(
       key: Key('${keyPrefix}-map-${record.id}'),
@@ -5514,7 +5514,7 @@ class _BackupScreenState extends State<BackupScreen> {
       }
       final source = utf8.decode(bytes, allowMalformed: false);
       final decoded = jsonDecode(source);
-      if (decoded is! Map || decoded['format'] != 'codm-stats-backup' ||
+      if (decoded is! Map || decoded['format'] != 'rival-cache-backup' ||
           decoded['schemaVersion'] != 1 || decoded['data'] is! Map) {
         throw const FormatException('Invalid backup envelope');
       }
