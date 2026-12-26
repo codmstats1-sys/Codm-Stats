@@ -16,6 +16,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
 import 'repositories/match_repository.dart';
+import 'services/rival_home_widget_service.dart';
 import 'services/codm_stats_calculator.dart';
 import 'widgets/match_batch_queue.dart';
 import 'theme/codm_theme.dart';
@@ -303,6 +304,7 @@ class _CodmHomePageState extends State<CodmHomePage>
     // A tela principal usa FadeTransition; iniciar o controller é obrigatório
     // para que PARTIDAS apareça já na primeira abertura do aplicativo.
     _tabTransition.forward();
+    unawaited(RivalHomeWidgetService.sync(records: _records, language: _language));
   }
 
   AppStrings get s => AppStrings(_language);
@@ -314,7 +316,9 @@ class _CodmHomePageState extends State<CodmHomePage>
   }
 
   Future<void> _refresh() async {
-    setState(() => _records = widget.repository.getAll());
+    final records = widget.repository.getAll();
+    setState(() => _records = records);
+    await RivalHomeWidgetService.sync(records: records, language: _language);
   }
 
   Future<void> _saveMatch(MatchRecord record) async {
@@ -387,11 +391,15 @@ class _CodmHomePageState extends State<CodmHomePage>
       _language = widget.repository.language;
       if (!AppStrings.supported.contains(_language)) _language = 'pt';
     });
+    await RivalHomeWidgetService.sync(records: _records, language: _language);
   }
 
   Future<void> _setLanguage(String value) async {
     await widget.repository.saveLanguage(value);
-    if (mounted) setState(() => _language = value);
+    if (mounted) {
+      setState(() => _language = value);
+      await RivalHomeWidgetService.sync(records: _records, language: value);
+    }
   }
 
   Future<void> _setName(String value) async {
