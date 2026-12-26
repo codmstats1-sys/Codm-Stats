@@ -856,3 +856,12 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Preservados dados exibidos, cálculo de KD, tendência, cores de vitória/derrota, idioma e integração Flutter. Não alterar branch `flutter-migration), base #1504, Perfil, OCR, avatares, ícone, banner ou tela de carregamento.
 - Commits de layout: `729b51db6a056f0984fc0671c8e95e8371b30e3e`, `ff34775ddb4f65ecc8c52035557df573aef7404d`, `368bf3e2fc7b778c817f69c1c47da961d4ec367d`.
 - Aguardando CI completa (Analyze, testes, Build Release e Upload APK). Depois, validar tamanho e distribuição no RedMagic 7; launcher pode impor limites próprios de células/dimensões.
+
+
+## GO — correção de dados ausentes no widget e refinamento da marca (26/12/2026)
+- Após instalar a #1536, usuário confirmou que o widget ficou mais compacto, porém os cinco resultados e o KD continuaram como traços apesar de existir histórico salvo.
+- Diagnóstico do código: `RivalHomeWidgetService.buildSnapshot` filtrava exclusivamente por `MatchRecord.isComplete`. Esse getter também depende do catálogo atual de mapas/modos e da validação de placar; partidas históricas válidas podem ser excluídas quando o catálogo evolui. O widget agora seleciona registros persistidos com campos obrigatórios não pendentes, data válida, mapa/placar preenchidos e resultado reconhecido, sem reaplicar a validação do catálogo de placares. Cálculo de KD, ordenação por data, idioma, limite das cinco partidas e comparação das cinco anteriores foram mantidos.
+- Teste de regressão adicionado para partida salva em mapa fora do catálogo atual, demonstrando que a partida entra no widget mesmo quando `MatchRecord.isComplete` rejeita a regra de placar.
+- Arquivos: `lib/services/rival_home_widget_service.dart` e `test/rival_home_widget_service_test.dart`.
+- Commits: serviço `68c5503b4f097033916526c9df1bc3ef487e4896`; teste `92b18e5e5c36a4e4dee78fa62e4ac3d58e44e0a2`.
+- Pendente: CI completa e validação no RedMagic 7. Se os registros reais tiverem campos pendentes ou resultado fora dos valores reconhecidos, a elegibilidade ainda deve ser verificada com amostra anonimizada do histórico. Não afirmar correção no aparelho até novo teste.
