@@ -80,6 +80,29 @@ void main() {
       expect(es.results, ['D', 'V', '—', '—', '—']);
     });
 
+    test('includes saved matches outside the current map score catalog', () {
+      final record = MatchRecord(
+        id: 'legacy-map',
+        date: DateTime(2026, 12, 20),
+        mode: 'ZONA DE CONFLITO',
+        map: 'MAPA ADICIONADO RECENTEMENTE',
+        score: '250-100',
+        kills: 18,
+        deaths: 9,
+        assists: 6,
+        impact: 180,
+        accuracy: 25,
+        outcome: 'VITÓRIA',
+      );
+      expect(record.isComplete, isFalse);
+      final snapshot = RivalHomeWidgetService.buildSnapshot(
+        records: [record],
+        language: 'pt',
+      );
+      expect(snapshot.kd, '2.67');
+      expect(snapshot.results, ['V', '—', '—', '—', '—']);
+    });
+
     test('does not calculate trend before ten complete matches', () {
       final snapshot = RivalHomeWidgetService.buildSnapshot(
         records: [
