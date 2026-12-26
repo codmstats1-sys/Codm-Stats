@@ -415,17 +415,15 @@ class RivalStartupScreen extends StatelessWidget {
         final h = c.maxHeight;
         final p = progress.value.clamp(0.0, 1.0);
         final strings = AppStrings(language);
-        // Coordinates are mapped from the exact 941x1672 approved artwork,
-        // accounting for BoxFit.cover cropping on different device ratios.
-        // Fit the complete 1152x2048 approved artwork without zoom or crop.
-        // Any unused side area remains black, matching the artwork background.
-        final artworkScale = math.min(w / 941.0, h / 1672.0).toDouble();
-        final artworkLeft = (w - 941.0 * artworkScale) / 2;
-        final artworkTop = (h - 1672.0 * artworkScale) / 2;
+        // The second user-approved artwork is an 841x1870 portrait composition.
+        // Keep the complete image visible and scale all overlays from its pixels.
+        final scale = math.min(w / 841.0, h / 1870.0).toDouble();
+        final left = (w - 841.0 * scale) / 2;
+        final top = (h - 1870.0 * scale) / 2;
         final dots = (rings.value * 4).floor() % 4;
-        final labelOpacity = .72 + (rings.value * .28);
+        final labelOpacity = .78 + (rings.value * .22);
+
         return Stack(fit: StackFit.expand, children: [
-          // Exact user-approved loading artwork; no pixels are edited.
           Positioned.fill(
             child: Image.asset(
               'assets/rival_loading_reference.webp',
@@ -433,190 +431,160 @@ class RivalStartupScreen extends StatelessWidget {
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
               isAntiAlias: true,
+              gaplessPlayback: true,
             ),
           ),
-          // Localized labels cover only the three baked-in words; icons,
-          // card frames, glow and the rest of the approved artwork stay intact.
+
+          // Restore the three approved captions beneath their original icons.
           for (final card in [
-            (x: 147.0, label: strings('startupPerformance')),
-            (x: 369.0, label: strings('startupData')),
-            (x: 590.0, label: strings('startupAccuracy')),
+            (x: 55.0, width: 225.0, label: strings('startupPerformance')),
+            (x: 308.0, width: 220.0, label: strings('startupData')),
+            (x: 556.0, width: 224.0, label: strings('startupAccuracy')),
           ])
             Positioned(
-              left: artworkLeft + card.x * artworkScale,
-              top: artworkTop + 1084.0 * artworkScale,
-              width: 191.0 * artworkScale,
-              height: 30.0 * artworkScale,
-              // No opaque strip: the card background is already black.
-              // Keep the label centered within the card and use a brighter
-              // metallic-silver gradient for clear contrast.
+              left: left + card.x * scale,
+              top: top + 908.0 * scale,
+              width: card.width * scale,
+              height: 34.0 * scale,
               child: Center(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    card.label,
+                    card.label.toUpperCase(),
                     maxLines: 1,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      foreground: Paint()
-                        ..shader = const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0xFFFFFFFF),
-                            Color(0xFFD9DEE4),
-                            Color(0xFFF8FAFC),
-                            Color(0xFFC7CED6),
-                          ],
-                          stops: [0.0, 0.34, 0.68, 1.0],
-                        ).createShader(Rect.fromLTWH(
-                          0,
-                          0,
-                          191.0 * artworkScale,
-                          30.0 * artworkScale,
-                        )),
-                      fontSize: 18.0 * artworkScale,
+                      color: Colors.white,
+                      fontSize: 18.0 * scale,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: .2 * artworkScale,
+                      letterSpacing: .15 * scale,
                     ),
                   ),
                 ),
               ),
             ),
+
+          // Animated, horizontally extended loading title in the upper cyan band.
           Positioned(
-            left: artworkLeft + 170.0 * artworkScale,
-            width: 601.0 * artworkScale,
-            top: artworkTop + 1180.0 * artworkScale,
-            height: 34.0 * artworkScale,
+            left: left + 105.0 * scale,
+            top: top + 1100.0 * scale,
+            width: 631.0 * scale,
+            height: 62.0 * scale,
             child: Center(
               child: Opacity(
                 opacity: labelOpacity,
-                child: Text(
-                  '${strings('loading')}${'.' * dots}',
-                  maxLines: 1,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: const Color(0xFFC7CCD2),
-                    fontSize: (w * .028).clamp(13.0, 20.0),
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.8,
-                    shadows: const [
-                      Shadow(color: Color(0x88DDE3EA), blurRadius: 7),
-                    ],
+                child: Transform.scale(
+                  scaleX: 1.12,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '${strings('loading').toUpperCase()}${'.' * dots}',
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: const Color(0xFFE5E9ED),
+                        fontSize: 29.0 * scale,
+                        fontWeight: FontWeight.w900,
+                        fontStyle: FontStyle.italic,
+                        letterSpacing: 3.0 * scale,
+                        shadows: const [
+                          Shadow(color: Color(0xAAE5F9FC), blurRadius: 8),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
+
+          // Live percentage, centered immediately above the empty progress bar.
           Positioned(
-            left: artworkLeft + 330.0 * artworkScale,
-            width: 281.0 * artworkScale,
-            top: artworkTop + 1228.0 * artworkScale,
-            height: 32.0 * artworkScale,
+            left: left + 275.0 * scale,
+            top: top + 1205.0 * scale,
+            width: 291.0 * scale,
+            height: 43.0 * scale,
             child: Center(
               child: Text(
                 '${(p * 100).round()}%',
                 maxLines: 1,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: const Color(0xFFD5D9DE),
-                  fontSize: 22.0 * artworkScale,
+                  color: Colors.white,
+                  fontSize: 31.0 * scale,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 1.4,
+                  letterSpacing: 1.0 * scale,
                   shadows: const [
-                    Shadow(color: Color(0x99E3E7EC), blurRadius: 7),
+                    Shadow(color: Color(0x99E3F8FC), blurRadius: 7),
                   ],
                 ),
               ),
             ),
           ),
-          // Erase the legacy version baked into the previous raster artwork.
-          // The replacement below is always read from PackageInfo.version.
+
+          // Fill only the interior of the white outline already present in the artwork.
           Positioned(
-            left: artworkLeft + 145.0 * artworkScale,
-            top: artworkTop + 1335.0 * artworkScale,
-            width: 105.0 * artworkScale,
-            height: 95.0 * artworkScale,
-            child: const ColoredBox(color: Color(0xFF000000)),
-          ),
-          // App version is dynamic PackageInfo metadata, never a build/run number.
-          // It shares the lower information row with the artwork's centered dot indicator.
-          Positioned(
-            left: artworkLeft + 160.0 * artworkScale,
-            width: 130.0 * artworkScale,
-            top: artworkTop + 1358.0 * artworkScale,
-            height: 42.0 * artworkScale,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'v$version',
-                maxLines: 1,
-                style: TextStyle(
-                  color: const Color(0xFFD5D9DE),
-                  fontSize: 24.0 * artworkScale,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: .2 * artworkScale,
+            left: left + 51.0 * scale,
+            top: top + 1267.0 * scale,
+            width: 739.0 * scale,
+            height: 25.0 * scale,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(18.0 * scale),
+              child: LayoutBuilder(
+                builder: (context, bar) => Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: SizedBox(
+                        width: bar.maxWidth * p,
+                        height: bar.maxHeight,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                Color(0xFF00AFCF),
+                                Color(0xFF00E7F5),
+                                Color(0xFFD8FCFF),
+                              ],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF00DFFF).withValues(
+                                  alpha: .72 + rings.value * .2,
+                                ),
+                                blurRadius: 10.0 * scale,
+                                spreadRadius: 1.0 * scale,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
+
+          // The version belongs inside the cyan outlined hexagon below the bar.
           Positioned(
-            left: artworkLeft + 132.0 * artworkScale,
-            width: 677.0 * artworkScale,
-            top: artworkTop + 1280.0 * artworkScale,
-            height: 9.0 * artworkScale,
-            child: Container(
-              decoration: BoxDecoration(
-                color: const Color(0xFF252A30),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFC4CBD2), width: 1.0),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: LayoutBuilder(
-                  builder: (context, barConstraints) {
-                    final fillWidth = barConstraints.maxWidth * p;
-                    return Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        // Solid visible track behind the animated fill.
-                        const DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: Color(0x553A6B76),
-                          ),
-                        ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: SizedBox(
-                            width: fillWidth,
-                            height: barConstraints.maxHeight,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.centerRight,
-                                  colors: [
-                                    Color(0xFF00AFCF),
-                                    Color(0xFF00E7F5),
-                                    Color(0xFFD8FCFF),
-                                  ],
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: const Color(0xFF00DFFF).withValues(
-                                      alpha: .72 + rings.value * .2,
-                                    ),
-                                    blurRadius: 10,
-                                    spreadRadius: 1,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
+            left: left + 306.0 * scale,
+            top: top + 1405.0 * scale,
+            width: 229.0 * scale,
+            height: 52.0 * scale,
+            child: Center(
+              child: Text(
+                'v$version',
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: const Color(0xFFF0F3F6),
+                  fontSize: 25.0 * scale,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: .3 * scale,
                 ),
               ),
             ),
