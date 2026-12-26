@@ -339,31 +339,12 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              // Rebuilt retry control: consistent RIVAL typography, icon scale,
+              // spacing and restrained cyan treatment. The source artwork remains
+              // unchanged; this overlay replaces only its original button content.
               Positioned(
-                left: width * 0.34,
-                right: width * 0.12,
-                top: height * 0.735,
-                height: height * 0.055,
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      strings('offlineRetry'),
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: retrySize,
-                        fontWeight: FontWeight.w900,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                left: width * 0.12,
-                right: width * 0.12,
+                left: 0,
+                right: 0,
                 top: height * 0.715,
                 height: height * 0.09,
                 child: Semantics(
@@ -372,22 +353,76 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(28),
                       onTap: checking ? null : onRetry,
-                      splashColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      child: checking
-                          ? const Center(
-                              child: SizedBox(
-                                width: 26,
-                                height: 26,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2.5,
-                                  color: Color(0xFF00DDF4),
+                      splashColor: const Color(0x2200DDF4),
+                      highlightColor: const Color(0x1100DDF4),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: const Color(0xF5050A0D),
+                          border: Border.all(
+                            color: const Color(0xFF00DDF4),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x6600DDF4),
+                              blurRadius: 12,
+                              spreadRadius: 1,
+                            ),
+                          ],
+                        ),
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.075),
+                        child: checking
+                            ? const Center(
+                                child: SizedBox(
+                                  width: 25,
+                                  height: 25,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.2,
+                                    color: Color(0xFF00DDF4),
+                                  ),
                                 ),
+                              )
+                            : Row(
+                                children: [
+                                  SizedBox(
+                                    width: width * 0.14,
+                                    child: const Center(
+                                      child: Icon(
+                                        Icons.refresh_rounded,
+                                        color: Color(0xFF00DDF4),
+                                        size: 39,
+                                      ),
+                                    ),
+                                  ),
+                                  Container(
+                                    width: 1,
+                                    height: height * 0.045,
+                                    color: const Color(0x9900DDF4),
+                                  ),
+                                  Expanded(
+                                    child: Center(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          strings('offlineRetry').toUpperCase(),
+                                          maxLines: 1,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: retrySize,
+                                            fontWeight: FontWeight.w800,
+                                            fontStyle: FontStyle.italic,
+                                            letterSpacing: 0.45,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            )
-                          : const SizedBox.expand(),
+                      ),
                     ),
                   ),
                 ),
