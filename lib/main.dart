@@ -277,6 +277,22 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                   gaplessPlayback: true,
                 ),
               ),
+              // Replace the incorrect symbol in the legacy offline artwork
+              // with the exact approved metallic RIVAL crown overlay.
+              Positioned(
+                left: width * 0.385,
+                right: width * 0.385,
+                top: height * 0.045,
+                height: height * 0.085,
+                child: ColoredBox(
+                  color: Colors.black,
+                  child: Image.asset(
+                    'assets/rival_crown_overlay.png',
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                  ),
+                ),
+              ),
               Positioned(
                 left: width * 0.055,
                 right: width * 0.055,
