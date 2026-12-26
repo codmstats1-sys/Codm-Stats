@@ -304,7 +304,7 @@ class _CodmHomePageState extends State<CodmHomePage>
     // A tela principal usa FadeTransition; iniciar o controller é obrigatório
     // para que PARTIDAS apareça já na primeira abertura do aplicativo.
     _tabTransition.forward();
-    unawaited(RivalHomeWidgetService.sync(records: _records, language: _language));
+    unawaited(RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage));
   }
 
   AppStrings get s => AppStrings(_language);
@@ -318,7 +318,7 @@ class _CodmHomePageState extends State<CodmHomePage>
   Future<void> _refresh() async {
     final records = widget.repository.getAll();
     setState(() => _records = records);
-    await RivalHomeWidgetService.sync(records: records, language: _language);
+    await RivalHomeWidgetService.sync(records: records, language: RivalHomeWidgetService.deviceLanguage);
   }
 
   Future<void> _saveMatch(MatchRecord record) async {
@@ -391,14 +391,14 @@ class _CodmHomePageState extends State<CodmHomePage>
       _language = widget.repository.language;
       if (!AppStrings.supported.contains(_language)) _language = 'pt';
     });
-    await RivalHomeWidgetService.sync(records: _records, language: _language);
+    await RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage);
   }
 
   Future<void> _setLanguage(String value) async {
     await widget.repository.saveLanguage(value);
     if (mounted) {
       setState(() => _language = value);
-      await RivalHomeWidgetService.sync(records: _records, language: value);
+      await RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage);
     }
   }
 
@@ -433,7 +433,7 @@ class _CodmHomePageState extends State<CodmHomePage>
       ProfileScreen(strings: s, name: _playerName, records: _records,
           animationVersion: _profileIntroVersion,
           onNameChanged: _setName, avatarId: _avatarId, onAvatarChanged: _setAvatar,
-          language: _language, onLanguageChanged: _setLanguage,
+          language: RivalHomeWidgetService.deviceLanguage, onLanguageChanged: _setLanguage,
           kdGoal: _kdGoal, onKdGoalChanged: _setKdGoal,
           onEditMatch: _updateMatch, onDeleteMatch: _deleteMatch),
       _HudReplayScope(
@@ -456,7 +456,7 @@ class _CodmHomePageState extends State<CodmHomePage>
             SliverToBoxAdapter(
               child: SizedBox(
                 height: headerHeight,
-                child: _CodmHeader(language: _language, onLanguageChanged: _setLanguage),
+                child: _CodmHeader(language: RivalHomeWidgetService.deviceLanguage, onLanguageChanged: _setLanguage),
               ),
             ),
           ],
