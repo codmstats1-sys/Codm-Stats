@@ -345,8 +345,10 @@ class RivalOfflineAccessScreen extends StatelessWidget {
               Positioned(
                 left: 0,
                 right: 0,
-                top: height * 0.715,
-                height: height * 0.09,
+                left: width * 0.045,
+                right: width * 0.045,
+                top: height * 0.725,
+                height: height * 0.073,
                 child: Semantics(
                   button: true,
                   label: strings('offlineRetry'),
@@ -363,16 +365,16 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                             color: const Color(0xFF00DDF4),
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(17),
                           boxShadow: const [
                             BoxShadow(
                               color: Color(0x6600DDF4),
-                              blurRadius: 12,
-                              spreadRadius: 1,
+                              blurRadius: 8,
+                              spreadRadius: 0,
                             ),
                           ],
                         ),
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.075),
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.045),
                         child: checking
                             ? const Center(
                                 child: SizedBox(
@@ -387,18 +389,18 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                             : Row(
                                 children: [
                                   SizedBox(
-                                    width: width * 0.14,
+                                    width: width * 0.12,
                                     child: const Center(
                                       child: Icon(
                                         Icons.refresh_rounded,
                                         color: Color(0xFF00DDF4),
-                                        size: 39,
+                                        size: 32,
                                       ),
                                     ),
                                   ),
                                   Container(
                                     width: 1,
-                                    height: height * 0.045,
+                                    height: height * 0.038,
                                     color: const Color(0x9900DDF4),
                                   ),
                                   Expanded(
@@ -411,7 +413,7 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: retrySize,
+                                            fontSize: retrySize * 0.92,
                                             fontWeight: FontWeight.w800,
                                             fontStyle: FontStyle.italic,
                                             letterSpacing: 0.45,
