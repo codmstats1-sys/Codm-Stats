@@ -2,7 +2,7 @@ name: RIVAL - Flutter Android
 
 on:
   push:
-    branches: [flutter-migration, rival-base-1283-clean]
+    branches: [flutter-migration, rival-base-1283-clean, rival-final-1504-integrations]
   workflow_dispatch:
 
 permissions:
