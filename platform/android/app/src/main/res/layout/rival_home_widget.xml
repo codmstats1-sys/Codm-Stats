@@ -5,17 +5,17 @@
     android:layout_height="match_parent"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="10dp"
-    android:paddingEnd="10dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
     android:background="@drawable/rival_widget_background">
 
     <ImageView
         android:id="@+id/rival_widget_brand"
-        android:layout_width="88dp"
-        android:layout_height="56dp"
-        android:layout_marginEnd="10dp"
+        android:layout_width="58dp"
+        android:layout_height="34dp"
+        android:layout_marginEnd="6dp"
         android:contentDescription="RIVAL"
         android:scaleType="fitCenter"
         android:src="@drawable/rival_widget_brand" />
@@ -36,13 +36,13 @@
             android:singleLine="true"
             android:text="ÚLTIMAS 5 PARTIDAS"
             android:textColor="#EFFAFF"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="5dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -56,14 +56,14 @@
 
     <TextView
         android:layout_width="1dp"
-        android:layout_height="54dp"
-        android:layout_marginStart="9dp"
-        android:layout_marginEnd="9dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
         android:background="#15506A"
         android:importantForAccessibility="no" />
 
     <LinearLayout
-        android:layout_width="64dp"
+        android:layout_width="40dp"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical">
@@ -73,27 +73,27 @@
             android:layout_height="wrap_content"
             android:text="KD"
             android:textColor="#00DFFF"
-            android:textSize="9sp"
+            android:textSize="8sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/rival_widget_kd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="1dp"
             android:text="—"
             android:textColor="#FFFFFF"
-            android:textSize="21sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/rival_widget_delta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_marginTop="1dp"
             android:text="—"
             android:textColor="#EFFAFF"
-            android:textSize="11sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
