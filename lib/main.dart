@@ -18,6 +18,7 @@ import 'i18n/app_strings.dart';
 import 'models/match_record.dart';
 import 'repositories/match_repository.dart';
 import 'services/rival_stats_calculator.dart';
+import 'services/rival_home_widget_service.dart';
 import 'widgets/match_batch_queue.dart' show MatchBatchQueue;
 import 'theme/rival_theme.dart';
 import 'package:public_file_saver/public_file_saver.dart';
@@ -679,6 +680,7 @@ class _RivalHomePageState extends State<RivalHomePage>
     // A tela principal usa FadeTransition; iniciar o controller é obrigatório
     // para que PARTIDAS apareça já na primeira abertura do aplicativo.
     _tabTransition.forward();
+    unawaited(RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage));
   }
 
   AppStrings get s => AppStrings(_language);
@@ -690,7 +692,9 @@ class _RivalHomePageState extends State<RivalHomePage>
   }
 
   Future<void> _refresh() async {
-    setState(() => _records = widget.repository.getAll());
+    final records = widget.repository.getAll();
+    setState(() => _records = records);
+    await RivalHomeWidgetService.sync(records: records, language: RivalHomeWidgetService.deviceLanguage);
   }
 
   Future<void> _saveMatch(MatchRecord record) async {
@@ -763,11 +767,15 @@ class _RivalHomePageState extends State<RivalHomePage>
       _language = widget.repository.language;
       if (!AppStrings.supported.contains(_language)) _language = 'pt';
     });
+    await RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage);
   }
 
   Future<void> _setLanguage(String value) async {
     await widget.repository.saveLanguage(value);
-    if (mounted) setState(() => _language = value);
+    if (mounted) {
+      setState(() => _language = value);
+      await RivalHomeWidgetService.sync(records: _records, language: RivalHomeWidgetService.deviceLanguage);
+    }
   }
 
   Future<void> _setName(String value) async {
@@ -828,12 +836,35 @@ class _RivalHomePageState extends State<RivalHomePage>
               ),
             ),
           ],
-          body: FadeTransition(
-            opacity: _tabFade,
-            child: SlideTransition(
-              position: _tabSlide,
-              child: IndexedStack(index: _selectedIndex, children: pages),
-            ),
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              final width = constraints.maxWidth;
+              if (width <= 600) {
+                return FadeTransition(
+                  opacity: _tabFade,
+                  child: SlideTransition(
+                    position: _tabSlide,
+                    child: IndexedStack(index: _selectedIndex, children: pages),
+                  ),
+                );
+              }
+              final maxContentWidth = width <= 900 ? 860.0 : 1120.0;
+              final contentWidth = (width - 32).clamp(0.0, maxContentWidth);
+              final adaptivePages = <Widget>[
+                _TabletContentFrame(width: contentWidth, child: pages[0]),
+                pages[1],
+                _TabletContentFrame(width: contentWidth, child: pages[2]),
+                _TabletContentFrame(width: contentWidth, child: pages[3]),
+                _TabletContentFrame(width: contentWidth, child: pages[4]),
+              ];
+              return FadeTransition(
+                opacity: _tabFade,
+                child: SlideTransition(
+                  position: _tabSlide,
+                  child: IndexedStack(index: _selectedIndex, children: adaptivePages),
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -852,6 +883,19 @@ class _RivalHomePageState extends State<RivalHomePage>
       ),
     );
   }
+}
+
+class _TabletContentFrame extends StatelessWidget {
+  const _TabletContentFrame({required this.width, required this.child});
+
+  final double width;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.topCenter,
+    child: SizedBox(width: width, child: child),
+  );
 }
 
 class _TrophyPulse extends StatefulWidget {
