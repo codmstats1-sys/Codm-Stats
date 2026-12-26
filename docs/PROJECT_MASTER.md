@@ -153,7 +153,7 @@ Nunca depender apenas do histórico da conversa.
 
 ## GO 530 — Cartões de Desempenho por Mapas
 - Referência: HTML oficial enviado em 12/12/2026. Cartões recolhidos em coluna única, largura total, 90 px de altura, miniatura full-bleed, título no topo, KD/partidas na base, cinco barras KD e seta de expansão.
-- Barras KD: <1,30 vermelho; 1,30–1,59 amarelo; >=1,60 verde; sem partidas completas cinza. Manter a animação neon e as miniaturas originais de `FOTOS_MAPAS` em `index.html`.
+- Barras KD: <1,30 vermelho; 1,30–1,59 amarelo; >=1,60 verde; sem partidas completas cinza. Manter a animação neon e as miniaturas originais versionadas em `assets/maps/`; Flutter carrega `assets/maps/maps_manifest.json` e os arquivos de imagem diretamente, sem extrair de `index.html`.
 - Não alterar cálculos, filtros, ordenação, paginação ou detalhes expansíveis. OCR, avatares, Perfil, cabeçalho/banner e navegação permanecem protegidos.
 - CI #636 / run ID `49038504416`, commit `13217643dfe57d0bee38f1348beee7fd02485227`: Analyze, testes, NDK, Build Release e Upload APK SUCCESS. Artifact ID `16644501163`; SHA-256 APK `5b36be4031ed36e9c393bde6124df4a0ce9068ad2ef2c7d7dc8b7ab8616dbf1f`.
 - APK gerado e conferido; a validação visual no aparelho permanece separada e depende da instalação/confirmação do usuário.
@@ -819,3 +819,11 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Referências antigas em `sw.js` e chaves/formatos do HTML foram identificadas como compatibilidade ou contratos de dados; não remover em substituição global. O HTML ainda contém textos visíveis e metadados CODM STATS e requer uma etapa de migração controlada, separada dos identificadores persistidos.
 - Os documentos históricos ainda contêm URLs de execuções antigas com o slug anterior do repositório. O registro histórico foi preservado; a URL canônica atual deve usar `codmstats1-sys/RIVAL`.
 - A limpeza global de marca ainda não está concluída. Não houve alteração visual, OCR, avatares ou Perfil nesta etapa.
+
+
+## Migração de assets Flutter para independência do HTML — 26/12/2026
+- Recursos extraídos uma única vez da referência legada e versionados na branch `rival-base-1283-clean`: 14 miniaturas (`assets/maps/map_01.jpg` a `map_14.jpg`), `assets/maps/maps_manifest.json` e `assets/trophy_animation.webp`.
+- O runtime Flutter já carrega esses recursos por `rootBundle`; a etapa de build-time que executava `tool/extract_rival_assets.py` foi removida de `.github/workflows/android-ci.yml` (commit `b6d310c958c2131a47c71879d3581a3db2ce3b01`). O extrator foi excluído (commit `345e96f5634674be8abcac6a1ad85480db8686eb`).
+- O arquivo `index.html` permanece no repositório para a estrutura PWA legada: `sw.js` e `manifest.webmanifest` ainda o referenciam. A remoção física do HTML não faz parte desta etapa.
+- CI #1482 e #1483, executadas com o workflow sem extração HTML: Analyze, testes e pré-instalação do NDK aprovados em ambas; build release APK ainda em andamento no momento deste registro. Não declarar independência validada nem distribuir APK até o Build e Upload passarem na execução #1483.
+- Nenhuma alteração visual, OCR, avatares ou Perfil foi feita nesta migração.
