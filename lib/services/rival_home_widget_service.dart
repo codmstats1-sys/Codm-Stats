@@ -15,7 +15,8 @@ class RivalHomeWidgetService {
   static const providerName = 'RivalHomeWidgetProvider';
 
   static RivalHomeWidgetSnapshot buildSnapshot({required List<MatchRecord> records, required String language}) {
-    final ordered = records.toList()..sort((a, b) {
+    // Paridade com o Perfil: somente partidas completas entram nos indicadores.
+    final ordered = records.where((record) => record.isComplete).toList()..sort((a, b) {
       final byDate = b.date.compareTo(a.date);
       return byDate != 0 ? byDate : b.id.compareTo(a.id);
     });
