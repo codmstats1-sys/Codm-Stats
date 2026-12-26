@@ -805,3 +805,12 @@ Nunca depender apenas do histórico da conversa.
 - CI #1519 / run ID `51894295014` foi iniciada para o commit `0c85ba7d45f5432f7a4d92898177e9fbdbc542c7`; até a última consulta, Analyze passou e Run tests estava em andamento. Essa execução foi iniciada antes dos commits finais de filtro por partidas completas e locale do dispositivo; portanto, não valida a HEAD atual.
 - Pendências: validar a CI da HEAD mais recente, corrigir qualquer falha, validar a instalação/adição do widget no RedMagic 7 e conferir visualmente a proporção, asset oficial, cores, abreviações e atualização dos dados. iOS permanece como etapa futura separada com WidgetKit.
 - Nenhuma alteração no Perfil, OCR, avatares, arte do cabeçalho/banner do app ou cálculos globais foi intencionalmente feita. A compilação de referência #1283 permanece referência visual e não foi substituída por esta etapa.
+
+
+## ETAPA 1 — Auditoria de adaptação para tablets (26/12/2026)
+- Auditoria da branch flutter-migration: o shell principal usa somente dois estados de altura do cabeçalho (64 px até 600 dp; 110 px acima), com adaptações pontuais via MediaQuery/LayoutBuilder; não há sistema global de breakpoints nem composição dedicada a tablets.
+- A navegação mantém as cinco abas em barra inferior; as telas seguem majoritariamente composição vertical e não há evidência de testes específicos para tablets ou orientação horizontal.
+- Conclusão: responsividade parcial; ainda não é correto declarar suporte otimizado a tablets.
+- Criada docs/RIVAL_TABLET_ADAPTATION_SPEC.md com proposta de breakpoints (até 600 dp preservar mobile; 601–900 dp tablet intermediário; acima de 900 dp amplo), centralização/limite de largura e testes de regressão.
+- Proteções: layout mobile até 600 dp deve permanecer idêntico; Perfil, avatares, OCR, banner/coroa, cálculos, traduções e compilação-base #1283 permanecem fora do escopo de alterações nesta etapa.
+- Próxima etapa: implementar primeiro o shell adaptativo e as telas fora do Perfil, preservando o mobile; depois adicionar testes em larguras de tablet e executar CI. Validação visual em tablet físico/emulador continua necessária.
