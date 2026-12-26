@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:home_widget/home_widget.dart';
 
 import '../models/match_record.dart';
@@ -13,6 +15,13 @@ class RivalHomeWidgetSnapshot {
 class RivalHomeWidgetService {
   const RivalHomeWidgetService._();
   static const providerName = 'RivalHomeWidgetProvider';
+
+  /// The launcher widget follows the device locale, independently of the
+  /// language manually selected inside the app.
+  static String get deviceLanguage {
+    final code = ui.PlatformDispatcher.instance.locale.languageCode.toLowerCase();
+    return const ['pt', 'en', 'es'].contains(code) ? code : 'pt';
+  }
 
   static RivalHomeWidgetSnapshot buildSnapshot({required List<MatchRecord> records, required String language}) {
     // Paridade com o Perfil: somente partidas completas entram nos indicadores.
