@@ -64,10 +64,27 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           from PIL import Image
+          from PIL import Image, ImageFilter
           icon = Image.open('assets/rival_app_icon.webp').convert('RGBA')
-          crown = icon.crop((245, 150, 1010, 575))
+          # Isolate only the metallic crown; discard the dark icon background.
+          crop = icon.crop((245, 165, 1010, 575)).convert('RGBA')
+          px = crop.load()
+          for y in range(crop.height):
+              for x in range(crop.width):
+                  r, g, b, a = px[x, y]
+                  mx, mn = max(r, g, b), min(r, g, b)
+                  saturation = 0 if mx == 0 else (mx - mn) * 255 // mx
+                  brightness = (r + g + b) // 3
+                  alpha = 255 if brightness >= 82 and saturation <= 105 else 0
+                  px[x, y] = (r, g, b, alpha)
+          alpha = crop.getchannel('A').filter(ImageFilter.MaxFilter(3))
+          crop.putalpha(alpha)
+          bbox = crop.getbbox()
+          if not bbox:
+              raise SystemExit('Metallic crown extraction produced an empty image')
+          crown = crop.crop(bbox)
           crown.save('assets/rival_crown_overlay.png', format='PNG', optimize=True)
-          print(f'Approved metallic crown overlay generated: {crown.size}')
+          print(f'Transparent approved metallic crown generated: {crown.size}')
           PY
           echo "The exact approved RIVAL offline screen is verified and installed for this build."
 
