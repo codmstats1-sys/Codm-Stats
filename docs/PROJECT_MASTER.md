@@ -814,3 +814,12 @@ Nunca depender apenas do histórico da conversa.
 - Criada docs/RIVAL_TABLET_ADAPTATION_SPEC.md com proposta de breakpoints (até 600 dp preservar mobile; 601–900 dp tablet intermediário; acima de 900 dp amplo), centralização/limite de largura e testes de regressão.
 - Proteções: layout mobile até 600 dp deve permanecer idêntico; Perfil, avatares, OCR, banner/coroa, cálculos, traduções e compilação-base #1283 permanecem fora do escopo de alterações nesta etapa.
 - Próxima etapa: implementar primeiro o shell adaptativo e as telas fora do Perfil, preservando o mobile; depois adicionar testes em larguras de tablet e executar CI. Validação visual em tablet físico/emulador continua necessária.
+
+
+## ETAPA 2 — Primeira implementação adaptativa para tablets (26/12/2026)
+- Implementado no shell principal um frame de conteúdo adaptativo para as abas PARTIDAS, ANÁLISE, BACKUPS e SOBRE: até 600 dp o caminho original é mantido; acima disso o conteúdo é centralizado com margens laterais e largura máxima de 860 dp (601–900 dp) ou 1120 dp (acima de 900 dp).
+- A aba PERFIL permanece deliberadamente fora do frame adaptativo; não houve alteração no código interno do Perfil, avatares ou indicadores.
+- Cabeçalho/banner continua ocupando a largura total e mantém a lógica de altura existente. Não foram alterados arte, navegação, OCR, cálculos, traduções, dados ou animações.
+- Adicionado teste de navegação/ausência de exceções em viewports de 800 dp e 1024 dp; testes mobile existentes permanecem como regressão.
+- Commits: shell adaptativo 0fa6e29c2b9488c5b421babc06a89dab2916732d; testes tablet f78be7523b0897f0bae1f5e95629837c7a58cbdf.
+- Esta é uma primeira etapa de adaptação estrutural, não uma confirmação de layout tablet final: ainda é necessário executar Analyze/testes/Build APK e realizar inspeção visual em tablet real ou emulador, incluindo orientação horizontal. A reorganização em duas colunas permanece pendente e deve ser feita apenas onde a estrutura visual for validada.
