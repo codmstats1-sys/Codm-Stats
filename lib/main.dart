@@ -277,13 +277,13 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                   gaplessPlayback: true,
                 ),
               ),
-              // Replace the incorrect symbol in the legacy offline artwork
-              // with the exact approved metallic RIVAL crown overlay.
+              // Mask only the old trident area; the transparent crown is
+              // placed above the wordmark so no RIVAL lettering is obscured.
               Positioned(
-                left: width * 0.385,
-                right: width * 0.385,
-                top: height * 0.045,
-                height: height * 0.085,
+                left: width * 0.34,
+                right: width * 0.34,
+                top: height * 0.038,
+                height: height * 0.073,
                 child: ColoredBox(
                   color: Colors.black,
                   child: Image.asset(
@@ -354,6 +354,15 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+              ),
+              // Hide the original button baked into the background artwork
+              // before drawing the smaller interactive replacement.
+              Positioned(
+                left: 0,
+                right: 0,
+                top: height * 0.695,
+                height: height * 0.105,
+                child: const ColoredBox(color: Colors.black),
               ),
               // Rebuilt retry control: consistent RIVAL typography, icon scale,
               // spacing and restrained cyan treatment. The source artwork remains
