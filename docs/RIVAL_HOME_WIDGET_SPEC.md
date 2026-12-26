@@ -54,3 +54,11 @@ O widget deve acompanhar automaticamente o idioma do aparelho e localizar tanto 
 
 ## Próxima etapa proposta
 Etapa 2: implementar a primeira versão Android do widget na branch `flutter-migration`, usando os dados persistidos pelo RIVAL, sem tocar no Perfil, OCR, avatares, banner/cabeçalho ou na compilação de referência. Antes de codificar a tendência numérica, obter aprovação para a regra do cálculo.
+
+## Regras matemáticas e de atualização aprovadas
+- KD atual do widget: KD normal consolidado sobre as partidas completas do histórico, pela fórmula (baixas + assistências) ÷ mortes, com denominador mínimo 1 para mortes iguais a zero, em paridade com o Perfil.
+- Tendência: `KD das últimas 5 partidas completas - KD das 5 partidas completas imediatamente anteriores`. Positivo indica evolução, negativo indica queda e zero indica estabilidade.
+- A tendência só é exibida quando existem pelo menos 10 partidas completas. Com menos de 10, mostrar traço (—), sem comparar um grupo de cinco contra um grupo incompleto.
+- A sequência de resultados exibe as cinco partidas completas mais recentes, ordenadas pela data decrescente. Não inventar resultado ausente.
+- O idioma do widget segue o idioma do aparelho (locale do sistema), independentemente do idioma manual selecionado dentro do app. Idiomas suportados: pt, en, es; outros idiomas usam Português como fallback.
+- A atualização é solicitada ao abrir o app, após mudanças no histórico e após restauração de backup. O sistema operacional/launcher controla a atualização e pode aplicar limites de frequência; não prometer atualização em tempo real quando o app estiver fechado.
