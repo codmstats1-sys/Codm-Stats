@@ -460,12 +460,39 @@ class _CodmHomePageState extends State<CodmHomePage>
               ),
             ),
           ],
-          body: FadeTransition(
-            opacity: _tabFade,
-            child: SlideTransition(
-              position: _tabSlide,
-              child: IndexedStack(index: _selectedIndex, children: pages),
-            ),
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              final width = constraints.maxWidth;
+              // Até 600 dp, manter a composição mobile aprovada sem alterações.
+              if (width <= 600) {
+                return FadeTransition(
+                  opacity: _tabFade,
+                  child: SlideTransition(
+                    position: _tabSlide,
+                    child: IndexedStack(index: _selectedIndex, children: pages),
+                  ),
+                );
+              }
+
+              // Em tablets, limitar a largura das telas fora do Perfil.
+              // O Perfil permanece fora desta adaptação para preservar seu layout.
+              final maxContentWidth = width <= 900 ? 860.0 : 1120.0;
+              final contentWidth = (width - 32).clamp(0.0, maxContentWidth);
+              final adaptivePages = <Widget>[
+                _TabletContentFrame(width: contentWidth, child: pages[0]),
+                pages[1],
+                _TabletContentFrame(width: contentWidth, child: pages[2]),
+                _TabletContentFrame(width: contentWidth, child: pages[3]),
+                _TabletContentFrame(width: contentWidth, child: pages[4]),
+              ];
+              return FadeTransition(
+                opacity: _tabFade,
+                child: SlideTransition(
+                  position: _tabSlide,
+                  child: IndexedStack(index: _selectedIndex, children: adaptivePages),
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -484,6 +511,19 @@ class _CodmHomePageState extends State<CodmHomePage>
       ),
     );
   }
+}
+
+class _TabletContentFrame extends StatelessWidget {
+  const _TabletContentFrame({required this.width, required this.child});
+
+  final double width;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.topCenter,
+    child: SizedBox(width: width, child: child),
+  );
 }
 
 class _TrophyPulse extends StatefulWidget {
