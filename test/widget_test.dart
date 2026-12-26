@@ -1333,6 +1333,36 @@ test('GO605 keeps match-card animation on thin perimeter strokes only', () {
 });
 
 
+testWidgets('GO tablet: navegação e telas externas ao Perfil não geram overflow em 800 e 1024 dp', (tester) async {
+  for (final width in [800.0, 1024.0]) {
+    tester.view.physicalSize = Size(width, 1200);
+    tester.view.devicePixelRatio = 1;
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(CodmStatsApp(preferences: preferences));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('section-title-bar-matches')), findsOneWidget);
+    expect(tester.takeException(), isNull,
+      reason: 'A tela PARTIDAS deve funcionar sem overflow em $width dp.');
+
+    for (final tab in ['ANÁLISE', 'BACKUPS', 'SOBRE', 'PERFIL', 'PARTIDAS']) {
+      final target = find.text(tab).first;
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull,
+        reason: 'A aba $tab deve funcionar sem overflow em $width dp.');
+    }
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+  }
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+});
+
+
 test('GO601 uses animated outcome colors for match result labels', () {
   final source = File('lib/main.dart').readAsStringSync();
   expect(source, contains('final resultColor = !complete ? Colors.white'));
