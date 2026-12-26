@@ -15,23 +15,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract original RIVAL artwork into standalone Flutter assets
-        run: python3 tool/extract_rival_assets.py
-
-      - name: Version generated Flutter assets and remove build-time HTML dependency
-        shell: bash
-        run: |
-          set -euo pipefail
-          git add assets/maps assets/trophy_animation.webp
-          if git diff --cached --quiet; then
-            echo "Generated Flutter assets are already versioned."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Add standalone RIVAL map and trophy assets"
-            git push origin "HEAD:$GITHUB_REF_NAME"
-          fi
-
       - name: Install the exact user-approved RIVAL app icon
         shell: bash
         run: |
