@@ -791,3 +791,17 @@ Nunca depender apenas do histórico da conversa.
 - Nenhum código de produção, arte oficial, Perfil, OCR, avatares ou compilação de referência #1283 foi alterado nesta etapa.
 - Pendências para a Etapa 2: aprovar a regra matemática do indicador de tendência; definir estados com menos de cinco partidas/resultado ausente; implementar primeiro Android e planejar iOS em etapa separada; validar a cadência realista de atualização do sistema.
 - Próxima etapa proposta: widget Android integrado ao histórico local, sem modificar as áreas protegidas do aplicativo.
+
+
+## ETAPA 2 — Implementação Android do widget RIVAL (26/12/2026)
+- Regra matemática aprovada pelo usuário: `KD últimas 5 - KD 5 anteriores`; positivo = evolução, negativo = queda, zero = estabilidade.
+- Implementados `lib/services/rival_home_widget_service.dart` e testes `test/rival_home_widget_service_test.dart`. O serviço filtra partidas completas, calcula KD global, resultados mais recentes e delta somente com 10 ou mais partidas completas.
+- Localização do widget segue o locale do aparelho: PT “ÚLTIMAS 5 PARTIDAS” (V/D), EN “LAST 5 MATCHES” (W/L), ES “ÚLTIMOS 5 PARTIDOS” (V/D); fallback para Português.
+- Integração de sincronização acionada na inicialização, após atualização do histórico e após restauração de backup.
+- Dependência adicionada: `home_widget: ^0.11.0`.
+- Implementação nativa Android armazenada em `platform/android/app/src/main/`; o workflow copia recursos, provider Kotlin, registra receiver e reutiliza o asset oficial `assets/RIVAL_header_banner_final.webp`. Dimensão-alvo 4×2 (mínimo 250×110 dp), resultados verdes/vermelhos com letras brancas e identidade navy/ciano.
+- O workflow foi atualizado para injetar a implementação nativa após gerar a pasta Android, preservando a estrutura atual do repositório.
+- Commits de implementação incluem: serviço `a726415a5b3cbdfd029eeb4596d95094b9fd1526`; workflow `0c85ba7d45f5432f7a4d92898177e9fbdbc542c7`; regra de partidas completas `8e8609f6d5f0396f9c94be7f87c02fb0e88f8b1d`; locale do dispositivo `0c28febbc6ca6117b979292d2eb68957fd90f31d`.
+- CI #1519 / run ID `51894295014` foi iniciada para o commit `0c85ba7d45f5432f7a4d92898177e9fbdbc542c7`; até a última consulta, Analyze passou e Run tests estava em andamento. Essa execução foi iniciada antes dos commits finais de filtro por partidas completas e locale do dispositivo; portanto, não valida a HEAD atual.
+- Pendências: validar a CI da HEAD mais recente, corrigir qualquer falha, validar a instalação/adição do widget no RedMagic 7 e conferir visualmente a proporção, asset oficial, cores, abreviações e atualização dos dados. iOS permanece como etapa futura separada com WidgetKit.
+- Nenhuma alteração no Perfil, OCR, avatares, arte do cabeçalho/banner do app ou cálculos globais foi intencionalmente feita. A compilação de referência #1283 permanece referência visual e não foi substituída por esta etapa.
