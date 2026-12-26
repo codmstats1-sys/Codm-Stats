@@ -439,7 +439,7 @@ class RivalStartupScreen extends StatelessWidget {
           for (final card in [
             (x: 65.0, width: 225.0, label: strings('startupPerformance')),
             (x: 310.0, width: 220.0, label: strings('startupData')),
-            (x: 555.0, width: 224.0, label: strings('startupAccuracy')),
+            (x: 562.0, width: 224.0, label: strings('startupAccuracy')),
           ])
             Positioned(
               left: left + card.x * scale,
