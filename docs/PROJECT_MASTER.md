@@ -847,3 +847,12 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Corrective change: replaced the generic `<View>` divider in `rival_home_widget.xml` with a `TextView` divider, retaining the same 1dp width, 54dp height, margins and color, to avoid unsupported RemoteViews view inflation.
 - Correction commit: `de0bf8adb8f3933280619237d97b2cb5565178b5`.
 - Pending: build a new APK and verify widget rendering on the physical device. Do not mark widget integration complete until device validation.
+
+
+## GO — compactação do widget da tela inicial (26/12/2026)
+- Feedback visual no RedMagic 7: widget ocupava altura excessiva, deixava grande área vazia, truncava o título e mostrava a marca espremida; somente três resultados ficavam visíveis apesar de haver cinco slots.
+- Ajuste restrito aos recursos nativos do widget na branch isolada `rival-final-1504-integrations`: formato compacto horizontal 4×1, altura mínima 66dp, largura mínima 260dp, sem redimensionamento vertical; marca reduzida para 58×34dp, espaçamentos e separador compactados, KD reduzido para 40dp e cinco resultados dimensionados para 22×24dp.
+- Arquivos alterados: `platform/android/app/src/main/res/layout/rival_home_widget.xml`, `platform/android/app/src/main/res/xml/rival_home_widget_info.xml`, `platform/android/app/src/main/res/values/rival_widget_styles.xml`.
+- Preservados dados exibidos, cálculo de KD, tendência, cores de vitória/derrota, idioma e integração Flutter. Não alterar branch `flutter-migration), base #1504, Perfil, OCR, avatares, ícone, banner ou tela de carregamento.
+- Commits de layout: `729b51db6a056f0984fc0671c8e95e8371b30e3e`, `ff34775ddb4f65ecc8c52035557df573aef7404d`, `368bf3e2fc7b778c817f69c1c47da961d4ec367d`.
+- Aguardando CI completa (Analyze, testes, Build Release e Upload APK). Depois, validar tamanho e distribuição no RedMagic 7; launcher pode impor limites próprios de células/dimensões.
