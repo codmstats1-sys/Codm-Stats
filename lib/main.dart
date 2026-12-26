@@ -261,43 +261,30 @@ class RivalOfflineAccessScreen extends StatelessWidget {
           final height = constraints.maxHeight;
           final headingSize = (width * 0.038).clamp(22.0, 34.0);
           final messageSize = (width * 0.023).clamp(15.0, 21.0);
-          final retrySize = (width * 0.030).clamp(18.0, 27.0);
+          final retrySize = (width * 0.026).clamp(16.0, 22.0);
 
           return Stack(
             fit: StackFit.expand,
             children: [
-              // Fill the complete device viewport. The approved source artwork
-              // remains unchanged; only its display scaling is adapted.
+              // Official user-supplied offline artwork. Crown, RIVAL wordmark,
+              // disconnected cables and all decorative details remain embedded
+              // in the original image and are never overpainted.
               Positioned.fill(
                 child: Image.asset(
-                  'assets/rival_offline_screen.webp',
+                  'assets/rival_offline_screen.png',
                   fit: BoxFit.cover,
                   alignment: Alignment.center,
                   filterQuality: FilterQuality.high,
                   gaplessPlayback: true,
                 ),
               ),
-              // Mask only the old trident area; the transparent crown is
-              // placed above the wordmark so no RIVAL lettering is obscured.
-              Positioned(
-                left: width * 0.34,
-                right: width * 0.34,
-                top: height * 0.038,
-                height: height * 0.073,
-                child: ColoredBox(
-                  color: Colors.black,
-                  child: Image.asset(
-                    'assets/rival_crown_overlay.png',
-                    fit: BoxFit.contain,
-                    filterQuality: FilterQuality.high,
-                  ),
-                ),
-              ),
+              // The message and retry control occupy only the intentionally
+              // empty lower panel of the approved artwork.
               Positioned(
                 left: width * 0.055,
                 right: width * 0.055,
-                top: height * 0.505,
-                height: height * 0.105,
+                top: height * 0.585,
+                height: height * 0.095,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -335,10 +322,10 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: width * 0.075,
-                right: width * 0.075,
-                top: height * 0.615,
-                height: height * 0.105,
+                left: width * 0.09,
+                right: width * 0.09,
+                top: height * 0.685,
+                height: height * 0.065,
                 child: Center(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
@@ -348,30 +335,18 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: messageSize,
-                        height: 1.28,
+                        height: 1.25,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
                 ),
               ),
-              // Hide the original button baked into the background artwork
-              // before drawing the smaller interactive replacement.
               Positioned(
-                left: 0,
-                right: 0,
-                top: height * 0.695,
-                height: height * 0.105,
-                child: const ColoredBox(color: Colors.black),
-              ),
-              // Rebuilt retry control: consistent RIVAL typography, icon scale,
-              // spacing and restrained cyan treatment. The source artwork remains
-              // unchanged; this overlay replaces only its original button content.
-              Positioned(
-                left: width * 0.045,
-                right: width * 0.045,
-                top: height * 0.725,
-                height: height * 0.073,
+                left: width * 0.20,
+                right: width * 0.20,
+                top: height * 0.775,
+                height: height * 0.065,
                 child: Semantics(
                   button: true,
                   label: strings('offlineRetry'),
@@ -379,68 +354,53 @@ class RivalOfflineAccessScreen extends StatelessWidget {
                     color: Colors.transparent,
                     child: InkWell(
                       onTap: checking ? null : onRetry,
+                      borderRadius: BorderRadius.circular(12),
                       splashColor: const Color(0x2200DDF4),
                       highlightColor: const Color(0x1100DDF4),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: const Color(0xF5050A0D),
+                          color: const Color(0xE8080D11),
                           border: Border.all(
-                            color: const Color(0xFF00DDF4),
-                            width: 2.0,
+                            color: const Color(0xAA00CFEA),
+                            width: 1.2,
                           ),
-                          borderRadius: BorderRadius.circular(17),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x6600DDF4),
-                              blurRadius: 8,
-                              spreadRadius: 0,
-                            ),
-                          ],
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.045),
+                        padding: EdgeInsets.symmetric(horizontal: width * 0.025),
                         child: checking
                             ? const Center(
                                 child: SizedBox(
-                                  width: 25,
-                                  height: 25,
+                                  width: 21,
+                                  height: 21,
                                   child: CircularProgressIndicator(
-                                    strokeWidth: 2.2,
+                                    strokeWidth: 2,
                                     color: Color(0xFF00DDF4),
                                   ),
                                 ),
                               )
                             : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  SizedBox(
-                                    width: width * 0.12,
-                                    child: const Center(
-                                      child: Icon(
-                                        Icons.refresh_rounded,
-                                        color: Color(0xFF00DDF4),
-                                        size: 32,
-                                      ),
-                                    ),
+                                  const Icon(
+                                    Icons.refresh_rounded,
+                                    color: Color(0xFF00DDF4),
+                                    size: 21,
                                   ),
-                                  Container(
-                                    width: 1,
-                                    height: height * 0.038,
-                                    color: const Color(0x9900DDF4),
-                                  ),
-                                  Expanded(
-                                    child: Center(
-                                      child: FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        child: Text(
-                                          strings('offlineRetry').toUpperCase(),
-                                          maxLines: 1,
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: retrySize * 0.92,
-                                            fontWeight: FontWeight.w800,
-                                            fontStyle: FontStyle.italic,
-                                            letterSpacing: 0.45,
-                                          ),
+                                  const SizedBox(width: 10),
+                                  Flexible(
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        strings('offlineRetry').toUpperCase(),
+                                        maxLines: 1,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: retrySize,
+                                          fontWeight: FontWeight.w800,
+                                          fontStyle: FontStyle.italic,
+                                          letterSpacing: 0.35,
                                         ),
                                       ),
                                     ),
@@ -459,7 +419,6 @@ class RivalOfflineAccessScreen extends StatelessWidget {
     );
   }
 }
-
 class RivalStartupScreen extends StatelessWidget {
   const RivalStartupScreen({super.key, required this.progress, required this.rings, required this.version, required this.language});
   final Animation<double> progress, rings;

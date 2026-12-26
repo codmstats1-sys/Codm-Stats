@@ -40,54 +40,6 @@ jobs:
           PY
           echo "The exact approved RIVAL app icon is verified and installed for this build."
 
-      - name: Install the exact user-approved RIVAL offline screen
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p assets
-          curl -fsSL 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/e6c49fb4-77f8-4a33-8252-064b53227b4e.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNzk0NzYzNTJhMjg4N2YwYyIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODMzMTIxOH0.Lck9D3FDx-lsMbZDIkOctimBA0m5x87vA4slMjApHJo' -o assets/rival_offline_screen.webp
-          python3 - <<'PY'
-          from pathlib import Path
-          import hashlib
-          p = Path('assets/rival_offline_screen.webp')
-          data = p.read_bytes()
-          expected = '60a3f149ff9b3bf555c729abdc49480fd69aec9678c6d50139131fe5cc3cbfcf'
-          actual = hashlib.sha256(data).hexdigest()
-          if actual != expected:
-              raise SystemExit(f'RIVAL offline artwork hash mismatch: {actual}')
-          from PIL import Image
-          image = Image.open(p)
-          if image.format != 'WEBP' or image.size != (1086, 1448):
-              raise SystemExit(f'Unexpected offline artwork properties: {image.format} {image.size}')
-          print(f'Exact approved RIVAL offline artwork verified: {image.size}, SHA-256 {actual}')
-          PY
-          python3 - <<'PY'
-          from pathlib import Path
-          from PIL import Image
-          from PIL import Image, ImageFilter
-          icon = Image.open('assets/rival_app_icon.webp').convert('RGBA')
-          # Isolate only the metallic crown; discard the dark icon background.
-          crop = icon.crop((245, 165, 1010, 575)).convert('RGBA')
-          px = crop.load()
-          for y in range(crop.height):
-              for x in range(crop.width):
-                  r, g, b, a = px[x, y]
-                  mx, mn = max(r, g, b), min(r, g, b)
-                  saturation = 0 if mx == 0 else (mx - mn) * 255 // mx
-                  brightness = (r + g + b) // 3
-                  alpha = 255 if brightness >= 82 and saturation <= 105 else 0
-                  px[x, y] = (r, g, b, alpha)
-          alpha = crop.getchannel('A').filter(ImageFilter.MaxFilter(3))
-          crop.putalpha(alpha)
-          bbox = crop.getbbox()
-          if not bbox:
-              raise SystemExit('Metallic crown extraction produced an empty image')
-          crown = crop.crop(bbox)
-          crown.save('assets/rival_crown_overlay.png', format='PNG', optimize=True)
-          print(f'Transparent approved metallic crown generated: {crown.size}')
-          PY
-          echo "The exact approved RIVAL offline screen is verified and installed for this build."
-
       - name: Install the exact user-approved RIVAL loading screen
         shell: bash
         run: |
