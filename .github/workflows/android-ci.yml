@@ -114,6 +114,73 @@ jobs:
             flutter create --platforms=android .
           fi
 
+      - name: Install native RIVAL Home Screen Widget
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import shutil
+
+          root = Path(".")
+          app = root / "android/app/src/main"
+          gradle = root / "android/app/build.gradle.kts"
+          if not gradle.exists():
+              raise SystemExit("Android app Gradle file was not generated")
+          source = gradle.read_text()
+          match = re.search(r'(?m)^\s*namespace\s*=\s*"([^"]+)"', source)
+          if not match:
+              raise SystemExit("Could not determine Android namespace for widget provider")
+          namespace = match.group(1)
+          package_path = Path(*namespace.split("."))
+          provider_source = root / "platform/android/app/src/main/kotlin/com/example/codm_stats/RivalHomeWidgetProvider.kt"
+          provider_target = app / "kotlin" / package_path / "RivalHomeWidgetProvider.kt"
+          provider_target.parent.mkdir(parents=True, exist_ok=True)
+          provider = provider_source.read_text().replace(
+              "package com.example.codm_stats", f"package {namespace}"
+          )
+          provider_target.write_text(provider)
+
+          for folder in ["layout", "values", "drawable", "xml"]:
+              (app / "res" / folder).mkdir(parents=True, exist_ok=True)
+          for relative in [
+              "res/layout/rival_home_widget.xml",
+              "res/values/rival_widget_styles.xml",
+              "res/values/rival_widget_strings.xml",
+              "res/drawable/rival_widget_background.xml",
+              "res/drawable/rival_widget_result_background.xml",
+              "res/xml/rival_home_widget_info.xml",
+          ]:
+              shutil.copy2(root / "platform/android/app/src/main" / relative, app / relative)
+
+          brand = root / "assets/RIVAL_header_banner_final.webp"
+          if not brand.exists():
+              raise SystemExit("Approved RIVAL header asset not found")
+          drawable_nodpi = app / "res/drawable-nodpi"
+          drawable_nodpi.mkdir(parents=True, exist_ok=True)
+          shutil.copy2(brand, drawable_nodpi / "rival_widget_brand.webp")
+
+          manifest = app / "AndroidManifest.xml"
+          text = manifest.read_text()
+          receiver = f'''\n        <receiver
+              android:name="{namespace}.RivalHomeWidgetProvider"
+              android:exported="true">
+              <intent-filter>
+                  <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+              </intent-filter>
+              <meta-data
+                  android:name="android.appwidget.provider"
+                  android:resource="@xml/rival_home_widget_info" />
+          </receiver>'''
+          if "RivalHomeWidgetProvider" not in text:
+              if "</application>" not in text:
+                  raise SystemExit("Could not locate application closing tag in AndroidManifest.xml")
+              text = text.replace("</application>", receiver + "\n    </application>", 1)
+              manifest.write_text(text)
+          print(f"Installed RIVAL widget provider for namespace {namespace}")
+          PY
+
       - name: Ensure Maven Central is available for Gradle plugins
         run: |
           python3 - <<'PY'
