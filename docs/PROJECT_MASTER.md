@@ -827,3 +827,15 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - O arquivo `index.html` permanece no repositório para a estrutura PWA legada: `sw.js` e `manifest.webmanifest` ainda o referenciam. A remoção física do HTML não faz parte desta etapa.
 - CI #1482 e #1483, executadas com o workflow sem extração HTML: Analyze, testes e pré-instalação do NDK aprovados em ambas; build release APK ainda em andamento no momento deste registro. Não declarar independência validada nem distribuir APK até o Build e Upload passarem na execução #1483.
 - Nenhuma alteração visual, OCR, avatares ou Perfil foi feita nesta migração.
+
+
+## Integração seletiva sobre a compilação final #1504
+- Base imutável de referência: commit `d207b66485c14ec79e65f2ce7b8b32509a5b61c3` (GitHub Actions #1504, run ID `51890251646`, concluída com sucesso).
+- Branch isolada de integração: `rival-final-1504-integrations`. A branch `flutter-migration` e o commit-base #1504 não são sobrescritos.
+- Escopo autorizado: widget Android 4×2 com marca RIVAL, últimas cinco partidas completas, KD consolidado e variação contra as cinco partidas completas anteriores; adaptação de largura para tablets acima de 600 dp.
+- A adaptação para tablets preserva a composição mobile até 600 dp e não envolve a aba Perfil no enquadramento de largura adaptativa.
+- O widget usa o idioma do dispositivo (pt/en/es), exibe KD global pela fórmula (baixas + assistências) ÷ mortes e só calcula tendência quando há pelo menos dez partidas completas.
+- Sincronização do widget após abertura do app, alteração do histórico, restauração de backup e mudança de idioma. O launcher/Android controla a frequência efetiva de atualização.
+- Elementos protegidos da #1504: tela de carregamento e ícone oficiais, banner, Perfil, OCR e avatares. Não importar o `main.dart` completo das compilações posteriores, pois a comparação identificou referências antigas de inicialização/tema e configuração divergente de assets.
+- A CI mantém as etapas de instalação e verificação por hash dos assets oficiais da #1504 e acrescenta apenas a instalação dos recursos nativos do widget.
+- Estado: implementação inicial portada; pendente validação por GitHub Actions (Analyze, testes, Build Release e Upload APK) e conferência do conteúdo do APK. Não declarar entrega final antes da CI aprovada.
