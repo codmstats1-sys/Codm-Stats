@@ -779,3 +779,15 @@ Nunca depender apenas do histórico da conversa.
 - CI #1111: Analyze aprovado; Run tests ainda falhou porque alguns alvos de teste não estavam montados no viewport e a rolagem anterior não havia sido aplicada em todos os trechos corretos.
 - Correção: adicionar rolagem explícita antes das verificações de campos do Registro Manual e antes de tocar nos botões de análise em testes da fila. Somente `test/widget_test.dart` foi alterado; nenhuma mudança de produção, interface, animação ou OCR.
 - Commit corretivo: 654df9810ddfd44c8dcc7cbe989d06920ecb7796. Aguardando nova CI completa.
+
+
+## ETAPA 1 — Auditoria do widget Home RIVAL (26/12/2026)
+- Conceito selecionado: widget horizontal médio 4×2, identidade RIVAL à esquerda, últimas cinco partidas no centro e KD atual/tendência à direita.
+- Contrato de cores: vitória verde-bandeira; derrota vermelho-sangue; letras brancas; ciano oficial preservado. Coroa, lettering RIVAL e barra ciano inferior são intocáveis. Não foram definidos hexadecimais novos nesta etapa.
+- Localização automática: PT “ÚLTIMAS 5 PARTIDAS” (V/D); EN “LAST 5 MATCHES” (W/L); ES “ÚLTIMOS 5 PARTIDOS” (V/D). Não usar G/P em espanhol. KD e números permanecem universais.
+- Auditoria da branch `flutter-migration`: HEAD antes desta documentação `104d2ac1bb42b408e8a10d5264f40ee8691630a9`; modelo `MatchRecord` já contém resultado e estatísticas; `MatchRepository` usa SharedPreferences e chave `matches`; idiomas disponíveis em `AppStrings`.
+- A branch não contém a pasta `android/`; o workflow atual gera a plataforma Android durante a CI. Não existe dependência de widget Home no `pubspec.yaml`, nem pipeline iOS/WidgetKit configurado.
+- Especificação completa: `docs/RIVAL_HOME_WIDGET_SPEC.md` (commit `1f2d4f4cecc1d314a1b41be94dc81a22ab5c2f10`).
+- Nenhum código de produção, arte oficial, Perfil, OCR, avatares ou compilação de referência #1283 foi alterado nesta etapa.
+- Pendências para a Etapa 2: aprovar a regra matemática do indicador de tendência; definir estados com menos de cinco partidas/resultado ausente; implementar primeiro Android e planejar iOS em etapa separada; validar a cadência realista de atualização do sistema.
+- Próxima etapa proposta: widget Android integrado ao histórico local, sem modificar as áreas protegidas do aplicativo.
