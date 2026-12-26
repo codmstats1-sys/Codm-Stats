@@ -359,8 +359,6 @@ class RivalOfflineAccessScreen extends StatelessWidget {
               // spacing and restrained cyan treatment. The source artwork remains
               // unchanged; this overlay replaces only its original button content.
               Positioned(
-                left: 0,
-                right: 0,
                 left: width * 0.045,
                 right: width * 0.045,
                 top: height * 0.725,
