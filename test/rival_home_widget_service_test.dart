@@ -24,10 +24,10 @@ void main() {
       expect(en.title, 'LAST 5 MATCHES'); expect(en.results, ['L', 'W', '—', '—', '—']);
       expect(es.title, 'ÚLTIMOS 5 PARTIDOS'); expect(es.results, ['D', 'V', '—', '—', '—']);
     });
-    test('does not invent a trend without ten matches or result values', () {
-      final records = [match(id: '1', day: 1, kills: 20, deaths: 10, assists: 5, outcome: '')];
+    test('does not invent a trend when fewer than ten complete matches exist', () {
+      final records = [match(id: '1', day: 1, kills: 20, deaths: 10, assists: 5, outcome: 'VITÓRIA')];
       final snapshot = RivalHomeWidgetService.buildSnapshot(records: records, language: 'pt');
-      expect(snapshot.kd, '2.50'); expect(snapshot.delta, '—'); expect(snapshot.results, ['—', '—', '—', '—', '—']);
+      expect(snapshot.kd, '2.50'); expect(snapshot.delta, '—'); expect(snapshot.results, ['V', '—', '—', '—', '—']);
     });
     test('returns stable no-data values for empty history', () {
       final snapshot = RivalHomeWidgetService.buildSnapshot(records: const [], language: 'pt');
