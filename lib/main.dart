@@ -438,8 +438,8 @@ class RivalStartupScreen extends StatelessWidget {
           // Restore the three approved captions beneath their original icons.
           for (final card in [
             (x: 72.0, width: 225.0, label: strings('startupPerformance')),
-            (x: 325.0, width: 220.0, label: strings('startupData')),
-            (x: 573.0, width: 224.0, label: strings('startupAccuracy')),
+            (x: 313.0, width: 220.0, label: strings('startupData')),
+            (x: 553.0, width: 224.0, label: strings('startupAccuracy')),
           ])
             Positioned(
               left: left + card.x * scale,
@@ -524,10 +524,10 @@ class RivalStartupScreen extends StatelessWidget {
 
           // Fill only the interior of the white outline already present in the artwork.
           Positioned(
-            left: left + 59.0 * scale,
-            top: top + 1274.0 * scale,
-            width: 723.0 * scale,
-            height: 13.0 * scale,
+            left: left + 67.0 * scale,
+            top: top + 1286.0 * scale,
+            width: 707.0 * scale,
+            height: 10.0 * scale,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(18.0 * scale),
               child: LayoutBuilder(
@@ -572,7 +572,7 @@ class RivalStartupScreen extends StatelessWidget {
           // The version belongs inside the cyan outlined hexagon below the bar.
           Positioned(
             left: left + 306.0 * scale,
-            top: top + 1425.0 * scale,
+            top: top + 1443.0 * scale,
             width: 229.0 * scale,
             height: 52.0 * scale,
             child: Center(
