@@ -54,6 +54,7 @@ class _RivalStartupGateState extends State<RivalStartupGate>
   bool _online = false;
   bool _connectionChecked = false;
   bool _checkingConnection = false;
+  bool _startupStarted = false;
   Timer? _connectionMonitor;
   String _appVersion = '1.0.0';
   String _offlineLanguage = 'pt';
@@ -93,7 +94,9 @@ class _RivalStartupGateState extends State<RivalStartupGate>
   }
 
   Future<void> _initialize() async {
-    if (_checkingConnection) return;
+    // Startup is a one-shot sequence. Returning from Android background must
+    // never restart the splash animation or move its percentage backwards.
+    if (_checkingConnection || _startupStarted || _ready) return;
     setState(() => _checkingConnection = true);
     final online = await _hasInternetAccess();
     if (!mounted) return;
@@ -113,6 +116,7 @@ class _RivalStartupGateState extends State<RivalStartupGate>
     });
     if (!online) return;
 
+    _startupStarted = true;
     final startedAt = DateTime.now();
     // Progress is advanced only after real startup milestones complete.
     // Network validation has already succeeded at this point.
@@ -180,7 +184,7 @@ class _RivalStartupGateState extends State<RivalStartupGate>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
+    if (state == AppLifecycleState.resumed && !_ready && !_startupStarted) {
       _initialize();
     }
   }
