@@ -839,3 +839,11 @@ A nomenclatura técnica ativa do aplicativo foi padronizada para RIVAL: pacote F
 - Elementos protegidos da #1504: tela de carregamento e ícone oficiais, banner, Perfil, OCR e avatares. Não importar o `main.dart` completo das compilações posteriores, pois a comparação identificou referências antigas de inicialização/tema e configuração divergente de assets.
 - A CI mantém as etapas de instalação e verificação por hash dos assets oficiais da #1504 e acrescenta apenas a instalação dos recursos nativos do widget.
 - Estado: implementação inicial portada; pendente validação por GitHub Actions (Analyze, testes, Build Release e Upload APK) e conferência do conteúdo do APK. Não declarar entrega final antes da CI aprovada.
+
+
+## Widget correction — 2026-12-26
+- User reported Android launcher error: widget displays “Não é possível carregar o widget” on the RedMagic launcher.
+- Investigation of build #1531 confirmed the CI generated the provider for namespace `com.example.rival` and compiled the APK successfully; this does not prove runtime RemoteViews compatibility.
+- Corrective change: replaced the generic `<View>` divider in `rival_home_widget.xml` with a `TextView` divider, retaining the same 1dp width, 54dp height, margins and color, to avoid unsupported RemoteViews view inflation.
+- Correction commit: `de0bf8adb8f3933280619237d97b2cb5565178b5`.
+- Pending: build a new APK and verify widget rendering on the physical device. Do not mark widget integration complete until device validation.
