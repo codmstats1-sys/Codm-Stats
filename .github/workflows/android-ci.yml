@@ -81,7 +81,7 @@ jobs:
           if not gradle.exists():
               raise SystemExit("Android app Gradle file was not generated")
           source = gradle.read_text()
-          match = re.search(r'(?m)^\\s*namespace\\s*=\\s*"([^"]+)"', source)
+          match = re.search(r'(?m)^\s*namespace\s*=\s*"([^"]+)"', source)
           if not match:
               raise SystemExit("Could not determine Android namespace for widget provider")
           namespace = match.group(1)
@@ -128,7 +128,7 @@ jobs:
           if "RivalHomeWidgetProvider" not in text:
               if "</application>" not in text:
                   raise SystemExit("Could not locate application closing tag in AndroidManifest.xml")
-              text = text.replace("</application>", receiver + "\\n    </application>", 1)
+              text = text.replace("</application>", receiver + "\n    </application>", 1)
               manifest.write_text(text)
           print(f"Installed RIVAL widget provider for namespace {namespace}")
           PY
