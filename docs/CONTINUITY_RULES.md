@@ -1810,3 +1810,13 @@ Começar com:
 - Não apagar identificadores legados indiscriminadamente: cache antigo em `sw.js`, schemas, chaves locais e formato de backup podem ser necessários para migração/restauração.
 - O HTML ainda apresenta textos/metadados CODM STATS; a substituição deve ser limitada a conteúdo visível e metadados, após mapear strings e dependências. Não executar replace global de `codm_stats`, schemas ou IDs.
 - OCR, avatares, Perfil e identidade visual permanecem protegidos. A limpeza geral de nomenclatura continua pendente.
+
+
+### Continuidade — Flutter sem extração do HTML (26/12/2026)
+- Branch oficial de trabalho: `rival-base-1283-clean`.
+- Assets permanentes confirmados na branch: 14 miniaturas `assets/maps/map_01.jpg`–`map_14.jpg`, manifesto `assets/maps/maps_manifest.json` e animação `assets/trophy_animation.webp`.
+- Commit `b6d310c958c2131a47c71879d3581a3db2ce3b01`: removida do workflow Android a execução do extrator HTML e o commit automático dos assets gerados. Commit `345e96f5634674be8abcac6a1ad85480db8686eb`: removido `tool/extract_rival_assets.py`.
+- O runtime Flutter lê os arquivos locais por `rootBundle`; não deve voltar a depender de `index.html` para gerar miniaturas ou animação.
+- O HTML permanece por compatibilidade da versão PWA/web: `sw.js` e `manifest.webmanifest` continuam apontando para `index.html`. Não remover esses arquivos nem o HTML sem uma migração web separada e autorizada.
+- CI #1482 (commit `b6d310c9`) e #1483 (commit `345e96f5`) passaram Analyze, Run tests e instalação do NDK. Build release APK estava em andamento no último registro; confirmar Build release APK e Upload APK da #1483 antes de declarar a etapa validada.
+- Próxima ação: acompanhar #1483 até conclusão; se falhar, abrir logs do passo com falha e corrigir sem alterar identidade visual, OCR, avatares ou Perfil. Após validação, atualizar este documento com SHA final e ID do artefato APK.
